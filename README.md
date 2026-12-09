@@ -97,7 +97,18 @@ _Not posted yet_
 
 ### Music Intermediate 1 (Music · 5013090)
 
-_Week 1 and major projects not posted yet_
+#### The String Journey (Ms. Melody)
+
+**Week Lessons**
+
+- [Lesson 1: Backstage Pass: Meet the String Family](https://optimaondemand.github.io/optima-pilot-samples/3rd-music-strings-w1/lesson-1-backstage-pass.html)
+- [Lesson 2: Violin and Viola: The Sister Instruments](https://optimaondemand.github.io/optima-pilot-samples/3rd-music-strings-w1/lesson-2-violin-and-viola.html)
+- [Lesson 3: Cello and Double Bass: Build the Foundation](https://optimaondemand.github.io/optima-pilot-samples/3rd-music-strings-w1/lesson-3-cello-and-bass.html)
+- [Lesson 4: On the Podium: Conduct the Strings](https://optimaondemand.github.io/optima-pilot-samples/3rd-music-strings-w1/lesson-4-conductors-podium.html)
+
+**Major Project**
+
+_Not posted yet_
 
 ### Physical Education - Grade 3 (Physical Education · 5015050)
 
@@ -251,6 +262,10 @@ _Not posted yet_
 - [Lesson 18.4: How I Became a Ghost (Ch. 7)](https://optimaondemand.github.io/optima-5th-ela/lesson-18-4-hbg-ch7.html)
 - [Week 18 Fluency](https://optimaondemand.github.io/optima-5th-ela/lesson-18-fluency.html)
 
+**VR Story Expedition**
+
+- [18.2 VR: This River, This Dirt](https://optimaondemand.github.io/optima-5th-ela/vr-18.html)
+
 **Family Guides**
 
 - [Week 18 Family Guide: A Ghost Tells the Story](https://optimaondemand.github.io/optima-5th-ela/parent-guide-week-18.html)
@@ -309,6 +324,10 @@ _Not posted yet_
 - [Lesson 5.07.01: Motives for Colonial Settlement](https://optimaondemand.github.io/optima-5th-social-studies/ss-5-07.01-motives-for-colonial-settlement.html)
 - [Lesson 5.07.02: New England Colonies](https://optimaondemand.github.io/optima-5th-social-studies/ss-5-07.02-new-england-colonies.html)
 - [Lesson 5.07.05: Daily Life in the Thirteen Colonies](https://optimaondemand.github.io/optima-5th-social-studies/ss-5-07.05-daily-life-in-the-thirteen-colonies.html)
+
+**Family Guides**
+
+- [Unit 7 Family Guide: Colonial America](https://optimaondemand.github.io/optima-5th-social-studies/parent-guide-unit-7.html)
 
 **Major Project**
 
@@ -471,7 +490,15 @@ _Not posted yet_
 
 ### M/J Fitness - Grade 6 (Physical Education · 1508000)
 
-_Week 1 and major projects not posted yet_
+#### Mission: Move!
+
+**Sample Lesson**
+
+- [Unit 1.1 · Week 1: Intro to Physical Activity](https://optimaondemand.github.io/OAO-PE/6th-Grade/lessons/week-1-intro.html)
+
+**Major Project**
+
+_Not posted yet_
 
 ### M/J Visual Art 1 (Visual Arts · 0101100)
 
@@ -729,13 +756,27 @@ _Week 1 and major projects not posted yet_
 
 ### M/J Comprehensive Physical Education Grade 6/7 (Grades 6–7 · Physical Education · 1508060)
 
-_Week 1 and major projects not posted yet_
+#### Mission: Move!
+
+**Sample Lesson · Interactive**
+
+- [Unit 1.1 · Week 1: Intro to Physical Activity](https://optimaondemand.github.io/OAO-PE/grade-6-7/lessons/week-1-intro.html)
+
+**Major Project**
+
+_Not posted yet_
 
 ### M/J Comprehensive Physical Education Grade 7/8 (Grades 7–8 · Physical Education · 1508070)
 
-**Mission: Move!**
+#### Mission: Move!
 
-- Sample Lesson · Interactive: [Unit 1.1 · Week 1: Intro to Physical Education](https://optimaondemand.github.io/OAO-PE/7th8th-Grade/lessons/week-1-intro.html)
+**Sample Lesson · Interactive**
+
+- [Unit 1.1 · Week 1: Intro to Physical Education](https://optimaondemand.github.io/OAO-PE/7th8th-Grade/lessons/week-1-intro.html)
+
+**Major Project**
+
+_Not posted yet_
 
 ## Grade 9
 

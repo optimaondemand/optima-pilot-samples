@@ -1,0 +1,130 @@
+/* Music 1 Strings pilot: shared lesson kit (tabs, autosave, checks, sound, read-aloud, PDF) */
+const LID = document.body.dataset.lesson;
+const tabs = [...document.querySelectorAll('section.tab')];
+const nav = document.querySelector('nav.path');
+const seen = JSON.parse(localStorage.getItem(LID + ':done') || '[]');
+tabs.forEach((t, i) => {
+  const b = document.createElement('button');
+  b.textContent = (i + 1) + '. ' + t.dataset.title;
+  b.onclick = () => show(i);
+  nav.appendChild(b);
+});
+function show(i) {
+  tabs.forEach((t, j) => t.classList.toggle('on', j === i));
+  [...nav.children].forEach((b, j) => b.classList.toggle('on', j === i));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  speechSynthesis && speechSynthesis.cancel();
+}
+function markDone(i) {
+  if (!seen.includes(i)) seen.push(i);
+  localStorage.setItem(LID + ':done', JSON.stringify(seen));
+  paint();
+}
+function paint() {
+  [...nav.children].forEach((b, j) => b.classList.toggle('done', seen.includes(j)));
+  document.querySelector('.progress .fill').style.width = (100 * seen.length / tabs.length) + '%';
+}
+tabs.forEach((t, i) => {
+  const n = t.querySelector('.next button');
+  if (n) n.onclick = () => { markDone(i); show(Math.min(i + 1, tabs.length - 1)); };
+});
+show(0); paint();
+
+/* autosave typed answers */
+document.querySelectorAll('[data-save]').forEach(el => {
+  const k = LID + ':' + el.dataset.save;
+  el.value = localStorage.getItem(k) || '';
+  const s = document.createElement('div'); s.className = 'saved'; el.after(s);
+  el.addEventListener('input', () => { localStorage.setItem(k, el.value); s.textContent = '● saved'; });
+});
+
+/* select checks: <div class="choice" data-q="id" data-ans="text" data-ok=".." data-no=".."> */
+document.querySelectorAll('.choice[data-ans]').forEach(box => {
+  const fb = document.createElement('div'); fb.className = 'fb'; box.after(fb);
+  const k = LID + ':q:' + box.dataset.q;
+  box.querySelectorAll('button').forEach(b => b.onclick = () => {
+    const right = b.textContent.trim() === box.dataset.ans;
+    box.querySelectorAll('button').forEach(x => x.classList.remove('right', 'wrong'));
+    b.classList.add(right ? 'right' : 'wrong');
+    fb.className = 'fb ' + (right ? 'ok' : 'no');
+    fb.textContent = right ? (box.dataset.ok || 'Yes! Nice listening.') : (box.dataset.no || 'Not yet. Try another one.');
+    const prev = JSON.parse(localStorage.getItem(k) || '{}');
+    if (!prev.first) prev.first = right ? 'right first try' : 'needed another try';
+    if (right) prev.got = b.textContent.trim();
+    localStorage.setItem(k, JSON.stringify(prev));
+    if (right) chime();
+  });
+});
+
+/* ---------- sound (synthesized in the browser) ---------- */
+let AC;
+function ac() { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); return AC; }
+function bow(freq, dur = 1.6, vol = .22) {
+  const c = ac(), t = c.currentTime, o = c.createOscillator(), o2 = c.createOscillator(), f = c.createBiquadFilter(), g = c.createGain(), lfo = c.createOscillator(), lg = c.createGain();
+  o.type = 'sawtooth'; o2.type = 'sawtooth'; o.frequency.value = freq; o2.frequency.value = freq * 1.003;
+  lfo.frequency.value = 5.5; lg.gain.value = freq * .006; lfo.connect(lg); lg.connect(o.frequency); lg.connect(o2.frequency);
+  f.type = 'lowpass'; f.frequency.value = Math.min(4000, freq * 6); f.Q.value = 1.2;
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .25); g.gain.setValueAtTime(vol, t + dur - .3); g.gain.linearRampToValueAtTime(0, t + dur);
+  o.connect(f); o2.connect(f); f.connect(g); g.connect(c.destination);
+  [o, o2, lfo].forEach(x => { x.start(t); x.stop(t + dur + .05); });
+}
+function pluck(freq, vol = .5) { /* Karplus-Strong */
+  const c = ac(), sr = c.sampleRate, len = Math.round(sr * 1.6), buf = c.createBuffer(1, len, sr), d = buf.getChannelData(0);
+  const N = Math.round(sr / freq); const ring = new Float32Array(N).map(() => Math.random() * 2 - 1);
+  for (let i = 0; i < len; i++) { const j = i % N; const v = ring[j]; d[i] = v * vol; ring[j] = .996 * .5 * (v + ring[(j + 1) % N]); }
+  const s = c.createBufferSource(); s.buffer = buf; s.connect(c.destination); s.start();
+}
+function click(acc) {
+  const c = ac(), t = c.currentTime, o = c.createOscillator(), g = c.createGain();
+  o.frequency.value = acc ? 1500 : 1000; g.gain.setValueAtTime(.3, t); g.gain.exponentialRampToValueAtTime(.001, t + .08);
+  o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + .1);
+}
+function chime() { try { [784, 988, 1175].forEach((f, i) => setTimeout(() => { const c = ac(), t = c.currentTime, o = c.createOscillator(), g = c.createGain(); o.type = 'sine'; o.frequency.value = f; g.gain.setValueAtTime(.12, t); g.gain.exponentialRampToValueAtTime(.001, t + .5); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + .5); }, i * 90)); } catch (e) { } }
+const NOTE = { E2: 82.41, G2: 98, A2: 110, C3: 130.81, D3: 146.83, G3: 196, C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392, A4: 440, B4: 493.88, C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46 };
+
+/* ---------- read aloud (browser voice) ---------- */
+function readTab() {
+  const t = document.querySelector('section.tab.on');
+  const txt = [...t.querySelectorAll('h2,h3,p,.bubble,li')].map(e => e.innerText.replace(/Ms\. Melody/g, 'Miss Melody')).join('. ');
+  speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(txt); u.rate = .92; speechSynthesis.speak(u);
+}
+document.getElementById('readBtn').onclick = readTab;
+document.getElementById('stopBtn').onclick = () => speechSynthesis.cancel();
+document.getElementById('fsBtn').onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+
+/* ---------- Ask Ms. Melody (scripted answers) ---------- */
+document.querySelectorAll('.ask').forEach(a => {
+  const out = a.querySelector('.ans');
+  a.querySelectorAll('.qs button').forEach(b => b.onclick = () => { out.textContent = b.dataset.a; });
+});
+
+
+/* ---------- recorded clips (ElevenLabs) ---------- */
+let CUR=null,CURT=null;
+function clip(name,max){ if(CUR){CUR.pause();clearTimeout(CURT);} const a=new Audio('audio/'+name+'.mp3'); CUR=a; a.play();
+  if(max){ CURT=setTimeout(()=>{ let v=1; const f=setInterval(()=>{ v-=.1; if(v<=0){a.pause();clearInterval(f);} else a.volume=v; },30); },max*1000); } return a; }
+function clipSeq(list,gap){ list.forEach(([n,m],i)=>setTimeout(()=>{ const a=new Audio('audio/'+n+'.mp3'); a.play(); setTimeout(()=>{let v=1;const f=setInterval(()=>{v-=.1;if(v<=0){a.pause();clearInterval(f);}else a.volume=v;},30);},m*1000); },i*gap)); }
+document.querySelectorAll('.bubble[data-voice]').forEach(b=>{ const btn=document.createElement('button'); btn.className='btn ghost'; btn.style.cssText='font-size:14px;padding:4px 12px;margin-top:8px'; btn.textContent='▶ Hear Ms. Melody';
+  btn.onclick=()=>{ if(CUR&&!CUR.paused&&CUR.dataset.v===b.dataset.voice){CUR.pause();btn.textContent='▶ Hear Ms. Melody';return;} const a=clip(b.dataset.voice); a.dataset.v=b.dataset.voice; btn.textContent='❚❚ Pause'; a.onended=()=>btn.textContent='▶ Hear Ms. Melody'; };
+  b.appendChild(btn); });
+
+/* ---------- PDF ---------- */
+function buildPDF() {
+  const name = (localStorage.getItem(LID + ':name') || '').trim() || '(name)';
+  const title = document.querySelector('header.top h1').textContent;
+  let rows = '';
+  document.querySelectorAll('[data-save]').forEach(el => {
+    if (el.dataset.save === 'name') return;
+    rows += `<h3>${el.dataset.label || el.dataset.save}</h3><p>${(localStorage.getItem(LID + ':' + el.dataset.save) || '<i>(left blank)</i>').replace(/</g, '&lt;').replace(/\n/g, '<br>')}</p>`;
+  });
+  let checks = '';
+  document.querySelectorAll('.choice[data-ans]').forEach(box => {
+    const r = JSON.parse(localStorage.getItem(LID + ':q:' + box.dataset.q) || '{}');
+    checks += `<li>${box.dataset.label || box.dataset.q}: ${r.got ? '✓ ' + r.got + ' (' + r.first + ')' : 'not tried'}</li>`;
+  });
+  const extra = (window.pdfExtra ? window.pdfExtra() : '');
+  const w = window.open('', '_blank');
+  w.document.write(`<!DOCTYPE html><html><head><title>${title} - ${name}</title><style>body{font-family:Segoe UI,sans-serif;font-size:16px;max-width:720px;margin:30px auto;color:#1d2330}h1{color:#14284b;font-size:24px;border-bottom:4px solid #c9a227;padding-bottom:6px}h3{color:#6b4e9e;margin:18px 0 4px}li{margin:4px 0}.small{color:#666;font-size:13px}</style></head><body><h1>${title}</h1><p><b>Name:</b> ${name} &nbsp; <b>Teacher:</b> Ms. Melody's class</p>${rows}<h3>My checks</h3><ul>${checks}</ul>${extra}<p class="small">Music Intermediate I · Optima Academy Online · Academic Design and Curriculum</p><script>window.onload=()=>window.print()<\/script></body></html>`);
+  w.document.close();
+}
+const pdfB = document.getElementById('pdfBtn'); if (pdfB) pdfB.onclick = () => { markDone(tabs.length - 1); buildPDF(); };

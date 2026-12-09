@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 2 · Violin and Viola: The Sister Instruments</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.fig{position:relative;width:300px;height:420px;margin:10px auto}
+.fig .part{position:absolute;cursor:pointer;transition:box-shadow .2s}
+.fig .part.lit{box-shadow:0 0 0 5px var(--gold)}
+.fig .bodyv{left:90px;top:170px;width:120px;height:210px;border-radius:46% 46% 50% 50%/36% 36% 64% 64%;background:linear-gradient(160deg,#c47a3a,#7a3d14)}
+.fig .neckv{left:140px;top:40px;width:20px;height:150px;background:#2c1a0b;border-radius:4px}
+.fig .scroll{left:132px;top:10px;width:36px;height:40px;border-radius:50%;background:#5a3214}
+.fig .strings{left:143px;top:40px;width:14px;height:300px;background:repeating-linear-gradient(90deg,#efe6c9 0 1px,transparent 1px 4px)}
+.fig .bridge{left:118px;top:290px;width:64px;height:12px;background:#f1dfb3;border-radius:6px 6px 0 0}
+.fig .bowv{left:236px;top:30px;width:10px;height:360px;background:linear-gradient(90deg,#3a2410 0 4px,#f4f0e2 4px)}
+.fig .cut{position:absolute;width:34px;height:52px;border-radius:50%;background:var(--paper);top:255px;pointer-events:none}
+.fig .fh{position:absolute;top:262px;font:italic 900 34px Georgia,serif;color:#2c1a0b;pointer-events:none}
+.fig .rosin{left:20px;top:330px;width:54px;height:36px;border-radius:8px;background:#b9781b;box-shadow:inset 0 -6px #8a5510}
+.labels button{margin:6px;border:2px solid var(--purple);background:#fff;border-radius:12px;padding:8px 14px;font:inherit;font-size:17px;cursor:pointer}
+.labels button.got{background:var(--green-l);border-color:var(--green)}
+.letters button{min-width:56px;font-size:22px;font-weight:900}
+</style></head>
+<body data-lesson="mi1s-l2">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · MUSIC INTERMEDIATE I</div><h1>Lesson 2 · Violin and Viola: The Sister Instruments</h1><div class="meta">The String Journey · Lesson 2 of 4 · 10 points · about 20 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="readBtn">🔊 Read to me</button><button class="btn ghost" id="stopBtn">■ Stop</button><button class="btn ghost" id="fsBtn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+
+<section class="tab" data-title="Up Close">
+  <h2>🔎 Up close with the two smallest strings</h2>
+  <div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">MS. MELODY</b>Welcome back! Today we sit in the very first row, right next to the violins and violas. They look like sisters. Your job is to learn how to tell them apart with your eyes AND your ears.</div></div>
+  <div class="act"><span class="num">1</span><h3>Your name</h3><input type="text" data-save="name" placeholder="Your first and last name"></div>
+  <div class="act g"><span class="num">2</span><h3>Ear warm-up: same or different?</h3>
+    <p>Play the two notes. Are they the <b>same</b> pitch or <b>different</b>?</p>
+    <button class="btn green" onclick="bow(NOTE.A4,1);setTimeout(()=>bow(NOTE.A4,1),1100)">▶ Play</button>
+    <div class="choice" data-q="w1" data-label="Same or different" data-ans="Same" data-ok="Yes! Both notes were A." data-no="Listen again. Did the second note move?"><button>Same</button><button>Different</button></div>
+  </div>
+  <div class="next"><button class="btn">Continue to Parts of the Violin →</button></div>
+</section>
+
+<section class="tab" data-title="Parts of the Violin">
+  <h2>🎻 Label the violin</h2>
+  <div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">MS. MELODY</b>Tap a word. Then tap the part of the picture it names. When you get all five, you have built a violin!</div></div>
+  <div class="grid g2">
+    <div class="fig" id="fig">
+      <div class="part scroll" data-p="scroll"></div><div class="part neckv" data-p="neck"></div>
+      <div class="part bodyv" data-p="body"></div><div class="part strings" data-p="strings"></div>
+      <div class="cut" style="left:76px"></div><div class="cut" style="left:190px"></div><div class="fh" style="left:112px">ʃ</div><div class="fh" style="left:176px">ʃ</div><div class="part bridge" data-p="bridge"></div><div class="part bowv" data-p="bow"></div><div class="part rosin" data-p="rosin"></div>
+    </div>
+    <div>
+      <div class="labels" id="labels">
+        <button data-p="strings">Strings</button><button data-p="bridge">Bridge</button><button data-p="bow">Bow</button><button data-p="rosin">Rosin</button><button data-p="body">Body</button>
+      </div>
+      <div class="fb" id="labfb"></div>
+      <div class="act" style="margin-top:8px"><p><b>Bridge:</b> a small wooden piece that lifts the strings up so they can ring.</p><p><b>Bow:</b> a stick with about 150 to 200 hairs stretched along it.</p><p><b>Rosin:</b> a sticky cake rubbed on the bow hair so it grips the strings.</p></div>
+    </div>
+  </div>
+  <div class="next"><button class="btn">Continue to Listening Room →</button></div>
+</section>
+
+<section class="tab" data-title="Listening Room">
+  <h2>🎧 Violin or viola?</h2>
+  <div class="grid g2">
+    <div class="card"><div class="word">Violin</div><p>smaller · higher · bright<br>often plays the <b>melody</b> (the tune you hum)</p><button class="btn" onclick="[NOTE.E5,NOTE.D5,NOTE.C5,NOTE.D5,NOTE.E5].forEach((f,i)=>setTimeout(()=>bow(f,.55),i*520))">▶ Hear a violin tune</button></div>
+    <div class="card"><div class="word">Viola</div><p>a little bigger · lower · warm<br>often plays the <b>harmony</b> (notes that help the tune)</p><button class="btn" onclick="[NOTE.C4,NOTE.D4,NOTE.E4,NOTE.D4,NOTE.C4].forEach((f,i)=>setTimeout(()=>bow(f,.55),i*520))">▶ Hear a viola part</button></div>
+  </div>
+  <div class="act g"><span class="num">3</span><h3>Who's playing?</h3>
+    <button class="btn green" onclick="[NOTE.G4,NOTE.A4,NOTE.B4,NOTE.D5,NOTE.E5].forEach((f,i)=>setTimeout(()=>bow(f*1,.5),i*500))">▶ Mystery player 1</button>
+    <div class="choice" data-q="p1" data-label="Mystery player 1" data-ans="Violin" data-ok="Yes! High and bright = violin." data-no="Those notes climbed high. Which sister sings higher?"><button>Violin</button><button>Viola</button></div>
+    <button class="btn green" onclick="[NOTE.C3*1.5,NOTE.C4,NOTE.D4,NOTE.C4].forEach((f,i)=>setTimeout(()=>bow(f,.6),i*600))">▶ Mystery player 2</button>
+    <div class="choice" data-q="p2" data-label="Mystery player 2" data-ans="Viola" data-ok="Right! Lower and warmer = viola." data-no="Those notes were lower and warmer."><button>Violin</button><button>Viola</button></div>
+    <p>Now hear them both together: the viola helps the violin.</p>
+    <button class="btn" onclick="[[NOTE.E5,NOTE.C4],[NOTE.D5,NOTE.D4],[NOTE.C5,NOTE.E4],[NOTE.D5,NOTE.D4],[NOTE.E5,NOTE.C4]].forEach((p,i)=>setTimeout(()=>{bow(p[0],.55);bow(p[1],.55,.16)},i*520))">▶ Melody + harmony</button>
+  </div>
+  <h3>Watch: the violin</h3>
+  <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/sf6LD2B_kDQ" title="The Violin" allowfullscreen></iframe></div>
+  <p class="credit"><a href="https://www.youtube.com/watch?v=sf6LD2B_kDQ" target="_blank" rel="noopener">▶ Watch on YouTube</a> · Video hosted on YouTube. It belongs to its creator and is shared here for learning.</p>
+  <h3>Watch: the viola</h3>
+  <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/PLr5pvvmMLg" title="The Viola" allowfullscreen></iframe></div>
+  <p class="credit"><a href="https://www.youtube.com/watch?v=PLr5pvvmMLg" target="_blank" rel="noopener">▶ Watch on YouTube</a> · Video hosted on YouTube. It belongs to its creator and is shared here for learning.</p>
+  <div class="next"><button class="btn">Continue to Read Like a Violinist →</button></div>
+</section>
+
+<section class="tab" data-title="Read Like a Violinist">
+  <h2>🎼 Read like a violinist</h2>
+  <div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">MS. MELODY</b>Violin players read music on the treble clef. Remember: lines from the bottom up are <b>E G B D F</b>. Spaces spell <b>F A C E</b>. Name each note. When you're right, the violin plays it for you!</div></div>
+  <div class="act"><span class="num">4</span><h3>Note namer: get 5 in a row</h3>
+    <div class="staff" id="staff"><div class="clef">𝄞</div></div>
+    <div class="choice letters" id="letters"></div>
+    <div class="fb" id="nfb"></div>
+    <p><b>Streak:</b> <span id="streak">0</span> / 5 &nbsp; <b>Best:</b> <span id="best">0</span></p>
+  </div>
+  <details class="ask"><summary>💬 Ask Ms. Melody</summary>
+    <div class="qs"><button data-a="Try a sentence: Every Good Bird Does Fly for the lines. The spaces already spell a word: FACE.">How do I remember the lines?</button><button data-a="Count from the bottom. The bottom line is E. Go up one step at a time: line, space, line, space.">I'm stuck on a note.</button><button data-a="The viola usually reads a different clef called the alto clef. It can read treble clef for its highest notes. You'll see more clefs when you're older!">Does the viola read treble clef too?</button></div>
+    <div class="ans"></div></details>
+  <div class="next"><button class="btn">Continue to My Notes →</button></div>
+</section>
+
+<section class="tab" data-title="My Notes">
+  <h2>📝 My front-row notes</h2>
+  <div class="act g"><span class="num">5</span>
+    <h3>How can you tell a violin from a viola? Use your eyes and your ears.</h3>
+    <textarea data-save="tell" data-label="How I tell a violin from a viola" placeholder="The violin is ... The viola is ..."></textarea>
+    <h3>Why does a string player use rosin?</h3>
+    <textarea data-save="rosin" data-label="Why rosin" placeholder="Rosin helps the bow ..."></textarea>
+  </div>
+  <div class="act"><span class="num">6</span><h3>Before you turn in</h3>
+    <div class="checklist"><label><input type="checkbox"> I labeled all five violin parts.</label><label><input type="checkbox"> I named 5 notes in a row.</label><label><input type="checkbox"> I wrote two answers.</label></div>
+    <button class="btn green" id="pdfBtn">📄 Save my PDF</button>
+  </div>
+  <div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">MS. MELODY</b>Bravo! Next we meet the two giants of the string family.</div></div>
+</section>
+</main>
+<footer>Music Intermediate I · Optima Academy Online · Academic Design and Curriculum · Sounds on this page are made by your browser. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script>
+/* labeling game */
+let pick=null;const got=new Set(JSON.parse(localStorage.getItem('mi1s-l2:labels')||'[]'));const lf=document.getElementById('labfb');
+function paintL(){document.querySelectorAll('#labels button').forEach(b=>b.classList.toggle('got',got.has(b.dataset.p)));}
+document.querySelectorAll('#labels button').forEach(b=>b.onclick=()=>{pick=b.dataset.p;lf.className='fb';lf.textContent='Now tap the '+b.textContent.toLowerCase()+' in the picture.';});
+document.querySelectorAll('#fig .part').forEach(p=>p.onclick=()=>{
+  document.querySelectorAll('#fig .part').forEach(x=>x.classList.remove('lit'));p.classList.add('lit');
+  if(!pick){lf.textContent='Tap a word first.';return;}
+  if(p.dataset.p===pick){got.add(pick);localStorage.setItem('mi1s-l2:labels',JSON.stringify([...got]));paintL();lf.className='fb ok';lf.textContent=got.size>=5?'You built the whole violin! 🎻':'Yes! '+got.size+' of 5.';if(pick==='strings')pluck(NOTE.E5);else if(pick==='bow')bow(NOTE.A4,1);else chime();pick=null;}
+  else{lf.className='fb no';lf.textContent='Not that part. Look again.';}
+});paintL();
+/* note namer */
+const POS=[['E',130,NOTE.E4],['F',117.5,NOTE.F4],['G',105,NOTE.G4],['A',92.5,NOTE.A4],['B',80,NOTE.B4],['C',67.5,NOTE.C5],['D',55,NOTE.D5],['E',42.5,NOTE.E5],['F',30,NOTE.F5]];
+const st=document.getElementById('staff');[30,55,80,105,130].forEach(y=>{const l=document.createElement('div');l.className='ln';l.style.top=(y+10)+'px';st.appendChild(l);});
+const nd=document.createElement('div');nd.className='note';st.appendChild(nd);
+const L=document.getElementById('letters');['C','D','E','F','G','A','B'].forEach(x=>{const b=document.createElement('button');b.textContent=x;L.appendChild(b);});
+let cur,streak=0,best=+(localStorage.getItem('mi1s-l2:best')||0);document.getElementById('best').textContent=best;
+function nextN(){let n;do{n=POS[Math.floor(Math.random()*POS.length)]}while(n===cur);cur=n;nd.style.top=(cur[1]-1)+'px';nd.style.left=(160+Math.random()*300)+'px';L.querySelectorAll('button').forEach(b=>b.className='');}
+const nfb=document.getElementById('nfb');
+L.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.textContent===cur[0]){bow(cur[2],.7);streak++;nfb.className='fb ok';nfb.textContent=streak>=5?'Five in a row! You read like a violinist! 🎉':'Yes! That is '+cur[0]+'.';if(streak>best){best=streak;localStorage.setItem('mi1s-l2:best',best);document.getElementById('best').textContent=best;}setTimeout(nextN,700);}else{streak=0;b.className='wrong';nfb.className='fb no';nfb.textContent='Not yet. Count up from the bottom line, E.';}document.getElementById('streak').textContent=Math.min(streak,5);});
+nextN();
+window.pdfExtra=()=>`<h3>Violin parts labeled</h3><p>${got.size} of 5</p><h3>Note namer best streak</h3><p>${best} in a row</p>`;
+</script>
+</body></html>

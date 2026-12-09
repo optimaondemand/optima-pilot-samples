@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 3 · Cello and Double Bass: Build the Foundation</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.tower{display:flex;flex-direction:column-reverse;gap:8px;max-width:420px;margin:10px auto}
+.slot{height:62px;border:3px dashed var(--line);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;background:#fff}
+.slot.full{border-style:solid;border-color:var(--purple);background:var(--purple-l)}
+.slot.floor{border-color:var(--gold)}
+.bank button{margin:6px;font-size:18px}
+.beats{display:flex;gap:12px;justify-content:center;margin:12px 0}
+.beat{width:90px;height:110px;border:3px solid var(--line);border-radius:16px;background:#fff;font-size:54px;cursor:pointer;display:grid;place-items:center}
+.beat.now{border-color:var(--green);box-shadow:0 0 0 5px var(--green-l)}
+</style></head>
+<body data-lesson="mi1s-l3">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · MUSIC INTERMEDIATE I</div><h1>Lesson 3 · Cello and Double Bass: Build the Foundation</h1><div class="meta">The String Journey · Lesson 3 of 4 · 10 points · about 20 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="readBtn">🔊 Read to me</button><button class="btn ghost" id="stopBtn">■ Stop</button><button class="btn ghost" id="fsBtn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+
+<section class="tab" data-title="The Giants">
+  <h2>🏔️ Meet the giants</h2>
+  <div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">MS. MELODY</b>Today we walk to the back of the string section. These instruments are too big to hold under your chin! Listen to how low and deep they sound.</div></div>
+  <div class="act"><span class="num">1</span><h3>Your name</h3><input type="text" data-save="name" placeholder="Your first and last name"></div>
+  <div class="grid g2">
+    <div class="card"><div style="font-size:90px">🎻</div><div class="word">Cello</div><p>Sit down and hold it <b>between your knees</b>. Warm and rich. Many people say it sounds like a human voice.</p><button class="btn" onclick="[NOTE.C3,NOTE.E4/2*1.5,NOTE.G3,NOTE.C4].forEach((f,i)=>setTimeout(()=>bow(f,.9),i*800))">▶ Hear the cello sing</button></div>
+    <div class="card"><div style="font-size:120px;line-height:1">🎻</div><div class="word">Double Bass</div><p>The <b>biggest</b> and <b>lowest</b>. Taller than a grown-up! Players stand or sit on a tall stool.</p><button class="btn" onclick="bow(NOTE.E2,2)">▶ Hear the double bass</button></div>
+  </div>
+  <h3>Watch: the cello</h3>
+  <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/SSAj4JxOrxQ" title="The Cello" allowfullscreen></iframe></div>
+  <p class="credit"><a href="https://www.youtube.com/watch?v=SSAj4JxOrxQ" target="_blank" rel="noopener">▶ Watch on YouTube</a> · Video hosted on YouTube. It belongs to its creator and is shared here for learning.</p>
+  <h3>Watch: the double bass</h3>
+  <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/0CUtnav-yF4" title="The Double Bass" allowfullscreen></iframe></div>
+  <p class="credit"><a href="https://www.youtube.com/watch?v=0CUtnav-yF4" target="_blank" rel="noopener">▶ Watch on YouTube</a> · Video hosted on YouTube. It belongs to its creator and is shared here for learning.</p>
+  <div class="next"><button class="btn">Continue to Build the Tower →</button></div>
+</section>
+
+<section class="tab" data-title="Build the Tower">
+  <h2>🧱 Build the sound tower</h2>
+  <div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">MS. MELODY</b>The double bass gives the orchestra its <b>foundation</b>: the strong, steady part at the bottom, like the bottom floor of a tall building. Build a tower of sound. Lowest instrument on the bottom floor, highest on top!</div></div>
+  <div class="act"><span class="num">2</span>
+    <p>Tap an instrument to put it on the next empty floor, starting at the bottom.</p>
+    <div class="bank" id="bank"><button class="btn" data-i="Violin">Violin</button><button class="btn" data-i="Cello">Cello</button><button class="btn" data-i="Double Bass">Double Bass</button><button class="btn" data-i="Viola">Viola</button></div>
+    <div class="tower" id="tower"><div class="slot floor">Floor 1 (bottom)</div><div class="slot">Floor 2</div><div class="slot">Floor 3</div><div class="slot">Floor 4 (top)</div></div>
+    <div class="fb" id="tfb"></div>
+    <button class="btn ghost" id="tReset">↺ Start over</button> <button class="btn green" id="tPlay">▶ Play my tower</button>
+  </div>
+  <div class="act g"><span class="num">3</span><h3>What happens without the foundation?</h3>
+    <button class="btn green" onclick="[NOTE.C4,NOTE.G3*2,NOTE.E5].forEach(f=>bow(f,2,.15))">▶ Tower WITHOUT the bass</button>
+    <button class="btn green" onclick="[NOTE.C3/2,NOTE.C4,NOTE.G3*2,NOTE.E5].forEach(f=>bow(f,2,.15))">▶ Tower WITH the bass</button>
+    <div class="choice" data-q="found" data-label="Foundation listening" data-ans="With the bass, it sounds fuller and stronger" data-ok="Yes! The low notes hold everything up." data-no="Play both again. Which one sounds bigger and steadier?"><button>Both sound the same</button><button>With the bass, it sounds fuller and stronger</button></div>
+  </div>
+  <div class="next"><button class="btn">Continue to Bass Line Groove →</button></div>
+</section>
+
+<section class="tab" data-title="Bass Line Groove">
+  <h2>🎶 Make a pizzicato bass line</h2>
+  <div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">MS. MELODY</b>Bass players often <b>pluck</b>: pizzicato! Make a 4-beat bass line. Tap a box to switch between a <b>quarter note ♩</b> (one beat of sound) and a <b>quarter rest 𝄽</b> (one beat of silence). Then press play and count along: 1, 2, 3, 4.</div></div>
+  <div class="act"><span class="num">4</span>
+    <div class="beats" id="beats"></div>
+    <div style="text-align:center"><button class="btn green" id="groove">▶ Play 4 times</button></div>
+  </div>
+  <div class="act g"><span class="num">5</span><h3>Read the rhythm</h3>
+    <p style="font-size:44px;text-align:center;letter-spacing:18px">♩ ♩ 𝄽 ♩</p>
+    <p>On which beat is the rest?</p>
+    <div class="choice" data-q="rest" data-label="Rest on beat" data-ans="Beat 3" data-ok="Yes! Beat 3 is silent." data-no="Count each symbol: 1, 2, 3, 4."><button>Beat 1</button><button>Beat 2</button><button>Beat 3</button><button>Beat 4</button></div>
+    <p>How many beats does a quarter note get?</p>
+    <div class="choice" data-q="qn" data-label="Quarter note beats" data-ans="1 beat" data-no="A quarter note is one tap of the beat."><button>1 beat</button><button>2 beats</button><button>4 beats</button></div>
+  </div>
+  <details class="ask"><summary>💬 Ask Ms. Melody</summary>
+    <div class="qs"><button data-a="Its full name is violoncello. Most people just say cello.">Is cello its whole name?</button><button data-a="It sits on a metal pin at the bottom called an end pin, so it rests on the floor.">How does the cello stand up?</button><button data-a="Its strings are thick and long. Long, thick strings shake slowly, and slow shaking makes low sounds.">Why is the bass so low?</button></div>
+    <div class="ans"></div></details>
+  <div class="next"><button class="btn">Continue to My Notes →</button></div>
+</section>
+
+<section class="tab" data-title="My Notes">
+  <h2>📝 My foundation notes</h2>
+  <div class="act g"><span class="num">6</span>
+    <h3>Why does an orchestra need the double bass?</h3>
+    <textarea data-save="why" data-label="Why the orchestra needs the double bass" placeholder="The double bass gives the orchestra ..."></textarea>
+    <h3>Describe how the cello sounds. Use one feeling word.</h3>
+    <textarea data-save="cello" data-label="How the cello sounds" placeholder="The cello sounds ..."></textarea>
+  </div>
+  <div class="act"><span class="num">7</span><h3>Before you turn in</h3>
+    <div class="checklist"><label><input type="checkbox"> I built the tower in the right order.</label><label><input type="checkbox"> I made a bass line.</label><label><input type="checkbox"> I wrote two answers.</label></div>
+    <button class="btn green" id="pdfBtn">📄 Save my PDF</button>
+  </div>
+  <div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">MS. MELODY</b>You know the whole family now! Next time, you step onto the conductor's podium.</div></div>
+</section>
+</main>
+<footer>Music Intermediate I · Optima Academy Online · Academic Design and Curriculum · Sounds on this page are made by your browser. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script>
+const ORDER=['Double Bass','Cello','Viola','Violin'],PITCH={'Double Bass':NOTE.C3/2,'Cello':NOTE.C3,'Viola':NOTE.G3,'Violin':NOTE.E5};
+let placed=JSON.parse(localStorage.getItem('mi1s-l3:tower')||'[]');const slots=[...document.querySelectorAll('#tower .slot')],tfb=document.getElementById('tfb');
+function paintT(){slots.forEach((s,i)=>{s.classList.toggle('full',!!placed[i]);s.textContent=placed[i]||['Floor 1 (bottom)','Floor 2','Floor 3','Floor 4 (top)'][i];});
+ document.querySelectorAll('#bank button').forEach(b=>b.disabled=placed.includes(b.dataset.i));
+ if(placed.length===4){const ok=placed.every((p,i)=>p===ORDER[i]);tfb.className='fb '+(ok?'ok':'no');tfb.textContent=ok?'Perfect tower! Lowest on the bottom, highest on top. 🏆':'Hmm, something is out of order. Which one is the lowest? Start over and try again.';}
+ localStorage.setItem('mi1s-l3:tower',JSON.stringify(placed));}
+document.querySelectorAll('#bank button').forEach(b=>b.onclick=()=>{if(placed.length<4){placed.push(b.dataset.i);bow(PITCH[b.dataset.i],.8);paintT();}});
+document.getElementById('tReset').onclick=()=>{placed=[];tfb.textContent='';paintT();};
+document.getElementById('tPlay').onclick=()=>placed.forEach((p,i)=>setTimeout(()=>{slots.forEach(s=>s.style.outline='');slots[i].style.outline='4px solid var(--green)';bow(PITCH[p],.9)},i*700));
+paintT();
+let pat=JSON.parse(localStorage.getItem('mi1s-l3:pat')||'[1,1,1,1]');const B=document.getElementById('beats');
+function paintB(){B.innerHTML='';pat.forEach((v,i)=>{const d=document.createElement('div');d.className='beat';d.textContent=v?'♩':'𝄽';d.onclick=()=>{pat[i]=pat[i]?0:1;localStorage.setItem('mi1s-l3:pat',JSON.stringify(pat));paintB();};B.appendChild(d);});}
+paintB();
+const BL=[NOTE.C3/2,NOTE.G2,NOTE.A2,NOTE.G2];
+document.getElementById('groove').onclick=()=>{for(let r=0;r<4;r++)for(let i=0;i<4;i++)setTimeout(()=>{[...B.children].forEach((c,j)=>c.classList.toggle('now',j===i));click(i===0);if(pat[i])pluck(BL[i],.7);if(r===3&&i===3)setTimeout(()=>[...B.children].forEach(c=>c.classList.remove('now')),600);},(r*4+i)*600);};
+window.pdfExtra=()=>`<h3>My sound tower (bottom to top)</h3><p>${placed.join(' → ')||'(not built)'}</p><h3>My bass line</h3><p style="font-size:28px">${pat.map(v=>v?'♩':'𝄽').join('  ')}</p>`;
+</script>
+</body></html>
