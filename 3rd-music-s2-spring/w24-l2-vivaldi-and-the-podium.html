@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 2 · On the Podium: Conduct the Strings</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.hall{position:relative;height:460px;border-radius:22px;overflow:hidden;background:radial-gradient(ellipse at 50% 110%,#3b2a1a 0 30%,#1a1410 31%,#0c0a14 70%);margin:12px 0;transition:filter .6s}
+.hall.dark{filter:brightness(.35)}
+.hall .wall{position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(201,162,39,.08) 0 2px,transparent 2px 60px)}
+.hall .floor{position:absolute;left:-10%;right:-10%;bottom:-60px;height:330px;border-radius:50% 50% 0 0;background:linear-gradient(#8a5a2b,#5a3a1a)}
+.sec{position:absolute;width:150px;padding:10px;border-radius:18px;text-align:center;color:#fff;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.25);cursor:pointer;transition:all .3s;font-weight:800}
+.sec .seats{font-size:26px;letter-spacing:2px}
+.sec.on{background:rgba(201,162,39,.28);border-color:var(--gold);box-shadow:0 0 40px 10px rgba(201,162,39,.45);transform:scale(1.06)}
+.podium{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:var(--gold);color:var(--navy);border:0;border-radius:14px 14px 4px 4px;padding:12px 22px;font:inherit;font-weight:900;cursor:pointer}
+.baton{position:absolute;left:50%;bottom:72px;font-size:40px;transform-origin:bottom left;transition:transform .2s}
+canvas{display:block;margin:0 auto;background:#fff;border:2px solid var(--line);border-radius:16px;max-width:100%}
+.sig button{font-size:22px;font-weight:900}
+</style></head>
+<body data-lesson="mi1s2-w24-l2">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · MUSIC INTERMEDIATE I</div><h1><a href="index.html" title="Back to the Spring map">Lesson 2 · On the Podium: Conduct the Strings</a></h1><div class="meta">Week 24 · The String Journey · Lesson 2 of 2 · 10 points · about 25 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+
+<section class="tab" data-title="Vivaldi's Venice">
+  <h2>🚤 A trip to Venice, Italy</h2>
+  <div class="goals"><div class="gh">🎯 Today's goals</div><ul><li>I will be able to tell who Antonio Vivaldi was and name his music, The Four Seasons.</li><li>I will be able to conduct the beat patterns for 2/4, 3/4, and 4/4 time.</li><li>I will be able to lead the string section as a conductor, bringing in the lowest instruments first.</li></ul></div>
+  <div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">MS. MELODY</b>Before you conduct, let's meet our Artist of the Week: <b>Antonio Vivaldi</b>. He lived long ago in Venice, Italy, a city with canals for streets! He loved the violin and wrote music for strings.</div></div>
+  <p class="ainote">🤖 Ms. Melody is an AI tutor. Her picture and voice were made with AI, and her answers were written ahead of time for this lesson.</p>
+  <figure class="museum"><img src="img/venice-canaletto.jpg" alt="Painting of the Grand Canal in Venice with boats and buildings"><figcaption>Venice in Vivaldi's time, painted by Canaletto around 1730. The streets are water, so people ride in boats called gondolas.<span class="cr">Canaletto, The Grand Canal near the Rialto Bridge, Venice, 1728 to 1732. Public domain, via Wikimedia Commons. <a href="https://commons.wikimedia.org/wiki/File:Canaletto_-_The_Grand_Canal_near_the_Rialto_Bridge,_Venice_-_Google_Art_Project.jpg" target="_blank" rel="noopener">Source</a></span></figcaption></figure>
+  <div class="act"><span class="num">1</span><h3>Your name</h3><input type="text" data-save="name" placeholder="Your first and last name"></div>
+  <div class="grid g4">
+    <div class="card"><div style="font-size:48px">🌸</div><div class="word">Spring</div><p>birds singing</p></div>
+    <div class="card"><div style="font-size:48px">☀️</div><div class="word">Summer</div><p>a big storm</p></div>
+    <div class="card"><div style="font-size:48px">🍂</div><div class="word">Autumn</div><p>a harvest party</p></div>
+    <div class="card"><div style="font-size:48px">❄️</div><div class="word">Winter</div><p>shivering cold</p></div>
+  </div>
+  <figure class="museum"><img data-zoom="2.6" src="img/vivaldi-portrait.jpg" alt="Old engraved portrait of Antonio Vivaldi holding sheet music" style="max-height:380px"><figcaption>Antonio Vivaldi, in a picture made in 1725. What is he holding?<span class="cr">François Morellon de La Cave, portrait of Vivaldi, 1725. Public domain, via Wikimedia Commons. <a href="https://commons.wikimedia.org/wiki/File:Vivaldi_La_Cave.jpg" target="_blank" rel="noopener">Source</a></span></figcaption></figure>
+  <p>His most famous music is called <b>The Four Seasons</b>. The strings paint pictures of spring, summer, autumn, and winter with sound.</p>
+  <h3 style="text-align:center">The real music book from 1725</h3><div class="pair"><figure class="museum"><img data-zoom="3" src="img/four-seasons-title.jpg" alt="Old printed title page of Vivaldi's music book"><figcaption>A page from Vivaldi's music collection, printed in 1725. The Four Seasons are part of this collection. Can you find Vivaldi's name?<span class="cr">Title page of Book 2, Il cimento dell'armonia e dell'inventione, 1725. Public domain, via Wikimedia Commons. <a href="https://commons.wikimedia.org/wiki/File:Cimento_dell%27_Armonia_e_dell%27_Inventione-v2-title_page.jpg" target="_blank" rel="noopener">Source</a></span></figcaption></figure><figure class="museum"><img data-zoom="3" src="img/spring-sonnet.jpg" alt="Old printed poem about spring with letters A to G"><figcaption>Vivaldi printed a poem about <b>spring</b> in the book. It is written in Italian.<span class="cr">Spring sonnet, first edition, 1725. CC0, via Wikimedia Commons. <a href="https://commons.wikimedia.org/wiki/File:Soneto_di_La_primavera.png" target="_blank" rel="noopener">Source</a></span></figcaption></figure></div>
+  <div class="act g"><span class="num">★</span><h3>Be a music-book detective</h3>
+    <p>Use the magnifying glass on the old pages above.</p>
+    <p><b>1.</b> Look at the <b>bottom</b> of the title page (the page on the left). It names the city where the book was printed. Which city is it?</p>
+    <div class="choice" data-q="city" data-label="City where the book was printed" data-ans="Amsterdam" data-ok="Yes! It says A AMSTERDAM. Vivaldi lived in Venice, but his music was printed far away in Amsterdam." data-no="Zoom in on the big word near the bottom of the left page."><button>Venice</button><button>Amsterdam</button><button>Rome</button></div>
+    <p><b>2.</b> Now look at the poem page (on the right). The capital letters down the left edge are a <b>map</b>. Vivaldi printed the same letters inside the music, so players know which line of the poem they are painting with sound.</p>
+    <p>Zoom in and find letter <b>B</b>. Ms. Melody translates it from Italian: <i>"the birds greet spring with a happy song."</i> How do you think the violins sound at letter B?</p>
+    <div class="choice" data-q="letterB" data-label="How the violins sound at letter B" data-ans="High, quick, chirping notes" data-ok="Yes! At letter B the violins play high, quick, chirpy notes, just like birds singing." data-no="Think about birds. Are bird songs low and slow, or high and quick?"><button>Low, slow, rumbling notes</button><button>High, quick, chirping notes</button><button>No sound at all</button></div>
+  </div>
+  <h3>Watch: Antonio Vivaldi</h3>
+  <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/xfuUhjvbF24" title="Antonio Vivaldi" allowfullscreen></iframe></div>
+  <p class="credit"><a href="https://www.youtube.com/watch?v=xfuUhjvbF24" target="_blank" rel="noopener">▶ Watch on YouTube</a> · Video hosted on YouTube. It belongs to its creator and is shared here for learning.</p>
+  <div class="act g"><span class="num">2</span>
+    <p>What did Vivaldi's Four Seasons paint with sound?</p>
+    <div class="choice" data-q="v1" data-label="The Four Seasons" data-ans="Spring, summer, autumn, and winter" data-no="Look at the four cards above."><button>Four cities in Italy</button><button>Spring, summer, autumn, and winter</button><button>Four kinds of boats</button></div>
+    <p>Which instrument did Vivaldi love?</p>
+    <div class="choice" data-q="v2" data-label="Vivaldi's instrument" data-ans="The violin" data-no="It's the smallest string instrument."><button>The drum</button><button>The trumpet</button><button>The violin</button></div>
+  </div>
+  <details class="ask"><summary>💬 Ask Ms. Melody</summary>
+    <div class="qs"><button data-a="Amsterdam had famous music printers. A printer named Michel-Charles Le Cène printed Vivaldi's book there in 1725. Zoom in on the title page and you can find his name near the bottom!">Why was the music printed in Amsterdam?</button><button data-a="Vivaldi taught violin at a school for girls in Venice called the Ospedale della Pietà. His students played in the school's orchestra, and people came from far away to hear them.">Was Vivaldi a teacher?</button><button data-a="A baton is a thin stick. The conductor moves it to show the beat, so every player knows when to start, when to get louder or softer, and when to stop.">What does a conductor's baton do?</button><button data-a="The low notes are the foundation. When the basses start, everyone else can build on top of them, like the floors of a tall building.">Why do the basses come in first?</button></div>
+    <div class="ans"></div></details>
+  <div class="next"><button class="btn">Continue to Conductor School →</button></div>
+</section>
+
+<section class="tab" data-title="Conductor School">
+  <h2>🪄 Conductor school</h2>
+  <div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">MS. MELODY</b>A conductor shows the beat with their hand. The <b>time signature</b> tells how many beats are in each measure. Pick a pattern, press start, and follow the gold dot with your hand in the air. Count out loud!</div></div>
+  <div class="act"><span class="num">3</span>
+    <div class="choice sig" id="sigs"><button data-n="2">2/4</button><button data-n="3">3/4</button><button data-n="4">4/4</button></div>
+    <canvas id="cv" width="420" height="320"></canvas>
+    <p style="text-align:center"><b>Count:</b> <span id="cnt" style="font-size:34px;color:var(--purple);font-weight:900">-</span></p>
+    <div style="text-align:center"><button class="btn green" id="go">▶ Start</button> <button class="btn ghost" id="halt">■ Stop</button></div>
+  </div>
+  <h3>Watch: conducting basic time signatures</h3>
+  <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/1VUvkPkAkjc" title="Conducting basic time signatures" allowfullscreen></iframe></div>
+  <p class="credit"><a href="https://www.youtube.com/watch?v=1VUvkPkAkjc" target="_blank" rel="noopener">▶ Watch on YouTube</a> · Video hosted on YouTube. It belongs to its creator and is shared here for learning.</p>
+  <div class="act g"><span class="num">4</span>
+    <p>Which pattern goes <b>down, out, up</b>?</p>
+    <div class="choice" data-q="s3" data-label="Down-out-up pattern" data-ans="3/4" data-no="Count the moves: down, out, up. How many?"><button>2/4</button><button>3/4</button><button>4/4</button></div>
+    <p>Every pattern starts with beat 1 going...</p>
+    <div class="choice" data-q="s1" data-label="Beat 1 direction" data-ans="Down" data-no="Watch the gold dot on beat 1."><button>Up</button><button>Down</button><button>Sideways</button></div>
+  </div>
+  <div class="next"><button class="btn">Continue to The Stage →</button></div>
+</section>
+
+<section class="tab" data-title="The Stage">
+  <h2>🎭 Step onto the podium</h2>
+  <div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">MS. MELODY</b>The lights go down. The whole string section is watching YOU. Tap the podium to raise your baton. Then tap each section to bring it in, one at a time. Build the music from the bottom up, just like your sound tower!</div></div>
+  <div class="hall dark" id="hall" data-obl-immersive="first-person concert hall: conduct the string section">
+    <div class="wall"></div><div class="floor"></div>
+    <div class="sec" data-s="vn" style="left:4%;top:250px"><div class="seats">🎻🎻🎻</div>Violins</div>
+    <div class="sec" data-s="va" style="left:24%;top:120px"><div class="seats">🎻🎻</div>Violas</div>
+    <div class="sec" data-s="vc" style="right:24%;top:120px"><div class="seats">🎻🎻</div>Cellos</div>
+    <div class="sec" data-s="db" style="right:4%;top:250px"><div class="seats">🎻🎻</div>Double Basses</div>
+    <div class="baton" id="baton">🪄</div>
+    <button class="podium" id="podium">🎼 Raise baton</button>
+  </div>
+  <div class="fb" id="sfb" style="text-align:center"></div>
+  <div style="text-align:center"><button class="btn green" id="tutti">▶ Everyone together (4 measures)</button> <button class="btn ghost" id="hush">✋ Cut off</button></div>
+  <div class="act g"><span class="num">5</span>
+    <p>Which section did you bring in first to make the foundation?</p>
+    <div class="choice" data-q="first" data-label="Foundation section" data-ans="Double Basses" data-no="Which section plays the lowest notes?"><button>Violins</button><button>Violas</button><button>Cellos</button><button>Double Basses</button></div>
+  </div>
+  <div class="next"><button class="btn">Continue to My Concert Card →</button></div>
+</section>
+
+<section class="tab" data-title="My Concert Card">
+  <h2>🎫 My concert card</h2>
+  <div class="act g"><span class="num">6</span>
+    <h3>Tell one fun fact about Antonio Vivaldi or The Four Seasons.</h3>
+    <textarea id="ans-vivaldi" data-save="vivaldi" data-label="A Vivaldi fact" placeholder="Vivaldi ..."></textarea>
+    <h3>If you wrote music about a season, which one would you pick? What instrument would play it?</h3>
+    <textarea id="ans-season" data-save="season" data-label="My season music" placeholder="I would pick ... and the ... would play it because ..."></textarea>
+    <h3>How did it feel to be the conductor?</h3>
+    <textarea id="ans-feel" data-save="feel" data-label="Being the conductor" placeholder="Being the conductor felt ..."></textarea>
+  </div>
+  <div class="act"><span class="num">7</span><h3>Before you turn in</h3>
+    <div class="checklist"><label><input type="checkbox"> I practiced all three conducting patterns.</label><label><input type="checkbox"> I conducted the string section.</label><label><input type="checkbox"> I wrote three answers.</label></div>
+    <button class="btn green" id="pdfBtn">📄 Save my PDF</button>
+  </div>
+  <div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">MS. MELODY</b>Take a bow, maestro! You traveled the whole string family this week, from the tiny violin to the giant double bass. 👏</div></div>
+</section>
+</main>
+<footer>Music Intermediate I · Optima Academy Online · Academic Design and Curriculum · Sounds on this page are made by your browser. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script>
+/* conducting canvas */
+const cv=document.getElementById('cv'),cx=cv.getContext('2d');
+const PAT={2:[[210,250],[210,90]],3:[[210,250],[340,190],[210,90]],4:[[210,250],[90,190],[340,190],[210,90]]};
+let n=4,timer=null,step=0,t0=0;
+function drawP(pos){cx.clearRect(0,0,420,320);const p=PAT[n];cx.strokeStyle='#d9d2e8';cx.lineWidth=8;cx.lineCap='round';cx.beginPath();cx.moveTo(p[p.length-1][0],p[p.length-1][1]);p.forEach(q=>cx.lineTo(q[0],q[1]));cx.stroke();
+ p.forEach((q,i)=>{cx.fillStyle='#6b4e9e';cx.font='bold 22px Segoe UI';cx.fillText(i+1,q[0]+14,q[1]+8);});
+ if(pos){cx.fillStyle='#c9a227';cx.beginPath();cx.arc(pos[0],pos[1],16,0,7);cx.fill();}}
+drawP();
+document.querySelectorAll('#sigs button').forEach(b=>b.onclick=()=>{n=+b.dataset.n;document.querySelectorAll('#sigs button').forEach(x=>x.classList.remove('right'));b.classList.add('right');stopC();drawP();localStorage.setItem('mi1s-l4:sig'+n,'1');});
+function stopC(){cancelAnimationFrame(timer);timer=null;document.getElementById('cnt').textContent='-';drawP();}
+const BEAT=750;
+document.getElementById('go').onclick=()=>{stopC();t0=performance.now();let last=-1;
+ const f=now=>{const e=(now-t0)/BEAT,b=Math.floor(e)%n,fr=e-Math.floor(e),p=PAT[n],a=p[(b+n-1)%n],z=p[b];
+  const k=Math.min(1,fr*2.2),ease=1-Math.pow(1-k,3);drawP([a[0]+(z[0]-a[0])*ease,a[1]+(z[1]-a[1])*ease-Math.sin(k*Math.PI)*25]);
+  if(Math.floor(e)!==last){last=Math.floor(e);click(b===0);document.getElementById('cnt').textContent=b+1;}
+  if(e<n*4)timer=requestAnimationFrame(f);else stopC();};timer=requestAnimationFrame(f);};
+document.getElementById('halt').onclick=stopC;
+/* stage: an original 4-measure tune by Ms. Melody (C, F, G, C) */
+const PARTS={
+ db:{fn:pluck,notes:[NOTE.C3/2,NOTE.C3/2*4/3,NOTE.G2,NOTE.C3/2],dur:2.4},
+ vc:{fn:bow,notes:[NOTE.C3,NOTE.C3*4/3,NOTE.D3,NOTE.C3],dur:2.4},
+ va:{fn:bow,notes:[NOTE.E4,NOTE.F4,NOTE.D4,NOTE.E4],dur:2.4},
+ vn:{fn:bow,mel:[[NOTE.G4,NOTE.C5,NOTE.E5,NOTE.D5],[NOTE.C5,NOTE.A4,NOTE.C5,NOTE.F5],[NOTE.D5,NOTE.B4,NOTE.G4,NOTE.B4],[NOTE.C5,NOTE.E5,NOTE.C5,NOTE.C5]]}};
+const hall=document.getElementById('hall'),sfb=document.getElementById('sfb');let up=false,order=[];const live=new Set();let loops=[];
+function playPart(s,m){const P=PARTS[s];if(s==='vn')P.mel[m].forEach((f,i)=>setTimeout(()=>bow(f,.55,.14),i*600));else if(s==='db')[0,1200].forEach(d=>setTimeout(()=>pluck(P.notes[m],.7),d));else P.fn(P.notes[m],P.dur,s==='vc'?.13:.1);}
+document.getElementById('podium').onclick=()=>{up=true;hall.classList.remove('dark');document.getElementById('baton').style.transform='rotate(-35deg)';sfb.className='fb ok';sfb.textContent='The orchestra is ready. Tap a section to bring it in!';click(true);};
+document.querySelectorAll('.sec').forEach(el=>el.onclick=()=>{if(!up){sfb.className='fb no';sfb.textContent='Raise your baton first!';return;}
+ if(!order.length)localStorage.setItem('mi1s-l4:first',el.textContent.trim());
+ if(!order.includes(el.dataset.s))order.push(el.dataset.s);live.add(el.dataset.s);el.classList.add('on');playPart(el.dataset.s,0);
+ const names={vn:'Violins',va:'Violas',vc:'Cellos',db:'Double Basses'};sfb.className='fb ok';sfb.textContent=names[el.dataset.s]+' are in! '+(live.size<4?'Who comes in next?':'Everyone is playing. Try "Everyone together"!');
+ localStorage.setItem('mi1s-l4:order',JSON.stringify(order));});
+document.getElementById('tutti').onclick=()=>{if(!up){document.getElementById('podium').click();}loops.forEach(clearTimeout);loops=[];document.querySelectorAll('.sec').forEach(s=>s.classList.add('on'));
+ for(let m=0;m<4;m++)loops.push(setTimeout(()=>{['db','vc','va','vn'].forEach(s=>playPart(s,m));document.getElementById('baton').style.transform='rotate('+(m%2?-10:-50)+'deg)';},m*2400));};
+document.getElementById('hush').onclick=()=>{loops.forEach(clearTimeout);loops=[];live.clear();document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));sfb.className='fb';sfb.textContent='✋ Cut off! The hall is silent. Bravo!';};
+window.pdfExtra=()=>{const o=JSON.parse(localStorage.getItem('mi1s-l4:order')||'[]'),N={vn:'Violins',va:'Violas',vc:'Cellos',db:'Double Basses'};const s=[2,3,4].filter(k=>localStorage.getItem('mi1s-l4:sig'+k)).map(k=>k+'/4');return `<h3>Conducting patterns I practiced</h3><p>${s.join(', ')||'(none)'}</p><h3>The order I brought in the sections</h3><p>${o.map(x=>N[x]).join(' → ')||'(not conducted)'}</p>`;};
+</script>
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "5013090-w24-l2-vivaldi-and-the-podium", "title": "Lesson 2 · On the Podium: Conduct the Strings", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+</body></html>

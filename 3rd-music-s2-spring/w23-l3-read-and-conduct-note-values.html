@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 3 · Read and Conduct Note Values</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+canvas{display:block;margin:0 auto;background:#fff;border:2px solid var(--line);border-radius:16px;max-width:100%}
+.mg{display:grid;gap:6px;margin:12px auto;max-width:640px}
+.mg .nc{border:3px solid var(--line);border-radius:14px;background:#fff;text-align:center;padding:6px 2px;font-weight:800;font-size:15px;min-height:104px;display:grid;place-items:center}
+.mg .nc svg{height:56px;width:auto}
+.mg .nc.now{border-color:var(--green);box-shadow:0 0 0 5px var(--green-l)}
+.mg .bn{text-align:center;font-weight:900;color:var(--purple);font-size:18px}
+.mg .bn.now{color:var(--green)}
+.bank button{margin:6px;font-size:18px;display:inline-flex;align-items:center;gap:8px}
+.bank svg{height:34px;width:auto}
+.cardnote{height:64px}
+.cardnote svg{height:64px;width:auto}
+.sum{font-size:26px;font-weight:900;text-align:center;color:var(--purple)}
+.cmp{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.sig button{font-size:22px;font-weight:900}
+</style></head>
+<body data-lesson="mi1s2-w23-l3">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · MUSIC INTERMEDIATE I</div><h1><a href="index.html" title="Back to the Spring map">Lesson 3 · Read and Conduct Note Values</a></h1><div class="meta">Week 23 · The Conductor's Baton · Lesson 3 of 3 · 10 points · about 20 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Note Values">
+  <h2>🎼 How long is each note?</h2>
+  <div class="goals"><div class="gh">🎯 Today's goals</div><ul><li>I will be able to say how many beats a whole note, a half note and a quarter note get.</li><li>I will be able to fill a measure with note values so the beats add up.</li><li>I will be able to read a measure with mixed note values and conduct while I keep the beat.</li></ul></div>
+  <div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">MS. MELODY</b>Now we add <b>note values</b>. A note value tells how long a note lasts. In 4/4 time there are 4 beats in each measure. The notes in a measure must add up to 4 beats! Press each button to hear how long each note holds while the beat ticks.</div></div>
+  <p class="ainote">🤖 Ms. Melody is an AI tutor. Her picture and voice were made with AI, and her answers were written ahead of time for this lesson.</p>
+  <div class="act"><span class="num">1</span><h3>Your name</h3><input type="text" data-save="name" placeholder="Your first and last name"></div>
+  <div class="grid g3" style="grid-template-columns:repeat(3,1fr)">
+    <div class="card"><div class="cardnote" data-ns="4"></div><div class="word">Whole note</div><p>4 beats</p><button class="btn" data-hold="4">▶ Hear 4 beats</button></div>
+    <div class="card"><div class="cardnote" data-ns="2"></div><div class="word">Half note</div><p>2 beats</p><button class="btn" data-hold="2">▶ Hear 2 beats</button></div>
+    <div class="card"><div class="cardnote" data-ns="1"></div><div class="word">Quarter note</div><p>1 beat</p><button class="btn" data-hold="1">▶ Hear 1 beat</button></div>
+  </div>
+  <div class="act"><span class="num">2</span><h3>Read this measure</h3>
+    <p>Here is one measure of 4/4. Each box is one beat wide. The half note takes two boxes. Keep your hand moving even while you hold it!</p>
+    <div id="m0"></div>
+    <div style="text-align:center"><button class="btn green" id="m0p">▶ Play with ticks</button></div>
+    <p>How many beats does the half note get?</p>
+    <div class="choice" data-q="half" data-label="Beats for a half note" data-ans="Two beats" data-ok="Yes! The half note holds for two beats." data-no="Look at how many boxes the half note covers."><button>One beat</button><button>Two beats</button><button>Four beats</button></div>
+    <p>How many beats are in this whole measure?</p>
+    <div class="choice" data-q="tot" data-label="Beats in the measure" data-ans="4 beats" data-ok="Yes! 1 + 1 + 2 = 4." data-no="Add them: quarter, quarter, half."><button>3 beats</button><button>4 beats</button><button>5 beats</button></div>
+  </div>
+  <details class="ask"><summary>💬 Ask Ms. Melody</summary>
+    <div class="qs"><button data-a="A half note lasts half as long as a whole note. A whole note is 4 beats, so a half note is 2.">Why is it called a half note?</button><button data-a="No! Keep your hand moving on every beat. The note is long, but the beat never stops.">Do I stop conducting while I hold a long note?</button><button data-a="A rest is a silence that takes up beats, like a note does. You keep counting during a rest.">What is a rest?</button></div>
+    <div class="ans"></div></details>
+  <div class="next"><button class="btn">Continue to Fill the Measure →</button></div>
+</section>
+<section class="tab" data-title="Fill the Measure">
+  <h2>🧮 Fill the measure</h2>
+  <div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">MS. MELODY</b>Be a composer! Pick a time signature. Tap notes to add them. The beats must add up to <b>exactly</b> the top number. Too many? Take one out. Just right? Press play and conduct along!</div></div>
+  <div class="act"><span class="num">3</span>
+    <div class="choice sig" id="fsig"><button data-n="2">2/4</button><button data-n="3">3/4</button><button data-n="4" class="right">4/4</button></div>
+    <div class="bank" id="fbank" style="text-align:center"><button class="btn" data-v="4"><span data-ns="4"></span> Whole</button><button class="btn" data-v="2"><span data-ns="2"></span> Half</button><button class="btn" data-v="1"><span data-ns="1"></span> Quarter</button></div>
+    <div id="fm"></div>
+    <div class="sum"><span id="fsum">0</span> of <span id="ftot">4</span> beats</div>
+    <div class="fb" id="ffb"></div>
+    <div class="cmp"><button class="btn ghost" id="fundo">↶ Take one out</button><button class="btn ghost" id="fclr">↺ Clear</button><button class="btn green" id="fplay">▶ Play my measure</button></div>
+  </div>
+  <div class="act g"><span class="num">4</span>
+    <p>A measure in 4/4 has one half note and one quarter note. How many beats are still empty?</p>
+    <div class="choice" data-q="left" data-label="Beats left" data-ans="1 beat" data-ok="Yes! 2 + 1 = 3, and 4 - 3 = 1 beat left." data-no="Add the half note (2) and the quarter note (1). Then take that from 4."><button>1 beat</button><button>2 beats</button><button>3 beats</button></div>
+    <p>Which notes could fill a 3/4 measure?</p>
+    <div class="choice" data-q="three" data-label="Fill 3/4" data-ans="A half note and a quarter note" data-ok="Yes! 2 + 1 = 3 beats." data-no="Add the beats. The total must be 3."><button>A whole note</button><button>A half note and a quarter note</button><button>Two half notes</button></div>
+  </div>
+  <div class="next"><button class="btn">Continue to Read and Conduct →</button></div>
+</section>
+<section class="tab" data-title="Read and Conduct">
+  <h2>🎶 Read and conduct</h2>
+  <div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">MS. MELODY</b>Now do two jobs at once! Pick a measure. Press start. You hear 4 ticks to set the tempo. Then follow the gold dot with your hand and <b>read the notes</b> as each box lights up. Say the beat numbers out loud: 1, 2, 3, 4.</div></div>
+  <div class="act"><span class="num">5</span>
+    <div class="choice" id="rpick"><button data-i="0" class="right">Measure 1</button><button data-i="1">Measure 2</button><button data-i="2">Measure 3</button><button data-i="3">Measure 4 (3/4)</button></div>
+    <div id="rm"></div>
+    <canvas id="rc" width="420" height="280"></canvas>
+    <p style="text-align:center"><b>Count:</b> <span id="rcnt" style="font-size:34px;color:var(--purple);font-weight:900">-</span></p>
+    <div class="cmp"><button class="btn green" id="rgo">▶ Start (3 times through)</button><button class="btn ghost" id="rstop">■ Stop</button></div>
+  </div>
+  <div class="act g"><span class="num">6</span>
+    <p>In <b>Measure 1</b> (quarter, quarter, half), the half note starts on which beat?</p>
+    <div class="choice" data-q="start" data-label="Half note starts on" data-ans="Beat 3" data-ok="Yes! Beats 1 and 2 are quarter notes. The half note starts on 3 and holds through 4." data-no="Count the quarter notes first."><button>Beat 1</button><button>Beat 2</button><button>Beat 3</button></div>
+    <p>In <b>Measure 3</b>, the whole note holds for...</p>
+    <div class="choice" data-q="whole" data-label="Whole note in 4/4" data-ans="All 4 beats" data-ok="Yes! One whole note fills the whole 4/4 measure." data-no="A whole note is the longest note you know."><button>1 beat</button><button>2 beats</button><button>All 4 beats</button></div>
+    <p>In <b>Measure 4</b> (3/4), what is the pattern for the beats?</p>
+    <div class="choice" data-q="p34" data-label="Pattern in 3/4" data-ans="Down, out, up" data-ok="Right! 3/4 goes down, out, up." data-no="3/4 has three beats."><button>Down, up</button><button>Down, out, up</button><button>Down, in, out, up</button></div>
+  </div>
+  <div class="next"><button class="btn">Continue to My Notes →</button></div>
+</section>
+<section class="tab" data-title="My Notes">
+<h2>📝 My notes</h2>
+  <div class="act g"><span class="num">7</span>
+    <h3>How many beats do a whole note, a half note and a quarter note get in 4/4?</h3>
+    <textarea id="ans-values" data-save="values" data-label="Note values" placeholder="A whole note gets ... A half note gets ... A quarter note gets ..."></textarea>
+    <h3>What did you do to keep the beat while you conducted and read?</h3>
+    <textarea id="ans-keep" data-save="keep" data-label="Keeping the beat" placeholder="To keep the beat I ..."></textarea>
+  </div>
+  <div class="act"><span class="num">8</span><h3>Before you turn in</h3>
+    <div class="checklist"><label><input type="checkbox"> I heard each note value.</label><label><input type="checkbox"> I filled a measure.</label><label><input type="checkbox"> I conducted and read a measure.</label><label><input type="checkbox"> I wrote two answers.</label></div>
+    <button class="btn green" id="pdfBtn">📄 Save my PDF</button>
+  </div>
+  <div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">MS. MELODY</b>You can conduct and read note values now, just like a real conductor! Keep your foot tapping and your hand moving.</div></div>
+</section>
+</main>
+<footer>Music Intermediate I · Optima Academy Online · Academic Design and Curriculum · Sounds on this page are made by your browser. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script>
+
+window.markDone=window.markDone||function(){};
+function tn(f,d=.4,v=.18,type='triangle'){const c=ac(),t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.05);}
+const $=id=>document.getElementById(id);
+const sv=(k,v)=>localStorage.setItem(LID+':'+k,JSON.stringify(v)), ld=(k,d)=>{try{const v=localStorage.getItem(LID+':'+k);return v===null?d:JSON.parse(v)}catch(e){return d}};
+
+function nsvg(v){const f=v===1?'#1d2330':'#fff';const stem=v>=2?'<line x1="40" y1="30" x2="40" y2="2" stroke="#1d2330" stroke-width="4"/>':'';const head=v===4?'<ellipse cx="30" cy="34" rx="16" ry="11" fill="#fff" stroke="#1d2330" stroke-width="5"/>':'<ellipse cx="28" cy="34" rx="14" ry="10" transform="rotate(-20 28 34)" fill="'+f+'" stroke="#1d2330" stroke-width="4"/>'+stem;return '<svg viewBox="0 0 60 50" role="img" aria-label="'+['','quarter','half','','whole'][v]+' note">'+head+'</svg>';}
+document.querySelectorAll('[data-ns]').forEach(e=>e.innerHTML=nsvg(+e.dataset.ns));
+const NM={1:'Quarter',2:'Half',4:'Whole'};
+function mhtml(notes,n){let h='<div class="mg" style="grid-template-columns:repeat('+n+',1fr)">';notes.forEach(v=>h+='<div class="nc" style="grid-column:span '+v+'">'+nsvg(v)+NM[v]+' note<br>'+v+' beat'+(v>1?'s':'')+'</div>');for(let i=1;i<=n;i++)h+='<div class="bn">'+i+'</div>';return h+'</div>';}
+function lightBeat(box,notes,b){let pos=0;[...box.querySelectorAll('.nc')].forEach((c,i)=>{c.classList.toggle('now',b>=pos&&b<pos+notes[i]);pos+=notes[i];});[...box.querySelectorAll('.bn')].forEach((c,i)=>c.classList.toggle('now',i===b));}
+function playNotes(notes,n,box,reps,BEAT){let t=0;for(let r=0;r<reps;r++){let pos=0;notes.forEach(v=>{const p=pos;setTimeout(()=>{tn(NOTE.E4+(v===4?0:(v===2?30:60)),v*BEAT/1000*.9,.22);},t+p*BEAT);pos+=v;});for(let b=0;b<n;b++){setTimeout(()=>{click(b===0);lightBeat(box,notes,b);},t+b*BEAT);}t+=n*BEAT;}setTimeout(()=>box.querySelectorAll('.now').forEach(c=>c.classList.remove('now')),t);}
+document.querySelectorAll('[data-hold]').forEach(b=>b.onclick=()=>{const v=+b.dataset.hold;for(let i=0;i<v;i++)setTimeout(()=>click(i===0),i*700);tn(NOTE.E4,v*.7*.95,.22);});
+const M0=[1,1,2];$('m0').innerHTML=mhtml(M0,4);$('m0p').onclick=()=>playNotes(M0,4,$('m0'),2,700);
+/* fill the measure */
+let fn_=4,fl=[];const fm=$('fm');
+function paintF(){const s=fl.reduce((a,b)=>a+b,0);fm.innerHTML=fl.length?mhtml(fl,Math.max(fn_,s)):'<div class="mg" style="grid-template-columns:repeat('+fn_+',1fr)">'+[...Array(fn_)].map((_,i)=>'<div class="bn" style="border:3px dashed var(--line);border-radius:12px;padding:30px 0;color:#aab">beat '+(i+1)+'</div>').join('')+'</div>';
+ $('fsum').textContent=s;$('ftot').textContent=fn_;const ffb=$('ffb');
+ if(s===fn_){ffb.className='fb ok';ffb.textContent='Just right! The beats add up to '+fn_+'. 🎉';chime();const d=ld('filled',[]);const key=fn_+'/4: '+fl.map(v=>NM[v].toLowerCase()).join(', ');if(!d.includes(key)){d.push(key);sv('filled',d.slice(-4));}}
+ else if(s>fn_){ffb.className='fb no';ffb.textContent='Too many beats! Take one out.';}
+ else{ffb.className='fb';ffb.textContent=s?'Keep going. You need '+(fn_-s)+' more.':'';}
+ sv('fill',fl);}
+document.querySelectorAll('#fbank button').forEach(b=>b.onclick=()=>{fl.push(+b.dataset.v);tn(440,.2,.2);paintF();});
+$('fundo').onclick=()=>{fl.pop();paintF();};$('fclr').onclick=()=>{fl=[];paintF();};
+document.querySelectorAll('#fsig button').forEach(b=>b.onclick=()=>{fn_=+b.dataset.n;fl=[];document.querySelectorAll('#fsig button').forEach(x=>x.classList.remove('right'));b.classList.add('right');paintF();});
+$('fplay').onclick=()=>{const s=fl.reduce((a,b)=>a+b,0);if(s!==fn_){$('ffb').className='fb no';$('ffb').textContent='Fill the measure with exactly '+fn_+' beats first.';return;}playNotes(fl,fn_,fm,2,650);};
+paintF();
+/* read and conduct */
+const RM=[[[1,1,2],4],[[2,1,1],4],[[4],4],[[2,1],3]];let ri=0,rraf=null;const rc=$('rc'),cx=rc.getContext('2d');
+const RP={3:[[210,220],[340,160],[210,60]],4:[[210,220],[90,160],[340,160],[210,60]]};
+function drawR(pos){cx.clearRect(0,0,420,280);const p=RP[RM[ri][1]];cx.strokeStyle='#d9d2e8';cx.lineWidth=8;cx.lineCap='round';cx.beginPath();cx.moveTo(p[p.length-1][0],p[p.length-1][1]);p.forEach(q=>cx.lineTo(q[0],q[1]));cx.stroke();p.forEach((q,i)=>{cx.fillStyle='#6b4e9e';cx.font='bold 22px Segoe UI';cx.fillText(i+1,q[0]+14,q[1]+8);});if(pos){cx.fillStyle='#c9a227';cx.beginPath();cx.arc(pos[0],pos[1],16,0,7);cx.fill();}}
+function showR(){$('rm').innerHTML=mhtml(RM[ri][0],RM[ri][1]);drawR();}
+function stopR(){cancelAnimationFrame(rraf);rraf=null;$('rcnt').textContent='-';$('rm').querySelectorAll('.now').forEach(c=>c.classList.remove('now'));drawR();}
+document.querySelectorAll('#rpick button').forEach(b=>b.onclick=()=>{ri=+b.dataset.i;document.querySelectorAll('#rpick button').forEach(x=>x.classList.remove('right'));b.classList.add('right');stopR();showR();sv('read'+ri,1);});
+$('rstop').onclick=stopR;
+$('rgo').onclick=()=>{stopR();const [notes,n]=RM[ri],BEAT=800,CI=4,t0=performance.now();let last=-1;const starts=[];let pos=0;notes.forEach(v=>{starts.push(pos);pos+=v;});
+ const f=now=>{const e=(now-t0)/BEAT-CI;if(e<0){const b=Math.floor(e+CI);if(b!==last){last=b;click(b===0);$('rcnt').textContent='Ready '+(b+1);}drawR();rraf=requestAnimationFrame(f);return;}
+  const bi=Math.floor(e),b=bi%n,fr=e-bi,p=RP[n],a=p[b],z=p[(b+1)%n],ease=fr*fr*(3-2*fr);drawR([a[0]+(z[0]-a[0])*ease,a[1]+(z[1]-a[1])*ease-Math.sin(fr*Math.PI)*16]);
+  if(bi!==last){last=bi;click(b===0);$('rcnt').textContent=b+1;lightBeat($('rm'),notes,b);const si=starts.indexOf(b);if(si>=0)tn(NOTE.E4+(notes[si]===4?0:(notes[si]===2?30:60)),notes[si]*BEAT/1000*.9,.2);}
+  if(e<n*3)rraf=requestAnimationFrame(f);else stopR();};rraf=requestAnimationFrame(f);};
+showR();
+window.pdfExtra=()=>'<h3>Measures I filled</h3><p>'+(ld('filled',[]).join('<br>')||'(none)')+'</p><h3>Measures I read and conducted</h3><p>'+[0,1,2,3].filter(i=>ld('read'+i,0)).map(i=>'Measure '+(i+1)).join(', ')+'</p>';
+
+</script>
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "5013090-w23-l3-read-and-conduct-note-values", "title": "Lesson 3 · Read and Conduct Note Values", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+</body></html>

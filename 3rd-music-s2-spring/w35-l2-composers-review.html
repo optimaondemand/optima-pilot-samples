@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 2 · Composers Review</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.stf{position:relative;height:150px;background:#fff;border:2px solid var(--line);border-radius:16px;margin:10px auto;max-width:100%;overflow:hidden}
+.stf .ln{position:absolute;left:12px;right:12px;height:2px;background:var(--navy)}
+.stf .clef{position:absolute;left:14px;top:20px;font-size:84px;line-height:1;color:var(--navy);font-family:"Segoe UI Symbol","Noto Music","Apple Symbols",serif}
+.stf .nt{position:absolute;width:24px;height:16px;border-radius:50%;background:var(--navy);transform:rotate(-15deg)}
+.stf .nt.hl{background:var(--purple)}
+.stf .stem{position:absolute;width:2px;height:44px;background:var(--navy)}
+.stf .lg{position:absolute;height:2px;width:40px;background:var(--navy)}
+.stf .ac{position:absolute;font-size:28px;line-height:1;color:var(--navy);font-weight:700}
+.stf .row{position:absolute;left:80px;right:0;height:16px;cursor:pointer}
+.stf .row:hover{background:rgba(107,78,158,.18)}
+.stf .row.pick{background:rgba(201,162,39,.35)}
+.piano{position:relative;display:flex;width:max-content;margin:12px auto;max-width:100%}
+.piano .wk{width:62px;height:190px;border:2px solid var(--navy);border-radius:0 0 10px 10px;background:#fff;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;font-weight:800;color:var(--navy);cursor:pointer;font-size:16px}
+.piano .wk.on{background:var(--purple-l);border-color:var(--purple)}
+.piano .wk.glow{background:#f6e7b0}
+.piano .bk{position:absolute;top:0;width:38px;height:116px;background:var(--navy);border-radius:0 0 8px 8px;cursor:pointer;border:0}
+.piano .bk.on{background:var(--purple)}
+.sorter .pool{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;min-height:48px}
+.sorter .it{border:3px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font:inherit;font-size:18px;font-weight:700;cursor:pointer}
+.sorter .it.sel{border-color:var(--gold);box-shadow:0 0 0 4px #f6e7b0}
+.sorter .it.done{border-color:var(--green);background:var(--green-l);cursor:default}
+.sorter .bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.sorter .bin{border:3px dashed var(--line);border-radius:16px;padding:10px;min-height:120px;background:#fff;cursor:pointer}
+.sorter .bin h4{margin:0 0 6px;color:var(--navy);font-size:19px}
+.sorter .bin .drop{display:flex;gap:6px;flex-wrap:wrap}
+.sorter .bin:hover{border-color:var(--purple)}
+.stepgrid{display:grid;gap:6px;margin:8px 0}
+.stepgrid .r{display:flex;gap:6px;align-items:center}
+.stepgrid .lab{width:110px;font-weight:800;color:var(--navy);font-size:16px}
+.stepgrid .st{width:44px;height:44px;border:3px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;font-size:16px}
+.stepgrid .st.on{background:var(--purple);border-color:var(--purple);color:#fff}
+.stepgrid .st.now{box-shadow:0 0 0 4px var(--green)}
+.stepgrid .st.q{margin-left:10px}
+.blocks{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.blk{border:3px solid var(--purple);background:var(--purple-l);border-radius:12px;padding:8px 12px;font:inherit;font-size:17px;font-weight:800;color:var(--navy);cursor:pointer}
+.bar4{display:flex;gap:4px;height:64px;border:3px solid var(--navy);border-radius:12px;padding:4px;background:#fff;margin:8px 0}
+.bar4 .seg{height:100%;border-radius:8px;background:var(--gold);color:#2a1d05;font-weight:800;display:grid;place-items:center;font-size:15px;text-align:center;overflow:hidden}
+.bar4 .seg.rest{background:#d9d3e6;color:var(--navy)}
+.beatrow{display:flex;gap:6px;margin:6px 0}
+.beatrow i{flex:1;text-align:center;font-style:normal;font-weight:800;color:var(--navy);font-size:16px;border-bottom:3px solid var(--line)}
+.room{position:relative;border-radius:22px;padding:18px;background:radial-gradient(ellipse at 50% 120%,#5a3a1a 0 28%,#1a1410 62%,#0c0a14);margin:12px 0;color:#fff}
+.room h3{color:#e8cf7a;margin:0 0 8px;text-align:center}
+.room .stn{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.room .s{border:2px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);border-radius:16px;padding:10px;text-align:center;cursor:pointer;color:#fff;font:inherit;font-weight:800;font-size:17px}
+.room .s img{display:block;margin:0 auto 6px;height:110px;max-width:100%;object-fit:contain;background:#e9e2d0;border-radius:8px}
+.room .s.on{border-color:var(--gold);background:rgba(201,162,39,.3);box-shadow:0 0 28px 6px rgba(201,162,39,.45)}
+.room .s.seen::after{content:" ✓";color:#9fe3b8}
+.room .info{margin-top:12px;background:rgba(255,255,255,.92);color:var(--ink);border-radius:14px;padding:12px 16px;min-height:70px;font-size:18px}
+.sym{font-size:40px;line-height:1.1}
+.tri{width:0;height:0;border-left:44px solid transparent;border-right:44px solid transparent;border-bottom:76px solid #cfd6dd;margin:14px auto 20px}
+.bigbtn{font-size:20px;padding:12px 22px}
+</style></head>
+<body data-lesson="mi1s2-w35-l2">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · MUSIC INTERMEDIATE I</div><h1><a href="index.html" title="Back to the Spring map">Lesson 2 · Composers Review</a></h1><div class="meta">Week 35 · The Grand Finale · Lesson 2 of 2 · 10 points · about 20 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+
+<section class="tab" data-title="Hall of Musicians">
+<h2>🏛️ The Hall of Musicians</h2><div class="goals"><div class="gh">🎯 Today's goals</div><ul><li>I will be able to say one fact about Mozart, Beethoven, Louis Armstrong, Dave Brubeck and Vivaldi.</li><li>I will be able to put the musicians in order from long ago to more recent.</li><li>I will be able to say how the notes got their names.</li></ul></div><div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">MS. MELODY</b>This year you met five wonderful musicians. Tonight they have all come to the Hall! Walk into each room, read the sign, and see how many you remember.</div></div><p class="ainote">🤖 Ms. Melody is an AI tutor. Her picture and voice were made with AI, and her answers were written ahead of time for this lesson.</p><div class="act"><span class="num">1</span><h3>Your name</h3><input type="text" data-save="name" placeholder="Your first and last name"></div><div class="act g"><span class="num">2</span><h3>Visit all five rooms</h3><div class="room" id="hall" data-obl-immersive="walk-through: the Hall of Musicians with five rooms"><h3>The Hall of Musicians</h3><div class="stn" id="hstn"></div><div class="info" id="hinfo">Tap a door to walk into a room and meet a musician.</div></div><p><b id="hseen">Rooms visited: 0 of 5</b></p></div><p class="cr" style="text-align:center;font-size:12.5px;color:#8a7a5a">Portraits: Vivaldi (portrait made in 1725), Mozart by Barbara Krafft (1819), Beethoven by Joseph Karl Stieler (1820), Louis Armstrong (photo by a New York World-Telegram and the Sun photographer, Library of Congress). All public domain.</p>
+<div class="next"><button class="btn">Continue to Look Closely →</button></div>
+</section>
+
+<section class="tab" data-title="Look Closely">
+<h2>🔎 Look closely</h2><div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">MS. MELODY</b>Painters and photographers show us a lot. Move the magnifying glass over each picture and look closely. Then answer.</div></div><div class="act"><span class="num">3</span><h3>Beethoven</h3><figure class="museum"><img data-zoom="2.6" src="img/beethoven-stieler.jpg" alt="Painting of Beethoven with wild gray hair, a red scarf, holding a pencil and a music book" style="max-height:420px"><figcaption>Beethoven, painted by Joseph Karl Stieler in 1820.<span class="cr">Public domain</span></figcaption></figure><p>What is Beethoven holding in his hand?</p><div class="choice" data-q="bh" data-label="What Beethoven holds" data-ans="A pencil" data-ok="Yes! He holds a pencil and a book of music, ready to write." data-no="Look at his right hand, on the left of the picture. Use the magnifying glass."><button>A trumpet</button><button>A violin</button><button>A pencil</button><button>A baton</button></div><p>What color is the scarf at his neck?</p><div class="choice" data-q="bc" data-label="Color of Beethoven&#x27;s scarf" data-ans="Red" data-ok="Yes! A bright red scarf." data-no="Look below his chin."><button>Blue</button><button>Green</button><button>Red</button><button>Yellow</button></div></div><div class="act g"><span class="num">4</span><h3>Mozart</h3><figure class="museum"><img data-zoom="2.6" src="img/mozart-krafft.jpg" alt="Painting of Mozart in a red coat with gold trim, a white wig with side curls and a lace frill" style="max-height:420px"><figcaption>Mozart, painted by Barbara Krafft in 1819, many years after Mozart lived.<span class="cr">Public domain</span></figcaption></figure><p>What is at Mozart's neck, below his chin?</p><div class="choice" data-q="mc" data-label="At Mozart&#x27;s neck" data-ans="A lace frill" data-ok="Yes! A frilly lace collar." data-no="Look just under his chin, near the buttons."><button>A bow tie</button><button>A red scarf</button><button>A lace frill</button><button>A necklace of gold</button></div></div><div class="act"><span class="num">5</span><h3>Louis Armstrong</h3><figure class="museum"><img data-zoom="2.4" src="img/armstrong-nywts.jpg" alt="Black and white photo of Louis Armstrong playing a trumpet, wearing a bow tie" style="max-height:420px"><figcaption>Louis Armstrong playing the trumpet.<span class="cr">New York World-Telegram and the Sun, Library of Congress, public domain</span></figcaption></figure><p>What is Louis Armstrong wearing at his neck?</p><div class="choice" data-q="ac" data-label="Armstrong&#x27;s neckwear" data-ans="A bow tie" data-ok="Yes! A dark bow tie." data-no="Look below his chin."><button>A bow tie</button><button>A red scarf</button><button>A lace frill</button><button>Nothing</button></div><p>What is he holding in his hand besides the trumpet?</p><div class="choice" data-q="ah" data-label="What else he holds" data-ans="A white handkerchief" data-ok="Yes! A white cloth for wiping his face or hands." data-no="Look at the white cloth wrapped around his hand."><button>A music book</button><button>A white handkerchief</button><button>A pencil</button><button>A drum stick</button></div></div>
+<div class="next"><button class="btn">Continue to Who Am I →</button></div>
+</section>
+
+<section class="tab" data-title="Who Am I">
+<h2>🕵️ Who am I?</h2><div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">MS. MELODY</b>Read each clue and pick the musician. Then line them up from the oldest to the most recent!</div></div><div class="act g"><span class="num">6</span><h3>Clue 1</h3><p>I wrote beautiful music as a very young child.</p><div class="choice" data-q="w1" data-label="Who wrote music as a child" data-ans="Mozart" data-ok="Yes! Mozart wrote his first music when he was about five." data-no="Think of the composer who was a child star."><button>Mozart</button><button>Beethoven</button><button>Brubeck</button><button>Vivaldi</button></div></div><div class="act"><span class="num">7</span><h3>Clue 2</h3><p>My ears stopped working well, but I kept writing music.</p><div class="choice" data-q="w2" data-label="Who kept composing as hearing faded" data-ans="Beethoven" data-ok="Yes! Beethoven kept composing as his hearing faded." data-no="Which composer could not hear well?"><button>Louis Armstrong</button><button>Vivaldi</button><button>Mozart</button><button>Beethoven</button></div></div><div class="act g"><span class="num">8</span><h3>Clue 3</h3><p>I played jazz on the trumpet and sang with a big smile.</p><div class="choice" data-q="w3" data-label="Who played jazz trumpet and sang" data-ans="Louis Armstrong" data-ok="Yes! Louis Armstrong, from New Orleans." data-no="Which one is in a photo with a trumpet?"><button>Dave Brubeck</button><button>Louis Armstrong</button><button>Mozart</button><button>Vivaldi</button></div></div><div class="act"><span class="num">9</span><h3>Clue 4</h3><p>I played jazz piano. My band played a famous tune with five beats in each measure.</p><div class="choice" data-q="w4" data-label="Who played jazz piano" data-ans="Dave Brubeck" data-ok="Yes! Dave Brubeck liked beats that surprise you." data-no="Which jazz musician played piano?"><button>Louis Armstrong</button><button>Beethoven</button><button>Vivaldi</button><button>Dave Brubeck</button></div></div><div class="act g"><span class="num">10</span><h3>Clue 5</h3><p>I lived in Venice and wrote music about the four seasons.</p><div class="choice" data-q="w5" data-label="Who wrote The Four Seasons" data-ans="Vivaldi" data-ok="Yes! Antonio Vivaldi, in Venice." data-no="Which composer wrote about seasons?"><button>Mozart</button><button>Vivaldi</button><button>Beethoven</button><button>Brubeck</button></div></div><div class="act"><span class="num">11</span><h3>Line them up</h3><p>Tap the musicians from the one who lived <b>longest ago</b> to the most recent.</p><div class="sorter" id="timeline"><div class="pool" id="tlpool"></div></div><div class="beatrow" id="tlslots"></div><div class="fb" id="tlfb"></div><button class="btn ghost" id="tlre">↺ Start over</button></div>
+<div class="next"><button class="btn">Continue to Notes Have Names →</button></div>
+</section>
+
+<section class="tab" data-title="Notes Have Names">
+<h2>🔤 Notes have names</h2><div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">MS. MELODY</b>Long ago a monk named <b>Guido d'Arezzo</b> helped give notes their names. That is why we sing Do, Re, Mi. Let us match the singing names to the letter names.</div></div><div class="act g"><span class="num">12</span><h3>Do-Re-Mi and letters</h3><div class="grid g4" id="dm"></div><p>In the C major scale, which letter is Sol?</p><div class="choice" data-q="sol" data-label="Sol is which letter" data-ans="G" data-ok="Yes! Do=C, Re=D, Mi=E, Fa=F, Sol=G." data-no="Count: Do C, Re D, Mi E, Fa F, Sol..."><button>E</button><button>F</button><button>G</button><button>A</button></div><p>Who helped give the notes their names?</p><div class="choice" data-q="guido" data-label="Who named the notes" data-ans="Guido d&#x27;Arezzo" data-ok="Yes! A monk named Guido d&#x27;Arezzo." data-no="He was a monk from long ago."><button>Louis Armstrong</button><button>Guido d'Arezzo</button><button>Dave Brubeck</button><button>Ms. Melody</button></div></div><div class="act"><span class="num">13</span><h3>Spell it on the staff</h3><p>The notes of the C major scale, going up from the C below the staff. Tap the button to hear it climb.</p><div id="sC"></div><button class="btn green" id="hC">▶ Hear the staircase</button><p>The notes in the spaces of the treble clef spell...</p><div class="choice" data-q="face2" data-label="Space notes spell" data-ans="FACE" data-ok="Yes! F, A, C, E." data-no="Say the space notes from the bottom: F, A, C, E."><button>EGBDF</button><button>DOG</button><button>BEAD</button><button>FACE</button></div></div><h3>Watch: More on reading music</h3><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/KUtEg8Qxuxk" title="More on reading music" allowfullscreen></iframe></div><p class="credit"><a href="https://www.youtube.com/watch?v=KUtEg8Qxuxk" target="_blank" rel="noopener">▶ Watch on YouTube</a> · Video hosted on YouTube. It belongs to its creator and is shared here for learning.</p>
+<div class="next"><button class="btn">Continue to My Notes →</button></div>
+</section>
+
+<section class="tab" data-title="My Notes">
+<h2>📝 My musician notes</h2><div class="act g"><span class="num">14</span><h3>Pick one musician or music idea you will remember most. Tell what you learned and why it matters.</h3><textarea id="ans-who" data-save="who" data-label="A musician I remember" placeholder="I remember ... because ..."></textarea><h3>Reviewing takes responsibility. Tell one way you took charge of your own learning this week.</h3><textarea id="ans-resp" data-save="resp" data-label="How I took responsibility" placeholder="I took responsibility by ..."></textarea></div><div class="act"><span class="num">15</span><h3>Before you turn in</h3><div class="checklist"><label><input type="checkbox"> I visited all five rooms.</label><label><input type="checkbox"> I looked closely at the pictures.</label><label><input type="checkbox"> I answered the clues and lined up the musicians.</label><label><input type="checkbox"> I wrote my answers.</label></div><button class="btn green" id="pdfBtn">📄 Save my PDF</button></div><div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">MS. MELODY</b>You carry all of them with you now. One more review week, then your big finale.</div></div><details class="ask"><summary>💬 Ask Ms. Melody</summary><div class="qs"><button data-a="Yes! Mozart started writing little pieces of music when he was about five years old.">Was Mozart really a child star?</button><button data-a="He knew music so well that he could hear it in his mind. He kept writing it down even as his hearing faded.">How did Beethoven write music if he could not hear well?</button><button data-a="Jazz is a kind of music with lively beats and a lot of surprises. Players often make up parts as they go. Louis Armstrong and Dave Brubeck both played jazz.">What is jazz?</button><button data-a="No. Vivaldi lived earlier. He was born in 1678. Mozart was born in 1756.">Was Vivaldi from the same time as Mozart?</button></div><div class="ans"></div></details>
+
+</section>
+</main>
+<footer>Music Intermediate I · Optima Academy Online · Academic Design and Curriculum · Sounds on this page are made by your browser. Pictures are in the public domain. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script>
+
+const mf=m=>440*Math.pow(2,(m-69)/12);
+function tone(f,d=.7,v=.22,type='sine'){const c=ac(),t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.05);}
+function mallet(f){tone(f,1.0,.3);tone(f*3.9,.18,.08);}
+function keytone(f){tone(f,1.1,.25,'triangle');tone(f*2,.5,.06);}
+function nz(d,o={}){const c=ac(),t=c.currentTime,n=Math.round(c.sampleRate*d),b=c.createBuffer(1,n,c.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=Math.random()*2-1;const s=c.createBufferSource(),h=c.createBiquadFilter(),g=c.createGain();s.buffer=b;h.type='highpass';h.frequency.value=o.hp||800;g.gain.setValueAtTime(o.v||.3,t);g.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(h);h.connect(g);g.connect(c.destination);s.start(t);}
+const DR={
+ snare:()=>{nz(.2,{hp:1500,v:.45});tone(190,.12,.35,'triangle');},
+ bass:()=>{const c=ac(),t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(130,t);o.frequency.exponentialRampToValueAtTime(40,t+.25);g.gain.setValueAtTime(.7,t);g.gain.exponentialRampToValueAtTime(.001,t+.45);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.5);},
+ cymbal:()=>nz(1.4,{hp:5000,v:.28}),
+ triangle:()=>{tone(2900,1.6,.12);tone(5100,1.2,.06);},
+ tamb:()=>{nz(.18,{hp:6000,v:.3});setTimeout(()=>nz(.12,{hp:7000,v:.2}),50);},
+ timpani:()=>{const c=ac(),t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(120,t);o.frequency.exponentialRampToValueAtTime(98,t+.5);g.gain.setValueAtTime(.6,t);g.gain.exponentialRampToValueAtTime(.001,t+1.1);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+1.2);},
+ guiro:()=>{for(let i=0;i<7;i++)setTimeout(()=>nz(.04,{hp:2500,v:.35}),i*45);},
+ xylophone:()=>{[60,62,64].forEach((m,i)=>setTimeout(()=>mallet(mf(m+12)),i*260));}
+};
+function clipOr(name,fb,max){let done=false;const go=()=>{if(!done){done=true;try{fb();}catch(e){}}};try{const a=new Audio('audio/'+name+'.mp3');a.onerror=go;const p=a.play();if(p&&p.catch)p.catch(go);if(max)setTimeout(()=>{try{a.pause();}catch(e){}},max*1000);}catch(e){go();}}
+function hear(k){clipOr('percussion-'+k,()=>DR[k]());}
+function seq(list,gap,fn){list.forEach((x,i)=>setTimeout(()=>fn(x,i),i*gap));}
+function woodwind(f,d=.8){tone(f,d,.2,'triangle');tone(f*2,d*.6,.05);}
+function brassn(f,d=.8){const c=ac(),t=c.currentTime,o=c.createOscillator(),fl=c.createBiquadFilter(),g=c.createGain();o.type='sawtooth';o.frequency.value=f;fl.type='lowpass';fl.frequency.setValueAtTime(f*2,t);fl.frequency.linearRampToValueAtTime(f*6,t+.15);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.2,t+.06);g.gain.setValueAtTime(.2,t+d-.15);g.gain.linearRampToValueAtTime(0,t+d);o.connect(fl);fl.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.05);}
+const FAMS={
+ strings:()=>clipOr('violin-arco',()=>seq([67,71,74],600,(m)=>bow(mf(m-12),.9)),3),
+ woodwinds:()=>clipOr('flute-melody',()=>seq([79,83,86,83],380,(m)=>woodwind(mf(m),.5)),3),
+ brass:()=>clipOr('trumpet-melody',()=>seq([60,64,67,64],420,(m)=>brassn(mf(m),.5)),3),
+ percussion:()=>clipOr('percussion-snare-roll',()=>{DR.snare();setTimeout(DR.snare,200);setTimeout(DR.timpani,400);setTimeout(DR.cymbal,700);},3)
+};
+/* staff drawing: p = steps above the bottom line (E4): 0 E4, 1 F4, ... -2 = middle C */
+const LET=['E','F','G','A','B','C','D'];
+const nameOf=p=>LET[((p%7)+7)%7];
+const BASEM=[64,65,67,69,71,72,74];
+const midiOf=(p,acc)=>BASEM[((p%7)+7)%7]+12*Math.floor(p/7)+(acc==='#'?1:acc==='b'?-1:0);
+function drawStaff(el,notes,o={}){
+ const W=o.click?520:Math.max(300,100+62*notes.length);let h='<div class="stf" style="width:'+W+'px">';
+ for(let i=0;i<5;i++)h+='<i class="ln" style="top:'+(36+i*16)+'px"></i>';
+ h+='<span class="clef" aria-hidden="true">𝄞</span>';
+ notes.forEach((n,i)=>{const x=100+i*62,y=100-n.p*8;
+  if(n.p<=-2)for(let q=-2;q>=n.p;q-=2)h+='<i class="lg" style="left:'+(x-8)+'px;top:'+(100-q*8)+'px"></i>';
+  if(n.p>=10)for(let q=10;q<=n.p;q+=2)h+='<i class="lg" style="left:'+(x-8)+'px;top:'+(100-q*8)+'px"></i>';
+  if(n.acc)h+='<span class="ac" style="left:'+(x-24)+'px;top:'+(y-17)+'px">'+({'#':'♯','b':'♭','n':'♮'}[n.acc])+'</span>';
+  h+='<i class="nt'+(n.hl?' hl':'')+'" style="left:'+x+'px;top:'+(y-8)+'px"></i>';
+  h+=n.p<4?'<i class="stem" style="left:'+(x+22)+'px;top:'+(y-42)+'px"></i>':'<i class="stem" style="left:'+(x+1)+'px;top:'+(y)+'px"></i>';});
+ if(o.click){for(let p=-2;p<=9;p++)h+='<i class="row" data-p="'+p+'" style="top:'+(100-p*8-8)+'px"></i>';}
+ h+='</div>';el.innerHTML=h;
+ if(o.click)el.querySelectorAll('.row').forEach(r=>r.onclick=()=>{el.querySelectorAll('.row').forEach(x=>x.classList.remove('pick'));r.classList.add('pick');o.click(+r.dataset.p);});
+}
+function piano(el,o={}){
+ const W=[60,62,64,65,67,69,71,72],NM=['C','D','E','F','G','A','B','C'],SY=['Do','Re','Mi','Fa','Sol','La','Ti','Do'];
+ let h='';W.forEach((m,i)=>h+='<div class="wk" data-m="'+m+'">'+(o.labels==='syl'?SY[i]:o.labels==='let'?NM[i]:'')+'</div>');
+ [[0,61],[1,63],[3,66],[4,68],[5,70]].forEach(([i,m])=>h+='<button type="button" class="bk" aria-label="black key" data-m="'+m+'" style="left:'+((i+1)*62-19)+'px"></button>');
+ el.classList.add('piano');el.innerHTML=h;
+ el.querySelectorAll('[data-m]').forEach(k=>k.onclick=()=>{const m=+k.dataset.m;keytone(mf(m));k.classList.add('on');setTimeout(()=>k.classList.remove('on'),250);if(o.onkey)o.onkey(m,k);});
+}
+function sorter(id,items,onpick){
+ const box=document.getElementById(id),pool=box.querySelector('.pool'),fb=box.querySelector('.fb');let sel=null,left=items.length;
+ items.forEach(([n,b])=>{const c=document.createElement('button');c.type='button';c.className='it';c.textContent=n;c.dataset.b=b;c.onclick=()=>{if(c.classList.contains('done'))return;box.querySelectorAll('.it.sel').forEach(x=>x.classList.remove('sel'));c.classList.add('sel');sel=c;if(onpick)onpick(n);};pool.appendChild(c);});
+ box.querySelectorAll('.bin').forEach(bin=>bin.onclick=()=>{if(!sel){fb.className='fb no';fb.textContent='Tap an instrument first.';return;}
+  if(sel.dataset.b===bin.dataset.b){sel.classList.remove('sel');sel.classList.add('done');bin.querySelector('.drop').appendChild(sel);sel.onclick=null;sel=null;left--;fb.className='fb ok';fb.textContent=left?'Yes! Keep going.':'All sorted! Great work.';chime();}
+  else{fb.className='fb no';fb.textContent='Not in that group. Think again, then try the other group.';}});
+}
+
+
+const MU=[
+ {k:'vivaldi',n:'Antonio Vivaldi',y:'1678 to 1741',img:'vivaldi-portrait.jpg',f:'He lived in Venice, Italy, and wrote The Four Seasons, music that sounds like spring, summer, autumn and winter.'},
+ {k:'mozart',n:'Wolfgang Amadeus Mozart',y:'1756 to 1791',img:'mozart-krafft.jpg',f:'He wrote his first music when he was about five years old and went on to write beautiful music all his life.'},
+ {k:'beethoven',n:'Ludwig van Beethoven',y:'1770 to 1827',img:'beethoven-stieler.jpg',f:'He kept writing great music even when he could not hear well.'},
+ {k:'armstrong',n:'Louis Armstrong',y:'1901 to 1971',img:'armstrong-nywts.jpg',f:'He grew up in New Orleans, played jazz trumpet, and sang with a big smile.'},
+ {k:'brubeck',n:'Dave Brubeck',y:'1920 to 2012',f:'A jazz pianist. His band played a famous tune called Take Five, with five beats in each measure.'}];
+const hs=document.getElementById('hstn'),hi=document.getElementById('hinfo'),hse=document.getElementById('hseen');let vis=JSON.parse(localStorage.getItem('mi1s2-w35-l2:vis')||'[]');
+MU.forEach(m=>{const b=document.createElement('button');b.type='button';b.className='s';b.dataset.k=m.k;b.innerHTML=(m.img?'<img src="img/'+m.img+'" alt="Portrait of '+m.n+'">':'<div style="height:110px;display:grid;place-items:center;font-size:60px;background:#e9e2d0;border-radius:8px;margin-bottom:6px">🎹</div>')+m.n;
+ b.onclick=()=>{hs.querySelectorAll('.s').forEach(x=>x.classList.remove('on'));b.classList.add('on');hi.innerHTML='<b>'+m.n+'</b> · '+m.y+'<br>'+m.f;if(!vis.includes(m.k)){vis.push(m.k);localStorage.setItem('mi1s2-w35-l2:vis',JSON.stringify(vis));}pv();};hs.appendChild(b);});
+function pv(){hs.querySelectorAll('.s').forEach(b=>b.classList.toggle('seen',vis.includes(b.dataset.k)));hse.textContent='Rooms visited: '+vis.length+' of 5'+(vis.length===5?'. You met them all!':'');}pv();
+const TL=[['Vivaldi',1],['Mozart',2],['Beethoven',3],['Louis Armstrong',4],['Dave Brubeck',5]];let ti=0;const pool=document.getElementById('tlpool'),slots=document.getElementById('tlslots'),tfb=document.getElementById('tlfb');
+function mkTL(){ti=0;pool.innerHTML='';slots.innerHTML='';tfb.textContent='';tfb.className='fb';TL.slice().sort((a,b)=>((a[1]*7)%5)-((b[1]*7)%5)).forEach(([n,o])=>{const c=document.createElement('button');c.type='button';c.className='it';c.textContent=n;c.onclick=()=>{if(c.classList.contains('done'))return;if(o===ti+1){c.classList.add('done');ti++;const s=document.createElement('i');s.textContent=ti+'. '+n;slots.appendChild(s);tfb.className='fb ok';tfb.textContent=ti<5?'Yes! Who is next?':'In order! You lined them up from long ago to more recent. 🏆';if(ti===5)chime();}else{tfb.className='fb no';tfb.textContent='Not yet. Who lived even earlier? Vivaldi lived before Mozart, and jazz players came last.';}};pool.appendChild(c);});}
+mkTL();document.getElementById('tlre').onclick=mkTL;
+const DM=document.getElementById('dm');[['Do','C',60],['Re','D',62],['Mi','E',64],['Fa','F',65],['Sol','G',67],['La','A',69],['Ti','B',71]].forEach(([s,l,m])=>{const c=document.createElement('div');c.className='card tap';c.innerHTML='<div class="word">'+s+'</div><p style="font-size:26px;font-weight:800;margin:0">'+l+'</p>';c.onclick=()=>keytone(mf(m));DM.appendChild(c);});
+const SCm=[-2,-1,0,1,2,3,4,5];drawStaff(document.getElementById('sC'),SCm.map(p=>({p})));document.getElementById('hC').onclick=()=>seq(SCm,450,p=>keytone(mf(midiOf(p,''))));
+
+</script>
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "5013090-w35-l2-composers-review", "title": "Lesson 2 · Composers Review", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+</body></html>

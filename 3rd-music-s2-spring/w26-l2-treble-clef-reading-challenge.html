@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 2 · Treble Clef Reading Challenge and Gaudeamus Igitur</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.staff{height:170px}
+.staff .note.ok{background:var(--green)}
+.staff .note.cur{background:var(--gold);box-shadow:0 0 0 5px rgba(201,162,39,.35)}
+.cmp{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.lt{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;max-width:520px;margin:8px auto}
+.lt button{font-size:22px;font-weight:900;padding:12px 0}
+.room{border-radius:22px;padding:16px;background:radial-gradient(ellipse at 50% 120%,#3b2a1a 0 30%,#1a1410 31%,#0c0a14 72%);color:#fff;margin:12px 0;text-align:center}
+.timer{height:16px;border-radius:8px;background:rgba(255,255,255,.2);overflow:hidden;margin:8px 0}
+.timer i{display:block;height:100%;width:100%;background:var(--gold)}
+.score{font-size:34px;font-weight:900}
+.syl{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0}
+.syl span{border:3px solid var(--line);border-radius:12px;background:#fff;padding:10px 12px;font-size:22px;font-weight:900;min-width:48px;text-align:center}
+.syl span.now{border-color:var(--green);box-shadow:0 0 0 5px var(--green-l);background:var(--green-l)}
+.syl .w{display:flex;gap:4px;padding:0;border:0;background:none;min-width:0}
+.latin{font-size:24px;line-height:1.7;text-align:center;font-weight:700;color:var(--navy)}
+.latin small{display:block;font-size:17px;font-weight:600;color:#556}
+</style></head>
+<body data-lesson="mi1s2-w26-l2">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · MUSIC INTERMEDIATE I</div><h1><a href="index.html" title="Back to the Spring map">Lesson 2 · Treble Clef Reading Challenge and Gaudeamus Igitur</a></h1><div class="meta">Week 26 · The String Journey · Lesson 2 of 2 · 10 points · about 25 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Warm Up">
+  <h2>🔥 Warm up your reading</h2>
+  <div class="goals"><div class="gh">🎯 Today's goals</div><ul><li>I will be able to name the treble clef notes quickly and correctly.</li><li>I will be able to read a short tune note by note.</li><li>I will be able to say the Latin words of the song Gaudeamus Igitur and tell what the first line means.</li></ul></div>
+  <div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">MS. MELODY</b>You know the line notes <b>E G B D F</b> and the space notes <b>F A C E</b>. This time we read a little <b>faster</b>. There is no race against anyone. You only race your own best score. Then we end with a very old song that schools have sung for hundreds of years.</div></div>
+  <p class="ainote">🤖 Ms. Melody is an AI tutor. Her picture and voice were made with AI, and her answers were written ahead of time for this lesson.</p>
+  <div class="act"><span class="num">1</span><h3>Your name</h3><input type="text" data-save="name" placeholder="Your first and last name"></div>
+  <div class="act"><span class="num">2</span><h3>Say them and hear them</h3>
+    <p>Say the names out loud as each note plays. First slowly, then a bit faster.</p>
+    <div class="staff" id="sw"><div class="clef">𝄞</div></div>
+    <div class="cmp"><button class="btn" id="wl">▶ Lines: E G B D F</button><button class="btn" id="ws">▶ Spaces: F A C E</button><button class="btn" id="wa">▶ All nine, going up</button></div>
+    <div class="fb" id="wf"></div>
+  </div>
+  <div class="act g"><span class="num">3</span>
+    <p>The four spaces from bottom to top spell what word?</p>
+    <div class="choice" data-q="face" data-label="Spaces spell" data-ans="FACE" data-ok="Right! F, A, C, E spell FACE." data-no="The space notes are F, A, C, E."><button>DOG</button><button>FACE</button><button>NOTE</button><button>BAND</button></div>
+    <p>Which letters are the five lines, from bottom to top?</p>
+    <div class="choice" data-q="lines" data-label="Line notes" data-ans="E G B D F" data-ok="Yes! Every Good Bird Does Fly." data-no="Lines from the bottom up: Every Good Bird Does Fly."><button>F A C E</button><button>E G B D F</button><button>A B C D E</button></div>
+  </div>
+  <details class="ask"><summary>💬 Ask Ms. Melody</summary>
+    <div class="qs"><button data-a="Slow down. Point to each note and say its name. There is no race. Read the line notes first, then the space notes, then put them together.">Going too fast. What do I do?</button><button data-a="Cellos mostly read a lower clef called the bass clef, because they play low notes. You will learn it when you are older. Today we practice the treble clef that violins and flutes read.">Does the cello read the treble clef?</button><button data-a="Practice a little each day. The names will start to jump out at you, like spotting a friend in a crowd.">How can I get faster?</button></div>
+    <div class="ans"></div></details>
+  <div class="next"><button class="btn">Continue to Reading Challenge →</button></div>
+</section>
+<section class="tab" data-title="Reading Challenge">
+  <h2>🎯 The reading challenge</h2>
+  <div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">MS. MELODY</b>Step into the practice room. The music stand is ready. First, a <b>45-second sprint</b>. Name as many notes as you can. A wrong answer just shows you the right one. Then read a whole <b>tune</b>, one note at a time.</div></div>
+  <div class="room" id="room" data-obl-immersive="practice room music stand: a 45-second treble clef sprint and a tune to read">
+    <div class="staff" id="s5" style="background:#fff;color:#000;text-align:left"><div class="clef">𝄞</div></div>
+    <div class="timer"><i id="tbar"></i></div>
+    <div class="lt" id="lt"></div>
+    <div class="score"><span id="sc">0</span> right · best <span id="bs">0</span></div>
+    <div class="fb" id="sf" style="color:#1d2330"></div>
+    <button class="btn green" id="sgo">▶ Start the 45-second sprint</button>
+  </div>
+  <div class="act"><span class="num">4</span><h3>Read the tune</h3>
+    <p>Name each note in order, left to right. The gold note is the one to name. When you finish, you hear the whole tune!</p>
+    <div class="staff" id="s6"><div class="clef">𝄞</div></div>
+    <div class="lt" id="lt2"></div>
+    <div class="fb" id="tf"></div>
+    <div class="cmp"><button class="btn ghost" id="tre">↺ Read it again</button></div>
+  </div>
+  <div class="act g"><span class="num">5</span>
+    <p>The tune climbs up one step at a time and then comes back down. Which note is the highest note in the tune?</p>
+    <div class="choice" data-q="top" data-label="Highest note in the tune" data-ans="C" data-ok="Yes! The tune goes G, A, B, C, then back down B, A, G, E. C is the highest." data-no="Read the tune again. Find the note that sits highest on the staff."><button>C</button><button>E</button><button>G</button></div>
+  </div>
+  <h3>Watch: More cello (a listening break)</h3>
+  <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/qARNj6vpe_g" title="More cello (a listening break)" allowfullscreen></iframe></div>
+  <p class="credit"><a href="https://www.youtube.com/watch?v=qARNj6vpe_g" target="_blank" rel="noopener">▶ Watch on YouTube</a> · Video hosted on YouTube. It belongs to its creator and is shared here for learning.</p>
+  <div class="next"><button class="btn">Continue to Gaudeamus Igitur →</button></div>
+</section>
+<section class="tab" data-title="Gaudeamus Igitur">
+  <h2>🎓 A very old song: Gaudeamus Igitur</h2>
+  <div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">MS. MELODY</b>Can you sing a song that schools have sung for hundreds of years? <b>Gaudeamus Igitur</b> is an old song in <b>Latin</b>. It is a traditional university hymn. It is in the <b>public domain</b>, so everyone is free to sing it. Latin is the language of ancient Rome. Let's learn the first words together.</div></div>
+  <div class="act g"><span class="num">6</span><h3>The first words</h3>
+    <div class="latin">Gaudeamus igitur,<br>iuvenes dum sumus.<small>Let us rejoice, therefore, while we are young.</small></div>
+    <p>The song's first verse keeps going with more Latin words. Open the song page and find a recording to hear how it sounds.</p>
+    <p><a class="btn" href="https://en.wikipedia.org/wiki/Gaudeamus_igitur" target="_blank" rel="noopener">🎧 Open the song page (new tab)</a></p>
+  </div>
+  <div class="act"><span class="num">7</span><h3>Say the words on a steady beat</h3>
+    <p>Each syllable lights up on one tick. Say it out loud with the beat. Start slow.</p>
+    <div class="syl" id="syl"></div>
+    <div class="choice" id="stmp" style="justify-content:center"><button data-ms="900">Slow</button><button data-ms="650" class="right">Medium</button></div>
+    <div class="cmp"><button class="btn green" id="sylgo">▶ Chant with the beat</button></div>
+    <p>How many syllables are in <b>Gaudeamus</b>? (Gau-de-a-mus)</p>
+    <div class="choice" data-q="syl1" data-label="Syllables in Gaudeamus" data-ans="4" data-ok="Yes! Gau-de-a-mus has 4 syllables." data-no="Clap each part: Gau, de, a, mus."><button>2</button><button>3</button><button>4</button></div>
+    <p>How many syllables are in <b>iuvenes</b>? (iu-ve-nes)</p>
+    <div class="choice" data-q="syl2" data-label="Syllables in iuvenes" data-ans="3" data-ok="Right! iu-ve-nes has 3 syllables." data-no="Clap each part: iu, ve, nes."><button>2</button><button>3</button><button>5</button></div>
+  </div>
+  <div class="act"><span class="num">8</span><h3>Sing the first verse</h3>
+    <p>Listen to the recording, then sing the first verse out loud, a little at a time. Do your best and have fun!</p>
+    <div class="checklist"><label><input type="checkbox"> I listened to the song.</label><label><input type="checkbox"> I said the first two lines with the beat.</label><label><input type="checkbox"> I sang the first verse out loud.</label></div>
+  </div>
+  <div class="next"><button class="btn">Continue to My Notes →</button></div>
+</section>
+<section class="tab" data-title="My Notes">
+<h2>📝 My notes</h2>
+  <div class="act g"><span class="num">9</span>
+    <h3>How did your reading practice go? Which notes are easy now? Which are still tricky?</h3>
+    <textarea id="ans-read" data-save="read" data-label="My reading challenge" placeholder="The notes I read easily are ... Still tricky: ..."></textarea>
+    <h3>What does the first line of Gaudeamus Igitur mean? How did it feel to say or sing Latin words?</h3>
+    <textarea id="ans-song" data-save="song" data-label="Gaudeamus Igitur" placeholder="The first line means ... Singing Latin felt ..."></textarea>
+  </div>
+  <div class="act"><span class="num">10</span><h3>Before you turn in</h3>
+    <div class="checklist"><label><input type="checkbox"> I finished the 45-second sprint.</label><label><input type="checkbox"> I read the whole tune.</label><label><input type="checkbox"> I said the Latin words with the beat.</label><label><input type="checkbox"> I wrote two answers.</label></div>
+    <button class="btn green" id="pdfBtn">📄 Save my PDF</button>
+  </div>
+  <div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">MS. MELODY</b>You read faster, and you learned an old Latin song. Good job!</div></div>
+</section>
+</main>
+<footer>Music Intermediate I · Optima Academy Online · Academic Design and Curriculum · Sounds on this page are made by your browser. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script>
+
+window.markDone=window.markDone||function(){};
+function tn(f,d=.4,v=.18,type='triangle'){const c=ac(),t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.05);}
+const $=id=>document.getElementById(id);
+const sv=(k,v)=>localStorage.setItem(LID+':'+k,JSON.stringify(v)), ld=(k,d)=>{try{const v=localStorage.getItem(LID+':'+k);return v===null?d:JSON.parse(v)}catch(e){return d}};
+
+const SN=['E4','F4','G4','A4','B4','C5','D5','E5','F5'],SL=['E','F','G','A','B','C','D','E','F'];
+const sy=i=>130-i*12.5;
+function mkStaff(el,clickable,onpick){[30,55,80,105,130].forEach(y=>{const l=document.createElement('div');l.className='ln';l.style.top=(y+10)+'px';el.appendChild(l);});
+ if(clickable)for(let i=0;i<9;i++){const h=document.createElement('div');h.className='hit';h.style.top=(sy(i)+10-6.25)+'px';h.style.height='12.5px';h.dataset.i=i;h.onclick=()=>onpick(i);el.appendChild(h);}}
+function putNote(el,i,left,cls){const n=document.createElement('div');n.className='note'+(cls?' '+cls:'');n.style.top=(sy(i)-1)+'px';n.style.left=left+'px';el.appendChild(n);return n;}
+function playIdx(i,d=.8){bow(NOTE[SN[i]],d,.2);}
+const kind=i=>i%2===0?'line':'space', num=i=>i%2===0?i/2+1:(i-1)/2+1;
+
+const sw=$('sw');mkStaff(sw,false);
+function seqPlay(ids){ids.forEach((i,j)=>setTimeout(()=>{playIdx(i,.5);sw.querySelectorAll('.note').forEach(n=>n.remove());putNote(sw,i,200+j*0,'cur');$('wf').className='fb';$('wf').textContent=SL[i];},j*(550)));}
+$('wl').onclick=()=>seqPlay([0,2,4,6,8]);$('ws').onclick=()=>seqPlay([1,3,5,7]);$('wa').onclick=()=>seqPlay([0,1,2,3,4,5,6,7,8]);
+const LET=['A','B','C','D','E','F','G'];
+function letters(box,fn){LET.forEach(L=>{const b=document.createElement('button');b.className='btn';b.textContent=L;b.onclick=()=>fn(L,b);box.appendChild(b);});}
+/* sprint */
+const s5=$('s5');mkStaff(s5,false);let cur=null,sc=0,run=false,tmr=null,best=ld('best',0);$('bs').textContent=best;
+function nextS(){s5.querySelectorAll('.note').forEach(n=>n.remove());let i;do{i=Math.floor(Math.random()*9)}while(i===cur);cur=i;putNote(s5,i,Math.max(160,Math.random()*(s5.clientWidth-120)+80));}
+letters($('lt'),(L,b)=>{if(!run){$('sf').className='fb';$('sf').textContent='Press the green start button first.';return;}if(L===SL[cur]){sc++;$('sc').textContent=sc;playIdx(cur,.3);$('sf').className='fb ok';$('sf').textContent='Yes!';}else{$('sf').className='fb no';$('sf').textContent='That was '+SL[cur]+'. On to the next one!';}nextS();});
+$('sgo').onclick=()=>{sc=0;$('sc').textContent=0;run=true;const t0=performance.now(),TOT=45000;$('sf').className='fb';$('sf').textContent='Go!';nextS();clearInterval(tmr);tmr=setInterval(()=>{const f=1-(performance.now()-t0)/TOT;$('tbar').style.width=Math.max(0,f*100)+'%';if(f<=0){clearInterval(tmr);run=false;s5.querySelectorAll('.note').forEach(n=>n.remove());if(sc>best){best=sc;sv('best',best);$('bs').textContent=best;}sv('last',sc);$('sf').className='fb ok';$('sf').textContent='Time! You named '+sc+' notes right. '+(sc>=best&&sc>0?'That is your best so far! 🎉':'Try again to beat your best.');if(sc>0)chime();}},100);};
+/* tune */
+const TUNE=[2,3,4,5,4,3,2,0];let ti=0;const s6=$('s6');mkStaff(s6,false);let tdone=false;
+function drawTune(){if(!s6.clientWidth)return;s6.querySelectorAll('.note').forEach(n=>n.remove());const W=s6.clientWidth;TUNE.forEach((idx,j)=>{const n=putNote(s6,idx,100+j*(W-170)/7);n.dataset.j=j;});ti=0;hi();$('tf').className='fb';$('tf').textContent='Name the gold note.';}
+function hi(){s6.querySelectorAll('.note').forEach(n=>{n.classList.remove('cur');if(+n.dataset.j===ti)n.classList.add('cur');});}
+letters($('lt2'),(L)=>{if(ti>=TUNE.length)return;if(!s6.querySelector('.note'))drawTune();const want=SL[TUNE[ti]];if(L===want){const n=s6.querySelector('[data-j="'+ti+'"]');n.classList.add('ok');playIdx(TUNE[ti],.4);ti++;if(ti>=TUNE.length){$('tf').className='fb ok';$('tf').textContent='You read the whole tune! Listen to it. 🎉';chime();sv('tune',1);setTimeout(()=>TUNE.forEach((x,j)=>setTimeout(()=>playIdx(x,.5),j*500)),700);}else{hi();$('tf').className='fb ok';$('tf').textContent='Yes! '+want+'. Next one.';}}
+ else{$('tf').className='fb no';$('tf').textContent='Not yet. Count up from the bottom line, E. Lines: E G B D F. Spaces: F A C E.';}});
+$('tre').onclick=drawTune;
+new MutationObserver(()=>{if(s6.clientWidth&&!s6.querySelector('.note'))drawTune();}).observe(s6.closest('section'),{attributes:true});
+/* syllables */
+const SY=[['Gau','de','a','mus'],['i','gi','tur'],['iu','ve','nes'],['dum'],['su','mus']];let flat=[];const sylb=$('syl');
+SY.forEach(w=>{const d=document.createElement('div');d.className='w';w.forEach(s=>{const sp=document.createElement('span');sp.textContent=s;d.appendChild(sp);flat.push(sp);});sylb.appendChild(d);});
+let sms=650;document.querySelectorAll('#stmp button').forEach(b=>b.onclick=()=>{sms=+b.dataset.ms;document.querySelectorAll('#stmp button').forEach(x=>x.classList.remove('right'));b.classList.add('right');});
+$('sylgo').onclick=()=>{flat.forEach((s,i)=>{setTimeout(()=>{flat.forEach(x=>x.classList.remove('now'));s.classList.add('now');click(i===0);},i*sms);});setTimeout(()=>flat.forEach(x=>x.classList.remove('now')),flat.length*sms);sv('chant',1);};
+window.pdfExtra=()=>'<h3>Reading sprint</h3><p>Best: '+ld('best',0)+' notes in 45 seconds</p><h3>Tune read</h3><p>'+(ld('tune',0)?'I read the whole tune':'(not finished)')+'</p><h3>Gaudeamus Igitur</h3><p>Chanted the words on a beat: '+(ld('chant',0)?'yes':'not yet')+'</p>';
+
+</script>
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "5013090-w26-l2-treble-clef-reading-challenge", "title": "Lesson 2 · Treble Clef Reading Challenge and Gaudeamus Igitur", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+</body></html>

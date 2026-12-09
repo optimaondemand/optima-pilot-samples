@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 1 · Backstage Pass: Meet the String Family</title>
+<link rel="stylesheet" href="kit.css"></head>
+<body data-lesson="mi1s2-w24-l1">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · MUSIC INTERMEDIATE I</div><h1><a href="index.html" title="Back to the Spring map">Lesson 1 · Backstage Pass: Meet the String Family</a></h1><div class="meta">Week 24 · The String Journey · Lesson 1 of 2 · 10 points · about 20 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+
+<section class="tab" data-title="Backstage">
+  <h2>🎟️ Your backstage pass is ready</h2>
+  <div class="goals"><div class="gh">🎯 Today's goals</div><ul><li>I will be able to name the four instruments in the string family.</li><li>I will be able to tell which string instruments play high notes and which play low notes.</li><li>I will be able to hear the difference between arco (bowing) and pizzicato (plucking).</li></ul></div>
+  <div class="melody"><div class="avatar">♪</div><div class="bubble" data-voice="l1-melody-1"><b class="name">MS. MELODY</b>Hi, musician! I'm Ms. Melody. This week we are going on a journey through a concert hall. First stop: backstage, where the string players are warming up. Put on your headphones and turn your sound up a little.</div></div>
+  <p class="ainote">🤖 Ms. Melody is an AI tutor. Her picture and voice were made with AI, and her answers were written ahead of time for this lesson.</p>
+  <div class="act"><span class="num">1</span><h3>Write your name on your pass</h3>
+    <input type="text" data-save="name" placeholder="Your first and last name">
+  </div>
+  <div class="act g"><span class="num">2</span><h3>Ear warm-up: high or low?</h3>
+    <p>Tap <b>Play</b>. You will hear two notes. Was the <b>second</b> note higher or lower?</p>
+    <button class="btn green" onclick="clipSeq([['cello-arco',1.4],['violin-arco',1.4]],1700)">▶ Play sound A</button>
+    <div class="choice" data-q="warm1" data-label="Warm-up A" data-ans="Higher" data-ok="Yes! The second note went up, up, up." data-no="Listen again. Did your ears go up or down?"><button>Higher</button><button>Lower</button></div>
+    <button class="btn green" onclick="clipSeq([['violin-arco',1.4],['bass-arco',1.6]],1700)">▶ Play sound B</button>
+    <div class="choice" data-q="warm2" data-label="Warm-up B" data-ans="Lower" data-ok="Right! That one dropped way down low." data-no="Play it again. The second note is deep."><button>Higher</button><button>Lower</button></div>
+  </div>
+  <div class="next"><button class="btn">Continue to Meet the Family →</button></div>
+</section>
+
+<section class="tab" data-title="Meet the Family">
+  <h2>🎻 Four sizes, one family</h2>
+  <div class="melody"><div class="avatar">♪</div><div class="bubble" data-voice="l1-melody-2"><b class="name">MS. MELODY</b>The string family has four main instruments. They look almost alike, but they come in four sizes. Tap each one to hear its voice.</div></div>
+  <p style="text-align:center;font-size:16px;color:#6a5a40">These are real instruments from a museum. The violin, viola and cello were made by the same maker in 1893. The double bass was made in 1734.</p>
+  <div class="grid g4" id="family">
+    <div class="card tap" data-f="violin" data-n="Violin"><div style="height:225px;display:flex;align-items:flex-end;justify-content:center"><img class="inst" src="img/violin-family.jpg" alt="A real violin" style="height:110px"></div><div class="word">Violin</div><div>smallest</div></div>
+    <div class="card tap" data-f="viola" data-n="Viola"><div style="height:225px;display:flex;align-items:flex-end;justify-content:center"><img class="inst" src="img/viola-family.jpg" alt="A real viola" style="height:125px"></div><div class="word">Viola</div><div>a little bigger</div></div>
+    <div class="card tap" data-f="cello" data-n="Cello"><div style="height:225px;display:flex;align-items:flex-end;justify-content:center"><img class="inst" src="img/cello-family.jpg" alt="A real cello" style="height:175px"></div><div class="word">Cello</div><div>played sitting down</div></div>
+    <div class="card tap" data-f="bass" data-n="Double Bass"><div style="height:225px;display:flex;align-items:flex-end;justify-content:center"><img class="inst" src="img/bass-eberle.jpg" alt="A real double bass" style="height:215px"></div><div class="word">Double Bass</div><div>biggest</div></div>
+  </div>
+  <div class="act g"><span class="num">3</span><h3>What do your ears notice?</h3>
+    <p>Tap all four. Then answer.</p>
+    <div class="choice" data-q="size" data-label="Size and sound" data-ans="Bigger instruments play lower" data-ok="Yes! Small = high. Big = low." data-no="Tap the violin, then the double bass. Which one sounded low?"><button>Bigger instruments play higher</button><button>Bigger instruments play lower</button><button>They all sound the same</button></div>
+  </div>
+  <h3>Watch: the string family</h3>
+  <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/UqfUm7kyj7s" title="The string family" allowfullscreen></iframe></div>
+  <p class="credit"><a href="https://www.youtube.com/watch?v=UqfUm7kyj7s" target="_blank" rel="noopener">▶ Watch on YouTube</a> · Video hosted on YouTube. It belongs to its creator and is shared here for learning.</p>
+  <div class="melody"><div class="avatar">♪</div><div class="bubble" data-voice="l1-melody-3"><b class="name">MS. MELODY</b>The strings are the <b>largest section</b> of the orchestra. More than half of all the players are string players! That is why they sit right up front.</div></div>
+  <figure class="museum"><img data-zoom="2.6" src="img/degas-orchestra.jpg" alt="Painting of orchestra musicians playing in front of a stage" style="max-height:460px"><figcaption>Musicians playing at the opera in Paris, painted by Edgar Degas around 1870. Look closely: can you find a string instrument?<span class="cr">Edgar Degas, The Orchestra at the Opera, about 1870. Public domain, via Wikimedia Commons. <a href="https://commons.wikimedia.org/wiki/File:Edgar_Degas_-_The_Orchestra_at_the_Opera_-_Google_Art_Project.jpg" target="_blank" rel="noopener">Source</a></span></figcaption></figure>
+  <div class="next"><button class="btn">Continue to the Sound Lab →</button></div>
+</section>
+
+<section class="tab" data-title="Sound Lab">
+  <h2>🧪 The Sound Lab: bow or pluck?</h2>
+  <div class="melody"><div class="avatar">♪</div><div class="bubble" data-voice="l1-melody-4"><b class="name">MS. MELODY</b>A string player can make sound two ways. <b>Arco</b> means you draw the bow across the strings. It sounds long and smooth. <b>Pizzicato</b> means you pluck the strings with a finger. It sounds short and bouncy. Musicians have special words for them. Try both buttons on each instrument.</div></div>
+  <div class="grid g2">
+    <div class="card" style="border-color:var(--purple)"><div style="font-size:54px">🏹</div><div class="word">Arco</div><p>Draw the <b>bow</b> across the strings. Long and smooth.</p></div>
+    <div class="card" style="border-color:var(--green)"><div style="font-size:54px">👆</div><div class="word">Pizzicato</div><p><b>Pluck</b> the strings with a finger. Short and bouncy.</p></div>
+  </div>
+  <div class="act"><span class="num">4</span><h3>Try them</h3>
+    <div class="grid g4">
+      <div class="card"><b>Violin</b><br><button class="btn" onclick="clip('violin-arco',4)">Arco</button> <button class="btn green" onclick="clip('violin-pizz')">Pizz.</button></div>
+      <div class="card"><b>Viola</b><br><button class="btn" onclick="clip('viola-arco',4)">Arco</button> <button class="btn green" onclick="clip('viola-pizz')">Pizz.</button></div>
+      <div class="card"><b>Cello</b><br><button class="btn" onclick="clip('cello-arco',4)">Arco</button> <button class="btn green" onclick="clip('cello-pizz')">Pizz.</button></div>
+      <div class="card"><b>Double Bass</b><br><button class="btn" onclick="clip('bass-arco',4)">Arco</button> <button class="btn green" onclick="clip('bass-pizz')">Pizz.</button></div>
+    </div>
+  </div>
+  <div class="act g"><span class="num">5</span><h3>Mystery sounds</h3>
+    <p>Play each mystery. Was it bowed or plucked?</p>
+    <button class="btn green" onclick="clip('cello-pizz')">▶ Mystery 1</button>
+    <div class="choice" data-q="m1" data-label="Mystery 1" data-ans="Pizzicato" data-ok="Yes! Short and bouncy = pizzicato." data-no="Listen for short, bouncy sounds."><button>Arco</button><button>Pizzicato</button></div>
+    <button class="btn green" onclick="clip('viola-arco',3)">▶ Mystery 2</button>
+    <div class="choice" data-q="m2" data-label="Mystery 2" data-ans="Arco" data-ok="Right! Long and smooth = arco." data-no="Did that sound stretch out long? That's the bow."><button>Arco</button><button>Pizzicato</button></div>
+  </div>
+  <details class="ask"><summary>💬 Ask Ms. Melody</summary>
+    <div class="qs"><button data-a="Here's a trick: pizzicato starts with a P, just like pluck. Arco is the other one, the bow.">How do I remember which word is which?</button><button data-a="The bow is a long wooden stick with horse hair stretched along it. The player pulls it across the strings to make them sing.">What is a bow made of?</button><button data-a="Yes! Players switch back and forth in the same piece. The music tells them when.">Can a player use both in one song?</button></div>
+    <div class="ans"></div></details>
+  <div class="next"><button class="btn">Continue to Check Point →</button></div>
+</section>
+
+<section class="tab" data-title="Check Point">
+  <h2>✅ Check point</h2>
+  <div class="act"><span class="num">6</span><p>1. Which group is the string family?</p>
+    <div class="choice" data-q="c1" data-label="String family" data-ans="Violin, viola, cello, double bass" data-no="Look back at Meet the Family."><button>Flute, clarinet, oboe, bassoon</button><button>Violin, viola, cello, double bass</button><button>Trumpet, trombone, tuba, horn</button></div>
+    <p>2. Plucking the strings with a finger is called...</p>
+    <div class="choice" data-q="c2" data-label="Pluck word" data-ans="pizzicato" data-no="P for pluck!"><button>arco</button><button>tempo</button><button>pizzicato</button></div>
+    <p>3. Which string instrument plays the highest notes?</p>
+    <div class="choice" data-q="c3" data-label="Highest" data-ans="Violin" data-no="Smallest instrument = highest voice."><button>Double bass</button><button>Cello</button><button>Violin</button></div>
+    <p>4. Which is the largest section of the orchestra?</p>
+    <div class="choice" data-q="c4" data-label="Largest section" data-ans="The strings" data-no="More than half the players..."><button>The brass</button><button>The strings</button><button>The drums</button></div>
+  </div>
+  <div class="next"><button class="btn">Continue to My Pass →</button></div>
+</section>
+
+<section class="tab" data-title="My Pass">
+  <h2>🎟️ Fill in your backstage pass</h2>
+  <div class="act g"><span class="num">7</span><h3>Which string instrument would you like to play? Why?</h3>
+    <textarea id="ans-favorite" data-save="favorite" data-label="The instrument I would play, and why" placeholder="I would play the ... because ..."></textarea>
+    <h3>Arco or pizzicato: which sound did you like better?</h3>
+    <textarea id="ans-sound" data-save="sound" data-label="Arco or pizzicato" placeholder="I liked ... because it sounded ..."></textarea>
+  </div>
+  <div class="act"><span class="num">8</span><h3>Before you turn in</h3>
+    <div class="checklist"><label><input type="checkbox"> I tapped all four instruments.</label><label><input type="checkbox"> I solved both mystery sounds.</label><label><input type="checkbox"> I wrote two answers.</label></div>
+    <p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p>
+    <button class="btn green" id="pdfBtn">📄 Save my PDF</button>
+  </div>
+  <div class="melody"><div class="avatar">♪</div><div class="bubble" data-voice="l1-melody-5"><b class="name">MS. MELODY</b>Great work backstage! Next time, we'll get up close with the two smallest strings.</div></div>
+</section>
+</main>
+<footer>Music Intermediate I · Optima Academy Online · Academic Design and Curriculum · Ms. Melody's voice and the instrument recordings are AI-generated (ElevenLabs). Instrument photos: The Metropolitan Museum of Art, public domain. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script>document.querySelectorAll('#family .card').forEach(c=>c.onclick=()=>{document.querySelectorAll('#family .card').forEach(x=>x.classList.remove('playing'));c.classList.add('playing');clip(c.dataset.f+'-arco',3)});</script>
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "5013090-w24-l1-backstage-pass", "title": "Lesson 1 · Backstage Pass: Meet the String Family", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+</body></html>
