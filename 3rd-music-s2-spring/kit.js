@@ -153,6 +153,20 @@ document.querySelectorAll('.bubble[data-voice]').forEach(b=>{ const btn=document
   b.appendChild(btn); });
 
 /* ---------- PDF ---------- */
+/* Grade out of 10: graded checks (half, or none if the lesson has no checks) + lesson work finished */
+function gradeNow() {
+  const boxes = [...document.querySelectorAll('.choice[data-ans]')]; let first = 0, later = 0;
+  boxes.forEach(b => { const r = JSON.parse(localStorage.getItem(LID + ':q:' + b.dataset.q) || '{}'); if (r.got) { if (r.first === 'right first try') first++; else later++; } });
+  const n = boxes.length, quizMax = n ? 5 : 0, workMax = 10 - quizMax;
+  const quizRaw = n ? quizMax * (first + later * 0.5) / n : 0;
+  const stepsDone = STEPS.filter(stepDone).length, workRaw = STEPS.length ? workMax * stepsDone / STEPS.length : workMax;
+  const r1 = x => Math.round(x * 10) / 10;
+  return { n, first, later, missed: n - first - later, quiz: r1(quizRaw), quizMax, work: r1(workRaw), workMax, steps: STEPS.length, stepsDone, total: Math.round(quizRaw + workRaw) };
+}
+document.querySelectorAll('.choice[data-ans]').forEach(box => { const g = document.createElement('div'); g.className = 'graded-tag'; g.textContent = '★ Graded check'; g.title = 'This question counts toward your lesson grade. Your first answer counts the most.'; box.before(g); });
+(function(){ const pb = document.getElementById('pdfBtn'); if (!pb) return; const s = document.createElement('div'); s.className = 'grade-live'; s.setAttribute('aria-live','polite'); pb.before(s);
+  const up = () => { const G = gradeNow(); s.innerHTML = 'My grade so far: <b>' + G.total + ' / 10</b>' + (G.n ? ' <span>(' + (G.first + G.later) + ' of ' + G.n + ' graded checks right, ' + G.stepsDone + ' of ' + G.steps + ' steps done)</span>' : ''); };
+  up(); document.addEventListener('click', () => setTimeout(up, 60)); document.addEventListener('input', () => setTimeout(up, 60)); })();
 function buildPDF() {
   const name = (localStorage.getItem(LID + ':name') || '').trim() || '(name)';
   const title = document.querySelector('header.top h1').textContent;
@@ -167,8 +181,10 @@ function buildPDF() {
     checks += `<li>${box.dataset.label || box.dataset.q}: ${r.got ? '✓ ' + r.got + ' (' + r.first + ')' : 'not tried'}</li>`;
   });
   const extra = (window.pdfExtra ? window.pdfExtra() : '');
+  const G = gradeNow();
+  const gradeBox = `<div class="grade"><div class="gt">Grade to enter: <b>${G.total} / 10</b></div><div class="gd">Graded checks: ${G.quiz} of ${G.quizMax} points (${G.first} right on the first try, ${G.later} right after another try, ${G.missed} not answered correctly, out of ${G.n}). Lesson work finished: ${G.work} of ${G.workMax} points (${G.stepsDone} of ${G.steps} steps).</div></div>`;
   const w = window.open('', '_blank');
-  w.document.write(`<!DOCTYPE html><html><head><title>${title} - ${name}</title><style>body{font-family:Segoe UI,sans-serif;font-size:16px;max-width:720px;margin:30px auto;color:#1d2330}h1{color:#14284b;font-size:24px;border-bottom:4px solid #c9a227;padding-bottom:6px}h3{color:#6b4e9e;margin:18px 0 4px}li{margin:4px 0}.small{color:#666;font-size:13px}</style></head><body><h1>${title}</h1><p><b>Name:</b> ${name} &nbsp; <b>Teacher:</b> Ms. Melody's class</p>${rows}<h3>My checks</h3><ul>${checks}</ul>${extra}<p class="small">Music Intermediate I · Optima Academy Online · Academic Design and Curriculum</p><script>window.onload=()=>window.print()<\/script></body></html>`);
+  w.document.write(`<!DOCTYPE html><html><head><title>${title} - ${name}</title><style>body{font-family:Segoe UI,sans-serif;font-size:16px;max-width:720px;margin:30px auto;color:#1d2330}h1{color:#14284b;font-size:24px;border-bottom:4px solid #c9a227;padding-bottom:6px}h3{color:#6b4e9e;margin:18px 0 4px}li{margin:4px 0}.small{color:#666;font-size:13px}.grade{border:3px solid #14284b;border-radius:12px;padding:12px 16px;margin:14px 0;background:#fff8e1}.gt{font-size:22px;color:#14284b}.gd{font-size:14px;color:#444;margin-top:4px}</style></head><body><h1>${title}</h1><p><b>Name:</b> ${name} &nbsp; <b>Teacher:</b> Ms. Melody's class</p>${gradeBox}${rows}<h3>My checks</h3><ul>${checks}</ul>${extra}<p class="small">Music Intermediate I · Optima Academy Online · Academic Design and Curriculum</p><script>window.onload=()=>window.print()<\/script></body></html>`);
   w.document.close();
 }
 const pdfB = document.getElementById('pdfBtn'); if (pdfB) pdfB.onclick = () => { buildPDF(); };
