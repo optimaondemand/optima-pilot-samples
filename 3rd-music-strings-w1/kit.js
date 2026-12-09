@@ -159,7 +159,7 @@ function buildPDF() {
   let rows = '';
   document.querySelectorAll('[data-save]').forEach(el => {
     if (el.dataset.save === 'name') return;
-    rows += `<h3>${el.dataset.label || el.dataset.save}</h3><p>${(localStorage.getItem(LID + ':' + el.dataset.save) || '<i>(left blank)</i>').replace(/</g, '&lt;').replace(/\n/g, '<br>')}</p>`;
+    rows += `<h3>${el.dataset.label || el.dataset.save}</h3><p>${(localStorage.getItem(LID + ':' + el.dataset.save) || '').replace(/</g, '&lt;').replace(/\n/g, '<br>') || '<i>(left blank)</i>'}</p>`;
   });
   let checks = '';
   document.querySelectorAll('.choice[data-ans]').forEach(box => {
@@ -171,7 +171,7 @@ function buildPDF() {
   w.document.write(`<!DOCTYPE html><html><head><title>${title} - ${name}</title><style>body{font-family:Segoe UI,sans-serif;font-size:16px;max-width:720px;margin:30px auto;color:#1d2330}h1{color:#14284b;font-size:24px;border-bottom:4px solid #c9a227;padding-bottom:6px}h3{color:#6b4e9e;margin:18px 0 4px}li{margin:4px 0}.small{color:#666;font-size:13px}</style></head><body><h1>${title}</h1><p><b>Name:</b> ${name} &nbsp; <b>Teacher:</b> Ms. Melody's class</p>${rows}<h3>My checks</h3><ul>${checks}</ul>${extra}<p class="small">Music Intermediate I · Optima Academy Online · Academic Design and Curriculum</p><script>window.onload=()=>window.print()<\/script></body></html>`);
   w.document.close();
 }
-const pdfB = document.getElementById('pdfBtn'); if (pdfB) pdfB.onclick = () => { markDone(tabs.length - 1); buildPDF(); };
+const pdfB = document.getElementById('pdfBtn'); if (pdfB) pdfB.onclick = () => { buildPDF(); };
 
 /* golden motes */
 (()=>{const m=document.createElement('div');m.className='motes';for(let i=0;i<14;i++){const d=document.createElement('i');d.style.left=(Math.random()*100)+'%';d.style.animationDelay=(-Math.random()*14)+'s';d.style.animationDuration=(10+Math.random()*10)+'s';m.appendChild(d);}document.body.prepend(m);})();
