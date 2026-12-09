@@ -74,3 +74,93 @@ footer{text-align:center;font-size:14px;color:#666;padding:20px;border-top:2px s
 .staff .hit{position:absolute;left:70px;right:20px;cursor:pointer}
 .staff .hit:hover{background:rgba(107,78,158,.10)}
 @media print{header.top,.progress,.tools,nav,.next{display:none}}
+
+/* =================== ENCHANTED THEME (overrides) =================== */
+:root{--plum:#4b2a6b;--plum2:#6b4e9e;--goldl:#e8cf7a;--parch:#fbf5e6;--parch2:#f3e8cc;--night:#141a33}
+body{background:
+  radial-gradient(ellipse at 50% 0%,rgba(255,240,200,.55),transparent 60%),
+  repeating-linear-gradient(0deg,transparent 0 46px,rgba(107,78,158,.05) 46px 47px,transparent 47px 54px),
+  linear-gradient(#efe3c6,#e6d6b0);background-attachment:fixed;font-family:"Nunito","Segoe UI",system-ui,sans-serif}
+h1,h2,h3,.word,.melody .name{font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif}
+/* starlit arched header */
+header.top{position:relative;overflow:hidden;padding:26px 28px 46px;background:
+  radial-gradient(1.5px 1.5px at 12% 30%,#fff8,transparent),radial-gradient(1px 1px at 28% 70%,#fff9,transparent),
+  radial-gradient(1.5px 1.5px at 47% 22%,#fffa,transparent),radial-gradient(1px 1px at 63% 60%,#fff8,transparent),
+  radial-gradient(2px 2px at 81% 35%,#ffe9a8,transparent),radial-gradient(1px 1px at 92% 75%,#fff9,transparent),
+  radial-gradient(ellipse at 50% 120%,#3a2a6b,transparent 70%),linear-gradient(#0f1430,#1d2350);
+  border-bottom:0;clip-path:ellipse(85% 100% at 50% 0%)}
+header.top::after{content:"";position:absolute;inset:0;pointer-events:none;background:
+  radial-gradient(2px 2px at 20% 40%,var(--goldl),transparent),radial-gradient(2px 2px at 70% 25%,var(--goldl),transparent),
+  radial-gradient(1.5px 1.5px at 55% 80%,var(--goldl),transparent);animation:twinkle 4s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.25}to{opacity:1}}
+header.top h1{font-size:32px;letter-spacing:.01em;text-shadow:0 2px 12px rgba(232,207,122,.35)}
+header.top .brand{color:var(--goldl)}
+.tools .btn.ghost{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(232,207,122,.6);border-radius:999px;font-size:15px}
+/* stepping-stone path */
+.progress{background:transparent;border:0;backdrop-filter:blur(6px)}
+.progress .bar{height:4px;background:rgba(75,42,107,.12)}.progress .fill{height:4px;background:linear-gradient(90deg,var(--gold),var(--goldl))}
+nav.path{justify-content:center;gap:0;padding:12px 10px;position:relative}
+nav.path button{position:relative;border:0;background:transparent;padding:6px 18px 6px 34px;font-family:"Palatino Linotype",Georgia,serif;font-size:17px;color:#6a5a40}
+nav.path button::before{content:"";position:absolute;left:10px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:var(--parch);border:2px solid var(--gold);box-shadow:0 0 0 3px rgba(201,162,39,.12)}
+nav.path button+button::after{content:"";position:absolute;left:-14px;top:50%;width:22px;border-top:2px dotted var(--gold)}
+nav.path button.on{background:transparent;color:var(--plum);font-weight:700}
+nav.path button.on::before{background:radial-gradient(circle,var(--goldl),var(--gold));box-shadow:0 0 12px 3px rgba(232,207,122,.8)}
+nav.path button.done::before{content:"✓";color:#fff;background:var(--plum2);border-color:var(--plum2);font-size:11px;line-height:13px;text-align:center}
+nav.path button.done{color:var(--plum)}
+/* framed book page */
+main{max-width:940px;margin:18px auto 50px;padding:40px 46px 50px;background:
+  radial-gradient(ellipse at 50% 0%,#fffdf6,var(--parch) 60%,var(--parch2));border-radius:6px;position:relative;
+  box-shadow:0 0 0 1px #d8c38c,0 0 0 8px var(--parch),0 0 0 9px var(--gold),0 18px 50px rgba(40,25,10,.25)}
+main::before,main::after{content:"❦";position:absolute;font-size:28px;color:var(--gold);top:10px}
+main::before{left:16px;transform:scaleX(-1)}main::after{right:16px}
+h2{text-align:center;font-size:32px;color:var(--plum);margin:0 0 6px}
+h2::after{content:"✦  ♪  ✦";display:block;font-size:15px;letter-spacing:10px;color:var(--gold);margin:8px 0 18px}
+h3{color:var(--plum)}
+/* Ms. Melody */
+.avatar{flex-basis:88px;height:88px;background:radial-gradient(circle at 35% 30%,#9a7cd0,var(--plum));box-shadow:0 0 0 3px var(--parch),0 0 0 6px var(--gold),0 6px 18px rgba(75,42,107,.35);background-size:cover;background-position:center 20%}
+.avatar.photo{font-size:0}
+.bubble{background:#fff;border:1px solid #e3d3a8;border-radius:22px;box-shadow:0 6px 18px rgba(75,42,107,.10);font-size:19px}
+.bubble::before{border-right-color:#fff;filter:drop-shadow(-1px 0 0 #e3d3a8)}
+.bubble b.name{color:var(--gold);font-size:14px;letter-spacing:.12em}
+/* activities: framed panels, not color strips */
+.act,.act.g{border:0;border-radius:18px;background:rgba(255,255,255,.78);padding:24px 26px 20px;margin:26px 0;position:relative;
+  box-shadow:inset 0 0 0 1px #e6d6a8,0 4px 16px rgba(60,40,10,.08)}
+.act .num,.act.g .num{position:absolute;top:-16px;left:22px;width:34px;height:34px;padding:0;display:grid;place-items:center;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#8a68c0,var(--plum));color:#fff;font-family:Georgia,serif;font-size:17px;box-shadow:0 0 0 3px var(--parch),0 0 0 4px var(--gold)}
+.act h3:first-of-type{margin-top:4px}
+.card{border:0;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1px #e6d6a8,inset 0 0 0 6px #fff,inset 0 0 0 7px rgba(201,162,39,.35),0 6px 18px rgba(60,40,10,.10);padding:18px}
+.card.tap:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 1px var(--gold),inset 0 0 0 6px #fff,inset 0 0 0 7px var(--gold),0 10px 26px rgba(201,162,39,.35)}
+.card.playing{box-shadow:inset 0 0 0 2px var(--gold),0 0 26px 6px rgba(232,207,122,.6)}
+.word{color:var(--plum);font-size:25px}
+/* buttons + choices */
+.btn{background:linear-gradient(180deg,#7a5bb0,var(--plum));border-radius:999px;box-shadow:0 0 0 2px rgba(232,207,122,.55),0 4px 12px rgba(75,42,107,.3);padding:10px 20px}
+.btn.green{background:linear-gradient(180deg,#d9b84a,#b8921d);color:#2a1d05;box-shadow:0 0 0 2px #fff6,0 4px 12px rgba(150,110,20,.35)}
+.btn.ghost{background:#fff;color:var(--plum);box-shadow:0 0 0 1px var(--gold)}
+.btn:hover{filter:brightness(1.08)}
+.choice button{border:1px solid #e0cf9e;border-radius:999px;background:#fffdf7;padding:10px 20px;font-size:18px;transition:all .15s}
+.choice button:hover{border-color:var(--gold);box-shadow:0 0 0 3px rgba(232,207,122,.35)}
+.choice button.right{border-color:var(--green);background:#eef8f1;box-shadow:0 0 14px rgba(46,139,87,.35)}
+textarea,input[type=text]{border:1px solid #dcc893;border-radius:12px;background:#fffef9 repeating-linear-gradient(transparent 0 31px,#efe4c6 31px 32px);line-height:32px}
+textarea:focus,input:focus{outline:2px solid var(--goldl)}
+.video{border-radius:12px;box-shadow:0 0 0 6px #fff,0 0 0 7px var(--gold),0 12px 30px rgba(0,0,0,.25);margin:18px 6px}
+.ask{border:1px solid var(--gold);background:#fffaf0;border-radius:16px}
+.ask summary{color:var(--plum)}
+.ask .qs button{background:#fff;border:1px solid #e0cf9e;border-radius:999px}
+.next{justify-content:center}.next .btn{font-size:18px;padding:12px 28px}
+.staff{border:0;box-shadow:inset 0 0 0 1px #e6d6a8,0 4px 16px rgba(60,40,10,.08)}
+footer{border:0;color:#7a6a4a;font-size:13px}
+section.tab.on{animation:rise .5s ease}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1}}
+/* drifting golden motes */
+.motes{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.motes i{position:absolute;bottom:-10px;width:5px;height:5px;border-radius:50%;background:var(--goldl);box-shadow:0 0 8px 2px rgba(232,207,122,.7);opacity:.0;animation:float 14s linear infinite}
+@keyframes float{0%{transform:translateY(0);opacity:0}15%{opacity:.7}100%{transform:translateY(-105vh) translateX(40px);opacity:0}}
+main,header,.progress,footer{position:relative;z-index:1}
+@media (max-width:700px){main{padding:30px 18px;margin:10px}nav.path{justify-content:flex-start}}
+@media (prefers-reduced-motion:reduce){.motes,header.top::after{display:none}section.tab.on{animation:none}}
+/* blend the compliance reader + voice button into the theme */
+#optima-read-aloud{background:#fffaf0 !important;border:1px solid #e3d3a8 !important;border-left:4px solid var(--gold) !important;border-radius:14px !important;box-shadow:none !important}
+#optima-read-aloud *{color:var(--plum)}
+#optima-read-aloud button:first-of-type{background:linear-gradient(180deg,#7a5bb0,var(--plum)) !important;color:#fff !important;border-radius:999px !important}
+#optima-read-aloud button:first-of-type *{color:#fff}
+.bubble button.btn.ghost{display:block;margin-top:10px !important}

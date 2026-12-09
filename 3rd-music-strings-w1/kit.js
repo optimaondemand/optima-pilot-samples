@@ -88,9 +88,7 @@ function readTab() {
   const txt = [...t.querySelectorAll('h2,h3,p,.bubble,li')].map(e => e.innerText.replace(/Ms\. Melody/g, 'Miss Melody')).join('. ');
   speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(txt); u.rate = .92; speechSynthesis.speak(u);
 }
-document.getElementById('readBtn').onclick = readTab;
-document.getElementById('stopBtn').onclick = () => speechSynthesis.cancel();
-document.getElementById('fsBtn').onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+document.getElementById('fs-btn').onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
 
 /* ---------- Ask Ms. Melody (scripted answers) ---------- */
 document.querySelectorAll('.ask').forEach(a => {
@@ -128,3 +126,6 @@ function buildPDF() {
   w.document.close();
 }
 const pdfB = document.getElementById('pdfBtn'); if (pdfB) pdfB.onclick = () => { markDone(tabs.length - 1); buildPDF(); };
+
+/* golden motes */
+(()=>{const m=document.createElement('div');m.className='motes';for(let i=0;i<14;i++){const d=document.createElement('i');d.style.left=(Math.random()*100)+'%';d.style.animationDelay=(-Math.random()*14)+'s';d.style.animationDuration=(10+Math.random()*10)+'s';m.appendChild(d);}document.body.prepend(m);})();
