@@ -2,7 +2,6 @@
 const LID = document.body.dataset.lesson;
 const tabs = [...document.querySelectorAll('section.tab')];
 const nav = document.querySelector('nav.path');
-const seen = JSON.parse(localStorage.getItem(LID + ':done') || '[]');
 tabs.forEach((t, i) => {
   const b = document.createElement('button');
   b.textContent = (i + 1) + '. ' + t.dataset.title;
@@ -15,18 +14,38 @@ function show(i) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
   speechSynthesis && speechSynthesis.cancel();
 }
-function markDone(i) {
-  if (!seen.includes(i)) seen.push(i);
-  localStorage.setItem(LID + ':done', JSON.stringify(seen));
-  paint();
+/* ---------- step progress: a step is done when every activity on it has been tried and every box filled ---------- */
+/* opening or leaving a step never counts; right or wrong does not matter (only math grades right/wrong) */
+const STEPS = tabs.map((t, i) => ({ i, el: t, acts: [...t.querySelectorAll('.act')] })).filter(s => s.acts.length);
+const touched = JSON.parse(localStorage.getItem(LID + ':touched') || '{}');
+function actKey(a) { return tabs.indexOf(a.closest('section.tab')) + ':' + [...a.closest('section.tab').querySelectorAll('.act')].indexOf(a); }
+function actDone(a) {
+  const ch = [...a.querySelectorAll('.choice[data-q]')], tx = [...a.querySelectorAll('textarea, input[type="text"]')];
+  if (!ch.length && !tx.length) return !!touched[actKey(a)];
+  return ch.every(c => localStorage.getItem(LID + ':q:' + c.dataset.q)) && tx.every(x => x.value.trim());
 }
+function stepDone(s) { return s.acts.every(actDone); }
+function stepLabel(s) { return 'Step ' + (s.i + 1) + ' · ' + s.el.dataset.title; }
+STEPS.forEach(s => s.el.setAttribute('data-obl-skip', ''));   /* the light counts steps, not each box inside them */
 function paint() {
-  [...nav.children].forEach((b, j) => b.classList.toggle('done', seen.includes(j)));
-  document.querySelector('.progress .fill').style.width = (100 * seen.length / tabs.length) + '%';
+  const done = STEPS.filter(stepDone);
+  [...nav.children].forEach((b, j) => { const s = STEPS.find(x => x.i === j); b.classList.toggle('done', !!s && stepDone(s)); });
+  document.querySelector('.progress .fill').style.width = (STEPS.length ? 100 * done.length / STEPS.length : 0) + '%';
+  if (window.OBL) done.forEach(s => OBL.tracker.mark('step' + s.i));
 }
+document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('.act');
+  if (a && e.target.closest('button')) { touched[actKey(a)] = 1; localStorage.setItem(LID + ':touched', JSON.stringify(touched)); }
+  const j = e.target.closest && e.target.closest('.obl-jump');
+  if (j) { const m = j.textContent.match(/Step (\d+)/); if (m) { e.stopPropagation(); document.querySelector('.obl-light-p').hidden = true; show(+m[1] - 1); } }
+  setTimeout(paint, 0);
+}, true);
+document.addEventListener('input', () => setTimeout(paint, 0));
+window.OBL_WORDS = { count: '<b>{done} of {n}</b> steps done', partsRow: 'Steps done', notDone: 'Steps to finish' };
+window.addEventListener('DOMContentLoaded', () => { if (window.OBL) { STEPS.forEach(s => OBL.tracker.unit('step' + s.i, stepLabel(s), s.el)); paint(); } });
 tabs.forEach((t, i) => {
   const n = t.querySelector('.next button');
-  if (n) n.onclick = () => { markDone(i); show(Math.min(i + 1, tabs.length - 1)); };
+  if (n) n.onclick = () => show(Math.min(i + 1, tabs.length - 1));
 });
 show(0); paint();
 
@@ -90,11 +109,38 @@ function readTab() {
 }
 document.getElementById('fs-btn').onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
 
-/* ---------- Ask Ms. Melody (scripted answers) ---------- */
-document.querySelectorAll('.ask').forEach(a => {
-  const out = a.querySelector('.ans');
-  a.querySelectorAll('.qs button').forEach(b => b.onclick = () => { out.textContent = b.dataset.a; });
-});
+/* ---------- Ask Ms. Melody: a letter-and-notes message tool on the left edge (scripted answers, never voiced) ---------- */
+(function(){
+  const QS = [...document.querySelectorAll('.ask .qs button[data-a]')].map(b => ({ q: b.textContent.trim(), a: b.dataset.a }));
+  if (!QS.length) return;
+  document.querySelectorAll('details.ask').forEach(d => d.hidden = true);
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const esc = s => s.replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]));
+  const tab = document.createElement('button');
+  tab.className = 'mm-tab'; tab.type = 'button'; tab.setAttribute('aria-haspopup', 'dialog'); tab.setAttribute('data-ra-skip', '');
+  tab.innerHTML = '<span class="mm-face" aria-hidden="true"></span><span class="mm-tl">Ask Ms.&nbsp;Melody</span><span class="mm-ai">AI</span><span class="mm-spark" aria-hidden="true">&#10022;</span>';
+  const box = document.createElement('section');
+  box.className = 'mm-box'; box.hidden = true; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Ask Ms. Melody'); box.setAttribute('data-ra-skip', '');
+  box.innerHTML = '<div class="mm-head"><span class="mm-face big" aria-hidden="true"></span><div><b>Ms. Melody <span class="ai-badge">AI tutor</span></b><span>Pick a question. I always write back!</span></div>' +
+    '<button type="button" class="mm-x" aria-label="Close">&times;</button><i class="mm-n n1">&#9834;</i><i class="mm-n n2">&#9835;</i><i class="mm-n n3">&#10022;</i></div>' +
+    '<div class="mm-thread" aria-live="polite"><div class="mm-msg her"><span class="mm-face sm" aria-hidden="true"></span><p>Hello, musician! What are you wondering about?</p></div></div>' +
+    '<div class="mm-ainote">Ms. Melody is an AI tutor. Her picture and voice were made with AI, and her answers were written ahead of time for this lesson.</div>' +
+    '<div class="mm-notes"><div class="mm-lab">Your question notes</div>' + QS.map((x, i) => '<button type="button" class="mm-note" data-i="' + i + '" style="--r:' + ((i % 3) - 1) * 2 + 'deg">' + esc(x.q) + '</button>').join('') + '</div>';
+  document.body.append(tab, box);
+  const thread = box.querySelector('.mm-thread');
+  function open(o){ box.hidden = !o; tab.classList.toggle('on', o); tab.setAttribute('aria-expanded', o); if (o) box.querySelector('.mm-note:not(.used)')?.focus(); else tab.focus(); }
+  tab.onclick = () => open(box.hidden);
+  box.querySelector('.mm-x').onclick = () => open(false);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !box.hidden) open(false); });
+  box.querySelectorAll('.mm-note').forEach(n => n.onclick = () => {
+    const x = QS[+n.dataset.i]; n.classList.add('used'); n.disabled = true;
+    thread.insertAdjacentHTML('beforeend', '<div class="mm-msg me"><p>' + esc(x.q) + '</p></div>');
+    const w = document.createElement('div'); w.className = 'mm-msg her typing'; w.innerHTML = '<span class="mm-face sm" aria-hidden="true"></span><p><i>&#9834;</i><i>&#9835;</i><i>&#9834;</i></p>';
+    thread.append(w); thread.scrollTop = thread.scrollHeight;
+    setTimeout(() => { w.classList.remove('typing'); w.querySelector('p').textContent = x.a; thread.scrollTop = thread.scrollHeight;
+      if (![...box.querySelectorAll('.mm-note')].some(b => !b.disabled)) box.querySelector('.mm-lab').textContent = 'You asked every question. Bravo!'; }, RM ? 0 : 1100);
+  });
+})();
 
 
 /* ---------- recorded clips (ElevenLabs) ---------- */
@@ -129,3 +175,23 @@ const pdfB = document.getElementById('pdfBtn'); if (pdfB) pdfB.onclick = () => {
 
 /* golden motes */
 (()=>{const m=document.createElement('div');m.className='motes';for(let i=0;i<14;i++){const d=document.createElement('i');d.style.left=(Math.random()*100)+'%';d.style.animationDelay=(-Math.random()*14)+'s';d.style.animationDuration=(10+Math.random()*10)+'s';m.appendChild(d);}document.body.prepend(m);})();
+
+/* AI tutor badge beside Ms. Melody's name in every bubble */
+document.querySelectorAll('.bubble b.name').forEach(n=>{ if(n.querySelector('.ai-badge'))return; const s=document.createElement('span'); s.className='ai-badge'; s.textContent='AI tutor'; s.title="Ms. Melody is an AI tutor. Her picture and voice were made with AI, and her answers were written ahead of time for this lesson."; n.appendChild(s); });
+
+/* Magnifying glass for look-closely images: <img data-zoom> (optional data-zoom="3") */
+document.querySelectorAll('img[data-zoom]').forEach(img=>{
+  const wrap=document.createElement('span'); wrap.className='zoomwrap'; img.parentNode.insertBefore(wrap,img); wrap.appendChild(img);
+  const lens=document.createElement('span'); lens.className='zoomlens'; lens.setAttribute('aria-hidden','true'); wrap.appendChild(lens);
+  const hint=document.createElement('span'); hint.className='zoomhint'; hint.textContent='🔍 Move the magnifying glass over the picture'; wrap.after(hint);
+  const Z=parseFloat(img.dataset.zoom)||2.6;
+  function move(e){ const r=img.getBoundingClientRect(); const x=e.clientX-r.left, y=e.clientY-r.top;
+    if(x<0||y<0||x>r.width||y>r.height){lens.style.display='none';return;}
+    const L=lens.offsetWidth||180; lens.style.display='block';
+    lens.style.left=(img.offsetLeft+x-L/2)+'px'; lens.style.top=(img.offsetTop+y-L/2)+'px';
+    lens.style.backgroundImage='url("'+img.currentSrc+'")'; lens.style.backgroundSize=(r.width*Z)+'px '+(r.height*Z)+'px';
+    lens.style.backgroundPosition=(-(x*Z-L/2))+'px '+(-(y*Z-L/2))+'px'; }
+  img.addEventListener('pointermove',move); img.addEventListener('pointerdown',move);
+  img.addEventListener('pointerleave',()=>lens.style.display='none');
+  img.style.touchAction='none';
+});
