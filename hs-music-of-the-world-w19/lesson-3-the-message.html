@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 3 · From Party Hype to The Message</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.arc{display:grid;grid-template-columns:1fr 60px 1fr;align-items:center;gap:8px;margin:14px 0}
+.arc .box{background:#fff;border:2px solid var(--navy);border-radius:12px;padding:12px}
+.arc .box b{display:block;color:var(--red);letter-spacing:1px}
+.arc .arrow{font-size:34px;text-align:center;color:var(--red)}
+.grid16{display:grid;grid-template-columns:repeat(16,1fr);gap:3px;margin:10px 0}
+.grid16 span{height:30px;border-radius:4px;background:#ebe4d4;position:relative}
+.grid16 span:nth-child(4n+1){background:#ddd2bb}
+.grid16 span.hit{background:var(--red)}
+.grid16 span.now{outline:2px solid var(--navy);outline-offset:-2px}
+.tapbig{display:block;width:100%;max-width:340px;margin:10px auto;padding:22px;font:700 22px/1 inherit;font-family:inherit;border-radius:14px;border:3px solid var(--navy);background:var(--navy-l);color:var(--navy);cursor:pointer;touch-action:manipulation}
+.tapbig.rec{background:var(--red);border-color:var(--red);color:#fff}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pair .card h4{margin:0 0 4px;color:var(--navy)}
+.tex{display:flex;gap:4px;height:60px;align-items:flex-end;margin:8px 0}
+.tex i{flex:1;background:var(--navy);border-radius:3px 3px 0 0}
+.obs{border:1.5px dashed var(--line);border-radius:10px;padding:10px 14px;margin:10px 0;background:#fffdf8}
+.obs .row{display:grid;grid-template-columns:140px 1fr;gap:10px;align-items:center;margin:6px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chips span{font-size:13px;border:1.5px solid var(--line);border-radius:999px;padding:3px 10px;background:#fff}
+@media (max-width:760px){.pair,.arc{grid-template-columns:1fr}.obs .row{grid-template-columns:1fr}}
+</style></head>
+<body data-lesson="motw-w19-l3">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · MUSIC OF THE WORLD</div><h1><a href="index.html" title="Back to the week map">Lesson 3 · From Party Hype to The Message</a></h1><div class="meta">Week 19 · Hip-Hop Origins and Golden Age · Lesson 3 of 4 · 10 points · about 60 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="The MC">
+  <h2>From the DJ's partner to a verbal art</h2>
+  <div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to trace the MC's role from party hype to social documentary.</li><li>I will be able to explain why "The Message" (1982) was a turning point.</li><li>I will be able to compare a sparse texture and a dense texture in two hip-hop recordings, with timestamps.</li></ul></div>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>The DJ built the beat. Today we follow the voice on top of it. By the end of this lesson you will have written Listening Journal Entry #15.</div></div>
+  <p>The <b>MC</b> (Master of Ceremonies) began as the DJ's partner, talking to the crowd over the music to keep the party's energy up. Within a decade that role grew into a complex verbal art.</p>
+  <div class="arc">
+    <div class="box"><b>1970s · PARTY HYPE</b>Call out names, shout to the crowd, keep the dancers moving. The DJ is the star.</div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="box"><b>1982 AND AFTER · SOCIAL DOCUMENTARY</b>Verses that describe poverty, violence, and daily life in a neglected city, with the directness of the blues.</div>
+  </div>
+  <div class="act g"><span class="num">1</span><h3>Check the shift</h3>
+    <p>What was the MC's first job at the parties?</p>
+    <div class="choice" data-q="mc1" data-label="The first MCs" data-ans="Talking to the crowd over the music to keep the energy up" data-no="Read the first paragraph again."><button>Writing songs for radio</button><button>Talking to the crowd over the music to keep the energy up</button><button>Running the mixer between the turntables</button><button>Judging the dance battles</button></div>
+  </div>
+  <div class="next"><button class="btn">Continue to Flow Lab →</button></div>
+</section>
+<section class="tab" data-title="Flow Lab">
+  <h2>Flow Lab: put your words on the beat</h2>
+  <p>An MC's <b>flow</b> is where the syllables land against the beat. Try it with your own words.</p>
+  <div class="act" data-done="flowDone"><span class="num">2</span><h3>Write a line, then tap its rhythm</h3>
+    <p>Write one or two original lines about a place you know: your street, your town, your school. Your own words only.</p>
+    <input type="text" id="ans-myline" data-save="myline" data-label="My original line" placeholder="Write your own line here">
+    <p>Press <b>Record</b>. After the count-in, tap the big button (or the space bar) once for every syllable as you say your line over two bars of beat.</p>
+    <button class="btn green" id="flowRec">● Record (2 bars)</button> <button class="btn" id="flowPlay">▶ Play it back with the beat</button>
+    <button class="tapbig" id="tap" aria-label="Tap a syllable">TAP</button>
+    <div class="grid16" id="g1"></div><div class="grid16" id="g2"></div>
+    <p class="credit" id="flowMsg">Each box is a sixteenth note. Darker boxes are the four main beats.</p>
+    <p>Look at your grid. Do your syllables land mostly <b>on</b> the main beats or <b>between</b> them? What does that do to the feel?</p>
+    <textarea id="ans-flow" data-save="flow" data-label="Where my syllables landed, and how it felt" placeholder="Most of my taps landed..."></textarea>
+  </div>
+  <div class="next"><button class="btn">Continue to The Message →</button></div>
+</section>
+<section class="tab" data-title="The Message">
+  <h2>1982: "The Message"</h2>
+  <p>The turning point came in 1982, when <b>Grandmaster Flash and the Furious Five</b> released "The Message," widely considered the first rap record to use the genre's platform to describe social conditions directly: poverty, violence, and the daily experience of life in a neglected city. Rap became two things at once, a party music and a documentary form.</p>
+  <div class="listen">
+    <h3>Listen: Grandmaster Flash and the Furious Five, "The Message" (1982)</h3>
+    <div class="lf"><b>Listen for:</b> the slow, spacious electronic groove (very different from the party records before it), the MC's calm, deliberate delivery, and how the sparse texture leaves room for every word to land. Notice the form: verses build like scenes in a film.</div>
+    <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/PobrSpMwKk4" title="Grandmaster Flash and the Furious Five, The Message (Official Video)" allowfullscreen></iframe></div>
+    <p class="credit">The Message (Official Video), Sugar Hill Records. <a href="https://www.youtube.com/watch?v=PobrSpMwKk4" target="_blank" rel="noopener">▶ Watch on YouTube</a> · The video belongs to its creator and is shared here for learning.</p>
+  </div>
+  <div class="act g"><span class="num">3</span><h3>After two full minutes</h3>
+    <p>1. "The Message" is considered a turning point because it was among the first rap records to...</p>
+    <div class="choice" data-q="msg1" data-label="Why The Message matters" data-ans="directly document social conditions in the city" data-no="Reread the paragraph above the video."><button>use a turntable on a recording</button><button>sell a million copies worldwide</button><button>feature a singer on the chorus</button><button>directly document social conditions in the city</button></div>
+    <p>2. Which word best describes the texture of "The Message"?</p>
+    <div class="choice" data-q="msg2" data-label="Texture of The Message" data-ans="Sparse" data-no="Listen again: is there room around the voice, or is it packed with sounds?"><button>Sparse</button><button>Dense</button></div>
+  </div>
+  <div class="next"><button class="btn">Continue to Fight the Power →</button></div>
+</section>
+<section class="tab" data-title="Fight the Power">
+  <h2>1989: golden age political rap</h2>
+  <div class="listen">
+    <h3>Listen: Public Enemy, "Fight the Power" (1989)</h3>
+    <div class="lf"><b>Listen for:</b> the sheer density of the production, built from many samples layered at once, and the way Chuck D's voice works like a brass instrument cutting through the texture.</div>
+    <p><a class="btn" href="https://www.youtube.com/results?search_query=Public+Enemy+Fight+the+Power+official+video" target="_blank" rel="noopener">▶ Find the official video on YouTube</a></p>
+    <p class="credit">Choose the official upload from the artist or label channel. Give it at least two full minutes.</p>
+  </div>
+  <div class="pair">
+    <div class="card"><h4>"The Message" · 1982</h4><div class="tex"><i style="height:30%"></i><i style="height:55%"></i><i style="height:20%"></i></div>A few layers with open space between them</div>
+    <div class="card"><h4>"Fight the Power" · 1989</h4><div class="tex"><i style="height:70%"></i><i style="height:95%"></i><i style="height:60%"></i><i style="height:85%"></i><i style="height:75%"></i><i style="height:100%"></i><i style="height:65%"></i><i style="height:90%"></i></div>A wall of sound: many samples at once</div>
+  </div>
+  <div class="act g"><span class="num">4</span><h3>Count the layers</h3>
+    <p>Pick any ten seconds of "Fight the Power." How many different sounds can you pick out? Write the number, the timestamp, and name the sounds as best you can.</p>
+    <input type="text" id="ans-count" data-save="count" data-label="Ten-second layer count (timestamp, number, sounds)" placeholder="At 1:10 to 1:20 I heard 6 sounds: ...">
+    <p>Compared with "The Message," the texture of "Fight the Power" is...</p>
+    <div class="choice" data-q="ftp1" data-label="Texture of Fight the Power" data-ans="Denser, built from many samples layered at once" data-no="Think about the wall of sound in the listen-for note."><button>Sparser, with more open space</button><button>Denser, built from many samples layered at once</button><button>The same texture</button></div>
+  </div>
+  <details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs">
+    <button data-a="Public Enemy's production team was called the Bomb Squad. They layered many samples at once to build that wall of sound.">Who made the Fight the Power beat?</button>
+    <button data-a="&quot;Fight the Power&quot; was recorded for Spike Lee's 1989 film Do the Right Thing, where it plays again and again.">Where did Fight the Power first appear?</button>
+    <button data-a="Like the blues, rap could describe hard daily life plainly and directly, in the first person, without softening it.">Why compare rap to the blues?</button>
+    <button data-a="No. Name the title and artist and describe what you hear. Never copy or paste lyrics into your journal.">Can I quote the words in my journal?</button>
+  </div><div class="ans"></div></details>
+  <div class="next"><button class="btn">Continue to Journal Entry #15 →</button></div>
+</section>
+<section class="tab" data-title="Journal Entry #15">
+  <h2>Listening Journal Entry #15</h2>
+  <p>Choose <b>one</b> of the two recordings and write your entry here. Do not copy any lyrics. Titles, artists, and links are fine.</p>
+  <div class="act g"><span class="num">5</span><h3>Header</h3>
+    <select data-save="jrec" data-label="Recording"><option value="">Choose a recording</option><option>Grandmaster Flash and the Furious Five, "The Message" (1982)</option><option>Public Enemy, "Fight the Power" (1989)</option></select>
+    <p class="credit">Module 19 · Tradition: hip-hop, United States</p>
+    <h3>Timestamp observations</h3>
+    <p>Two specific moments. Use at least three of the six elements across your two observations. <b>One observation must be about how the track is built:</b> a loop or sample you hear repeating, or a moment where a layer enters or drops out (breakbeat, sample, loop, texture).</p>
+    <div class="chips"><span>pitch</span><span>rhythm</span><span>dynamics</span><span>timbre</span><span>texture</span><span>form</span></div>
+    <div class="obs"><div class="row"><b>Observation 1</b><input type="text" id="ans-t1" data-save="t1" data-label="Observation 1 timestamp" placeholder="Time, such as 0:45"></div>
+      <textarea id="ans-o1" data-save="o1" data-label="Observation 1" placeholder="At this moment I hear..."></textarea></div>
+    <div class="obs"><div class="row"><b>Observation 2 (how it is built)</b><input type="text" id="ans-t2" data-save="t2" data-label="Observation 2 timestamp" placeholder="Time, such as 2:10"></div>
+      <textarea id="ans-o2" data-save="o2" data-label="Observation 2: how the track is built" placeholder="A loop repeats... / A layer drops out..."></textarea></div>
+    <h3>Cultural context note</h3>
+    <p>One or two sentences connecting the sound to the South Bronx origins of the culture or to rap's turn toward social documentary.</p>
+    <textarea id="ans-ctx" data-save="ctx" data-label="Cultural context note" placeholder="This sound connects to..."></textarea>
+    <h3>Personal reflection</h3>
+    <p>If this music is familiar to you, what did you hear this time that you had not noticed? If it is unfamiliar, what surprised you?</p>
+    <textarea id="ans-refl" data-save="refl" data-label="Personal reflection" placeholder="This time I noticed..."></textarea>
+  </div>
+  <div class="act"><span class="num">6</span><h3>Before you turn in</h3>
+    <div class="checklist"><label><input type="checkbox"> I used at least three of the six elements.</label><label><input type="checkbox"> One observation is about a loop, a sample, or a layer entering or dropping out, with a timestamp.</label><label><input type="checkbox"> I copied no lyrics.</label></div>
+    <p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p>
+    <button class="btn green" id="pdfBtn">📄 Save my PDF</button>
+  </div>
+</section>
+</main>
+<footer>Music of the World · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; the answers were written ahead of time. Drum, scratch, backspin, horn, and siren sounds are AI-generated recordings (ElevenLabs); the bass, keys, and singer are synthesized in your browser. Photographs: U.S. National Archives (EPA DOCUMERICA and White House), public domain. Images marked AI-generated were made with ElevenLabs. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script>
+(function(){
+  const K='motw-w19-l3:taps'; let taps=JSON.parse(localStorage.getItem(K)||'[]'), rec=false, t0=0, loop=null;
+  const g=[document.getElementById('g1'),document.getElementById('g2')]; g.forEach(x=>{for(let i=0;i<16;i++)x.appendChild(document.createElement('span'));});
+  const cells=()=>[...g[0].children,...g[1].children];
+  function paint(){ const c=cells(); c.forEach(s=>s.classList.remove('hit')); taps.forEach(i=>c[i]&&c[i].classList.add('hit')); }
+  function wood(t){ const c=ac(),o=c.createOscillator(),gg=c.createGain(); o.type='triangle'; o.frequency.value=1250; gg.gain.setValueAtTime(.35,t); gg.gain.exponentialRampToValueAtTime(.001,t+.07); o.connect(gg); gg.connect(c.destination); o.start(t); o.stop(t+.08); }
+  function stop(){ if(loop){loop.stop();loop=null;} rec=false; document.getElementById('tap').classList.remove('rec'); }
+  document.addEventListener('tabshow',stop);
+  function run(recording){ stop(); const c=ac(); const start=c.currentTime+.1;
+    for(let b=0;b<4;b++) wood(start+b*STEP*4);                       /* one bar count-in */
+    const s0=start+BAR; drumBar(s0); drumBar(s0+BAR);
+    if(recording){ taps=[]; t0=s0; rec=true; document.getElementById('tap').classList.add('rec'); document.getElementById('flowMsg').textContent='Count-in... then tap!'; }
+    else taps.forEach(i=>wood(s0+i*STEP));
+    const c2=cells(); for(let i=0;i<32;i++) setTimeout(()=>{c2.forEach(x=>x.classList.remove('now')); c2[i].classList.add('now');},(s0-c.currentTime+i*STEP)*1000);
+    setTimeout(()=>{ c2.forEach(x=>x.classList.remove('now')); if(recording){ rec=false; document.getElementById('tap').classList.remove('rec'); localStorage.setItem(K,JSON.stringify(taps)); document.getElementById('flowMsg').textContent='Recorded '+taps.length+' syllables. Press Play to hear them over the beat.'; document.dispatchEvent(new Event('input')); } },(s0-c.currentTime+2*BAR)*1000+50); }
+  function tap(){ if(!rec) return; const t=ac().currentTime-t0; if(t<0||t>=2*BAR) return; const i=Math.round(t/STEP)%32; if(!taps.includes(i)) taps.push(i); wood(ac().currentTime); paint(); }
+  document.getElementById('flowRec').onclick=()=>run(true);
+  document.getElementById('flowPlay').onclick=()=>run(false);
+  document.getElementById('tap').addEventListener('pointerdown',e=>{e.preventDefault();tap();});
+  document.addEventListener('keydown',e=>{ if(e.code==='Space'&&rec){ e.preventDefault(); tap(); } });
+  window.flowDone=()=>taps.length>=4&&document.getElementById('ans-myline').value.trim()&&document.getElementById('ans-flow').value.trim();
+  window.pdfExtra=()=>'<h3>My flow grid</h3><p>'+taps.length+' syllables tapped over two bars; '+taps.filter(i=>i%4===0).length+' landed on a main beat.</p>';
+  paint();
+})();
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300340-w19-l3", "title": "Lesson 3 \u00b7 From Party Hype to The Message", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300340","tagged":"2026-12-11","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"al","state":"AL","label":"Alabama Course of Study"}],"item":[{"fw":"fl","code":"MU.912.H.2.1","role":"teach"},{"fw":"fl","code":"MU.912.C.1.1","role":"assess"},{"fw":"ar","code":"RE.8","role":"assess"}],"blocks":{"write-a-line-then-tap-its-rhythm":{"hash":"2d3f5b06f568","tags":[{"fw":"tx","code":"117.314(c)(4)(A)","role":"practice"}]},"1982-the-message":{"hash":"c6f36e4552ae","tags":[{"fw":"fl","code":"MU.912.H.2.1","role":"teach"}]},"1989-golden-age-political-rap":{"hash":"b40612f86226","tags":[{"fw":"fl","code":"MU.912.C.1.1","role":"practice"}]},"count-the-layers":{"hash":"89e8d5b118c4","tags":[{"fw":"fl","code":"MU.912.C.1.1","role":"practice"},{"fw":"tx","code":"117.314(c)(5)(A)","role":"practice"},{"fw":"ar","code":"RE.7","role":"practice"},{"fw":"al","code":"15","role":"practice"}]},"ask-dr-cadence":{"hash":"0c3b848b2630","tags":[{"fw":"fl","code":"MU.912.C.1.1","role":"assess"},{"fw":"ar","code":"RE.7","role":"assess"}]},"cultural-context-note":{"hash":"e66239581883","tags":[{"fw":"fl","code":"MU.912.H.1.1","role":"assess"},{"fw":"ar","code":"RE.8","role":"assess"}]}}}</script>
+</body></html>

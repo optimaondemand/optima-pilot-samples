@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 1 · Back to School Jam: 1520 Sedgwick Avenue</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.room{position:relative;height:420px;border-radius:14px;overflow:hidden;background:#15161b;color:#eee;user-select:none}
+.room .door{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(#2b2d35,#15161b);z-index:3;transition:opacity .8s}
+.room .door .sign{border:2px solid #d9d2c0;border-radius:6px;padding:14px 22px;text-align:center;font-family:Georgia,serif;background:#1d1f25}
+.room .door .sign b{display:block;font-size:24px;letter-spacing:2px}
+.room.in .door{opacity:0;pointer-events:none}
+.room .floor{position:absolute;left:0;right:0;bottom:0;height:45%;background:repeating-linear-gradient(90deg,#2a2622 0 60px,#25211d 60px 120px)}
+.room .wall{position:absolute;left:0;right:0;top:0;height:55%;background:linear-gradient(#1b1d23,#24262d)}
+.room .light{position:absolute;width:260px;height:260px;border-radius:50%;filter:blur(40px);opacity:.25;animation:sweep 6s ease-in-out infinite alternate}
+.room .l1{background:#c8462b;left:10%;top:-60px}.room .l2{background:#3d6bd6;right:8%;top:-40px;animation-delay:-3s}
+@keyframes sweep{to{transform:translateX(140px)}}
+.spot{position:absolute;z-index:2;width:150px;text-align:center;cursor:pointer;border:2px solid transparent;border-radius:12px;padding:8px;background:rgba(255,255,255,.04);color:#eee;font:inherit}
+.spot:hover,.spot:focus-visible{border-color:#e9b9ab;background:rgba(255,255,255,.1)}
+.spot .ic{font-size:46px;line-height:1.1}.spot b{display:block;font-size:15px;letter-spacing:1px}
+.spot.seen::after{content:"✓ visited";display:block;font-size:12px;color:#9fe0bb}
+.s-dj{left:4%;top:44%}.s-mc{left:28%;top:12%}.s-br{left:52%;top:52%}.s-gr{right:4%;top:10%}
+.tag{position:absolute;right:16px;top:34%;transform:rotate(-6deg);font:900 44px/1 Impact,"Arial Black",sans-serif;letter-spacing:2px;color:transparent;-webkit-text-stroke:2px #e9b9ab;opacity:.35}
+.roomcard{min-height:120px}
+.pass{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.pass span{border:1.5px dashed var(--line);border-radius:8px;padding:6px 10px;font-size:14px;color:var(--muted)}
+.pass span.got{border-style:solid;border-color:var(--red);color:var(--red);font-weight:700}
+.bronx{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}
+.bronx .f{background:#fff;border:1.5px solid var(--line);border-top:5px solid var(--navy);border-radius:10px;padding:12px}
+.bronx .f b{display:block;font-size:22px;color:var(--navy)}
+.wheel{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:640px;margin:12px auto;position:relative}
+.wheel div{background:#fff;border:2px solid var(--navy);border-radius:12px;padding:12px;text-align:center}
+.wheel div b{display:block;color:var(--red);letter-spacing:1px}
+.wheel .hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--navy);color:#fff;border-radius:50%;width:120px;height:120px;display:grid;place-items:center;font-weight:700;font-size:14px;border:4px solid var(--red);padding:8px}
+</style></head>
+<body data-lesson="motw-w19-l1">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · MUSIC OF THE WORLD</div><h1><a href="index.html" title="Back to the week map">Lesson 1 · Back to School Jam: 1520 Sedgwick Avenue</a></h1><div class="meta">Week 19 · Hip-Hop Origins and Golden Age · Lesson 1 of 4 · 10 points · about 50 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Start Here">
+  <h2>Week 19: the music that came from a neighborhood under pressure</h2>
+  <div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to describe the South Bronx in the early 1970s and why it matters to the story of hip-hop.</li><li>I will be able to name and describe the four elements of hip-hop culture.</li><li>I will be able to explain why hip-hop is a culture and not only a music genre.</li></ul></div>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>This week we follow hip-hop from one party in a Bronx apartment building in 1973 to the golden age of the 1990s. You will walk into that party, work two turntables, build a track from samples, write a listening journal entry, and build a timeline. Headphones on.</div></div>
+  <p class="ainote">Dr. Cadence is an AI tutor. The answers in this lesson were written ahead of time.</p>
+  <div class="act"><span class="num">1</span><h3>Your name</h3>
+    <input type="text" data-save="name" placeholder="First and last name">
+  </div>
+  <div class="act g"><span class="num">2</span><h3>First instinct</h3>
+    <p>In the early 1970s the South Bronx was losing services, schools, and whole blocks of housing. Out of that neighborhood came the most influential music of the last fifty years. <b>Why do you think powerful new art so often comes from places under pressure?</b> Two or three sentences. There is no wrong answer.</p>
+    <textarea id="ans-instinct" data-save="instinct" data-label="My first instinct: why powerful art comes from places under pressure" placeholder="I think..."></textarea>
+    <p>How confident are you that you could explain what makes hip-hop a <b>culture</b> rather than just a music genre?</p>
+    <select data-save="conf1" data-label="Confidence at the start (1 to 5)"><option value="">Choose 1 to 5</option><option>1 · not yet</option><option>2</option><option>3</option><option>4</option><option>5 · very confident</option></select>
+  </div>
+  <div class="next"><button class="btn">Continue to The South Bronx →</button></div>
+</section>
+<section class="tab" data-title="The South Bronx">
+  <h2>The South Bronx, early 1970s</h2>
+  <p>In the early 1970s the South Bronx in New York City was losing services, schools, and whole blocks of housing to disinvestment and neglect. The young Black and Latino Americans who lived there answered with something no one predicted: a complete new culture, built from turntables, spoken rhythm, dance, and paint.</p>
+  <div class="bronx">
+    <div class="f"><b>Losing</b>services, schools, and whole blocks of housing</div>
+    <div class="f"><b>Who</b>young Black and Latino Americans, many of them teenagers</div>
+    <div class="f"><b>What they built</b>a culture made of turntables, spoken rhythm, dance, and paint</div>
+  </div>
+  <div class="figs"><figure class="fig"><img src="img/bronx-apartments-1973-documerica.jpg" alt="Rows of apartment buildings and rooftops in the lower Bronx, seen from above" loading="lazy"><figcaption>Apartment buildings in the lower Bronx, May 1973, the year of the Sedgwick Avenue party.<span class="cr">Chester Higgins Jr., for the EPA DOCUMERICA project. U.S. National Archives 548343. Public domain, via Wikimedia Commons. <a href="https://commons.wikimedia.org/wiki/File:APARTMENT_BUILDINGS_IN_LOWER_BRONX_-_NARA_-_548343.jpg" target="_blank" rel="noopener">Source</a></span></figcaption></figure><figure class="fig"><img src="img/south-bronx-carter-visit-1977.jpg" alt="Officials in suits stand in a rubble-strewn empty lot in front of apartment buildings" loading="lazy"><figcaption>October 1977: President Jimmy Carter, HUD Secretary Patricia Harris, and Mayor Abraham Beame tour the South Bronx. Look at the empty lot where buildings once stood.<span class="cr">U.S. National Archives 176392. Public domain, via Wikimedia Commons. <a href="https://commons.wikimedia.org/wiki/File:Secretary_of_H.U.D._Patricia_Harris,_Jimmy_Carter_and_New_York_Mayor_Abraham_Beame_tour_the_South_Bronx._-_NARA_-_176392.jpg" target="_blank" rel="noopener">Source</a></span></figcaption></figure></div>
+  <div class="key"><b class="k">THE PARTY THAT STARTED IT</b>On August 11, 1973, in the recreation room of 1520 Sedgwick Avenue in the Bronx, Cindy Campbell threw a back-to-school party to raise money for new clothes. Her brother Clive Campbell, a Jamaican-born teenager who performed as <b>DJ Kool Herc</b>, played the records.</div>
+  <figure class="fig"><img src="img/bronx-sidewalk-play-1973-documerica.jpg" alt="A group of boys pose on a Bronx sidewalk in front of a concrete wall covered in spray-painted names" loading="lazy" data-zoom="2.6"><figcaption>"A sidewalk in the Bronx becomes a playground for these youngsters," April 1973. Move the magnifying glass over the wall behind them.<span class="cr">Dan McCoy, for the EPA DOCUMERICA project. U.S. National Archives 549865. Public domain, via Wikimedia Commons. <a href="https://commons.wikimedia.org/wiki/File:A_SIDEWALK_IN_THE_BRONX_BECOMES_A_PLAYGROUND_FOR_THESE_YOUNGSTERS_-_NARA_-_549865.jpg" target="_blank" rel="noopener">Source</a></span></figcaption></figure>
+  <div class="act g"><span class="num">3</span><h3>Read closely</h3>
+    <p>What was the purpose of the 1973 party at 1520 Sedgwick Avenue?</p>
+    <div class="choice" data-q="party" data-label="The 1973 party" data-ans="A back-to-school fundraiser organized by Cindy Campbell" data-ok="Right. A neighborhood party with an ordinary purpose turned into a turning point." data-no="Look again at the box above: who organized it, and why?"><button>A record company launch for a new album</button><button>A back-to-school fundraiser organized by Cindy Campbell</button><button>A city-sponsored music contest</button><button>A dance competition for a television show</button></div>
+    <p>Look closely at the wall in the 1973 photo. Which word is painted in the biggest letters?</p>
+    <div class="choice" data-q="wall" data-label="The word on the wall" data-ans="BORICUA" data-ok="Yes. Boricua means Puerto Rican. Young people were already writing their names and identity on the neighborhood's walls in 1973." data-no="Use the magnifying glass on the center of the wall, just above the boys' heads."><button>BRONX</button><button>BORICUA</button><button>PARTY</button><button>SCHOOL</button></div>
+  </div>
+  <div class="next"><button class="btn">Continue to Enter the Party →</button></div>
+</section>
+<section class="tab" data-title="Enter the Party">
+  <h2>Walk into the rec room</h2>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Push the door open. Four things are happening in this room at once. Visit all four corners before you leave. Listen to how the sound changes when you step inside.</div></div>
+  <figure class="fig"><img src="img/ai-rec-room-party.jpg" alt="An imagined 1970s basement party: a teenage DJ at two turntables faces a crowd of teenagers circling one dancer" loading="lazy"><figcaption>A rec-room party like the one in 1973: the DJ at two turntables, the crowd in a circle around a dancer.<span class="cr"><b>AI-generated image</b> (ElevenLabs). An imagined scene, not a photograph of the real party.</span></figcaption></figure>
+  <div class="act" data-done="roomDone" data-obl-immersive><span class="num">4</span><h3>Visit all four corners of the party</h3>
+    <div class="room" id="room">
+      <div class="wall"></div><div class="floor"></div><div class="light l1"></div><div class="light l2"></div>
+      <div class="tag" aria-hidden="true">HERC</div>
+      <button class="spot s-dj" data-e="dj"><span class="ic">🎛️</span><b>The DJ booth</b></button>
+      <button class="spot s-mc" data-e="mc"><span class="ic">🎤</span><b>The microphone</b></button>
+      <button class="spot s-br" data-e="br"><span class="ic">🤸</span><b>The circle on the floor</b></button>
+      <button class="spot s-gr" data-e="gr"><span class="ic">🎨</span><b>The wall</b></button>
+      <div class="door"><div class="sign">1520 SEDGWICK AVE · REC ROOM<b>BACK TO SCHOOL JAM</b><button class="btn green" id="enter" style="margin-top:12px">Push the door open ▶</button><br><small>Sound on. You can turn the music off inside.</small></div></div>
+    </div>
+    <p><button class="btn ghost" id="mute">⏸ Music off</button></p>
+    <div class="card roomcard" id="roomcard" aria-live="polite"><b>Choose a corner of the room.</b></div>
+    <div class="pass" id="pass"><span data-e="dj">DJing</span><span data-e="mc">MCing</span><span data-e="br">Breaking</span><span data-e="gr">Graffiti writing</span></div>
+  </div>
+  <div class="next"><button class="btn">Continue to Four Elements →</button></div>
+</section>
+<section class="tab" data-title="Four Elements">
+  <h2>A culture, not a genre</h2>
+  <p>Most people think hip-hop is a kind of music. The people who built it insist on something bigger. Hip-hop culture has <b>four founding elements</b>, and each one is its own art form. The music you know is one quarter of the whole.</p>
+  <div class="wheel">
+    <div><b>DJING</b>turntables as instruments: new music made live from records</div>
+    <div><b>MCING / RAPPING</b>rhythmic spoken word performed over beats</div>
+    <div><b>BREAKING</b>athletic, acrobatic dance performed in cyphers (circles)</div>
+    <div><b>GRAFFITI WRITING</b>large visual art on walls and subway trains: a signature</div>
+    <span class="hub">HIP-HOP CULTURE</span>
+  </div>
+  <div class="figs"><figure class="fig"><img src="img/subway-graffiti-1973-documerica.jpg" alt="Elevated subway cars covered in spray-painted names and letters, with apartment towers behind" loading="lazy"><figcaption>Graffiti writing on subway cars, May 1973. The trains carried writers&rsquo; names across the whole city.<span class="cr">Erik Calonius, for the EPA DOCUMERICA project. U.S. National Archives 548266. Public domain, via Wikimedia Commons. <a href="https://commons.wikimedia.org/wiki/File:SUBWAY_TRAINS,_LIKE_THIS_ONE,_HAVE_BEEN_SPRAY-PAINTED_BY_VANDALS_-_NARA_-_548266.jpg" target="_blank" rel="noopener">Source</a></span></figcaption></figure><figure class="fig"><img src="img/subway-graffiti-lexington-1974-documerica.jpg" alt="A subway car with large painted letters on its side, doors open, a rider reading a newspaper" loading="lazy"><figcaption>A painted subway car on the Lexington Avenue line, July 1974.<span class="cr">Jim Pickerell, for the EPA DOCUMERICA project. U.S. National Archives 556811. Public domain, via Wikimedia Commons. <a href="https://commons.wikimedia.org/wiki/File:GRAFFITI_ON_A_SUBWAY_CAR_ON_THE_LEXINGTON_AVENUE_LINE_IN_NEW_YORK_CITY._IN_1973_TRANSIT_AUTHORITY_POLICE_ARRESTED..._-_NARA_-_556811.jpg" target="_blank" rel="noopener">Source</a></span></figcaption></figure></div>
+  <p>The DJ <b>Afrika Bambaataa</b> founded the <b>Universal Zulu Nation</b> in 1973, partly to redirect gang rivalry into creative competition. He described the four elements that define the culture.</p>
+  <div class="key"><b class="k">KEY POINT</b>The four elements grew up together at the same parties. The DJ made the beat, the MC spoke over it, the b-boys and b-girls danced to it, and the graffiti writers put the crew's name on the wall.</div>
+  <div class="act g"><span class="num">5</span><h3>Name the element</h3>
+    <p>1. A dancer drops into the middle of a circle and spins on one hand while the crowd cheers. Which element?</p>
+    <div class="choice" data-q="e1" data-label="Dancer in the circle" data-ans="Breaking" data-no="The circle is called a cypher. Which element happens there?"><button>MCing</button><button>Breaking</button><button>Graffiti writing</button><button>DJing</button></div>
+    <p>2. Someone paints a crew's name in huge letters across the side of a subway car. Which element?</p>
+    <div class="choice" data-q="e2" data-label="Name on a subway car" data-ans="Graffiti writing" data-no="This one is visual art."><button>DJing</button><button>MCing</button><button>Graffiti writing</button><button>Breaking</button></div>
+    <p>3. Why did Afrika Bambaataa found the Universal Zulu Nation?</p>
+    <div class="choice" data-q="e3" data-label="Universal Zulu Nation" data-ans="Partly to redirect gang rivalry into creative competition" data-no="Reread the paragraph about Bambaataa."><button>To sell records to radio stations</button><button>Partly to redirect gang rivalry into creative competition</button><button>To train DJs to use drum machines</button><button>To organize concerts outside New York</button></div>
+    <p>4. Which statement explains why hip-hop is called a <b>culture</b>?</p>
+    <div class="choice" data-q="e4" data-label="Culture, not genre" data-ans="It is four art forms that grew up together at the same parties" data-no="Think about the wheel: how many art forms, and where did they meet?"><button>It is a kind of dance music with spoken words</button><button>It is four art forms that grew up together at the same parties</button><button>It is any music that uses a turntable</button><button>It is music that started on the radio</button></div>
+  </div>
+  <details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs">
+    <button data-a="A cypher is a circle of people. Dancers take turns in the middle while the circle watches and cheers. MCs form cyphers too, taking turns to rhyme.">What is a cypher?</button>
+    <button data-a="B-boys and b-girls were named for the break: they danced hardest during the breakbeat, the part of a record where only the drums play. You will work with the break in Lesson 2.">Why are dancers called b-boys and b-girls?</button>
+    <button data-a="Herc was born in Jamaica and moved to the Bronx as a boy. Jamaica had a strong tradition of sound systems, big speaker setups that DJs brought to outdoor parties.">Where did DJ Kool Herc come from?</button>
+    <button data-a="Many writers worked in crews and signed a tag, a stylized signature. A big, colorful piece on a train carried the name across the whole city.">Why did graffiti writers sign names?</button>
+  </div><div class="ans"></div></details>
+  <div class="next"><button class="btn">Continue to My Pass →</button></div>
+</section>
+<section class="tab" data-title="My Pass">
+  <h2>Your party pass</h2>
+  <div class="act g"><span class="num">6</span><h3>Which element would have pulled you in first?</h3>
+    <p>DJing, MCing, breaking, or graffiti writing. Name it and give one reason that comes from what you saw or heard in the rec room.</p>
+    <textarea id="ans-pulled" data-save="pulled" data-label="The element that would have pulled me in first, and why" placeholder="I would have gone straight to... because..."></textarea>
+  </div>
+  <div class="act"><span class="num">7</span><h3>Before you turn in</h3>
+    <div class="checklist"><label><input type="checkbox"> I visited all four corners of the party.</label><label><input type="checkbox"> I answered every check.</label><label><input type="checkbox"> I wrote my first instinct and my element.</label></div>
+    <p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p>
+    <button class="btn green" id="pdfBtn">📄 Save my PDF</button>
+  </div>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Next lesson you step behind the DJ booth and work the two turntables yourself.</div></div>
+</section>
+</main>
+<footer>Music of the World · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; the answers were written ahead of time. Drum, scratch, backspin, horn, and siren sounds are AI-generated recordings (ElevenLabs); the bass, keys, and singer are synthesized in your browser. Photographs: U.S. National Archives (EPA DOCUMERICA and White House), public domain. Images marked AI-generated were made with ElevenLabs. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script>
+(function(){
+  const INFO={dj:['🎛️ DJing','DJ Kool Herc stands behind two turntables. He is not just playing records; he is building new music from them, live. Watch the dancers: when the singer drops out and the drums play alone, the floor explodes.'],
+    mc:['🎤 MCing','The MC (Master of Ceremonies) talks to the crowd over the music, calling out names and keeping the energy up. In the first years the MC was the DJ\'s partner. Within a decade the role became a complex verbal art.'],
+    br:['🤸 Breaking','B-boys and b-girls take turns in the middle of a circle, the cypher. Breaking is athletic, acrobatic dance, and it peaks during the break of the record.'],
+    gr:['🎨 Graffiti writing','A crew\'s name in huge letters. Graffiti writers made large visual art on walls and subway trains, carrying a name across the city like a signature.']};
+  const room=document.getElementById('room'),card=document.getElementById('roomcard'),pass=document.getElementById('pass');
+  let master,filt,loop,muted=false;
+  function startMusic(){ const c=ac(); if(!master){ filt=c.createBiquadFilter(); filt.type='lowpass'; filt.frequency.value=350; master=c.createGain(); master.gain.value=.55; filt.connect(master); master.connect(c.destination); }
+    loop=loop||Looper((t,n)=>playBar(RECORD[n%8],t,n,filt)); loop.start(); filt.frequency.setTargetAtTime(16000,c.currentTime+.4,.6); }
+  document.getElementById('enter').onclick=()=>{ room.classList.add('in'); startMusic(); };
+  document.getElementById('mute').onclick=e=>{ if(!loop) return; if(loop.on){loop.stop();e.target.textContent='▶ Music on';}else{loop.start();e.target.textContent='⏸ Music off';} };
+  const seen=JSON.parse(localStorage.getItem('motw-w19-l1:seen')||'{}');
+  function mark(){ room.querySelectorAll('.spot').forEach(s=>s.classList.toggle('seen',!!seen[s.dataset.e])); pass.querySelectorAll('span').forEach(s=>s.classList.toggle('got',!!seen[s.dataset.e])); }
+  room.querySelectorAll('.spot').forEach(s=>s.onclick=()=>{ const [h,b]=INFO[s.dataset.e]; card.innerHTML='<b>'+h+'</b><p>'+b+'</p>'; seen[s.dataset.e]=1; localStorage.setItem('motw-w19-l1:seen',JSON.stringify(seen)); mark(); });
+  mark();
+  window.roomDone=()=>Object.keys(seen).length>=4;
+  window.pdfExtra=()=>'<h3>Corners of the party visited</h3><p>'+Object.keys(seen).length+' of 4</p>';
+  document.addEventListener('tabshow',e=>{ if(loop&&loop.on&&e.detail!==2){loop.stop();document.getElementById('mute').textContent='▶ Music on';} });
+})();
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300340-w19-l1", "title": "Lesson 1 \u00b7 Back to School Jam: 1520 Sedgwick Avenue", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300340","tagged":"2026-12-11","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"al","state":"AL","label":"Alabama Course of Study"}],"item":[{"fw":"fl","code":"MU.912.H.1.1","role":"teach"},{"fw":"tx","code":"117.314(c)(5)(C)","role":"teach"}],"blocks":{"the-south-bronx-early-1970s":{"hash":"4f3080aa7546","tags":[{"fw":"fl","code":"MU.912.H.1.1","role":"teach"},{"fw":"tx","code":"117.314(c)(5)(C)","role":"teach"}]},"a-culture-not-a-genre":{"hash":"7827b4fda7c9","tags":[{"fw":"fl","code":"MU.912.H.1.1","role":"teach"},{"fw":"tx","code":"117.314(c)(5)(C)","role":"teach"}]},"hiphop-culture":{"hash":"671c6dd2af70","tags":[{"fw":"fl","code":"MU.912.H.1.1","role":"teach"},{"fw":"tx","code":"117.314(c)(5)(C)","role":"teach"}]},"name-the-element":{"hash":"d81723c36535","tags":[{"fw":"fl","code":"MU.912.H.1.1","role":"practice"},{"fw":"tx","code":"117.314(c)(5)(C)","role":"practice"}]}}}</script>
+</body></html>

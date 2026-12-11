@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 4 · The Golden Age Crate</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.crate{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;perspective:900px}
+.sleeve{position:relative;aspect-ratio:1;border:0;padding:0;background:none;cursor:pointer;font:inherit}
+.sleeve .in{position:absolute;inset:0;transition:transform .6s;transform-style:preserve-3d}
+.sleeve.flip .in{transform:rotateY(180deg)}
+.sleeve .fr,.sleeve .bk{position:absolute;inset:0;backface-visibility:hidden;border-radius:6px;display:flex;flex-direction:column;justify-content:flex-end;padding:12px;text-align:left;box-shadow:0 4px 10px rgba(0,0,0,.18)}
+.sleeve .fr{color:#fff;background:var(--c)}
+.sleeve .fr::before{content:"";position:absolute;right:-6%;top:14%;width:62%;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,#111 0 2px,#222 2px 4px);z-index:-1}
+.sleeve .fr b{font-size:18px;line-height:1.15}.sleeve .fr small{opacity:.85}
+.sleeve .bk{transform:rotateY(180deg);background:#fff;border:2px solid var(--navy);color:var(--ink);font-size:14px;justify-content:center}
+.sleeve.seen .fr::after{content:"✓";position:absolute;top:8px;left:10px;font-weight:700}
+.tl{position:relative;margin:18px 0;padding-left:28px}
+.tl::before{content:"";position:absolute;left:10px;top:0;bottom:0;width:4px;background:var(--navy);border-radius:2px}
+.tl .ev{position:relative;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin:10px 0}
+.tl .ev::before{content:"";position:absolute;left:-24px;top:14px;width:14px;height:14px;border-radius:50%;background:var(--red);border:3px solid var(--paper)}
+.tl .ev .yr{font-weight:700;color:var(--red)}
+.tl .ev select{font:inherit;font-size:14px;margin-top:6px;padding:4px}
+.picks{display:flex;flex-wrap:wrap;gap:8px}
+.picks button{font:inherit;font-size:14px;text-align:left;padding:8px 12px;border-radius:8px;border:1.5px solid var(--line);background:#fff;cursor:pointer}
+.picks button.on{border-color:var(--red);background:var(--red-l)}
+.picks button.lock{border-color:var(--navy);background:var(--navy-l);cursor:default}
+.tlcount{font-weight:700;margin:8px 0}
+@media (max-width:760px){.crate{grid-template-columns:repeat(2,1fr)}}
+</style></head>
+<body data-lesson="motw-w19-l4">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · MUSIC OF THE WORLD</div><h1><a href="index.html" title="Back to the week map">Lesson 4 · The Golden Age Crate</a></h1><div class="meta">Week 19 · Hip-Hop Origins and Golden Age · Lesson 4 of 4 · 10 points · about 60 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="The Crate">
+  <h2>Dig through the golden age crate</h2>
+  <div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to name what key golden age artists each brought to hip-hop.</li><li>I will be able to build a timeline of hip-hop's first twenty-five years and explain why each event matters.</li><li>I will be able to explain, with evidence, how music creates community in difficult circumstances.</li></ul></div>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>The 1980s and 1990s are what listeners now call hip-hop's <b>golden age</b>: a period when the form's possibilities seemed to expand every year, and each major artist staked out a distinct vision inside the same culture. Flip every record in the crate.</div></div>
+  <div class="act" data-done="crateDone"><span class="num">1</span><h3>Flip all seven sleeves</h3>
+    <div class="crate" id="crate"></div>
+  </div>
+  <div class="next"><button class="btn">Continue to Match the Sleeve →</button></div>
+</section>
+<section class="tab" data-title="Match the Sleeve">
+  <h2>Who brought what?</h2>
+  <div class="act g"><span class="num">2</span>
+    <p>1. Jazz-influenced, intellectual, introspective: proof that rap could be warm and curious.</p>
+    <div class="choice" data-q="m1" data-label="Jazz-influenced and introspective" data-ans="A Tribe Called Quest" data-no="Flip the sleeves again."><button>N.W.A</button><button>A Tribe Called Quest</button><button>Public Enemy</button><button>Jay-Z and Nas</button></div>
+    <p>2. Revolutionary political rap over dense, siren-filled walls of samples.</p>
+    <div class="choice" data-q="m2" data-label="Political rap, walls of samples" data-ans="Public Enemy" data-no="You heard this wall of sound in Lesson 3."><button>Lauryn Hill</button><button>The Notorious B.I.G.</button><button>Public Enemy</button><button>A Tribe Called Quest</button></div>
+    <p>3. Fused hip-hop with soul and lived feminine experience, rapping and singing.</p>
+    <div class="choice" data-q="m3" data-label="Hip-hop fused with soul" data-ans="Lauryn Hill" data-no="Rapping and singing: whose sleeve says that?"><button>Tupac Shakur</button><button>Lauryn Hill</button><button>N.W.A</button><button>Public Enemy</button></div>
+    <p>4. Lyrical complexity and narrative storytelling: whole short stories inside a verse.</p>
+    <div class="choice" data-q="m4" data-label="Short stories inside a verse" data-ans="The Notorious B.I.G." data-no="Look for the storyteller's sleeve."><button>The Notorious B.I.G.</button><button>A Tribe Called Quest</button><button>Lauryn Hill</button><button>Public Enemy</button></div>
+    <p>5. West Coast rap documenting police brutality and street life in Compton.</p>
+    <div class="choice" data-q="m5" data-label="West Coast, Compton" data-ans="N.W.A" data-no="Which group came from Compton, California?"><button>Jay-Z and Nas</button><button>N.W.A</button><button>Tupac Shakur</button><button>A Tribe Called Quest</button></div>
+  </div>
+  <div class="next"><button class="btn">Continue to Build the Timeline →</button></div>
+</section>
+<section class="tab" data-title="Build the Timeline">
+  <h2>Your Golden Age timeline, 1973 to 1998</h2>
+  <p>Build a timeline of hip-hop's first twenty-five years. The two anchors (1973 and 1982) are already in. Add events until you have <b>six to eight</b>, including at least <b>two golden age artists</b> from the crate. For each one, write one or two sentences in your own words on <b>why it matters</b>. For at least three, name the musical element or technique involved.</p>
+  <div class="act" data-done="tlDone"><span class="num">3</span><h3>Choose your events</h3>
+    <div class="picks" id="picks"></div>
+    <div class="tlcount" id="tlCount" aria-live="polite"></div>
+    <div class="tl" id="tl"></div>
+  </div>
+  <div class="next"><button class="btn">Continue to Music in Hard Places →</button></div>
+</section>
+<section class="tab" data-title="Music in Hard Places">
+  <h2>How does music create community in difficult circumstances?</h2>
+  <p>Hip-hop was built by teenagers at neighborhood parties, in dance cyphers, and in DJ crews, in a part of New York the city had largely stopped serving.</p>
+  <div class="grid g4">
+    <div class="card"><div class="word">The merry-go-round</div>kept a whole room dancing together in the break</div>
+    <div class="card"><div class="word">The Zulu Nation</div>redirected gang rivalry into creative competition</div>
+    <div class="card"><div class="word">The cypher</div>a circle where everyone watches and everyone gets a turn</div>
+    <div class="card"><div class="word">The crew</div>a name on the wall that belongs to a group</div>
+  </div>
+  <div class="act g"><span class="num">4</span><h3>Two pieces of evidence</h3>
+    <p><b>Evidence 1 · from this week:</b> choose one specific detail (the cards above, or another from the lessons) and explain how that practice pulled people together rather than apart.</p>
+    <textarea id="ans-ev1" data-save="ev1" data-label="Evidence from this week" placeholder="At the parties, the..."></textarea>
+    <p><b>Evidence 2 · from outside this week:</b> another music tradition you know (the blues, gospel, freedom songs, reggae, or any other) or your own experience of music bringing people together. Name titles and artists only; no lyrics.</p>
+    <textarea id="ans-ev2" data-save="ev2" data-label="Evidence from outside this week" placeholder="Another example is..."></textarea>
+  </div>
+  <details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs">
+    <button data-a="Freedom songs sung in the civil rights movement are one example: people sang together at meetings and marches to hold their nerve. The blues and gospel, from earlier in the year, work too.">I can't think of an outside example.</button>
+    <button data-a="Name the practice, then say what it did for the people in the room. For example: the cypher gave every dancer a turn while the circle cheered, so competition turned into a shared show.">How specific does Evidence 1 need to be?</button>
+    <button data-a="Yes. A school choir, a family song, a team chant, or a concert you went to all count, if you explain how the music pulled people together.">Can I use my own experience?</button>
+  </div><div class="ans"></div></details>
+  <div class="next"><button class="btn">Continue to Look Back →</button></div>
+</section>
+<section class="tab" data-title="Look Back">
+  <h2>Look back at your first instinct</h2>
+  <div class="act g"><span class="num">5</span>
+    <p>At the start of the week you guessed why powerful art comes from places under pressure. Here is what you wrote:</p>
+    <div class="key" id="firstGuess"><b class="k">MY FIRST INSTINCT (LESSON 1)</b><span></span></div>
+    <h3>Now that you know the story of the South Bronx, the four elements, and the golden age, how would you answer differently?</h3>
+    <textarea id="ans-revisit" data-save="revisit" data-label="My answer now: why powerful art comes from places under pressure" placeholder="Now I think..."></textarea>
+    <h3>Which of this week's words is still fuzzy for you?</h3>
+    <p>Name it and write your best current definition.</p>
+    <input type="text" id="ans-fuzzy" data-save="fuzzy" data-label="A word that is still fuzzy, with my best definition" placeholder="Word: my best definition">
+    <p>How confident are you now that you could explain what makes hip-hop a <b>culture</b> rather than just a music genre?</p>
+    <select data-save="conf2" data-label="Confidence at the end (1 to 5)"><option value="">Choose 1 to 5</option><option>1 · not yet</option><option>2</option><option>3</option><option>4</option><option>5 · very confident</option></select>
+  </div>
+  <div class="act"><span class="num">6</span><h3>Before you turn in</h3>
+    <div class="checklist"><label><input type="checkbox"> I flipped all seven sleeves and matched five.</label><label><input type="checkbox"> My timeline has six to eight events, the three anchors, and a reason for each.</label><label><input type="checkbox"> I gave two pieces of evidence and revisited my first instinct.</label></div>
+    <p>Tap <b>Save my PDF</b>. Your timeline prints with it. Then upload the PDF to this lesson's assignment.</p>
+    <button class="btn green" id="pdfBtn">📄 Save my PDF</button>
+  </div>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>From one rec room in 1973 to an art form heard around the world in twenty-five years. A community that had been abandoned turned the tools of listening into instruments of creation.</div></div>
+</section>
+</main>
+<footer>Music of the World · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; the answers were written ahead of time. Drum, scratch, backspin, horn, and siren sounds are AI-generated recordings (ElevenLabs); the bass, keys, and singer are synthesized in your browser. Photographs: U.S. National Archives (EPA DOCUMERICA and White House), public domain. Images marked AI-generated were made with ElevenLabs. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script>
+(function(){
+  const P='motw-w19-l4:';
+  const ART=[['Public Enemy','#14284b','Revolutionary political rap over dense, siren-filled walls of samples.'],['N.W.A','#3b3b3b','West Coast gangsta rap documenting police brutality and street life in Compton.'],['A Tribe Called Quest','#1f6b45','Jazz-influenced, intellectual, introspective: proof that rap could be warm and curious.'],['The Notorious B.I.G.','#7a3527','Lyrical complexity and narrative storytelling: whole short stories inside a verse.'],['Tupac Shakur','#5b4a2e','Poetry, vulnerability, and street reality held together in one voice.'],['Lauryn Hill','#6b4e9e','Fused hip-hop with soul and lived feminine experience, rapping and singing.'],['Jay-Z and Nas','#c8462b','New York lyrical sophistication: rival visions of what an MC\'s pen could do.']];
+  const seen=JSON.parse(localStorage.getItem(P+'seen')||'{}'); const crate=document.getElementById('crate');
+  ART.forEach(([n,c,d],i)=>{ const b=document.createElement('button'); b.className='sleeve'+(seen[i]?' seen':''); b.style.setProperty('--c',c); b.setAttribute('aria-label','Flip the sleeve: '+n);
+    b.innerHTML='<span class="in"><span class="fr"><b>'+n+'</b><small>golden age</small></span><span class="bk"><b>'+n+'</b>'+d+'</span></span>';
+    b.onclick=()=>{ b.classList.toggle('flip'); seen[i]=1; b.classList.add('seen'); localStorage.setItem(P+'seen',JSON.stringify(seen)); }; crate.appendChild(b); });
+  window.crateDone=()=>Object.keys(seen).length>=7;
+  /* timeline */
+  const EV=[
+    ['1973','DJ Kool Herc plays the back-to-school party at 1520 Sedgwick Avenue and uses the merry-go-round',1],
+    ['1973','Afrika Bambaataa founds the Universal Zulu Nation',0],
+    ['1979','The Sugarhill Gang\'s "Rapper\'s Delight" becomes the first rap single to reach the Billboard Top 40',0],
+    ['1982','Grandmaster Flash and the Furious Five release "The Message"',1],
+    ['1986','Run-DMC and Aerosmith record "Walk This Way," bringing rap and rock together',0],
+    ['1988','Public Enemy release It Takes a Nation of Millions to Hold Us Back',0],
+    ['1988','N.W.A release Straight Outta Compton',0],
+    ['1989','Public Enemy\'s "Fight the Power" is featured in the film Do the Right Thing',0],
+    ['1991','A Tribe Called Quest release The Low End Theory',0],
+    ['1994','Nas releases Illmatic; The Notorious B.I.G. releases Ready to Die',0],
+    ['1996','Jay-Z releases Reasonable Doubt; Tupac Shakur releases All Eyez on Me',0],
+    ['1998','Lauryn Hill releases The Miseducation of Lauryn Hill',0]];
+  const GOLD=[5,6,8,9,10,11]; /* golden age artist events: at least two required */
+  const EL=['(element or technique, optional)','breakbeat','sampling','scratching','MC delivery','texture','form','rhythm','timbre'];
+  let pick=JSON.parse(localStorage.getItem(P+'pick')||'null')||EV.map(e=>!!e[2]); const why=JSON.parse(localStorage.getItem(P+'why')||'{}'), el=JSON.parse(localStorage.getItem(P+'el')||'{}');
+  const picks=document.getElementById('picks'), tl=document.getElementById('tl'), cnt=document.getElementById('tlCount');
+  function store(){ localStorage.setItem(P+'pick',JSON.stringify(pick)); localStorage.setItem(P+'why',JSON.stringify(why)); localStorage.setItem(P+'el',JSON.stringify(el)); }
+  function stats(){ const ids=EV.map((_,i)=>i).filter(i=>pick[i]); return {ids,n:ids.length,gold:ids.filter(i=>GOLD.includes(i)).length,wrote:ids.filter(i=>(why[i]||'').trim().length>=20).length,els:ids.filter(i=>el[i]).length}; }
+  function render(){ picks.innerHTML=''; EV.forEach((e,i)=>{ const b=document.createElement('button'); b.className=e[2]?'lock on':(pick[i]?'on':''); b.textContent=e[0]+' · '+e[1]+(e[2]?' (anchor)':''); if(!e[2]) b.onclick=()=>{ pick[i]=!pick[i]; store(); render(); }; picks.appendChild(b); });
+    tl.innerHTML=''; const s=stats(); s.ids.forEach(i=>{ const d=document.createElement('div'); d.className='ev'; d.innerHTML='<span class="yr">'+EV[i][0]+'</span> · '+EV[i][1]+'<textarea placeholder="Why it matters, in my own words..." aria-label="Why it matters: '+EV[i][1].replace(/"/g,'&quot;')+'"></textarea><select aria-label="Element or technique">'+EL.map((x,j)=>'<option value="'+(j?x:'')+'">'+x+'</option>').join('')+'</select>';
+      const ta=d.querySelector('textarea'), se=d.querySelector('select'); ta.value=why[i]||''; se.value=el[i]||''; ta.oninput=()=>{ why[i]=ta.value; store(); info(); }; se.onchange=()=>{ el[i]=se.value; store(); info(); }; tl.appendChild(d); }); info(); }
+  function info(){ const s=stats(); cnt.textContent=s.n+' events (6 to 8) · '+s.gold+' golden age artist events (at least 2) · '+s.wrote+' reasons written · '+s.els+' with an element (at least 3)'; }
+  window.tlDone=()=>{ const s=stats(); return s.n>=6&&s.n<=8&&s.gold>=2&&s.wrote===s.n&&s.els>=3; };
+  render();
+  const fg=localStorage.getItem('motw-w19-l1:instinct'); document.querySelector('#firstGuess span').textContent=fg&&fg.trim()?fg:'(You have not written it yet. It is in Lesson 1, Start Here.)';
+  window.pdfExtra=()=>{ const s=stats(); const esc=x=>(x||'').replace(/</g,'&lt;'); return '<h3>My Golden Age timeline</h3><ol>'+s.ids.map(i=>'<li><b>'+EV[i][0]+'</b> · '+esc(EV[i][1])+(el[i]?' <i>['+el[i]+']</i>':'')+'<br>'+(esc(why[i])||'<i>(no reason written)</i>')+'</li>').join('')+'</ol><h3>My first instinct (Lesson 1)</h3><p>'+esc(fg||'')+'</p>'; };
+})();
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300340-w19-l4", "title": "Lesson 4 \u00b7 The Golden Age Crate", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300340","tagged":"2026-12-11","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"al","state":"AL","label":"Alabama Course of Study"}],"item":[{"fw":"fl","code":"MU.912.H.2.1","role":"assess"},{"fw":"fl","code":"MU.912.H.1.1","role":"teach"},{"fw":"tx","code":"117.314(c)(5)(C)","role":"assess"}],"blocks":{"flip-all-seven-sleeves":{"hash":"7604eef1640d","tags":[{"fw":"tx","code":"117.314(c)(5)(A)","role":"practice"}]},"your-golden-age-timeline-1973-to-1998":{"hash":"732c752ee0ca","tags":[{"fw":"fl","code":"MU.912.H.2.1","role":"assess"}]},"choose-your-events":{"hash":"d96d474d6318","tags":[{"fw":"fl","code":"MU.912.H.1.1","role":"teach"}]},"two-pieces-of-evidence":{"hash":"3a28edfaf404","tags":[{"fw":"fl","code":"MU.912.H.2.1","role":"assess"},{"fw":"tx","code":"117.314(c)(5)(C)","role":"assess"}]}}}</script>
+</body></html>

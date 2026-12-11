@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 2 · Two Turntables: The Merry-Go-Round</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.decks{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.deck h4{margin:0;font-size:15px;letter-spacing:2px;color:#f3c9bd}
+.deck .st{font-size:14px;color:#cfd3dc;min-height:22px}
+.deck.live{outline:3px solid var(--red)}
+.deck .lane span{background:#3a3d45;color:#aaa}.deck .lane span.brk{background:#7a3527;color:#fff}.deck .lane span.now{outline-color:#fff}
+.streak{font-size:18px;margin:10px 0}.streak b{color:var(--red);font-size:24px}
+.meterbar{height:16px;background:#ebe4d4;border-radius:8px;overflow:hidden;margin:6px 0}.meterbar i{display:block;height:100%;background:var(--red);width:0;transition:width .2s}
+.pad{width:230px;height:230px;border-radius:50%;margin:14px auto;cursor:grab;touch-action:none;background:repeating-radial-gradient(circle,#111 0 2px,#1d1d1d 2px 4px);border:8px solid #3a3d45;position:relative}
+.pad::after{content:"";position:absolute;inset:40%;border-radius:50%;background:var(--navy);box-shadow:inset 0 0 0 4px #fff3}
+.pad .mark{position:absolute;left:50%;top:6px;width:6px;height:36px;margin-left:-3px;background:#f3c9bd;border-radius:3px}
+.layers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.layer{font:inherit;text-align:left;padding:12px;border-radius:10px;border:2px solid var(--line);background:#fff;cursor:pointer}
+.layer b{display:block;color:var(--navy)}.layer small{color:var(--muted)}
+.layer.on{border-color:var(--red);background:var(--red-l)}
+.layer.fixed{cursor:default;border-color:var(--navy);background:var(--navy-l)}
+.rec{display:flex;gap:3px;margin:10px 0;align-items:stretch}
+.rec span{flex:1;text-align:center;padding:10px 2px;border-radius:4px;background:#e7e0cf;font-size:13px}
+.rec span.brk{background:#f3c9bd;font-weight:700}
+.rec span.now{outline:3px solid var(--navy);outline-offset:-3px}
+@media (max-width:760px){.decks,.layers{grid-template-columns:1fr}}
+</style></head>
+<body data-lesson="motw-w19-l2">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · MUSIC OF THE WORLD</div><h1><a href="index.html" title="Back to the week map">Lesson 2 · Two Turntables: The Merry-Go-Round</a></h1><div class="meta">Week 19 · Hip-Hop Origins and Golden Age · Lesson 2 of 4 · 10 points · about 55 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Find the Break">
+  <h2>The best few seconds of the record</h2>
+  <div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to define the breakbeat and find it in a record by ear.</li><li>I will be able to explain how DJ Kool Herc's merry-go-round used two turntables to stretch the break.</li><li>I will be able to tell the difference between a breakbeat, a sample, and scratching.</li></ul></div>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Hip-hop's founding instrument was not built to make music. It was built to play it back. Today you play it. Everything you hear on this page is built in your browser: a short, made-up funk record with a singer, a band, and a drummer.</div></div>
+  <p>Every dancer at the 1973 party already knew the best moment of a funk or soul record: the <b>breakbeat</b>, the short section where the singer drops out and the drums play alone. Play the record and watch the bars go by.</p>
+  <div class="act g"><span class="num">1</span><h3>Find the break by ear</h3>
+    <button class="btn green" id="playRec">▶ Play the record once</button>
+    <div class="rec" id="recLane"></div>
+    <p>In which bars does the singer drop out so the drums play alone?</p>
+    <div class="choice" data-q="find" data-label="Where the break is" data-ans="Bars 5 and 6" data-ok="Yes. Bars 5 and 6: about five seconds of drums alone, then the band comes back." data-no="Play it again and listen for the moment the voice and the band disappear."><button>Bars 1 and 2</button><button>Bars 3 and 4</button><button>Bars 5 and 6</button><button>Bars 7 and 8</button></div>
+  </div>
+  <div class="next"><button class="btn">Continue to The Merry-Go-Round →</button></div>
+</section>
+<section class="tab" data-title="The Merry-Go-Round">
+  <h2>Two copies, two turntables, one endless break</h2>
+  <p>The problem: the break lasted only a few seconds. DJ Kool Herc put <b>two copies of the same record on two turntables</b>. While one copy played the break, he cued the other copy back to the start of the break, then switched between them. He called it the <b>merry-go-round</b>.</p>
+  <figure class="fig"><img src="img/ai-merry-go-round-diagram.jpg" alt="Diagram: two turntables with a mixer between them; each record has a red BREAK section; arrows show switching so the break repeats" loading="lazy"><figcaption>How two copies of one record keep the break going: play the break on A, switch to B at its break, spin A back to the break, switch back.<span class="cr"><b>AI-generated diagram</b> (ElevenLabs).</span></figcaption></figure>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Your turn behind the booth. Deck B is already cued at the start of the break. Start Deck A. When the break starts, switch to B. Then backspin A to the break so it is ready, and switch again. Keep the dancers in the break for four loops in a row.</div></div>
+  <div class="act" data-done="mgrDone" data-obl-immersive><span class="num">2</span><h3>Keep the break going</h3>
+    <div class="decks">
+      <div class="deck" id="dA"><h4>DECK A · COPY 1</h4><div class="platter"></div><div class="lane"></div><div class="st"></div>
+        <button class="btn green" data-go="A">Switch to A</button> <button class="btn ghost" data-cue="A" style="color:#fff">⟲ Backspin A to the break</button></div>
+      <div class="deck" id="dB"><h4>DECK B · COPY 2</h4><div class="platter"></div><div class="lane"></div><div class="st"></div>
+        <button class="btn green" data-go="B">Switch to B</button> <button class="btn ghost" data-cue="B" style="color:#fff">⟲ Backspin B to the break</button></div>
+    </div>
+    <p><button class="btn" id="startA">▶ Start Deck A</button> <button class="btn ghost" id="stopMgr">■ Stop</button></p>
+    <div class="streak" aria-live="polite">Breaks in a row: <b id="loops">0</b> of 4 · The break has lasted <b id="secs">0</b> seconds</div>
+    <div class="meterbar"><i id="loopBar"></i></div>
+    <p class="credit">A switch lands on the next bar line, so the drums stay in time. If the deck you switch to is not cued at the break, the song comes back.</p>
+  </div>
+  <div class="key"><b class="k">WHAT THE DANCERS HEARD</b>BREAK · BREAK · BREAK · BREAK · and on. A few seconds of drums, stretched into an extended rhythmic foundation the dancers could live inside. In its technical simplicity and its cultural consequence, it is one of the most significant musical innovations of the 20th century.</div>
+  <div class="next"><button class="btn">Continue to The Scratch →</button></div>
+</section>
+<section class="tab" data-title="The Scratch">
+  <h2>Playing the record like a drum</h2>
+  <p><b>Grandmaster Flash</b> pushed the technique further. He developed <b>scratching</b> (moving a record back and forth under the needle to create rhythmic, percussive sounds) and <b>backspinning</b> (spinning a record backward to return to an exact point), and he used a mixer to control which turntable the crowd heard. You just used a backspin on the decks.</p>
+  <div class="act" data-done="scrDone"><span class="num">3</span><h3>Scratch over the break</h3>
+    <p>Start the break. Then drag the record back and forth with your mouse or finger. Try to land your scratches on the snare hits.</p>
+    <button class="btn green" id="scrBeat">▶ Break on</button>
+    <div class="pad" id="pad" role="application" aria-label="Scratch record: drag left and right"><span class="mark"></span></div>
+    <p class="credit" id="scrCount" style="text-align:center">Scratches: 0</p>
+  </div>
+  <div class="key"><b class="k">THE BIG IDEA</b>The turntable, a machine designed for consuming music, had been repurposed as an instrument for creating it.</div>
+  <div class="next"><button class="btn">Continue to Stack the Sample →</button></div>
+</section>
+<section class="tab" data-title="Stack the Sample">
+  <h2>The sample: a fragment becomes a foundation</h2>
+  <p>What Herc did live with two turntables, digital technology soon made permanent. A <b>sample</b> is a recorded fragment of an existing song, lifted out, looped, and rearranged as raw material for a new composition. A two-second drum break from a 1970s funk record can become the foundation an entirely new track is built on.</p>
+  <div class="act g"><span class="num">4</span><h3>Build a track on the sampled break</h3>
+    <p>The sampled break loops underneath. Turn layers on and off. Watch the texture meter: one layer is <b>sparse</b>, every layer at once is <b>dense</b>.</p>
+    <button class="btn green" id="stackGo">▶ Start the loop</button>
+    <div class="layers" id="layers">
+      <div class="layer fixed"><b>Sampled break</b><small>the foundation, always on</small></div>
+      <button class="layer" data-l="bass"><b>Bass line</b><small>new, played on a synth</small></button>
+      <button class="layer" data-l="horn"><b>Horn stab</b><small>a second sample</small></button>
+      <button class="layer" data-l="scratch"><b>Scratches</b><small>the DJ on beats 2 and 4</small></button>
+      <button class="layer" data-l="siren"><b>Siren</b><small>a sound effect sample</small></button>
+      <button class="layer" data-l="pad"><b>Keys</b><small>a held chord</small></button>
+    </div>
+    <p>Texture: <b id="texWord">sparse</b></p><div class="meterbar"><i id="texBar" style="width:17%"></i></div>
+    <p>Describe what happened to the track as you added layers. Name at least two layers and use the words <b>sample</b> and <b>texture</b>.</p>
+    <textarea id="ans-stack" data-save="stack" data-label="What happened as I stacked layers on the sample" placeholder="When I added the..., the texture..."></textarea>
+  </div>
+  <details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs">
+    <button data-a="The break is a section of an old record: the drums alone. A sample is a building block: any captured fragment of a recording. Scratching is a technique: moving the record under the needle to play it like a percussion instrument.">How do I keep the three DJ terms straight?</button>
+    <button data-a="Backspinning means spinning the record backward by hand to return to an exact spot, such as the first beat of the break. It is how a DJ re-cues a copy without stopping the music.">What exactly is a backspin?</button>
+    <button data-a="The mixer sits between the two turntables. Its controls decide which turntable the crowd hears, so the DJ can cue one copy silently while the other plays.">What does the mixer do?</button>
+    <button data-a="Sampling raises real questions about credit and permission, because the fragment belongs to someone. This course returns to that question later in the year.">Is sampling allowed?</button>
+  </div><div class="ans"></div></details>
+  <div class="next"><button class="btn">Continue to Check →</button></div>
+</section>
+<section class="tab" data-title="Check">
+  <h2>Check your understanding</h2>
+  <div class="act g"><span class="num">5</span>
+    <p>1. In an old funk or soul record, the <b>breakbeat</b> is...</p>
+    <div class="choice" data-q="c1" data-label="Breakbeat" data-ans="the section where the drums play alone" data-no="Think back to bars 5 and 6."><button>the chorus, where everyone sings together</button><button>the scratch sound the DJ adds on top</button><button>the section where the drums play alone</button><button>the spoken introduction at the start</button></div>
+    <p>2. DJ Kool Herc's merry-go-round extended the break by using...</p>
+    <div class="choice" data-q="c2" data-label="Merry-go-round" data-ans="two copies of the same record on two turntables" data-no="What did you work on the decks?"><button>a drum machine programmed with the beat</button><button>two copies of the same record on two turntables</button><button>a band hired to replay the drum part live</button><button>a tape loop spliced together in a studio</button></div>
+    <p>3. Moving a record back and forth under the needle to make percussive sounds is called...</p>
+    <div class="choice" data-q="c3" data-label="Scratching" data-ans="scratching" data-no="You did it on the record pad."><button>sampling</button><button>backspinning</button><button>scratching</button><button>looping</button></div>
+    <p>4. A producer lifts a two-second drum fragment from a 1970s record and loops it under a new track. That fragment is a...</p>
+    <div class="choice" data-q="c4" data-label="Sample" data-ans="sample" data-no="A captured fragment, used as a building block."><button>breakbeat</button><button>sample</button><button>scratch</button><button>cypher</button></div>
+  </div>
+  <div class="next"><button class="btn">Continue to Wrap Up →</button></div>
+</section>
+<section class="tab" data-title="Wrap Up">
+  <h2>In your own words</h2>
+  <div class="act g"><span class="num">6</span><h3>Sampling and scratching</h3>
+    <p>What is the difference between sampling and scratching? Use one thing you did on this page as an example.</p>
+    <textarea id="ans-diff" data-save="diff" data-label="The difference between sampling and scratching" placeholder="Sampling is... Scratching is... On this page I..."></textarea>
+    <h3>The repurposed machine</h3>
+    <p>A record player was made for listening. What did hip-hop DJs turn it into, and why does that matter for a neighborhood with few resources?</p>
+    <textarea id="ans-repurpose" data-save="repurpose" data-label="What DJs turned the turntable into, and why it matters" placeholder="The turntable became..."></textarea>
+  </div>
+  <div class="act"><span class="num">7</span><h3>Before you turn in</h3>
+    <div class="checklist"><label><input type="checkbox"> I kept the break going for four loops.</label><label><input type="checkbox"> I scratched over the break and stacked the layers.</label><label><input type="checkbox"> I answered every check and wrote three answers.</label></div>
+    <p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p>
+    <button class="btn green" id="pdfBtn">📄 Save my PDF</button>
+  </div>
+</section>
+</main>
+<footer>Music of the World · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; the answers were written ahead of time. Drum, scratch, backspin, horn, and siren sounds are AI-generated recordings (ElevenLabs); the bass, keys, and singer are synthesized in your browser. Photographs: U.S. National Archives (EPA DOCUMERICA and White House), public domain. Images marked AI-generated were made with ElevenLabs. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script>
+(function(){
+  const LIDX='motw-w19-l2';
+  const save=(k,v)=>localStorage.setItem(LIDX+':'+k,JSON.stringify(v)), load=(k,d)=>JSON.parse(localStorage.getItem(LIDX+':'+k)||JSON.stringify(d));
+  let cur=null; function stopAll(){ if(cur){cur.stop();cur=null;} document.querySelectorAll('.platter').forEach(p=>p.classList.remove('spin')); }
+  document.addEventListener('tabshow',stopAll);
+  /* 1. play the record once */
+  const rl=document.getElementById('recLane'); RECORD.forEach((k,i)=>rl.insertAdjacentHTML('beforeend','<span class="'+(k==='break'?'':'')+'">Bar '+(i+1)+'</span>'));
+  document.getElementById('playRec').onclick=()=>{ stopAll(); const sp=[...rl.children]; const L=Looper((t,n)=>{ if(n>=8){L.stop();setTimeout(()=>sp.forEach(s=>s.classList.remove('now')),BAR*1000);return;} playBar(RECORD[n],t,n); setTimeout(()=>{sp.forEach(s=>s.classList.remove('now'));sp[n].classList.add('now');},Math.max(0,(t-ac().currentTime)*1000)); }); cur=L; L.start(); };
+  /* 2. merry-go-round */
+  const D={A:{pos:0,cued:false,el:document.getElementById('dA')},B:{pos:4,cued:true,el:document.getElementById('dB')}};
+  let active='A',pending=null,streak=0,best=load('best',0);
+  Object.values(D).forEach(d=>{ const l=d.el.querySelector('.lane'); RECORD.forEach((k,i)=>l.insertAdjacentHTML('beforeend','<span class="'+(k==='break'?'brk':'')+'">'+(k==='break'?'BRK':(i+1))+'</span>')); });
+  function paintDecks(){ ['A','B'].forEach(k=>{ const d=D[k]; d.el.classList.toggle('live',k===active&&cur===mgr); d.el.querySelector('.platter').classList.toggle('spin',!!(cur===mgr)); [...d.el.querySelectorAll('.lane span')].forEach((s,i)=>s.classList.toggle('now',i===(d.pos-1+8)%8&&cur===mgr));
+      d.el.querySelector('.st').textContent=(k===active&&cur===mgr?'LIVE: the crowd hears this deck. ':'Silent in the headphones. ')+(d.cued?'Cued at the break.':'Not cued.')+(pending===k?' Switching on the next bar...':''); });
+    document.getElementById('loops').textContent=Math.min(4,Math.floor(streak/2)); document.getElementById('secs').textContent=(streak*BAR).toFixed(1); document.getElementById('loopBar').style.width=Math.min(100,100*streak/8)+'%'; }
+  const mgr=Looper((t,n)=>{
+    if(pending&&pending!==active){ const o=D[pending]; if(o.cued){ o.pos=4; o.cued=false; } active=pending; } pending=null;
+    const d=D[active]; if(d.pos>=8){ mgr.stop(); cur=null; setTimeout(paintDecks,0); return; }
+    const kind=RECORD[d.pos]; playBar(kind,t,d.pos); d.pos++;
+    const other=D[active==='A'?'B':'A']; if(!other.cued&&other.pos<8&&other!==d) other.pos++;
+    streak = kind==='break' ? streak+1 : 0; if(streak>best){best=streak;save('best',best);}
+    setTimeout(paintDecks,Math.max(0,(t-ac().currentTime)*1000)); });
+  window.mgrDone=()=>best>=8;
+  document.getElementById('startA').onclick=()=>{ stopAll(); D.A.pos=0;D.A.cued=false;D.B.pos=4;D.B.cued=true;active='A';streak=0; cur=mgr; mgr.start(); paintDecks(); };
+  document.getElementById('stopMgr').onclick=()=>{ stopAll(); paintDecks(); };
+  document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{ if(cur!==mgr) return; pending=b.dataset.go; paintDecks(); });
+  document.querySelectorAll('[data-cue]').forEach(b=>b.onclick=()=>{ const k=b.dataset.cue; if(k===active&&cur===mgr){ b.closest('.deck').querySelector('.st').textContent='This deck is live. Backspin the silent deck.'; return; } D[k].cued=true; D[k].pos=4; backspinFx(ac().currentTime); paintDecks(); });
+  paintDecks();
+  /* 3. scratch pad */
+  let scr=load('scr',0), beat=null, lastX=null, lastT=0, rot=0;
+  const pad=document.getElementById('pad'), sc=document.getElementById('scrCount'); sc.textContent='Scratches: '+scr;
+  window.scrDone=()=>scr>=8;
+  document.getElementById('scrBeat').onclick=e=>{ if(cur===beat&&beat){stopAll();e.target.textContent='▶ Break on';return;} stopAll(); beat=Looper((t)=>drumBar(t)); cur=beat; beat.start(); e.target.textContent='■ Break off'; };
+  pad.addEventListener('pointerdown',e=>{ loadSamples(); lastX=e.clientX; pad.setPointerCapture(e.pointerId); ac(); });
+  pad.addEventListener('pointermove',e=>{ if(lastX===null) return; const dx=e.clientX-lastX, now=performance.now(); if(Math.abs(dx)>12&&now-lastT>70){ scratchAt(ac().currentTime,dx>0?1:-1); rot+=dx; pad.style.transform='rotate('+rot+'deg)'; lastX=e.clientX; lastT=now; scr++; save('scr',scr); sc.textContent='Scratches: '+scr; } });
+  ['pointerup','pointercancel'].forEach(ev=>pad.addEventListener(ev,()=>{lastX=null;}));
+  /* 4. sample stack */
+  const on=load('layers',{}); let stack=null;
+  const layers=[...document.querySelectorAll('#layers button')];
+  function tex(){ const n=1+layers.filter(b=>on[b.dataset.l]).length; document.getElementById('texBar').style.width=(100*n/6)+'%'; document.getElementById('texWord').textContent=n<=2?'sparse':n<=4?'medium':'dense'; layers.forEach(b=>b.classList.toggle('on',!!on[b.dataset.l])); }
+  layers.forEach(b=>b.onclick=()=>{ on[b.dataset.l]=!on[b.dataset.l]; save('layers',on); tex(); });
+  document.getElementById('stackGo').onclick=e=>{ if(cur===stack&&stack){stopAll();e.target.textContent='▶ Start the loop';return;} stopAll();
+    stack=Looper((t)=>{ drumBar(t); if(on.bass) bassBar(t); if(on.horn) [0,6,10].forEach(s=>hornStab(t+s*STEP)); if(on.scratch) [4,12].forEach(s=>scratchAt(t+s*STEP,s===4?1:-1)); if(on.siren) siren(t); if(on.pad) padBar(t); }); cur=stack; stack.start(); e.target.textContent='■ Stop the loop'; };
+  tex();
+  window.pdfExtra=()=>'<h3>On the decks</h3><p>Longest run of the break: '+(best*BAR).toFixed(1)+' seconds ('+Math.floor(best/2)+' loops in a row). Scratches: '+scr+'.</p>';
+})();
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300340-w19-l2", "title": "Lesson 2 \u00b7 Two Turntables: The Merry-Go-Round", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300340","tagged":"2026-12-11","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"al","state":"AL","label":"Alabama Course of Study"}],"item":[{"fw":"fl","code":"MU.912.F.1.1","role":"teach"},{"fw":"fl","code":"MU.912.H.2.4","role":"teach"},{"fw":"tx","code":"117.314(c)(5)(E)","role":"teach"}],"blocks":{"find-the-break-by-ear":{"hash":"91ce35412966","tags":[{"fw":"fl","code":"MU.912.O.1.1","role":"practice"}]},"playing-the-record-like-a-drum":{"hash":"8e3fc39a9b61","tags":[{"fw":"fl","code":"MU.912.F.1.1","role":"teach"},{"fw":"tx","code":"117.314(c)(5)(E)","role":"teach"}]},"scratch-over-the-break":{"hash":"24ed79654339","tags":[{"fw":"fl","code":"MU.912.F.1.1","role":"teach"}]},"the-sample-a-fragment-becomes-a-foundati":{"hash":"82f174860702","tags":[{"fw":"fl","code":"MU.912.H.2.4","role":"teach"},{"fw":"fl","code":"MU.912.F.1.1","role":"teach"},{"fw":"tx","code":"117.314(c)(5)(E)","role":"teach"}]},"the-repurposed-machine":{"hash":"dcb1c18aaff4","tags":[{"fw":"fl","code":"MU.912.F.1.1","role":"practice"},{"fw":"tx","code":"117.314(c)(5)(E)","role":"practice"}]}}}</script>
+</body></html>

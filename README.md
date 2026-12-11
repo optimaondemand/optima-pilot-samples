@@ -1247,7 +1247,18 @@ _Week 1 and major projects not posted yet_
 
 ### Music of the World (Grades 9–12 · Music · 1300340)
 
-_Week 1 and major projects not posted yet_
+#### Week 19: Hip-Hop Origins and Golden Age (Dr. Cadence)
+
+**Week Lessons**
+
+- [Lesson 1: Back to School Jam: 1520 Sedgwick Avenue](https://optimaondemand.github.io/optima-pilot-samples/hs-music-of-the-world-w19/lesson-1-back-to-school-jam.html)
+- [Lesson 2: Two Turntables: The Merry-Go-Round](https://optimaondemand.github.io/optima-pilot-samples/hs-music-of-the-world-w19/lesson-2-two-turntables.html)
+- [Lesson 3: From Party Hype to The Message](https://optimaondemand.github.io/optima-pilot-samples/hs-music-of-the-world-w19/lesson-3-the-message.html)
+- [Lesson 4: The Golden Age Crate](https://optimaondemand.github.io/optima-pilot-samples/hs-music-of-the-world-w19/lesson-4-golden-age-crate.html)
+
+**Major Project**
+
+_Not posted yet_
 
 ### Health Opportunities through Physical Education (HOPE) (Grades 9–12 · Physical Education · 3026010)
 
