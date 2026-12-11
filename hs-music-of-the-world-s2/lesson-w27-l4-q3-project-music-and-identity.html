@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 4 · Q3 Project: Music and Identity</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.rub{width:100%;border-collapse:collapse;margin:10px 0}
+.rub th,.rub td{border:1.5px solid var(--line);padding:10px;text-align:left;vertical-align:top}
+.rub th{background:var(--navy);color:#fff}
+.rub td.pt{font:700 24px/1 Georgia,serif;color:var(--red);text-align:center;width:70px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.two .col{background:#fff;border:2px solid var(--navy);border-radius:12px;padding:12px}
+.two .col h4{margin:0 0 6px;color:var(--red);letter-spacing:1px}
+.two label.cb{display:inline-block;margin:2px 10px 2px 0;font-size:14px}
+.two textarea{min-height:80px}
+.wc{font-weight:700;color:var(--navy);margin:6px 0}
+.wc.ok{color:#1f6b45}
+.draft{min-height:420px}
+.self{display:grid;grid-template-columns:1fr 120px;gap:10px;align-items:start;margin:8px 0}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0;align-items:center}
+@media (max-width:760px){.two,.self,.match{grid-template-columns:1fr}}
+</style></head>
+<body data-lesson="motw-w27-l4" data-hero="img/w27-milford-dawn.jpg" data-hero-credit="Photo: Bernard Spragg, public domain, via Wikimedia Commons">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · MUSIC OF THE WORLD</div><h1><a href="index.html" title="Back to the semester map">Lesson 4 · Q3 Project: Music and Identity</a></h1><div class="meta">Week 27 · Music and the Natural World · Lesson 4 of 4 · 10 points · about 90 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="The Task">
+  <h2>Your Quarter 3 capstone: Music and Identity</h2>
+  <div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to compare how two traditions function in their communities.</li><li>I will be able to explain what each tradition says about the identity of the people who make it.</li><li>I will be able to support my comparison with specific musical evidence and at least four of the six elements.</li></ul></div>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>All year you have heard the same claim from different angles: music does not just entertain, it tells a community who it is. Now you make that argument yourself, by putting two traditions side by side. The strongest essays pick two traditions that seem far apart on the surface and reveal something they secretly share.</div></div>
+  <p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p>
+  <div class="act"><span class="num">1</span><h3>Your name</h3><input type="text" data-save="name" placeholder="First and last name"></div>
+  <p><b>Your task.</b> Choose <b>two traditions from Quarters 1 through 3</b> (any two, from West African drumming to K-pop to protest song to film music) and write a <b>750 to 1,000 word comparative essay</b> analyzing their social roles. Your essay must address:</p>
+  <ol><li>How does each tradition <b>function in its community</b> (celebration, protest, worship, storytelling, identity, healing)?</li><li>What does each tradition say about the <b>identity</b> of the people who make it?</li><li>What do the two <b>share across their differences</b>?</li></ol>
+  <p>Cite <b>specific musical evidence</b> (name instruments, rhythmic or melodic features, textures, forms) and use at least <b>four of the six elements</b> correctly. Describe the sound in your own words; do not quote song lyrics. Your Listening Journal is your evidence bank.</p>
+  <table class="rub"><thead><tr><th>Points</th><th>Criterion</th></tr></thead><tbody>
+    <tr><td class="pt">10</td><td><b>Argument clarity and development.</b> A clear comparative thesis, developed logically across the essay.</td></tr>
+    <tr><td class="pt">8</td><td><b>Specific musical evidence.</b> Named instruments or features, and correct use of at least four of the six elements.</td></tr>
+    <tr><td class="pt">7</td><td><b>Cross-cultural thinking and comparison.</b> Genuine comparison of social roles and identity, not two separate descriptions glued together.</td></tr>
+    <tr><td class="pt">25</td><td><b>Total</b></td></tr></tbody></table>
+  <div class="key"><b class="k">TOOL AND TURN-IN</b>Write the final essay in Microsoft Word and save it to your OneDrive as <b>LastName_Q3_IdentityEssay</b>. Upload your Word document (or a PDF export). This page gives you a place to plan, draft, and check your essay against the rubric, and your plan and draft print with your PDF.</div>
+  <div class="act g" data-done="pickDone"><span class="num">2</span><h3>Choose your two traditions</h3>
+    <p>Pick two that seem far apart on the surface.</p>
+    <select data-save="tA" data-label="Tradition A"><option value="">Tradition A</option><option>Hip-hop</option><option>Reggaeton and Latin urban</option><option>Native American music</option><option>Protest and freedom songs</option><option>K-pop</option><option>Afrobeats</option><option>Film music</option><option>Electronic music</option><option>Another tradition from Quarter 1 or 2 (write it below)</option></select>
+    <select data-save="tB" data-label="Tradition B"><option value="">Tradition B</option><option>Hip-hop</option><option>Reggaeton and Latin urban</option><option>Native American music</option><option>Protest and freedom songs</option><option>K-pop</option><option>Afrobeats</option><option>Film music</option><option>Electronic music</option><option>Another tradition from Quarter 1 or 2 (write it below)</option></select>
+    <input type="text" id="ans-other" data-save="other" data-label="Name of any tradition from Quarter 1 or 2" placeholder="If you chose another tradition, write its name here (otherwise leave blank)">
+    <p>Why do these two seem far apart, and what do you suspect they secretly share?</p>
+    <textarea id="ans-guess" data-save="guess" data-label="Why they seem far apart, and my guess about what they share" placeholder="On the surface they are different because... I suspect they share..."></textarea>
+  </div>
+  <div class="next"><button class="btn">Continue to Plan →</button></div>
+</section>
+<section class="tab" data-title="Plan">
+  <h2>Plan your comparison</h2>
+  <div class="act g" data-done="planDone"><span class="num">3</span><h3>Function, identity, and evidence for each tradition</h3>
+    <div class="two">
+      <div class="col"><h4>TRADITION A</h4>
+        <p>How does it function in its community? (choose all that fit)</p>
+        <div id="fa"></div>
+        <textarea id="ans-ia" data-save="ia" data-label="Tradition A: what it says about the identity of its people" placeholder="It says this about who they are..."></textarea>
+        <textarea id="ans-ea" data-save="ea" data-label="Tradition A: specific musical evidence (instruments, features, textures, forms)" placeholder="Evidence: instruments, rhythm, melody, texture, form..."></textarea>
+      </div>
+      <div class="col"><h4>TRADITION B</h4>
+        <p>How does it function in its community? (choose all that fit)</p>
+        <div id="fb"></div>
+        <textarea id="ans-ib" data-save="ib" data-label="Tradition B: what it says about the identity of its people" placeholder="It says this about who they are..."></textarea>
+        <textarea id="ans-eb" data-save="eb" data-label="Tradition B: specific musical evidence (instruments, features, textures, forms)" placeholder="Evidence: instruments, rhythm, melody, texture, form..."></textarea>
+      </div>
+    </div>
+    <p><b>The six elements.</b> Tick each element you plan to use accurately somewhere in your essay (at least four).</p>
+    <div id="els"></div>
+    <p><b>What they share across their differences</b></p>
+    <textarea id="ans-share" data-save="share" data-label="What the two traditions share across their differences" placeholder="Both traditions..."></textarea>
+    <p><b>Your comparative thesis</b> in one or two sentences.</p>
+    <textarea id="ans-thesis" data-save="thesis" data-label="My comparative thesis" placeholder="Although ... and ..., both ... because ..."></textarea>
+    <div class="wc" id="planStat"></div>
+  </div>
+  <details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs">
+    <button data-a="Sorting your two traditions side by side is only the start. A real comparison names something one tradition makes clearer about the other: a shared function, or a contrast that explains both.">How is comparing different from describing two things?</button>
+    <button data-a="The six elements are pitch, rhythm, dynamics, timbre, texture, and form. Name them in the way you used them in your Listening Journal.">What are the six elements?</button>
+    <button data-a="No. Describe the sound in your own words and name titles and artists. Never copy lyrics.">Can I quote lyrics as evidence?</button>
+    <button data-a="Yes. Your Listening Journal is your evidence bank. Reread the entries for your two traditions and pull specific timestamped details from them.">Can I use my journal entries?</button>
+  </div><div class="ans"></div></details>
+  <div class="next"><button class="btn">Continue to Draft →</button></div>
+</section>
+<section class="tab" data-title="Draft">
+  <h2>Draft your essay</h2>
+  <p>Write your essay here, then paste it into Word to finish, format, and save as <b>LastName_Q3_IdentityEssay</b>. It saves automatically as you type, and it prints with your PDF.</p>
+  <div class="key"><b class="k">A SHAPE THAT WORKS</b>Opening: your thesis. Then a section on how each tradition functions and what it says about identity, with named musical evidence. Then the comparison: what they share across the differences, and why that matters. End with what the comparison shows about music and identity.</div>
+  <div class="act g" data-done="draftDone"><span class="num">4</span><h3>Write 750 to 1,000 words</h3>
+    <textarea id="ans-draft" class="draft" data-save="draft" data-label="My essay draft" placeholder="Start with your thesis..."></textarea>
+    <div class="wc" id="wc">0 words</div>
+    <p class="credit">Your target is 750 to 1,000 words. Describe sounds in your own words. No lyric quotations.</p>
+  </div>
+  <div class="next"><button class="btn">Continue to Check the Rubric →</button></div>
+</section>
+<section class="tab" data-title="Check the Rubric">
+  <h2>Score your own essay first</h2>
+  <div class="act g" data-done="selfDone"><span class="num">5</span><h3>Self-check against the rubric</h3>
+    <div class="self"><div><b>Argument clarity and development (10).</b> Is there a clear comparative thesis, developed logically?</div><select data-save="s1" data-label="My score: argument (of 10)"><option value="">Score</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div>
+    <div class="self"><div><b>Specific musical evidence (8).</b> Named instruments or features, at least four elements used correctly?</div><select data-save="s2" data-label="My score: evidence (of 8)"><option value="">Score</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></div>
+    <div class="self"><div><b>Cross-cultural comparison (7).</b> Does it compare social roles and identity, not just two descriptions side by side?</div><select data-save="s3" data-label="My score: comparison (of 7)"><option value="">Score</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></div>
+    <p>Which one thing will you improve before you submit?</p>
+    <textarea id="ans-improve" data-save="improve" data-label="The one thing I will improve before submitting" placeholder="Before I submit, I will..."></textarea>
+    <div class="checklist"><label><input type="checkbox"> I compared two traditions, not just described them.</label><label><input type="checkbox"> I used four or more of the six elements.</label><label><input type="checkbox"> There are no lyric quotations.</label><label><input type="checkbox"> My Word file is saved as LastName_Q3_IdentityEssay.</label></div>
+  </div>
+  <div class="next"><button class="btn">Continue to Look Back →</button></div>
+</section>
+<section class="tab" data-title="Look Back">
+  <h2>Look back at the week</h2>
+  <div class="act g"><span class="num">6</span>
+    <p>At the start of the week you guessed whether birdsong or whale song is really music. Here is what you wrote:</p>
+    <div class="key" id="firstGuess"><b class="k">MY FIRST INSTINCT (LESSON 1)</b><span></span></div>
+    <h3>After this module, is music uniquely human? Has your first instinct changed, and what changed it?</h3>
+    <textarea id="ans-revisit" data-save="revisit" data-label="My answer now: is music uniquely human, and what changed my mind" placeholder="Now I think..."></textarea>
+    <h3>Match each term to its layer or field</h3>
+    <div class="match"><span>Sounds of living creatures</span><select data-save="m1" data-label="Match: sounds of living creatures"><option value="">Choose</option><option>biophony</option><option>geophony</option><option>anthrophony</option><option>acoustic ecology</option></select>
+    <span>Wind, water, and thunder</span><select data-save="m2" data-label="Match: wind, water, and thunder"><option value="">Choose</option><option>biophony</option><option>geophony</option><option>anthrophony</option><option>acoustic ecology</option></select>
+    <span>Traffic, voices, and music</span><select data-save="m3" data-label="Match: traffic, voices, and music"><option value="">Choose</option><option>biophony</option><option>geophony</option><option>anthrophony</option><option>acoustic ecology</option></select>
+    <span>The study of how living things relate to the sound of their environment</span><select data-save="m4" data-label="Match: the study of living things and environmental sound"><option value="">Choose</option><option>biophony</option><option>geophony</option><option>anthrophony</option><option>acoustic ecology</option></select></div>
+    <div class="fb" id="matchFb" style="display:block"></div>
+    <h3>Quarter 3 was about music, power, and identity. Name one tradition from this quarter whose social role surprised you, and why.</h3>
+    <textarea id="ans-surp" data-save="surp" data-label="A Quarter 3 tradition whose social role surprised me" placeholder="I was surprised by... because..."></textarea>
+    <h3>Next quarter reaches fusion, the future, and the whole course's synthesis. Name one listening habit you want to sharpen in the final stretch.</h3>
+    <textarea id="ans-habit" data-save="habit" data-label="A listening habit I want to sharpen" placeholder="I want to get better at..."></textarea>
+    <p>How ready do you feel now to compare two whole traditions and argue about what their music says about identity?</p>
+    <select data-save="conf2" data-label="Readiness for the Q3 project at the end (1 to 5)"><option value="">Choose 1 to 5</option><option>1 · not yet</option><option>2</option><option>3</option><option>4</option><option>5 · very ready</option></select>
+  </div>
+  <div class="act"><span class="num">7</span><h3>Before you turn in</h3>
+    <div class="checklist"><label><input type="checkbox"> I planned, drafted, and scored my essay.</label><label><input type="checkbox"> I uploaded my Word essay, or a PDF export, to the project assignment.</label><label><input type="checkbox"> I answered the look back questions.</label></div>
+    <p>Tap <b>Save my PDF</b>. Your plan and draft print with it. Upload the PDF to this lesson's assignment.</p>
+    <button class="btn green" id="pdfBtn">📄 Save my PDF</button>
+  </div>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Every place on earth has a soundscape built from three layers, and every community has a music that tells who it is. Whether or not you decide birdsong counts as music, learning to hear the planet's orchestra will change how you hear everything else in this course.</div></div>
+</section>
+</main>
+<footer>Music of the World · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="deco.js"></script>
+<script>
+(function(){
+  const $=id=>document.getElementById(id),LID='motw-w27-l4:';
+  const FN=['celebration','protest','worship','storytelling','identity','healing'],EL=['pitch','rhythm','dynamics','timbre','texture','form'];
+  const S=JSON.parse(localStorage.getItem(LID+'cb')||'{}');
+  function sv(){localStorage.setItem(LID+'cb',JSON.stringify(S));info();document.dispatchEvent(new Event('input'));}
+  function boxes(host,pre,list){list.forEach(x=>{const l=document.createElement('label');l.className='cb';const k=pre+x;l.innerHTML='<input type="checkbox"'+(S[k]?' checked':'')+'> '+x;l.querySelector('input').onchange=e=>{S[k]=e.target.checked?1:0;sv();};$(host).appendChild(l);});}
+  boxes('fa','a-',FN);boxes('fb','b-',FN);boxes('els','e-',EL);
+  const v=id=>$(id).value.trim();
+  function cnt(id){const t=v(id);return t?t.split(/\s+/).length:0;}
+  function info(){const f=a=>FN.filter(x=>S[a+x]).length,e=EL.filter(x=>S['e-'+x]).length;
+    $('planStat').textContent='Functions chosen: A '+f('a-')+', B '+f('b-')+' · Elements planned: '+e+' of 6 (at least 4)';
+    const w=cnt('ans-draft');$('wc').textContent=w+' words'+(w>=750&&w<=1000?' · in range':(w>1000?' · over 1,000, trim it':' · aim for 750 to 1,000'));$('wc').classList.toggle('ok',w>=750&&w<=1000);
+    const m={m1:'biophony',m2:'geophony',m3:'anthrophony',m4:'acoustic ecology'};const got=Object.keys(m).filter(k=>localStorage.getItem(LID+k)===m[k]).length;const any=Object.keys(m).filter(k=>localStorage.getItem(LID+k)).length;
+    $('matchFb').textContent=any===4?(got===4?'All four match.':'You matched '+got+' of 4. Check the ones that look off: bio is life, geo is earth, anthro is human.'):'';}
+  document.addEventListener('input',()=>setTimeout(info,0));document.addEventListener('change',()=>setTimeout(info,0));info();
+  window.pickDone=()=>{const a=localStorage.getItem(LID+'tA'),b=localStorage.getItem(LID+'tB');return a&&b&&a!==b&&v('ans-guess');};
+  window.planDone=()=>{const f=a=>FN.some(x=>S[a+x]);return f('a-')&&f('b-')&&v('ans-ia')&&v('ans-ib')&&v('ans-ea')&&v('ans-eb')&&EL.filter(x=>S['e-'+x]).length>=4&&v('ans-share')&&v('ans-thesis');};
+  window.draftDone=()=>cnt('ans-draft')>=750;
+  window.selfDone=()=>['s1','s2','s3'].every(k=>localStorage.getItem(LID+k))&&v('ans-improve');
+  const fg=localStorage.getItem('motw-w27-l1:instinct');$('firstGuess').querySelector('span').textContent=fg&&fg.trim()?fg:'(You have not written it yet. It is in Lesson 1, Start Here.)';
+  window.pdfExtra=()=>{const E=x=>(x||'').replace(/</g,'&lt;').replace(/\n/g,'<br>');const a=localStorage.getItem(LID+'tA')||'',b=localStorage.getItem(LID+'tB')||'';
+    return '<h3>My two traditions</h3><p>'+E(a)+' and '+E(b)+' '+E(localStorage.getItem(LID+'other'))+'</p><h3>Functions chosen</h3><p>A: '+FN.filter(x=>S['a-'+x]).join(', ')+'<br>B: '+FN.filter(x=>S['b-'+x]).join(', ')+'</p><h3>Elements planned</h3><p>'+EL.filter(x=>S['e-'+x]).join(', ')+'</p><h3>My essay draft ('+cnt('ans-draft')+' words)</h3><p>'+E(localStorage.getItem(LID+'draft'))+'</p><h3>My first instinct (Lesson 1)</h3><p>'+E(fg)+'</p>';};
+})();
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300340-w27-l4", "title": "Lesson 4 \u00b7 Q3 Project: Music and Identity", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300340","tagged":"2026-12-11","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"al","state":"AL","label":"Alabama Course of Study"}],"item":[{"fw":"fl","code":"MU.912.C.1.2","role":"assess"},{"fw":"tx","code":"117.314(c)(5)(A)","role":"assess"},{"fw":"ar","code":"CN.10","role":"assess"},{"fw":"ar","code":"CN.11","role":"teach"},{"fw":"al","code":"8","role":"assess"},{"fw":"al","code":"19","role":"assess"}],"blocks":{"your-quarter-3-capstone-music-and-identi":{"hash":"604e99a1236c","tags":[{"fw":"ar","code":"CN.11","role":"teach"}]},"plan-your-comparison":{"hash":"aa0669a73e7f","tags":[{"fw":"fl","code":"MU.912.C.1.2","role":"assess"},{"fw":"tx","code":"117.314(c)(5)(A)","role":"assess"},{"fw":"al","code":"8","role":"assess"}]},"ask-dr-cadence":{"hash":"818bcdc96288","tags":[{"fw":"tx","code":"117.314(c)(5)(A)","role":"teach"}]},"self-check-against-the-rubric":{"hash":"b2c827953d72","tags":[{"fw":"tx","code":"117.314(c)(5)(A)","role":"assess"}]},"my-first-instinct-lesson":{"hash":"f6d2137ca7c2","tags":[{"fw":"ar","code":"CN.10","role":"assess"},{"fw":"al","code":"19","role":"assess"}]}}}</script>
+</body></html>

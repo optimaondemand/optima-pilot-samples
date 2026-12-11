@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 4 · Two Songs, Two Struggles: Essay, Discussion, and Look Back</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.rub{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px;background:#fff}
+.rub th,.rub td{border:1.5px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.rub th{background:var(--navy);color:#fff}
+.rub td.p{text-align:center;font-weight:700;color:var(--red);width:60px}
+.para{border-left:5px solid var(--navy);padding-left:14px;margin:14px 0}
+.para b.h{color:var(--red);letter-spacing:1px;font-size:13px;display:block}
+.sides{display:grid;grid-template-columns:1fr 50px 1fr;gap:8px;align-items:center;margin:12px 0}
+.sides .s{background:#fff;border:2px solid var(--navy);border-radius:12px;padding:10px;text-align:center}
+.sides .s b{display:block;color:var(--red);font-size:13px;letter-spacing:1px}
+.sides .m{text-align:center;color:var(--red);font-size:26px}
+.match{display:grid;grid-template-columns:1fr 1.7fr;gap:8px 12px;align-items:center;margin:8px 0}
+.match .t{font-weight:700;color:var(--navy)}
+select{font:inherit;font-size:16px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);max-width:100%}
+.mres{font-size:15px;min-height:22px;font-weight:600;color:var(--navy);margin:6px 0}
+.obs{border:1.5px dashed var(--line);border-radius:10px;padding:10px 14px;margin:10px 0;background:#fffdf8}
+@media (max-width:760px){.sides,.match{grid-template-columns:1fr}}
+</style></head>
+<body data-lesson="motw-w22-l4" data-hero="img/w22-mahalia-jackson-1962.jpg" data-hero-credit="Photo: Carl Van Vechten, Library of Congress, 1962. Public domain, via Wikimedia Commons.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · MUSIC OF THE WORLD</div><h1><a href="index.html" title="Back to the semester map">Lesson 4 · Two Songs, Two Struggles: Essay, Discussion, and Look Back</a></h1><div class="meta">Week 22 · Music and Social Justice · Lesson 4 of 4 · 10 points · about 60 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Native Music Check">
+  <h2>First, a check on last week</h2>
+  <div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to show what I remember about contemporary Native music, powwow step, sovereignty, and consent.</li><li>I will be able to compare two protest songs from different struggles using the four properties.</li><li>I will be able to take a position on whether music changes social conditions or is only symbolic.</li></ul></div>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>This lesson wraps up two weeks at once, Native contemporary music and protest music. First you pull last week out of memory and answer five questions. Then comes your protest music essay, then a position on a hard question, then a look back at your first instinct.</div></div>
+  <p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p>
+  <div class="act"><span class="num">1</span><h3>From memory</h3>
+    <p>Without looking anything up, write what you remember about contemporary Native music: powwow step, sovereignty, cultural revitalization, Buffy Sainte-Marie, and The Halluci Nation. Short phrases are fine.</p>
+    <textarea id="ans-recall" data-save="recall" data-label="From memory: contemporary Native music" placeholder="Powwow step is... Sovereignty means..."></textarea>
+  </div>
+  <div class="act g"><span class="num">2</span><h3>Five questions on Native contemporary music</h3>
+    <p>1. The Halluci Nation's "powwow step" sound fuses which two ingredients?</p>
+    <div class="choice" data-q="n1" data-label="Quiz 10, item 1: powwow step" data-ans="powwow drum-and-vocal recordings and electronic dance production" data-no="Think of the two toolboxes."><button>country guitar and gospel choir singing</button><button>orchestral strings and opera-trained voices</button><button>powwow drum-and-vocal recordings and electronic dance production</button><button>mariachi trumpets and reggae rhythms</button></div>
+    <p>2. Calling contemporary Native music an act of <b>sovereignty</b> means that...</p>
+    <div class="choice" data-q="n2" data-label="Quiz 10, item 2: sovereignty" data-ans="the nations and artists themselves decide how their culture is represented and shared" data-no="Sovereignty is about who decides."><button>the nations and artists themselves decide how their culture is represented and shared</button><button>the music uses only traditional instruments</button><button>the artists refuse to use modern recording technology</button><button>the music may only be performed on tribal land</button></div>
+    <p>3. Why does it matter that The Halluci Nation records WITH powwow drum groups such as Black Bear rather than sampling recordings without asking?</p>
+    <div class="choice" data-q="n3" data-label="Quiz 10, item 3: consent" data-ans="many songs are owned or sacred property, so consent determines what may be shared" data-no="Think about the guest bar in the studio."><button>copyright law forbids sampling drums of any kind</button><button>powwow singing cannot be captured by ordinary microphones</button><button>it is cheaper than licensing commercial samples</button><button>many songs are owned or sacred property, so consent determines what may be shared</button></div>
+    <p>4. Buffy Sainte-Marie is best described as...</p>
+    <div class="choice" data-q="n4" data-label="Quiz 10, item 4: Buffy Sainte-Marie" data-ans="a folk-revival singer-songwriter who became popular music's most prominent voice for Indigenous rights" data-no="She came up through the 1960s folk revival."><button>an Ottawa DJ who invented powwow step in 2008</button><button>a folk-revival singer-songwriter who became popular music's most prominent voice for Indigenous rights</button><button>a classical tenor who records only in the Wolastoqey language</button><button>a powwow drum group leader who collaborates with electronic producers</button></div>
+    <p>5. <b>Cultural revitalization</b> means...</p>
+    <div class="choice" data-q="n5" data-label="Quiz 10, item 5: revitalization" data-ans="actively bringing languages, songs, and practices into living use by new generations" data-no="Think of Jeremy Dutcher's 1907 recordings."><button>preserving recordings in climate-controlled museum storage</button><button>actively bringing languages, songs, and practices into living use by new generations</button><button>banning modern influences from traditional music</button><button>translating all traditional songs into English so more people can understand them</button></div>
+  </div>
+  <details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs">
+    <button data-a="Sovereignty is about who decides. Revitalization is about bringing songs and languages back into everyday use. One is authority, the other is activity.">Sovereignty or revitalization?</button>
+    <button data-a="All five questions come from Week 21. The lessons and your Consent Studio notes are the place to look after you have tried from memory.">Where was this covered?</button>
+  </div><div class="ans"></div></details>
+  <div class="next"><button class="btn">Continue to The Essay →</button></div>
+</section>
+<section class="tab" data-title="The Essay">
+  <h2>Protest music essay: two songs, two struggles</h2>
+  <p>This week put protest songs from three continents and two centuries side by side. Now build a comparison of your own. Your teacher reads and responds to this essay, and your teacher's feedback is meant to be used in your Quarter 3 Music and Identity Comparative Essay.</p>
+  <div class="key"><b class="k">YOUR TWO SONGS</b>Choose <b>two protest songs from different cultures or different eras</b> (or both). At least one must come from this list: the spirituals, Fela Kuti, Bob Marley, the South African freedom songs, "We Shall Overcome," Bob Dylan, or Kendrick Lamar's "Alright." The second may be any protest song you can verify, from any country or decade, including one in a language you do not speak.</div>
+  <div class="act g"><span class="num">3</span><h3>Plan your two songs</h3>
+    <input type="text" id="ans-song1" data-save="song1" data-label="Essay: song 1 (title, artist or tradition, time and place)" placeholder="Song 1: title, artist or tradition">
+    <input type="text" id="ans-song2" data-save="song2" data-label="Essay: song 2 (title, artist or tradition, time and place)" placeholder="Song 2: title, artist or tradition" style="margin-top:8px">
+  </div>
+  <div class="act g"><span class="num">4</span><h3>Write the essay</h3>
+    <p class="credit">Three to four paragraphs. Name titles and artists freely and link to recordings if you like, but <b>do not quote or paste any lyrics</b>. Describe the sound and the message in your own words.</p>
+    <div class="para"><b class="h">PARAGRAPH 1 · THE SITUATIONS</b>For each song, name the title, artist or tradition, and the specific injustice or struggle it answered. Be concrete about time and place.</div>
+    <textarea id="ans-e1" data-save="e1" data-label="Essay, paragraph 1: the situations" placeholder="Song 1 answered... Song 2 answered..." style="min-height:170px"></textarea>
+    <div class="para"><b class="h">PARAGRAPH 2 · THE MUSIC</b>Compare how each song actually works <b>as music</b>. Which of the four properties (memorable, community-building, deniable, emotionally direct) does each song lean on hardest, and what in the sound (form, texture, dynamics, a repeated refrain, a crowd) does the leaning? Point to specific moments.</div>
+    <textarea id="ans-e2" data-save="e2" data-label="Essay, paragraph 2: the music" placeholder="Song 1 leans on... because at about... I hear..." style="min-height:170px"></textarea>
+    <div class="para"><b class="h">PARAGRAPH 3 (AND 4 IF YOU NEED IT) · THE COMPARISON</b>What do these two songs, from different worlds, have in common? What does each one do that the other does not? End with one sentence on what the pairing taught you about why movements sing.</div>
+    <textarea id="ans-e3" data-save="e3" data-label="Essay, paragraph 3: the comparison" placeholder="What the two songs share is... What differs is..." style="min-height:170px"></textarea>
+  </div>
+  <div class="obs"><p class="credit">Paragraph 4 (only if you need it): finish the comparison and write your closing sentence.</p>
+    <textarea id="ans-e4" data-save="e4" data-label="Essay, paragraph 4 (optional): closing sentence and anything else" placeholder="This pairing taught me that movements sing because..." style="min-height:110px"></textarea></div>
+  <p>Your teacher will score the essay out of 10 with this rubric.</p>
+  <table class="rub"><tr><th>Criterion</th><th>Pts</th><th>Full credit looks like</th></tr>
+    <tr><td>Two appropriate songs, situations accurately described</td><td class="p">3</td><td>Different cultures or eras; each struggle named with concrete time and place</td></tr>
+    <tr><td>Musical analysis with course vocabulary</td><td class="p">4</td><td>Four-properties framework applied to both songs; specific musical moments cited, not just the words' message</td></tr>
+    <tr><td>Comparison and insight</td><td class="p">2</td><td>A real likeness and a real difference, plus a considered closing observation</td></tr>
+    <tr><td>Craft</td><td class="p">1</td><td>3 to 4 clear paragraphs, own words, no lyric quotations</td></tr></table>
+  <div class="next"><button class="btn">Continue to Does the Song Do Anything? →</button></div>
+</section>
+<section class="tab" data-title="Does the Song Do Anything?">
+  <h2>Does the song do anything?</h2>
+  <div class="key"><b class="k">THE SKEPTIC'S CASE</b>Apartheid was ended by negotiations, sanctions, and organized resistance, not by singing. The Civil Rights Act was passed by Congress, not by "We Shall Overcome." Music, the skeptic says, is a symbol. The real work happens elsewhere.</div>
+  <div class="sides"><div class="s"><b>ONLY SYMBOLIC</b>the real work happens elsewhere</div><div class="m" aria-hidden="true">⇄</div><div class="s"><b>REAL CHANGE</b>the symbolic is a real change too</div></div>
+  <div class="act g"><span class="num">5</span><h3>Your position</h3>
+    <p><b>Can music actually change social conditions, or is it "only" symbolic?</b> Either side counts, including arguing that the symbolic is itself real change.</p>
+    <select data-save="pos" data-label="Discussion: my position"><option value="">Choose a position</option><option>Music is only symbolic; the real work happens elsewhere</option><option>Music changes social conditions</option><option>The symbolic is itself a real change</option></select>
+    <select data-save="ex" data-label="Discussion: my example" style="margin-top:8px"><option value="">Choose one example</option><option>The coded spirituals</option><option>"Nkosi Sikelel' iAfrika" and the toyi-toyi</option><option>The freedom songs of the US Civil Rights Movement</option><option>Bob Dylan and the anti-war movement</option><option>"Alright" and Black Lives Matter</option><option>Fela Kuti</option></select>
+    <p>State your position plainly, then support it with that <b>one specific, accurate example</b>. Say what the music concretely did, or failed to do, for that movement, using what the lessons taught. Name titles and artists. Do not paste any lyrics.</p>
+    <textarea id="ans-pos" data-save="posx" data-label="Discussion: my position and example, with what the music concretely did or failed to do" placeholder="I think... My example is... In that movement the music..." style="min-height:170px"></textarea>
+  </div>
+  <div class="obs"><p class="credit">Optional extra: name the strongest point someone on the other side could make about your example, and one thing it leaves out.</p>
+    <textarea id="ans-reply" data-save="reply" data-label="Discussion, optional: the strongest point on the other side, and what it leaves out" placeholder="Optional: someone on the other side could say..." style="min-height:80px"></textarea></div>
+  <div class="next"><button class="btn">Continue to Look Back →</button></div>
+</section>
+<section class="tab" data-title="Look Back">
+  <h2>Look back at your first instinct</h2>
+  <div class="act g"><span class="num">6</span>
+    <p>At the start of the week you guessed why people organizing for change reach for music instead of, or alongside, speeches. Here is what you wrote:</p>
+    <div class="key" id="firstGuess"><b class="k">MY FIRST INSTINCT (LESSON 1)</b><span></span></div>
+    <h3>Answer it again with the tools</h3>
+    <p>Name the four properties. Then, in two or three sentences, explain which one you now think does the most work, using one example from this module as evidence.</p>
+    <textarea id="ans-revisit" data-save="revisit" data-label="My answer now: the four properties and the one that does the most work" placeholder="The four properties are... I think... does the most work because..."></textarea>
+    <h3>Same deniability, a century apart</h3>
+    <p>In your own words: how did the same deniability that protected coded spirituals in the 1800s also protect South African freedom songs a century later?</p>
+    <textarea id="ans-denia" data-save="denia" data-label="How the same deniability protected spirituals and South African freedom songs" placeholder="In both cases, ..."></textarea>
+    <h3>An old tool in a new form</h3>
+    <p>This module showed a studio hip-hop track doing the same job a gospel-rooted song did sixty years earlier. Where else have you seen an old tool survive by changing its form? Music or anything else.</p>
+    <textarea id="ans-oldtool" data-save="oldtool" data-label="An old tool that survived by changing its form" placeholder="I have seen..."></textarea>
+    <p>How confident are you now explaining what a song can <b>do</b> for a movement, beyond expressing how people feel?</p>
+    <select data-save="conf2" data-label="Confidence at the end: what a song can do for a movement (1 to 5)"><option value="">Choose 1 to 5</option><option>1 · not yet</option><option>2</option><option>3</option><option>4</option><option>5 · very confident</option></select>
+  </div>
+  <div class="act g" data-done="matchDone"><span class="num">7</span><h3>Match the term to its definition</h3>
+    <p>A self-check across both weeks. Choose the definition that fits each term, then press Check.</p>
+    <div class="match" id="match"></div>
+    <button class="btn" id="matchCheck">Check my matches</button>
+    <div class="mres" id="mres" aria-live="polite"></div>
+  </div>
+  <div class="act"><span class="num">8</span><h3>Before you turn in</h3>
+    <div class="checklist"><label><input type="checkbox"> I answered the five Native music questions.</label><label><input type="checkbox"> My essay compares two songs from different cultures or eras, with no lyrics quoted.</label><label><input type="checkbox"> My discussion response states a position and one accurate example.</label></div>
+    <p>Tap <b>Save my PDF</b>. It prints your essay, your position, and your look back. Then upload the PDF to this lesson's assignment.</p>
+    <button class="btn green" id="pdfBtn">📄 Save my PDF</button>
+  </div>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Movements sing because a song can do what a speech cannot: it is memorable, it builds community, it is deniable, and it is emotionally direct. From coded spirituals to "Alright," the genres change and the four properties do not.</div></div>
+</section>
+</main>
+<footer>Music of the World · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="deco.js"></script>
+<script>
+(function(){
+  const fg=localStorage.getItem('motw-w22-l1:instinct'); document.querySelector('#firstGuess span').textContent=fg&&fg.trim()?fg:'(You have not written it yet. It is in Lesson 1, Start Here.)';
+  const P='motw-w22-l4:';
+  const DEFS=[['protest music','Music created to challenge injustice, organize resistance, or document social conditions; a job, not a genre'],['freedom songs','Songs a movement uses to keep morale up, coordinate action, and express solidarity'],['toyi-toyi','A stamping, chanting protest dance performed by large groups in South Africa'],['deniable / coded','A song that seems to mean one thing while its community hears another'],['"We Shall Overcome"','The primary anthem of the US Civil Rights Movement, slow and built for a crowd to carry'],['powwow step','Powwow drum and vocal recordings made by consent, layered over electronic dance production'],['sovereignty','A nation\'s right to govern itself and decide how its culture is shared']];
+  const order=DEFS.map((d,i)=>i).sort((a,b)=>((a*3+2)%8)-((b*3+2)%8));
+  const box=document.getElementById('match'); const saved=JSON.parse(localStorage.getItem(P+'match')||'{}');
+  DEFS.forEach(([t],i)=>{ const l=document.createElement('span'); l.className='t'; l.textContent=t; const s=document.createElement('select'); s.innerHTML='<option value="">choose the definition</option>'+order.map(j=>'<option value="'+j+'">'+DEFS[j][1]+'</option>').join(''); s.value=saved[i]!==undefined?saved[i]:''; s.onchange=()=>{ saved[i]=s.value; localStorage.setItem(P+'match',JSON.stringify(saved)); document.getElementById('mres').textContent=''; }; box.append(l,s); });
+  document.getElementById('matchCheck').onclick=()=>{ const m=document.getElementById('mres'); if(Object.keys(saved).filter(k=>saved[k]!=='').length<DEFS.length){ m.textContent='Choose a definition for every term first.'; return; } const ok=DEFS.filter((d,i)=>String(saved[i])===String(i)).length; if(ok===DEFS.length){ localStorage.setItem(P+'matchok','1'); m.textContent='All seven match.'; chime(); } else m.textContent=ok+' of '+DEFS.length+' match. Try the ones you are least sure of again.'; };
+  window.matchDone=()=>localStorage.getItem(P+'matchok')==='1';
+})();
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300340-w22-l4", "title": "Lesson 4 \u00b7 Two Songs, Two Struggles: Essay, Discussion, and Look Back", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300340","tagged":"2026-12-11","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"al","state":"AL","label":"Alabama Course of Study"}],"item":[{"fw":"fl","code":"MU.912.H.1.1","role":"assess"},{"fw":"fl","code":"MU.912.H.2.1","role":"assess"},{"fw":"fl","code":"MU.912.O.1.1","role":"assess"},{"fw":"tx","code":"117.314(c)(5)(C)","role":"assess"},{"fw":"tx","code":"117.314(c)(5)(A)","role":"assess"},{"fw":"ar","code":"CN.10","role":"assess"},{"fw":"al","code":"20","role":"assess"},{"fw":"al","code":"19","role":"assess"}],"blocks":{"first-a-check-on-last-week":{"hash":"34e4f6219f16","tags":[{"fw":"fl","code":"MU.912.H.1.1","role":"practice"},{"fw":"fl","code":"MU.912.H.2.1","role":"practice"},{"fw":"tx","code":"117.314(c)(5)(C)","role":"practice"},{"fw":"al","code":"20","role":"practice"}]},"from-memory":{"hash":"ba34296fe752","tags":[{"fw":"fl","code":"MU.912.H.1.1","role":"teach"},{"fw":"tx","code":"117.314(c)(5)(C)","role":"teach"},{"fw":"al","code":"20","role":"teach"}]},"five-questions-on-native-contemporary-mu":{"hash":"fef1a8b68993","tags":[{"fw":"fl","code":"MU.912.H.1.1","role":"assess"},{"fw":"tx","code":"117.314(c)(5)(C)","role":"assess"},{"fw":"al","code":"20","role":"assess"}]},"ask-dr-cadence":{"hash":"bf071d6fcf50","tags":[{"fw":"fl","code":"MU.912.H.1.1","role":"teach"},{"fw":"fl","code":"MU.912.H.2.1","role":"teach"},{"fw":"tx","code":"117.314(c)(5)(A)","role":"teach"},{"fw":"al","code":"20","role":"teach"}]},"plan-your-two-songs":{"hash":"7cd91bf182f9","tags":[{"fw":"fl","code":"MU.912.H.1.1","role":"assess"},{"fw":"fl","code":"MU.912.O.1.1","role":"assess"},{"fw":"tx","code":"117.314(c)(5)(A)","role":"assess"},{"fw":"al","code":"20","role":"assess"}]},"does-the-song-do-anything":{"hash":"2202cf70f453","tags":[{"fw":"fl","code":"MU.912.H.2.1","role":"teach"}]},"your-position":{"hash":"d8690f6b40fd","tags":[{"fw":"fl","code":"MU.912.H.1.1","role":"assess"},{"fw":"fl","code":"MU.912.H.2.1","role":"assess"},{"fw":"tx","code":"117.314(c)(5)(C)","role":"assess"},{"fw":"ar","code":"CN.10","role":"assess"},{"fw":"al","code":"20","role":"assess"}]},"look-back-at-your-first-instinct":{"hash":"7d0ce49104f2","tags":[{"fw":"ar","code":"CN.10","role":"practice"},{"fw":"al","code":"19","role":"practice"}]},"my-first-instinct-lesson":{"hash":"08e08df3cb3e","tags":[{"fw":"ar","code":"CN.10","role":"assess"},{"fw":"al","code":"19","role":"assess"}]},"match-the-term-to-its-definition":{"hash":"6936c7f1c869","tags":[{"fw":"fl","code":"MU.912.H.1.1","role":"practice"},{"fw":"tx","code":"117.314(c)(5)(A)","role":"practice"},{"fw":"al","code":"20","role":"practice"}]}}}</script>
+</body></html>

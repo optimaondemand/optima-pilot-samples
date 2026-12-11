@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 3 · Hallyu and Soft Power</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.order{display:grid;gap:8px;margin:10px 0}
+.order .row{display:grid;grid-template-columns:1fr 110px;gap:10px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px}
+.order .row.ok{border-color:var(--ok);background:var(--ok-l)}
+.order .row.no{border-color:var(--no)}
+.order select{font:inherit;font-size:15px;padding:5px;border-radius:6px;border:1.5px solid var(--line)}
+.loop{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0;align-items:stretch}
+.loop button{font:inherit;font-size:14px;text-align:center;padding:10px 6px;border-radius:12px;border:2px solid var(--navy);background:#fff;cursor:pointer;position:relative}
+.loop button b{display:block;color:var(--red);font-size:12px;letter-spacing:1px}
+.loop button.seen{background:var(--navy-l)}
+.loop button:not(:last-child)::after{content:"→";position:absolute;right:-14px;top:38%;color:var(--red);font-weight:700;font-size:20px;z-index:2}
+.loopcard{min-height:84px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sortrow{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;margin:6px 0}
+.sortrow.ok{border-color:var(--ok);background:var(--ok-l)}
+.sortrow.no{border-color:var(--no);background:var(--red-l)}
+.sortrow button{font:inherit;font-size:14px;padding:6px 10px;border-radius:8px;border:1.5px solid var(--line);background:#fff;cursor:pointer;margin-left:6px}
+.sortrow button:hover{border-color:var(--navy)}
+.pt{border-left:5px solid var(--red);background:#fff;border-radius:0 10px 10px 0;padding:6px 14px;margin:10px 0}
+.pt b.k{color:var(--red);letter-spacing:2px;font-size:13px}
+@media (max-width:760px){.loop{grid-template-columns:1fr}.loop button:not(:last-child)::after{content:"↓";right:auto;left:48%;top:auto;bottom:-18px}.pair{grid-template-columns:1fr}}
+</style></head>
+<body data-lesson="motw-w23-l3" data-hero="img/w23-bts-white-house-2022.jpg" data-hero-credit="Photo: The White House, 2022. Public domain.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · MUSIC OF THE WORLD</div><h1><a href="index.html" title="Back to the semester map">Lesson 3 · Hallyu and Soft Power</a></h1><div class="meta">Week 23 · K-Pop, BTS and the Korean Wave · Lesson 3 of 4 · 10 points · about 50 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Hallyu">
+  <h2>A nation exports its culture</h2>
+  <div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to define Hallyu, soft power, and cultural diplomacy and keep the three terms apart.</li><li>I will be able to put key events of the Korean Wave in order.</li><li>I will be able to take a position on whether music should be a tool of national strategy, with one benefit and one risk.</li></ul></div>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>K-pop is one wave in something much larger. Today the question is bigger than any song: when a government backs an art form as strategy, is that good for the art, the artists, or the country?</div></div>
+  <p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p>
+  <p><b>Hallyu</b>, "the Korean Wave," is the global spread of South Korean culture: music, film, television dramas, food, beauty, and fashion. The name was coined by Chinese journalists in the late 1990s as Korean dramas swept East Asia. What makes Hallyu unusual is that it is not an accident. After the 1997 Asian financial crisis devastated South Korea's economy, its government made a deliberate choice: culture would become a strategic export industry, supported with ministry budgets, content agencies, and national policy, the way other countries support shipbuilding or semiconductors.</p>
+  <p>The bet paid off on a scale nobody predicted. Psy's "Gangnam Style" became the first video in YouTube history to reach one billion views in 2012. The film <i>Parasite</i> won the Academy Award for Best Picture in 2020. BTS filled stadiums on every continent that has them.</p>
+  <div class="act" data-done="orderDone"><span class="num">1</span><h3>Put the wave in order</h3>
+    <p>Choose the order for each event, from 1 (earliest) to 6 (latest). Use the facts on this page.</p>
+    <div class="order" id="order"></div>
+    <p class="credit" id="orderMsg" aria-live="polite"></p>
+  </div>
+  <div class="act g"><span class="num">2</span><h3>Check the wave</h3>
+    <p>"Hallyu" refers to...</p>
+    <div class="choice" data-q="hl1" data-label="What Hallyu means" data-ans="the global spread of Korean culture: music, film, TV, food, fashion" data-no="Reread the first paragraph on this tab."><button>the official fandom name for BTS supporters</button><button>the K-pop training system inside an agency</button><button>the first-week chart window labels target</button><button>the global spread of Korean culture: music, film, TV, food, fashion</button></div>
+  </div>
+  <div class="next"><button class="btn">Continue to Soft Power →</button></div>
+</section>
+<section class="tab" data-title="Soft Power">
+  <h2>Attraction, not force</h2>
+  <p>Political scientists have a name for what South Korea built. <b>Soft power</b>, a term coined by the scholar Joseph Nye, is a nation's ability to get what it wants through attraction rather than force or payment. Armies and sanctions are hard power; a song the whole world chooses to love is soft power. And when a government deliberately uses culture to build relationships between nations, that is <b>cultural diplomacy</b>.</p>
+  <p>South Korea practices it openly: BTS addressed the United Nations General Assembly in 2018 on self-acceptance, and in 2021 the South Korean president appointed the group Special Presidential Envoys for Future Generations and Culture, sending pop musicians to the UN as official representatives of the nation.</p>
+  <div class="act" data-done="loopDone"><span class="num">3</span><h3>Walk around the export loop</h3>
+    <div class="loop" id="loop"></div>
+    <div class="card loopcard" id="loopcard" aria-live="polite"><b>Tap each box from left to right.</b> The audience is never forced. That is exactly what makes soft power different from hard power.</div>
+  </div>
+  <div class="act g"><span class="num">4</span><h3>Look closely: two checks</h3>
+    <figure class="fig"><img src="img/w23-bts-white-house-2022.jpg" alt="Seven members of a Korean pop group in matching black suits stand in the Oval Office around a smiling man in a blue suit" loading="lazy" data-zoom="2.4"><figcaption>BTS with President Joe Biden at the White House, May 31, 2022. Move the magnifying glass over the picture.<span class="cr">Photo: The White House, 2022. Public domain, via Wikimedia Commons. <a href="https://commons.wikimedia.org/wiki/File:BTS_with_President_Biden_at_the_White_House_for_2022_AAPI_Heritage_Month_on_May_31,_2022.jpg" target="_blank" rel="noopener">Source</a></span></figcaption></figure>
+    <p>1. How many members of the group stand in the photo?</p>
+    <div class="choice" data-q="ph1" data-label="Members of the group in the photo" data-ans="Seven" data-no="Count the people in black suits, one at a time, with the magnifying glass."><button>Five</button><button>Seven</button><button>Nine</button><button>Twelve</button></div>
+    <p>2. What do the group's members wear?</p>
+    <div class="choice" data-q="ph2" data-label="What the members wear" data-ans="Matching black suits" data-no="Look at the whole row, not one person."><button>Matching black suits</button><button>Bright stage costumes</button><button>Mixed casual clothes</button><button>Blue suits like the man in the middle</button></div>
+    <p>In the photo, the members dress alike and stand close together, as they do on stage. In your own words: what could a picture like this do for a country that a speech could not?</p>
+    <textarea id="ans-pic" data-save="pic" data-label="What a picture like this could do for a country" placeholder="A picture like this can..."></textarea>
+  </div>
+  <div class="next"><button class="btn">Continue to Benefits and Risks →</button></div>
+</section>
+<section class="tab" data-title="Benefits and Risks">
+  <h2>When music becomes statecraft</h2>
+  <div class="pair">
+    <div class="card"><h4>The benefits are real</h4>Soft power lets a mid-sized nation be heard without weapons or coercion. Cultural exports bring billions of dollars home; one Seoul research institute estimated BTS alone generated several billion dollars a year for the South Korean economy at their peak. Young Koreans saw their language and culture celebrated instead of overlooked. And artists gained platforms no musician had before: a pop group speaking at the United Nations about mental health reaches people no diplomat can reach.</div>
+    <div class="card"><h4>The risks are just as real</h4>When culture becomes statecraft, it inherits politics. After South Korea deployed a US missile-defense system in 2016, China sharply restricted Korean entertainment in retaliation, and an entire export market closed almost overnight; the artists had done nothing but exist as symbols of their nation. Idols carry the weight of national representation whether they choose it or not, on top of an already demanding training system that critics say asks too much of very young performers.</div>
+  </div>
+  <div class="key"><b class="k">KEY POINT</b>Soft power is real power, and real power always carries real risk. The same wave that carries a culture outward can crash back on the artists riding it. Hold both truths at once: that is what analyzing a system means, as opposed to being a fan or a critic of one.</div>
+  <div class="act" data-done="brDone"><span class="num">5</span><h3>Benefit or risk?</h3>
+    <div id="br"></div>
+    <p class="credit" id="brMsg" aria-live="polite"></p>
+  </div>
+  <div class="act g"><span class="num">6</span><h3>Graded checks</h3>
+    <p>1. What makes soft power "soft"?</p>
+    <div class="choice" data-q="sp1" data-label="Why soft power is soft" data-ans="it works through attraction people choose, not force or payment" data-no="Think about armies and sanctions: which kind of power is that?"><button>it produces no measurable economic return</button><button>it works through attraction people choose, not force or payment</button><button>it only works for small nations</button><button>it is unofficial and never involves governments</button></div>
+    <p>2. A government deliberately uses culture to build relationships between nations. That strategy is called...</p>
+    <div class="choice" data-q="sp2" data-label="Cultural diplomacy" data-ans="cultural diplomacy" data-no="Reread the second paragraph on the Soft Power tab."><button>hard power</button><button>fan translation</button><button>trade protectionism</button><button>cultural diplomacy</button></div>
+    <p>3. Which of these is a documented RISK of music serving as a geopolitical tool?</p>
+    <div class="choice" data-q="sp3" data-label="A documented risk" data-ans="a political dispute can close an entire export market to the artists overnight" data-no="Look at the card called The risks are just as real."><button>audiences lose interest in music with any national identity</button><button>soft power legally obligates other nations to cooperate</button><button>a political dispute can close an entire export market to the artists overnight</button><button>chart companies refuse to count international streams</button></div>
+  </div>
+  <div class="next"><button class="btn">Continue to Take a Position →</button></div>
+</section>
+<section class="tab" data-title="Take a Position">
+  <h2>Can music be a weapon of peace?</h2>
+  <div class="listen"><div class="lf">South Korea deliberately funds and promotes pop music as national strategy. It has worked: BTS addressed the United Nations, and the group was appointed official presidential envoys. It has also cost the artists: when a 2016 political dispute between South Korea and China turned hostile, the Chinese market closed to Korean acts almost overnight.</div></div>
+  <div class="act g" data-done="posDone"><span class="num">7</span><h3>Your post: should music be a geopolitical or soft-power tool?</h3>
+    <div class="pt"><b class="k">A · POSITION</b> State your position plainly.</div>
+    <select data-save="side" data-label="My position (choice)"><option value="">Choose a starting point</option><option>Yes, music should be used this way</option><option>No, music should not be used this way</option><option>It depends</option></select>
+    <textarea class="pw" id="ans-pos" data-save="pos" data-label="A. My position, stated plainly" placeholder="My position is..."></textarea>
+    <div class="pt"><b class="k">B · A BENEFIT</b> At least one specific benefit from this module: economic return, national voice without force, a platform for artists, or cultural pride.</div>
+    <textarea class="pw" id="ans-ben" data-save="ben" data-label="B. A specific benefit from this module" placeholder="One benefit is..."></textarea>
+    <div class="pt"><b class="k">C · A RISK</b> At least one specific risk from this module: political retaliation, the weight of national representation on artists, or whose vision the music serves.</div>
+    <textarea class="pw" id="ans-risk" data-save="risk" data-label="C. A specific risk from this module" placeholder="One risk is..."></textarea>
+    <div class="pt"><b class="k">D · THE HARD QUESTION</b> When a government funds an art form as strategy, who is the music finally serving? You may land on "it depends," but you must say what it depends on.</div>
+    <textarea class="pw" id="ans-serve" data-save="serve" data-label="D. Who the music is finally serving" placeholder="The music is finally serving... It depends on..."></textarea>
+  </div>
+  <div class="card"><b>Optional reply (not required).</b> Think of a classmate who took a different position. State the strongest version of their argument in one sentence before you push back.
+    <textarea id="ans-reply" data-save="reply" data-label="Optional reply: the strongest version of the other side" placeholder="Optional. The strongest version of the other side is..."></textarea></div>
+  <details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs">
+    <button data-a="Yes. A clear 'it depends' is a real answer if you say what it depends on, for example who controls the music, or whether the artists chose the role.">Can I say it depends?</button>
+    <button data-a="Hallyu is the whole cultural wave, what spreads. Soft power is the influence a nation gains from it, what it earns. Cultural diplomacy is a government deliberately using culture to build relationships between nations, the strategy.">How do Hallyu, soft power, and cultural diplomacy differ?</button>
+    <button data-a="Use the 2016 missile-defense dispute and China's restriction of Korean entertainment, or the weight idols carry as national symbols. Both are in this lesson.">Where do I find a specific risk?</button>
+    <button data-a="No. Name songs and groups freely, but write your own words only.">Can I quote lyrics?</button>
+  </div><div class="ans"></div></details>
+  <div class="next"><button class="btn">Continue to My Pass →</button></div>
+</section>
+<section class="tab" data-title="My Pass">
+  <h2>Before you turn in</h2>
+  <div class="act"><span class="num">8</span><h3>Check your post</h3>
+    <div class="checklist"><label><input type="checkbox"> My position is clear.</label><label><input type="checkbox"> I gave one benefit and one risk.</label><label><input type="checkbox"> I answered who the music serves.</label></div>
+    <p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p>
+    <p>Your name for the PDF:</p>
+    <input type="text" data-save="name" placeholder="First and last name">
+    <button class="btn green" id="pdfBtn">📄 Save my PDF</button>
+  </div>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>You now have the whole system: the company, the fandom, the nation. Next lesson you listen to it with two different sets of ears.</div></div>
+</section>
+</main>
+<footer>Music of the World · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="deco.js"></script>
+<script>
+(function(){
+  const P='motw-w23-l3:';
+  const EVT=[['The Asian financial crisis hits South Korea (1997)',1],['"Gangnam Style" reaches one billion views (2012)',2],['China restricts Korean entertainment after a missile-defense dispute (2016)',3],['BTS addresses the United Nations General Assembly (2018)',4],['Parasite wins the Academy Award for Best Picture (2020)',5],['BTS is appointed Special Presidential Envoys (2021)',6]];
+  const sh=[4,1,5,0,3,2], od=document.getElementById('order'), sv=JSON.parse(localStorage.getItem(P+'order')||'{}');
+  sh.forEach(i=>{ const r=document.createElement('div'); r.className='row'; r.dataset.i=i; r.innerHTML='<span>'+EVT[i][0]+'</span><select aria-label="Order for event"><option value="">Order</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>';
+    const s=r.querySelector('select'); s.value=sv[i]||''; s.onchange=()=>{ sv[i]=s.value; localStorage.setItem(P+'order',JSON.stringify(sv)); chk(); }; od.appendChild(r); });
+  function chk(){ let ok=0,f=0; [...od.children].forEach(r=>{ const v=r.querySelector('select').value,i=+r.dataset.i; r.classList.remove('ok','no'); if(v){ f++; if(+v===EVT[i][1]){ r.classList.add('ok'); ok++; } else r.classList.add('no'); } }); document.getElementById('orderMsg').textContent=ok===6?'In order.':(f===6?'Not yet. The years in the boxes are your clues.':''); }
+  window.orderDone=()=>[...od.children].every(r=>+r.querySelector('select').value===EVT[+r.dataset.i][1]); chk();
+  /* loop */
+  const L=[['THE NATION','South Korea backs culture as national strategy: ministry budgets, content agencies, policy.'],['CULTURAL EXPORTS','Music, film, TV, food, and fashion go out to the world.'],['GLOBAL AUDIENCES','They choose the culture freely. No force, no payment.'],['INFLUENCE AND GOODWILL','Image, trust, and diplomatic weight grow.'],['ECONOMIC RETURN','Tourism, exports, and language learning bring money and interest back.']];
+  const ls=JSON.parse(localStorage.getItem(P+'loop')||'{}'), lh=document.getElementById('loop'), lc=document.getElementById('loopcard');
+  L.forEach((x,i)=>{ const b=document.createElement('button'); b.className=ls[i]?'seen':''; b.innerHTML='<b>STEP '+(i+1)+'</b>'+x[0]; b.onclick=()=>{ ls[i]=1; localStorage.setItem(P+'loop',JSON.stringify(ls)); b.classList.add('seen'); lc.innerHTML='<b>'+x[0]+'</b><p>'+x[1]+'</p>'; }; lh.appendChild(b); });
+  window.loopDone=()=>Object.keys(ls).length>=5;
+  /* benefit or risk */
+  const BR=[['Cultural exports bring billions of dollars home','Benefit'],['China restricts Korean entertainment after a political dispute','Risk'],['A pop group speaks at the United Nations and reaches people diplomats cannot','Benefit'],['Idols carry the weight of national representation whether they choose it or not','Risk'],['A mid-sized nation is heard without weapons or coercion','Benefit'],['Critics say the training system asks too much of very young performers','Risk']];
+  const bv=JSON.parse(localStorage.getItem(P+'br')||'{}'), bh=document.getElementById('br');
+  BR.forEach((x,i)=>{ const r=document.createElement('div'); r.className='sortrow'; r.innerHTML='<span>'+x[0]+'</span><span><button>Benefit</button><button>Risk</button></span>'; const bs=r.querySelectorAll('button');
+    function paint(){ r.classList.remove('ok','no'); if(bv[i]) r.classList.add(bv[i]===x[1]?'ok':'no'); }
+    bs.forEach(b=>b.onclick=()=>{ bv[i]=b.textContent; localStorage.setItem(P+'br',JSON.stringify(bv)); paint(); u(); }); paint(); bh.appendChild(r); });
+  function u(){ const n=BR.filter((x,i)=>bv[i]===x[1]).length; document.getElementById('brMsg').textContent=n===6?'All six sorted.':n+' of 6 correct so far. Red rows need another look.'; }
+  window.brDone=()=>BR.every((x,i)=>bv[i]===x[1]); u();
+  /* post */
+  const pw=[...document.querySelectorAll('.pw')];
+  window.posDone=()=>pw.every(t=>t.value.trim().split(/\s+/).filter(Boolean).length>=6);
+  window.pdfExtra=()=>'<p class="small">Post parts written: '+pw.filter(t=>t.value.trim()).length+' of 4.</p>';
+})();
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300340-w23-l3", "title": "Lesson 3 \u00b7 Hallyu and Soft Power", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300340","tagged":"2026-12-11","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"al","state":"AL","label":"Alabama Course of Study"}],"item":[{"fw":"fl","code":"MU.912.F.2.2","role":"assess"},{"fw":"fl","code":"MU.912.H.2.1","role":"practice"},{"fw":"tx","code":"117.314(c)(5)(E)","role":"assess"},{"fw":"ar","code":"RE.8","role":"teach"},{"fw":"al","code":"18","role":"assess"}],"blocks":{"a-nation-exports-its-culture":{"hash":"adba16a9ce7f","tags":[{"fw":"fl","code":"MU.912.F.2.2","role":"teach"},{"fw":"tx","code":"117.314(c)(5)(E)","role":"teach"},{"fw":"ar","code":"RE.8","role":"teach"}]},"attraction-not-force":{"hash":"429dbdff7348","tags":[{"fw":"fl","code":"MU.912.H.2.1","role":"teach"}]},"walk-around-the-export-loop":{"hash":"d64831477119","tags":[{"fw":"fl","code":"MU.912.H.2.1","role":"practice"}]},"when-music-becomes-statecraft":{"hash":"ee462843481c","tags":[{"fw":"fl","code":"MU.912.H.2.1","role":"teach"},{"fw":"fl","code":"MU.912.F.2.2","role":"teach"}]},"the-risks-are-just-as-real":{"hash":"ab5f5e3bfed3","tags":[{"fw":"fl","code":"MU.912.F.2.2","role":"teach"}]},"can-music-be-a-weapon-of-peace":{"hash":"a6776efd79a2","tags":[{"fw":"fl","code":"MU.912.F.2.2","role":"teach"}]},"your-post-should-music-be-a-geopolitical":{"hash":"4247373c0080","tags":[{"fw":"fl","code":"MU.912.F.2.2","role":"assess"},{"fw":"tx","code":"117.314(c)(5)(E)","role":"assess"},{"fw":"al","code":"18","role":"assess"}]},"ask-dr-cadence":{"hash":"8e0d77a72089","tags":[{"fw":"tx","code":"117.314(c)(5)(E)","role":"teach"}]}}}</script>
+</body></html>

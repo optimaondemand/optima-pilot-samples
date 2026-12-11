@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 4 · Future of Music Essay, Quiz 15, and Look Back</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.wc{font-size:15px;color:var(--muted);margin:4px 0}.wc b{color:var(--navy)}.wc.ok b{color:var(--ok)}
+.pl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.pl>div{background:#fff;border:1.5px solid var(--line);border-top:5px solid var(--navy);border-radius:10px;padding:10px 12px}
+.pl>div b{display:block;color:var(--navy)}
+.rub{border-collapse:collapse;width:100%;font-size:15px}.rub th{background:var(--navy);color:#fff;text-align:left;padding:6px 10px}.rub td{border-bottom:1px solid var(--line);padding:6px 10px}
+.qh{display:inline-block;background:var(--navy-l);color:var(--navy);border-radius:999px;padding:1px 10px;font-size:13px;margin-right:6px}
+@media (max-width:760px){.pl{grid-template-columns:1fr}}
+</style></head>
+<body data-lesson="motw-w35-l4" data-hero="img/w35-berliner.jpg" data-hero-credit="Photo: unknown photographer, c. 1910 to 1929. Public domain.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · MUSIC OF THE WORLD</div><h1><a href="index.html" title="Back to the semester map">Lesson 4 · Future of Music Essay, Quiz 15, and Look Back</a></h1><div class="meta">Week 35 · Music Production and the Creative Future · Lesson 4 of 4 · 10 points · about 60 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Future of Music Essay">
+<h2>What is the future of music, and what is your stake in it?</h2>
+<div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to take and defend a position on streaming, AI, and authorship using a specific fact from this week.</li><li>I will be able to answer the objection a reader is likely to raise.</li><li>I will be able to connect this week to my own responsibility as a listener.</li></ul></div><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>This is reflection grounded in evidence, not just opinion. Plan first, then draft. The plan boxes keep you from forgetting any of the three prompts.</div></div><p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p><div class="act g"><span class="num">1</span><h3>Plan the three prompts</h3>
+<p><b>Streaming economics.</b> An artist needs hundreds of thousands of streams to earn a small amount. Who can afford to be a professional musician now, and what does that mean for the music we get to hear?</p>
+<textarea id="ans-p1" data-save="p1" data-label="Plan: streaming economics" placeholder="Who can afford it... so the music we hear..."></textarea>
+<p><b>AI and authorship.</b> If an AI can generate convincing music in any style, what (if anything) is irreplaceable about human music-making? Take a position and defend it.</p>
+<textarea id="ans-p2" data-save="p2" data-label="Plan: AI and authorship" placeholder="My position is... because..."></textarea>
+<p><b>Your stake.</b> As a listener, what responsibility (if any) do you have toward the artists whose music you stream?</p>
+<textarea id="ans-p3" data-save="p3" data-label="Plan: my stake as a listener" placeholder="My responsibility is..."></textarea>
+<p><b>Ground it in evidence.</b> Name at least one specific fact or example from this week that you will cite.</p>
+<input type="text" id="ans-ev" data-save="ev" data-label="The fact or example I will cite" placeholder="For example, a number or a name from this week">
+<p>What objection might a reader raise against your position, and how will you answer it?</p>
+<textarea id="ans-obj" data-save="obj" data-label="The likely objection and my answer" placeholder="A reader might say... I would answer..."></textarea>
+</div>
+<div class="next"><button class="btn">Continue to Draft →</button></div></section>
+<section class="tab" data-title="Draft">
+<h2>Write the essay</h2>
+<p>Three to four paragraphs, roughly 500 to 700 words. Address all three prompts.</p>
+<div class="act g"><span class="num">2</span><h3>Your essay</h3>
+<textarea id="ans-essay" data-save="essay" data-label="Future of Music Reflective Essay" style="min-height:360px" placeholder="Start with your position..."></textarea>
+<div class="wc" id="wc"></div>
+</div>
+<div class="card"><h3>What your teacher looks for</h3>
+<table class="rub"><tr><th>Look for</th></tr><tr><td>A clear position and development that answers the reader's likely objection</td></tr><tr><td>At least one specific fact or example from this week</td></tr><tr><td>All three prompts addressed</td></tr></table>
+<div class="checklist"><label><input type="checkbox"> I addressed all three prompts.</label><label><input type="checkbox"> I cited at least one specific fact or example.</label><label><input type="checkbox"> I took a clear position and answered an objection.</label></div>
+<p class="credit">The assignment accepts a Word document or a PDF. Tap Save my PDF on the last step, and name it LastName_FutureOfMusic if you save it to your OneDrive.</p></div>
+<div class="next"><button class="btn">Continue to Quiz 15 →</button></div></section>
+<section class="tab" data-title="Quiz 15">
+<h2>Quiz 15: Modules 34 and 35</h2>
+<p>This quiz covers world music fusion and the exchange-versus-appropriation debate, plus the format timeline, streaming economics, AI in music, and music copyright. It also serves as the course Copyright and Ethics check. Ten questions. Your first answer counts the most, and you can try again until you find the right one.</p><div class="act g"><span class="num">3</span><h3>Ten questions</h3><p><span class="qh">M34</span>1. &quot;World music fusion&quot; refers to...</p><div class="choice" data-q="z1" data-label="Quiz 15, question 1" data-ans="the deliberate blending of elements from different cultural traditions into new hybrid forms" data-ok="Correct." data-no="Not yet. Think about what Module 34 taught, and try another answer."><button>music with no cultural origin at all</button><button>only music made before 1900</button><button>the deliberate blending of elements from different cultural traditions into new hybrid forms</button><button>classical music played on modern instruments</button></div>
+<p><span class="qh">M34</span>2. Paul Simon&#x27;s album &quot;Graceland&quot; is studied as a landmark AND a controversy because...</p><div class="choice" data-q="z2" data-label="Quiz 15, question 2" data-ans="it collaborated with South African musicians and introduced their sound worldwide, while critics argued it broke the cultural boycott of apartheid South Africa" data-ok="Correct." data-no="Not yet. Think about what Module 34 taught, and try another answer."><button>it collaborated with South African musicians and introduced their sound worldwide, while critics argued it broke the cultural boycott of apartheid South Africa</button><button>it invented a brand-new genre from nothing</button><button>it contained no South African music at all</button><button>it was never commercially released</button></div>
+<p><span class="qh">M34</span>3. The difference between cultural exchange and cultural appropriation usually turns on questions of...</p><div class="choice" data-q="z3" data-label="Quiz 15, question 3" data-ans="credit, compensation, consent, and mutual respect" data-ok="Correct." data-no="Not yet. Think about what Module 34 taught, and try another answer."><button>tempo and key</button><button>how long ago the music was made</button><button>which country has the larger population</button><button>credit, compensation, consent, and mutual respect</button></div>
+<p><span class="qh">M34</span>4. Yo-Yo Ma&#x27;s Silk Road Ensemble is an example of...</p><div class="choice" data-q="z4" data-label="Quiz 15, question 4" data-ans="a collaborative project bringing together musicians from many traditions along the historic Silk Road" data-ok="Correct." data-no="Not yet. Think about what Module 34 taught, and try another answer."><button>a single-culture folk revival</button><button>a collaborative project bringing together musicians from many traditions along the historic Silk Road</button><button>an AI music-generation company</button><button>a streaming platform</button></div>
+<p><span class="qh">M35</span>5. Put the recorded-music formats in correct historical order:</p><div class="choice" data-q="z5" data-label="Quiz 15, question 5" data-ans="phonograph, vinyl LP, cassette, CD, MP3, streaming" data-ok="Correct." data-no="Not yet. Think about what Module 35 taught, and try another answer."><button>streaming, MP3, CD, vinyl LP, phonograph</button><button>CD, phonograph, streaming, vinyl LP</button><button>MP3, phonograph, CD, streaming</button><button>phonograph, vinyl LP, cassette, CD, MP3, streaming</button></div>
+<p><span class="qh">M35</span>6. Streaming services pay artists roughly...</p><div class="choice" data-q="z6" data-label="Quiz 15, question 6" data-ans="fractions of a cent (about $0.003 to $0.005) per stream" data-ok="Correct." data-no="Not yet. Think about what Module 35 taught, and try another answer."><button>fractions of a cent (about $0.003 to $0.005) per stream</button><button>one dollar per stream</button><button>ten cents per stream</button><button>nothing, ever, under any circumstances</button></div>
+<p><span class="qh">M35</span>7. Because per-stream payments are so small, most working musicians today rely mainly on...</p><div class="choice" data-q="z7" data-label="Quiz 15, question 7" data-ans="live performance and touring" data-ok="Correct." data-no="Not yet. Think about what Module 35 taught, and try another answer."><button>selling physical sheet music</button><button>radio royalties alone</button><button>live performance and touring</button><button>government salaries</button></div>
+<p><span class="qh">M35</span>8. A central UNRESOLVED question about AI-generated music is...</p><div class="choice" data-q="z8" data-label="Quiz 15, question 8" data-ans="who owns it and whether it can carry authentic meaning without a human maker" data-ok="Correct." data-no="Not yet. Think about what Module 35 taught, and try another answer."><button>whether computers can play sound at all</button><button>who owns it and whether it can carry authentic meaning without a human maker</button><button>whether it can be stored digitally</button><button>whether it uses electricity</button></div>
+<p><span class="qh">Copyright</span>9. Copyright law in music exists mainly to...</p><div class="choice" data-q="z9" data-label="Quiz 15, question 9" data-ans="give creators control over, and credit and payment for, the use of their work" data-ok="Correct." data-no="Not yet. Think about what copyright protects, and try another answer."><button>prevent anyone from ever hearing a song twice</button><button>ban all sampling permanently</button><button>make music free for everyone with no rules</button><button>give creators control over, and credit and payment for, the use of their work</button></div>
+<p><span class="qh">Copyright</span>10. Sampling a portion of someone else&#x27;s recording in a new track generally requires...</p><div class="choice" data-q="z10" data-label="Quiz 15, question 10" data-ans="permission or a license (clearing the sample), because the original is protected by copyright" data-ok="Correct." data-no="Not yet. Think about what copyright protects, and try another answer."><button>permission or a license (clearing the sample), because the original is protected by copyright</button><button>nothing; recordings are free to reuse however you like</button><button>only that you change the tempo</button><button>only that the new song is in a different language</button></div>
+</div><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="Each of the ten graded checks counts toward the lesson grade. A right answer on the first try counts the most.">How is this quiz graded?</button><button data-a="Think about what Module 34 taught: blending traditions, the Graceland debate, and what separates exchange from appropriation.">What if I forget a fusion question from last week?</button><button data-a="The tag at the start of each question tells you: Module 34, Module 35, or copyright.">Which module is each question from?</button></div><div class="ans"></div></details><div class="next"><button class="btn">Continue to Look Back →</button></div></section>
+<section class="tab" data-title="Look Back">
+<h2>Look back at your first instinct</h2>
+<div class="act g"><span class="num">4</span>
+<p>At the start of the week you wrote your first instinct about whether it matters that no human wrote music you love. Here it is:</p>
+<div class="key" id="firstGuess"><b class="k">MY FIRST INSTINCT (LESSON 1)</b><span></span></div>
+<h3>Has your view changed? What changed it?</h3>
+<textarea id="ans-lb1" data-save="lb1" data-label="Has my view changed on whether it matters that a human made the music I love" placeholder="My view has / has not changed because..."></textarea>
+<h3>In one or two sentences, explain why huge stream counts still earn an artist very little.</h3>
+<textarea id="ans-lb2" data-save="lb2" data-label="Why huge stream counts still earn very little" placeholder="Huge stream counts still earn little because..."></textarea>
+<h3>Name one thing copyright is designed to protect, and why it matters to a working musician.</h3>
+<textarea id="ans-lb3" data-save="lb3" data-label="One thing copyright protects and why it matters to a working musician" placeholder="Copyright protects... It matters because..."></textarea>
+<h3>This was the last content week. Which technology from this course, from the phonograph to AI, do you think changed music the most, and why?</h3>
+<textarea id="ans-lb4" data-save="lb4" data-label="The technology that changed music the most, and why" placeholder="I think... changed music the most because..."></textarea>
+<p>How confident are you now explaining where the money actually goes when you stream a song?</p>
+<select data-save="conf2" data-label="Confidence at the end: where the money goes when I stream a song (1 to 5)"><option value="">Choose 1 to 5</option><option>1 · not yet</option><option>2</option><option>3</option><option>4</option><option>5 · very confident</option></select>
+</div>
+<div class="act"><span class="num">5</span><h3>Before you turn in</h3><div class="checklist"><label><input type="checkbox"> My plan and my essay draft are written.</label><label><input type="checkbox"> I answered all ten Quiz 15 questions.</label><label><input type="checkbox"> I answered every look-back question.</label></div><p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p><button class="btn green" id="pdfBtn">📄 Save my PDF</button></div><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>That was the last content week. Next is the finals window: a synthesis lesson, your Final Listening Portfolio, your Final Research Presentation, the Final Exam, and your Course Reflection.</div></div></section>
+</main>
+<footer>Music of the World · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="deco.js"></script>
+<script>
+(function(){
+  const P='motw-w35-l4:';
+  const ta=document.getElementById('ans-essay'),wc=document.getElementById('wc');
+  function cnt(){ const n=(ta.value.trim().match(/\S+/g)||[]).length; wc.className='wc'+(n>=500&&n<=700?' ok':''); wc.innerHTML='<b>'+n+'</b> words (aim for 500 to 700)'; return n; }
+  ta.addEventListener('input',cnt); cnt();
+  const fg=localStorage.getItem('motw-w35-l1:instinct'); document.querySelector('#firstGuess span').textContent=fg&&fg.trim()?fg:'(You have not written it yet. It is in Lesson 1, Start Here.)';
+  window.pdfExtra=()=>{ const esc=x=>(x||'').replace(/</g,'&lt;'); return '<h3>My first instinct (Lesson 1)</h3><p>'+esc(fg||'')+'</p><p class="small">Essay word count: '+cnt()+'</p>'; };
+})();
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300340-w35-l4", "title": "Lesson 4 \u00b7 Future of Music Essay, Quiz 15, and Look Back", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300340","tagged":"2026-12-11","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"al","state":"AL","label":"Alabama Course of Study"}],"item":[{"fw":"fl","code":"MU.912.F.1.1","role":"assess"},{"fw":"fl","code":"MU.912.H.2.4","role":"assess"},{"fw":"fl","code":"MU.912.F.3.2","role":"assess"},{"fw":"tx","code":"117.314(c)(5)(E)","role":"assess"}],"blocks":{"what-is-the-future-of-music-and-what-is-":{"hash":"c4f4903f5417","tags":[{"fw":"tx","code":"117.314(c)(5)(E)","role":"teach"}]},"quiz-15-modules-34-and-35":{"hash":"6d998913481f","tags":[{"fw":"fl","code":"MU.912.F.1.1","role":"assess"},{"fw":"fl","code":"MU.912.H.2.4","role":"assess"},{"fw":"tx","code":"117.314(c)(5)(E)","role":"assess"}]},"ten-questions":{"hash":"0691bdc666d0","tags":[{"fw":"fl","code":"MU.912.F.3.2","role":"assess"},{"fw":"tx","code":"117.314(c)(5)(E)","role":"assess"}]},"name-one-thing-copyright-is-designed-to-":{"hash":"1cb84c074c57","tags":[{"fw":"fl","code":"MU.912.F.1.1","role":"practice"},{"fw":"fl","code":"MU.912.H.2.4","role":"practice"},{"fw":"tx","code":"117.314(c)(5)(E)","role":"practice"}]}}}</script>
+</body></html>

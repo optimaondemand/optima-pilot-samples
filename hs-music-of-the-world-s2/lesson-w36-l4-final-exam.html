@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 4 · Final Exam</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.term{font:inherit;text-align:center;cursor:pointer;background:#fff;border:2px dashed var(--navy);border-radius:12px;padding:16px;min-height:110px;width:100%}
+.rub{border-collapse:collapse;width:100%;font-size:15px}.rub th{background:var(--navy);color:#fff;text-align:left;padding:6px 10px}.rub td{border-bottom:1px solid var(--line);padding:6px 10px}
+.wc{font-size:15px;color:var(--muted);margin:4px 0}.wc b{color:var(--navy)}.wc.ok b{color:var(--ok)}
+.six{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.six label{display:block;font-weight:700;color:var(--navy);font-size:14px;letter-spacing:1px}
+@media (max-width:760px){.six{grid-template-columns:1fr}}
+
+.qh{display:inline-block;background:var(--navy-l);color:var(--navy);border-radius:999px;padding:1px 10px;font-size:13px;margin-right:6px}
+.mrow{display:grid;grid-template-columns:150px 1fr 260px;gap:12px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;margin:8px 0}
+.mrow.ok{border-color:var(--ok);background:var(--ok-l)}.mrow.bad{border-color:var(--no)}
+.mrow img{width:140px;height:110px;object-fit:contain;background:#f4f1ea;border-radius:8px}
+.mrow b{font-size:20px;color:var(--navy)}
+.credits{font-size:12px;color:var(--muted)}
+@media (max-width:760px){.mrow{grid-template-columns:1fr}.mrow img{width:100%;height:160px}}
+</style></head>
+<body data-lesson="motw-w36-l4" data-hero="img/w36-ellington-gottlieb.jpg" data-hero-credit="Photo: Delia Potofsky Gottlieb, Library of Congress, about 1942. Public domain.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · MUSIC OF THE WORLD</div><h1><a href="index.html" title="Back to the semester map">Lesson 4 · Final Exam</a></h1><div class="meta">Week 36 · Finals and Course Synthesis · Lesson 4 of 5 · 10 points · about 60 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Part A, 1 to 10">
+<h2>The Final Exam: the whole year</h2>
+<div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to identify traditions, instruments, and elements from short descriptions of what I hear.</li><li>I will be able to use the vocabulary and context of the year to answer cumulative questions.</li><li>I will be able to explain connections between traditions in my own words.</li></ul></div><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>The Final Exam covers the whole year, all four quarters. Nothing new appears on this exam. Part A is 20 questions, Part B is 20 more: 10 multiple choice, 5 matching, and 5 short answers. Trust your ear; it has been training all year. I will stay quiet and let you work.</div></div><p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p><div class="key"><b class="k">HOW THIS PAGE WORKS</b>Part A: you hear (or read a description of) a short excerpt from a tradition we studied, and you identify the tradition, instrument, element, or period. The multiple choice and matching items score automatically, and your first answer counts the most. The five short answers are read and scored by your teacher. This page is worth 40 points in all.</div><div class="act g"><span class="num">1</span><h3>Part A: listening identification, questions 1 to 10</h3><p><span class="qh">Q1 · M3</span>A1. You hear a single performer on a 21-string harp-lute weaving melody, accompaniment, and bass at once beneath a praise song. The instrument is...</p><div class="choice" data-q="xa1" data-label="Final Exam A1" data-ans="the kora" data-ok="Correct." data-no="Not yet. Think again about what you heard in that quarter, and try another answer."><button>the sitar</button><button>the kora</button><button>the steel pan</button><button>the koto</button></div>
+<p><span class="qh">Q1 · M9</span>A2. You hear a very fast string band: a rolling three-finger banjo takes a solo, hands the lead to the fiddle, and two voices harmonize high and tight above the melody. The tradition is...</p><div class="choice" data-q="xa2" data-label="Final Exam A2" data-ans="bluegrass" data-ok="Correct." data-no="Not yet. Think again about what you heard in that quarter, and try another answer."><button>Celtic session music</button><button>Delta blues</button><button>bluegrass</button><button>mariachi</button></div>
+<p><span class="qh">Q2 · M11</span>A3. You hear an ensemble of bronze gongs and metallophones locking interweaving parts into a repeating cycle, punctuated by a deep gong stroke. The tradition is...</p><div class="choice" data-q="xa3" data-label="Final Exam A3" data-ans="Balinese/Javanese gamelan" data-ok="Correct." data-no="Not yet. Think again about what you heard in that quarter, and try another answer."><button>Balinese/Javanese gamelan</button><button>steel pan</button><button>West African balafon ensemble</button><button>Chinese guzheng music</button></div>
+<p><span class="qh">Q2 · M12</span>A4. You hear an unaccompanied melody ornamented with pitches that fall between the piano&#x27;s keys, improvised freely without a steady pulse. The practice is...</p><div class="choice" data-q="xa4" data-label="Final Exam A4" data-ans="a maqam taqsim (improvised prelude)" data-ok="Correct." data-no="Not yet. Think again about what you heard in that quarter, and try another answer."><button>a bluegrass fiddle breakdown</button><button>a gospel melisma</button><button>a mariachi grito</button><button>a maqam taqsim (improvised prelude)</button></div>
+<p><span class="qh">Q3 · M19</span>A5. You hear a DJ looping the drum break of an old funk record while an MC rhymes over it, crowd answering back. The tradition is...</p><div class="choice" data-q="xa5" data-label="Final Exam A5" data-ans="hip-hop" data-ok="Correct." data-no="Not yet. Think again about what you heard in that quarter, and try another answer."><button>hip-hop</button><button>reggae</button><button>Afrobeats</button><button>electronic dance music</button></div>
+<p><span class="qh">Q3 · M23</span>A6. You hear a tightly synchronized group performing a heavily produced pop track, sung partly in Korean, engineered for global audiences. The tradition is...</p><div class="choice" data-q="xa6" data-label="Final Exam A6" data-ans="K-pop" data-ok="Correct." data-no="Not yet. Think again about what you heard in that quarter, and try another answer."><button>J-pop</button><button>Cantopop</button><button>gamelan pop fusion</button><button>K-pop</button></div>
+<p><span class="qh">Q4 · M28</span>A7. You hear a wailing clarinet lead a small ensemble in a minor-mode dance tune that laughs and cries at once, over a driving offbeat accompaniment. The tradition is...</p><div class="choice" data-q="xa7" data-label="Final Exam A7" data-ans="klezmer" data-ok="Correct." data-no="Not yet. Think again about what you heard in that quarter, and try another answer."><button>Celtic reel</button><button>klezmer</button><button>flamenco</button><button>opera buffa</button></div>
+<p><span class="qh">Q4 · M30</span>A8. You hear rapid percussive footwork, handclap patterns, an ornamented guitar falseta, and a raw, melismatic vocal cry in a Phrygian-colored mode. The tradition is...</p><div class="choice" data-q="xa8" data-label="Final Exam A8" data-ans="flamenco" data-ok="Correct." data-no="Not yet. Think again about what you heard in that quarter, and try another answer."><button>samba</button><button>tango</button><button>flamenco</button><button>mariachi</button></div>
+<p><span class="qh">Q1 · M2</span>A9. You hear several drummers: a high-pitched lead drum plays variations while lower drums repeat fixed patterns, and a bell keeps time as a leader calls and the group answers. The tradition is...</p><div class="choice" data-q="xa9" data-label="Final Exam A9" data-ans="a West African drum ensemble" data-ok="Correct." data-no="Not yet. Think again about what you heard in that quarter, and try another answer."><button>Balinese gamelan</button><button>a West African drum ensemble</button><button>a Native American powwow</button><button>Indian tabla solo</button></div>
+<p><span class="qh">Q1 · M4</span>A10. You hear a trumpet, a clarinet, and a trombone improvising together at the same time over a steady four-beat rhythm, with bent &quot;blue&quot; notes. The tradition is...</p><div class="choice" data-q="xa10" data-label="Final Exam A10" data-ans="New Orleans jazz" data-ok="Correct." data-no="Not yet. Think again about what you heard in that quarter, and try another answer."><button>bluegrass</button><button>New Orleans jazz</button><button>mariachi</button><button>a Celtic session</button></div>
+</div><div class="next"><button class="btn">Continue to Part A, 11 to 20 →</button></div></section>
+<section class="tab" data-title="Part A, 11 to 20">
+<h2>Part A: listening identification, continued</h2>
+<div class="act g"><span class="num">2</span><h3>Questions 11 to 20</h3><p><span class="qh">Q1 · M5</span>A11. You hear a singer state a line, repeat it, then answer it with a new line, while a guitar answers the voice between lines over a twelve-bar cycle. The tradition is...</p><div class="choice" data-q="xa11" data-label="Final Exam A11" data-ans="the blues" data-ok="Correct." data-no="Not yet. Think again about what you heard in that quarter, and try another answer."><button>gamelan</button><button>klezmer</button><button>the blues</button><button>Hindustani raga</button></div>
+<p><span class="qh">Q1 · M8</span>A12. You hear heavy bass, guitar chops falling on the offbeats, and a drum that accents the third beat of the bar. The tradition is...</p><div class="choice" data-q="xa12" data-label="Final Exam A12" data-ans="reggae" data-ok="Correct." data-no="Not yet. Think again about what you heard in that quarter, and try another answer."><button>bluegrass</button><button>samba</button><button>flamenco</button><button>reggae</button></div>
+<p><span class="qh">Q2 · M10</span>A13. You hear a steady drone, a long-necked plucked instrument, and a hand drum keeping a repeating cycle, as the soloist unfolds a melody slowly from a free opening. The tradition is...</p><div class="choice" data-q="xa13" data-label="Final Exam A13" data-ans="Hindustani raga" data-ok="Correct." data-no="Not yet. Think again about what you heard in that quarter, and try another answer."><button>flamenco</button><button>mariachi</button><button>Celtic session music</button><button>Hindustani raga</button></div>
+<p><span class="qh">Q2 · M13</span>A14. You hear trumpets and violins, a deep guitarrón, and a shouted grito over a dramatic ranchera. The tradition is...</p><div class="choice" data-q="xa14" data-label="Final Exam A14" data-ans="mariachi" data-ok="Correct." data-no="Not yet. Think again about what you heard in that quarter, and try another answer."><button>klezmer</button><button>bluegrass</button><button>mariachi</button><button>Arabic maqam</button></div>
+<p><span class="qh">Q2 · M14</span>A15. You hear a huge percussion section of surdos, tamborim, and cuíca driving a carnival procession. The tradition is...</p><div class="choice" data-q="xa15" data-label="Final Exam A15" data-ans="Brazilian samba" data-ok="Correct." data-no="Not yet. Think again about what you heard in that quarter, and try another answer."><button>Jamaican reggae</button><button>Brazilian samba</button><button>Cuban salsa</button><button>Indian raga</button></div>
+<p><span class="qh">Q2 · M15</span>A16. You hear a large, steady group drum played by a circle of drummers, with singers using vocables rather than words. The tradition is...</p><div class="choice" data-q="xa16" data-label="Final Exam A16" data-ans="a powwow" data-ok="Correct." data-no="Not yet. Think again about what you heard in that quarter, and try another answer."><button>a powwow</button><button>a gamelan ensemble</button><button>a mariachi ensemble</button><button>a New Orleans brass band</button></div>
+<p><span class="qh">Q3 · M24</span>A17. You hear a long, hypnotic groove with a large horn section and interlocking guitar and drum parts, associated with Fela Kuti. The tradition is...</p><div class="choice" data-q="xa17" data-label="Final Exam A17" data-ans="Afrobeat" data-ok="Correct." data-no="Not yet. Think again about what you heard in that quarter, and try another answer."><button>salsa</button><button>Afrobeat</button><button>calypso</button><button>bluegrass</button></div>
+<p><span class="qh">Q3 · M20</span>A18. You hear congas, bass, piano, and brass all organized around a repeating five-stroke clave pattern. The tradition is...</p><div class="choice" data-q="xa18" data-label="Final Exam A18" data-ans="salsa" data-ok="Correct." data-no="Not yet. Think again about what you heard in that quarter, and try another answer."><button>salsa</button><button>reggae</button><button>blues</button><button>klezmer</button></div>
+<p><span class="qh">Q4 · M29</span>A19. You hear a fiddle, a tin whistle, uilleann pipes, and a bodhrán, playing reels and jigs together in a circle of musicians. The tradition is...</p><div class="choice" data-q="xa19" data-label="Final Exam A19" data-ans="a Celtic or Irish traditional session" data-ok="Correct." data-no="Not yet. Think again about what you heard in that quarter, and try another answer."><button>a bluegrass band</button><button>a mariachi ensemble</button><button>a gamelan orchestra</button><button>a Celtic or Irish traditional session</button></div>
+<p><span class="qh">Q4 · M32</span>A20. In Western opera, the speech-like sung passage that moves the plot forward is called a...</p><div class="choice" data-q="xa20" data-label="Final Exam A20" data-ans="recitative" data-ok="Correct." data-no="Not yet. Think again about what you heard in that quarter, and try another answer."><button>aria</button><button>overture</button><button>recitative</button><button>chorus</button></div>
+</div><div class="next"><button class="btn">Continue to Part B Multiple Choice →</button></div></section>
+<section class="tab" data-title="Part B Multiple Choice">
+<h2>Part B: vocabulary, context, and analysis</h2>
+<div class="act g"><span class="num">3</span><h3>Multiple choice, 10 questions</h3><p>B1. Texture is...</p><div class="choice" data-q="xb1" data-label="Final Exam B1" data-ans="how many layers of sound there are and how they relate" data-ok="Correct." data-no="Not yet. Think again, and try another answer."><button>how loud or soft the music is</button><button>the tone color of an instrument</button><button>how many layers of sound there are and how they relate</button><button>the overall structure of a piece</button></div>
+<p>B2. Musicologists have documented that the five-string banjo descends from...</p><div class="choice" data-q="xb2" data-label="Final Exam B2" data-ans="West African lutes, particularly the ngoni and the akonting" data-ok="Correct." data-no="Not yet. Think again, and try another answer."><button>West African lutes, particularly the ngoni and the akonting</button><button>the Irish harp</button><button>the Spanish guitar</button><button>the classical violin</button></div>
+<p>B3. In Indian classical music, the raga is best described as...</p><div class="choice" data-q="xb3" data-label="Final Exam B3" data-ans="a melodic framework with characteristic pitches and moods, realized through improvisation" data-ok="Correct." data-no="Not yet. Think again, and try another answer."><button>a fixed composition memorized note for note</button><button>a melodic framework with characteristic pitches and moods, realized through improvisation</button><button>the drum cycle that organizes time</button><button>the drone instrument behind the soloist</button></div>
+<p>B4. &quot;Soft power,&quot; in the K-pop context, means...</p><div class="choice" data-q="xb4" data-label="Final Exam B4" data-ans="a nation gaining global influence by exporting its culture" data-ok="Correct." data-no="Not yet. Think again, and try another answer."><button>singing quietly for emotional effect</button><button>the government writing pop songs</button><button>music with no percussion section</button><button>a nation gaining global influence by exporting its culture</button></div>
+<p>B5. The claim &quot;musical traditions are not pure&quot; means...</p><div class="choice" data-q="xb5" data-label="Final Exam B5" data-ans="every tradition is a product of cultural mixing and adaptation, which is part of its meaning" data-ok="Correct." data-no="Not yet. Think again, and try another answer."><button>every tradition is a product of cultural mixing and adaptation, which is part of its meaning</button><button>no tradition is worth preserving</button><button>older music was better before mixing occurred</button><button>only fusion genres count as real music</button></div>
+<p>B6. Duke Ellington&#x27;s answer &quot;It&#x27;s all music&quot; is best understood as...</p><div class="choice" data-q="xb6" data-label="Final Exam B6" data-ans="a refusal to fence off jazz from the rest of the world&#x27;s music: every tradition is in dialogue with the others" data-ok="Correct." data-no="Not yet. Think again, and try another answer."><button>a complaint that genres had become too similar</button><button>a refusal to fence off jazz from the rest of the world&#x27;s music: every tradition is in dialogue with the others</button><button>a claim that all music sounds the same</button><button>a marketing slogan invented by his record label</button></div>
+<p>B7. In Hindustani music, the tala is...</p><div class="choice" data-q="xb7" data-label="Final Exam B7" data-ans="the repeating cycle of beats that organizes time" data-ok="Correct." data-no="Not yet. Think again, and try another answer."><button>the melodic framework for improvisation</button><button>the drone behind the soloist</button><button>the slow free opening of a performance</button><button>the repeating cycle of beats that organizes time</button></div>
+<p>B8. Call and response is...</p><div class="choice" data-q="xb8" data-label="Final Exam B8" data-ans="a musical conversation in which a leader&#x27;s phrase is answered by a group" data-ok="Correct." data-no="Not yet. Think again, and try another answer."><button>a way of tuning an ensemble before a concert</button><button>a rule that every piece must have exactly two verses</button><button>a musical conversation in which a leader&#x27;s phrase is answered by a group</button><button>a style in which no two performers play at once</button></div>
+<p>B9. A pentatonic scale has...</p><div class="choice" data-q="xb9" data-label="Final Exam B9" data-ans="five different notes within an octave" data-ok="Correct." data-no="Not yet. Think again, and try another answer."><button>seven notes with a quarter tone between each</button><button>five different notes within an octave</button><button>twelve notes, all of equal weight</button><button>three notes, one for each layer of the music</button></div>
+<p>B10. In film music, a leitmotif is...</p><div class="choice" data-q="xb10" data-label="Final Exam B10" data-ans="a recurring musical theme tied to a character, place, or idea" data-ok="Correct." data-no="Not yet. Think again, and try another answer."><button>a recurring musical theme tied to a character, place, or idea</button><button>music the characters can hear on screen</button><button>the quiet music that plays under the credits</button><button>a sound effect added after filming</button></div>
+</div><div class="next"><button class="btn">Continue to Matching →</button></div></section>
+<section class="tab" data-title="Matching">
+<h2>Part B: match each instrument to its home tradition</h2>
+<p>Five pairs. Two of the traditions in the lists are extras that match none of these instruments.</p>
+<div class="act g" data-done="matchDone"><span class="num">4</span><h3>Instruments and traditions</h3><div id="match"></div>
+<button class="btn" id="mCheck">Check my matches</button> <span id="mMsg" class="credit"></span>
+<div class="credits" id="mcr"></div></div><div class="next"><button class="btn">Continue to Short Answers →</button></div></section>
+<section class="tab" data-title="Short Answers">
+<h2>Part B: short answers</h2>
+<p>Five prompts, one to three sentences each. Your teacher reads and scores these, one point each. Accuracy matters more than eloquence.</p>
+<div class="act g"><span class="num">5</span><h3>Five short answers</h3>
+<p><b>SA1.</b> Choose any tradition from this course and name one specific way its music reflects the community or historical conditions that produced it.</p><textarea id="ans-sa1" data-save="sa1" data-label="SA1: a tradition and how its music reflects its community or conditions" placeholder="One tradition and one specific way..."></textarea>
+<p><b>SA2.</b> A friend says a maqam recording sounds "out of tune." In one to three sentences, correct them using what you learned about pitch systems.</p><textarea id="ans-sa2" data-save="sa2" data-label="SA2: correcting a friend about out of tune maqam" placeholder="I would tell my friend..."></textarea>
+<p><b>SA3.</b> Give one example of a documented musical connection between two traditions from different quarters of this course, and name what traveled.</p><textarea id="ans-sa3" data-save="sa3" data-label="SA3: a connection between two traditions and what traveled" placeholder="The connection is between... and... What traveled was..."></textarea>
+<p><b>SA4.</b> Explain the difference between timbre and texture, with one example of each.</p><textarea id="ans-sa4" data-save="sa4" data-label="SA4: timbre and texture with an example of each" placeholder="Timbre is... For example... Texture is... For example..."></textarea>
+<p><b>SA5.</b> "Listening is an act of respect." In one to three sentences, explain what this course meant by that.</p><textarea id="ans-sa5" data-save="sa5" data-label="SA5: listening is an act of respect" placeholder="This course meant that..."></textarea></div>
+<div class="act"><span class="num">6</span><h3>Before you turn in</h3><div class="checklist"><label><input type="checkbox"> I answered all 20 Part A questions.</label><label><input type="checkbox"> I answered the 10 multiple choice questions and matched all five instruments.</label><label><input type="checkbox"> I wrote all five short answers.</label></div><p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p><button class="btn green" id="pdfBtn">📄 Save my PDF</button></div><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>That is the exam. Whatever your score, you can hear what you could not hear in August. One piece left: your Course Reflection.</div></div></section>
+</main>
+<footer>Music of the World · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="deco.js"></script>
+<script>
+(function(){
+  const P='motw-w36-l4:';
+  const MATCH=[["kora", "West African griot tradition", "img/w36-kora.jpg", "A kora, a harp-lute with a round gourd body covered in skin", "Photo: Daderot, Redpath Museum, McGill University, 2016. Public domain, via Wikimedia Commons."], ["sitar", "Indian (Hindustani) classical music", "img/w36-sitar.jpg", "A sitar, a long-necked plucked lute with a round lower body", "Photo: Sathyadeep. Public domain, via Wikimedia Commons."], ["oud", "Arabic maqam music", "img/w36-oud.jpg", "An oud, a short-necked pear-shaped lute with a decorated sound hole", "Photo: Metropolitan Museum of Art, Open Access, CC0, via Wikimedia Commons."], ["steel pan", "Trinidadian calypso/Carnival", "img/w36-steelpan-band-1950.jpg", "A group of players holding steel drums in front of a wooden wall", "Photo: unknown photographer, a steelpan band in Antigua, 1950. Public domain, via Wikimedia Commons."], ["uilleann pipes", "Irish traditional music", "img/w36-uilleann-pipes.jpg", "A set of uilleann pipes lying on a floor: a bag, drones, and a chanter", "Photo: Pmcd90, English Wikipedia. Public domain, via Wikimedia Commons."]], DIST=["Brazilian samba tradition", "Mariachi of Mexico"];
+  const ORDER=[3,0,4,1,2];
+  const box=document.getElementById('match'), sv=JSON.parse(localStorage.getItem(P+'m')||'{}'), okd=JSON.parse(localStorage.getItem(P+'mok')||'{}');
+  const TR=MATCH.map(m=>m[1]).concat(DIST).sort((a,b)=>a.localeCompare(b));
+  ORDER.forEach(i=>{ const m=MATCH[i]; const r=document.createElement('div'); r.className='mrow'+(okd[i]?' ok':''); r.dataset.i=i;
+    r.innerHTML='<img src="'+m[2]+'" alt="'+m[3]+'" loading="lazy"><b>'+m[0]+'</b><select aria-label="Home tradition of the '+m[0]+'"><option value="">Choose a tradition</option>'+TR.map(t=>'<option>'+t+'</option>').join('')+'</select>';
+    const s=r.querySelector('select'); s.value=sv[i]||''; s.onchange=()=>{ sv[i]=s.value; localStorage.setItem(P+'m',JSON.stringify(sv)); r.classList.remove('bad'); }; box.appendChild(r); });
+  document.getElementById('mcr').innerHTML=MATCH.map(m=>m[0]+': '+m[4]).join('<br>');
+  document.getElementById('mCheck').onclick=()=>{ let n=0; box.querySelectorAll('.mrow').forEach(r=>{ const i=+r.dataset.i, ok=sv[i]===MATCH[i][1]; if(ok){ okd[i]=1; r.classList.add('ok'); r.classList.remove('bad'); } else { delete okd[i]; r.classList.remove('ok'); r.classList.add('bad'); } if(ok) n++; }); localStorage.setItem(P+'mok',JSON.stringify(okd)); document.getElementById('mMsg').textContent=n+' of 5 matched.'; if(n===5) chime(); };
+  window.matchDone=()=>Object.keys(okd).length>=5;
+  function score(){ const boxes=[...document.querySelectorAll('.choice[data-ans]')]; let first=0,later=0; boxes.forEach(b=>{ const r=JSON.parse(localStorage.getItem(LID+':q:'+b.dataset.q)||'{}'); if(r.got){ if(r.first==='right first try') first++; else later++; } });
+    const m=Object.keys(okd).length; return {n:boxes.length,first,later,m,auto:Math.round((first+later*.5+m)*10)/10}; }
+  const live=document.createElement('div'); live.className='grade-live2'; live.style.cssText='margin:10px 0;font-size:16px;color:var(--navy)';
+  window.pdfExtra=()=>{ const s=score(); return '<h3>Matching</h3><p>'+s.m+' of 5 matched</p>'; };
+})();
+
+(function(){
+  const st=document.createElement('style'); st.textContent='.grade-live{display:none}'; document.head.appendChild(st);
+  const w0=window.open;
+  window.open=function(){ const w=w0.apply(window,arguments); if(!w) return w; const dw=w.document.write.bind(w.document);
+    w.document.write=function(h){ return dw(h.replace(/<div class="grade">.*?<\/div><\/div>/,window.gradeBoxHtml?window.gradeBoxHtml():'')); }; return w; };
+})();
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300340-w36-l4", "title": "Lesson 4 \u00b7 Final Exam", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300340","tagged":"2026-12-11","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"al","state":"AL","label":"Alabama Course of Study"}],"item":[{"fw":"fl","code":"MU.912.C.1.1","role":"assess"},{"fw":"tx","code":"117.314(c)(1)(A)","role":"assess"},{"fw":"ar","code":"RE.7","role":"assess"},{"fw":"ar","code":"RE.8","role":"teach"}],"blocks":{"part-a-listening-identification-question":{"hash":"06c1aeee8b81","tags":[{"fw":"fl","code":"MU.912.C.1.1","role":"assess"},{"fw":"tx","code":"117.314(c)(1)(A)","role":"assess"},{"fw":"ar","code":"RE.7","role":"assess"}]},"part-b-vocabulary-context-and-analysis":{"hash":"6fe61095bbac","tags":[{"fw":"ar","code":"RE.8","role":"teach"}]}}}</script>
+</body></html>

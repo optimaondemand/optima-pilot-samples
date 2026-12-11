@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 3 · AI and the Open Questions</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}
+.cols3>div{background:#fff;border:1.5px solid var(--line);border-top:6px solid var(--navy);border-radius:12px;padding:12px 14px}
+.cols3>div.u{border-top-color:var(--red)}.cols3>div.l{border-top-color:var(--ok)}
+.cols3 h4{margin:0 0 6px;letter-spacing:1px;font-size:14px;color:var(--navy)}
+.cols3 ul{margin:0;padding-left:18px}
+.sorter{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+.sorter .bin{background:var(--navy-l);border-radius:12px;padding:10px;min-height:120px}
+.sorter .bin.u{background:var(--red-l)}
+.sorter .bin h4{margin:0 0 6px;font-size:14px;letter-spacing:1px}
+.pool{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.chip{font:inherit;text-align:left;border:1.5px solid var(--navy);background:#fff;border-radius:10px;padding:8px 12px;cursor:pointer}
+.chip.sel{background:var(--navy);color:#fff}
+.chip.placed{background:#fff;border-color:var(--line);cursor:default;margin:6px 0;display:block;width:100%}
+.line5{display:flex;justify-content:space-between;gap:8px;margin:8px 0}
+.line5 label{flex:1;text-align:center;border:1.5px solid var(--line);border-radius:10px;padding:10px 4px;background:#fff;cursor:pointer;font-size:15px}
+.line5 input{display:block;margin:0 auto 4px}
+.term{font:inherit;text-align:center;cursor:pointer;background:#fff;border:2px dashed var(--navy);border-radius:12px;padding:16px;min-height:130px;width:100%}
+.term b{display:block;font-size:20px;color:var(--navy)}.term.flip{border-style:solid;background:var(--navy-l);text-align:left}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}.chips span{background:var(--navy-l);border-radius:999px;padding:3px 12px;font-size:14px;color:var(--navy)}
+.obs{margin:10px 0}.obs .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:4px}.obs .row input{max-width:200px}
+.rub{border-collapse:collapse;width:100%;font-size:15px}.rub th{background:var(--navy);color:#fff;text-align:left;padding:6px 10px}.rub td{border-bottom:1px solid var(--line);padding:6px 10px}
+@media (max-width:760px){.cols3,.sorter{grid-template-columns:1fr}.line5{flex-wrap:wrap}}
+</style></head>
+<body data-lesson="motw-w35-l3" data-hero="img/w35-berliner.jpg" data-hero-credit="Photo: unknown photographer, c. 1910 to 1929. Public domain.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · MUSIC OF THE WORLD</div><h1><a href="index.html" title="Back to the semester map">Lesson 3 · AI and the Open Questions</a></h1><div class="meta">Week 35 · Music Production and the Creative Future · Lesson 3 of 4 · 10 points · about 50 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="What AI Can Do">
+<h2>Be precise about what AI music is</h2>
+<div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to describe what AI music tools can already do and what they are.</li><li>I will be able to name the unresolved questions of value, authorship, ownership, and copyright that they raise.</li><li>I will be able to take a clear position on whether it matters that a human made the music, and support it with something from this week.</li></ul></div><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Artificial intelligence is now part of music creation, and it is worth being precise about what that means. You do not need to use any AI tool for this course. You need to understand what the tools do, because every musician and listener of your generation will be making decisions about them.</div></div><p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p><p>AI music tools can generate convincing music in virtually any style on command, from baroque counterpoint to trap beats to orchestral scores. They can imitate a specific artist's vocal sound from recordings. They can compose film cues, generate backing tracks, and produce commercially usable pop songs. These are demonstrated capabilities, not predictions.</p>
+<p>It is equally worth being precise about what these systems are. They do not experience anything; they generate new patterns from patterns learned in training data, and much of that training data is copyrighted human music, which is itself the subject of active lawsuits. The capabilities are real. The questions they raise are genuinely unresolved, and they will be settled partly by aesthetic debate, partly by an economic struggle between technology companies and musicians, and partly by legal frameworks that are still being written.</p>
+<div class="cols3">
+<div class="l"><h4>WHAT AI MUSIC TOOLS CAN ALREADY DO</h4><ul><li>Generate convincing music in almost any style, on command</li><li>Imitate a specific artist's vocal sound from recordings</li><li>Compose film scores and generate backing tracks</li><li>Produce pop songs polished enough to sell</li></ul></div>
+<div class="u"><h4>WHAT NOBODY HAS SETTLED</h4><ul><li>If a machine can replicate musical style, what is human creativity worth?</li><li>Who owns a track an AI generates?</li><li>Can AI music be authentic, or does meaning require a human maker?</li><li>May AI train on copyrighted recordings without permission or payment?</li></ul></div>
+<div><h4>WHERE THE LAW STANDS RIGHT NOW</h4><p style="margin:0">Current U.S. Copyright Office guidance holds that a work generated entirely by AI, with no human authorship, cannot be registered for copyright. Everything past that, including voice cloning and training on copyrighted catalogs, is being contested in courts and legislatures. The rules will be written during your lifetime, partly by your generation.</p></div></div>
+<p>For a clear grounding in how these systems actually work, you can search YouTube for a short explainer on how AI music generation works and watch one from a source you trust. This is optional.</p>
+<div class="act g"><span class="num">2</span><h3>Key term</h3><div class="grid g2"><button class="term" data-d="The use of artificial intelligence to create music, imitate styles, or clone voices. Raises unresolved questions about creativity, authorship, and ownership.">AI MUSIC GENERATION<br><small>(tap to reveal)</small></button><button class="term" data-d="The streaming payment model: fractions of a cent per play, roughly $0.003 to $0.005. The central income challenge for working artists in the streaming era.">PAY-PER-STREAM<br><small>(tap to reveal)</small></button></div></div>
+<div class="act g" data-done="sortDone"><span class="num">3</span><h3>Can it do it, or is it unsettled?</h3>
+<p>Tap a statement, then tap the box where it belongs. Right answers lock in.</p>
+<div class="pool" id="pool"></div>
+<div class="sorter"><div class="bin" id="binC"><h4>ALREADY DEMONSTRATED</h4></div><div class="bin u" id="binU"><h4>NOT SETTLED</h4></div></div>
+<p class="credit" id="sortMsg"></p></div>
+<div class="act g"><span class="num">4</span><h3>Check it: AI and copyright</h3>
+<p>1. Which of these is a demonstrated capability of AI music tools, not a prediction?</p>
+<div class="choice" data-q="a1" data-label="A demonstrated AI capability" data-ans="imitating a specific artist&#x27;s vocal sound from recordings" data-ok="Yes. That capability is demonstrated. The other three are the open questions." data-no="Which one does the &quot;can already do&quot; list name?"><button>feeling the emotion in a song it generates</button><button>imitating a specific artist&#x27;s vocal sound from recordings</button><button>settling who owns the music it makes</button><button>deciding whether it may train on copyrighted music</button></div>
+<p>2. Under current U.S. Copyright Office guidance, a piece of music generated entirely by AI with no human authorship...</p>
+<div class="choice" data-q="a2" data-label="Copyright status of music generated entirely by AI" data-ans="cannot be registered for copyright protection" data-ok="Right. With no human authorship, it cannot be registered." data-no="Reread the law box above."><button>is owned by the company that built the AI tool</button><button>is owned by whoever typed the prompt</button><button>is protected exactly like a human-written song</button><button>cannot be registered for copyright protection</button></div>
+</div>
+<details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="No. You never need to use an AI tool for this course. The goal is to understand what the tools do.">Does this course require me to use AI?</button><button data-a="Much of the training data is copyrighted human music, and that is the subject of active lawsuits. How the law applies is unsettled.">Does AI music tool training really use copyrighted music?</button><button data-a="The lesson does not say that. It says the capabilities are real and the questions are unresolved, so you can reach your own reasoned position.">Is AI music always bad?</button></div><div class="ans"></div></details><div class="next"><button class="btn">Continue to The Value of Music →</button></div></section>
+<section class="tab" data-title="The Value of Music">
+<h2>If an AI made it, does it matter?</h2>
+<p>Suppose an AI generates a track you genuinely love. Does learning that no human wrote it change what the experience was worth? Bring an argument, not just an instinct.</p>
+<div class="act g" data-done="lineDone"><span class="num">5</span><h3>Where do you stand?</h3>
+<p>Slide your view onto the line. 1 means it does not matter at all. 5 means it matters a great deal.</p>
+<div class="line5" id="line5"></div>
+</div>
+<div class="act g"><span class="num">6</span><h3>Your post, in two parts</h3>
+<p><b>Part 1, a clear position.</b> If an AI creates a piece of music you genuinely love, does it matter that a human did not write it? Take a clear position: it matters, or it does not.</p>
+<textarea id="ans-pos" data-save="pos" data-label="Discussion Part 1: my position" placeholder="My position is..."></textarea>
+<p><b>Part 2, one thing this week taught you that supports your view.</b> Pick one.</p>
+<select data-save="supp" data-label="The module idea I am using"><option value="">Choose one</option><option>Streaming economics</option><option>The bedroom-producer shift</option><option>AI generation</option><option>Copyright</option></select>
+<textarea id="ans-supp" data-save="supp2" data-label="Discussion Part 2: the specific thing from this week" placeholder="This week I learned... and it supports my view because..."></textarea>
+</div>
+<div class="card"><h3>Optional: answer the other side</h3>
+<p>Imagine a classmate who took the opposite position. Name one point of theirs you would find genuinely persuasive. This part is enrichment and is not required.</p>
+<textarea id="ans-other" data-save="other" data-label="Optional: a persuasive point from the other side" placeholder="Someone on the other side could say... and that is persuasive because..."></textarea>
+</div>
+<div class="key"><b class="k">GRADING</b>Full credit: a substantive original post with a clear position and one specific reference to this week. The reply is optional enrichment. Use your own words.</div>
+<div class="next"><button class="btn">Continue to Journal Entry #30 →</button></div></section>
+<section class="tab" data-title="Journal Entry #30">
+<h2>Listening Journal Entry #30: the final entry</h2>
+<p>What production choices can you hear in music made with modern tools? Choose <b>one</b> recording connected to this week: a heavily produced modern track, a "bedroom producer" release, or a piece that uses AI or sampling in an interesting way. Do not copy any lyrics. Titles, artists, and links are fine.</p>
+<div class="act g"><span class="num">7</span><h3>1. Header</h3>
+<p>Module, tradition, title, performer.</p>
+<input type="text" id="ans-jh" data-save="jh" data-label="Header: Module 35, tradition, title, performer" placeholder="Module 35 · Tradition · Title · Performer">
+<p class="credit">Module 35 · Music Production and the Creative Future</p>
+<h3>2. Timestamp observations</h3>
+<p>Two specific moments. Use at least three of the six elements across your two observations. Name at least one production choice you can hear.</p>
+<div class="chips"><span>pitch</span><span>rhythm</span><span>dynamics</span><span>timbre</span><span>texture</span><span>form</span></div>
+<div class="obs"><div class="row"><b>Observation 1</b><input type="text" id="ans-t1" data-save="t1" data-label="Observation 1 timestamp" placeholder="Time, such as 0:45"></div><textarea id="ans-o1" data-save="o1" data-label="Observation 1" placeholder="At this moment I hear..."></textarea></div>
+<div class="obs"><div class="row"><b>Observation 2</b><input type="text" id="ans-t2" data-save="t2" data-label="Observation 2 timestamp" placeholder="Time, such as 2:10"></div><textarea id="ans-o2" data-save="o2" data-label="Observation 2" placeholder="At this moment I hear..."></textarea></div>
+<p>The production choice I can hear is:</p>
+<select data-save="pchoice" data-label="Production choice I can hear"><option value="">Choose one</option><option>a sample</option><option>an auto-tuned vocal</option><option>a programmed beat</option><option>a layered arrangement</option></select>
+<h3>3. Cultural context note</h3>
+<p>Link the recording to this week: streaming, the bedroom-producer shift, sampling, AI, or copyright.</p>
+<textarea id="ans-ctx" data-save="ctx" data-label="Cultural context note" placeholder="This recording connects to this week because..."></textarea>
+<h3>4. Personal reflection</h3>
+<p>An honest observation. If the music is familiar, what did you hear this time that you had not noticed? If it is unfamiliar, what surprised you?</p>
+<textarea id="ans-refl" data-save="refl" data-label="Personal reflection" placeholder="This time I noticed..."></textarea>
+</div>
+<div class="act g"><span class="num">8</span><h3>How it is graded</h3>
+<table class="rub"><tr><th>Points</th><th>What it looks like</th></tr><tr><td>5</td><td>Full four-part entry, three-plus elements accurate, specific timestamped detail, genuine reflection</td></tr><tr><td>3 to 4</td><td>Present but vague or thin on vocabulary</td></tr><tr><td>1 to 2</td><td>Incomplete</td></tr></table>
+<p class="credit">Keep all earlier entries in your one Listening Journal Word document. After you save your PDF, paste this entry into that document as Entry #30 so all thirty stay together.</p></div>
+<div class="act"><span class="num">9</span><h3>Before you turn in</h3><div class="checklist"><label><input type="checkbox"> I named a production choice I can hear.</label><label><input type="checkbox"> All four parts are there.</label><label><input type="checkbox"> I copied no lyrics.</label><label><input type="checkbox"> I wrote my discussion post and answered both checks.</label></div><p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p><button class="btn green" id="pdfBtn">📄 Save my PDF</button></div><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>That is the last journal entry of the course. Next you write the Future of Music essay, take Quiz 15, and look back at your first instinct.</div></div></section>
+</main>
+<footer>Music of the World · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="deco.js"></script>
+<script>
+(function(){
+  const P='motw-w35-l3:';
+  document.querySelectorAll('.term').forEach(b=>{ b.dataset.t=b.firstChild.textContent.trim(); b.onclick=()=>{ b.classList.toggle('flip'); b.innerHTML=b.classList.contains('flip')?'<b>'+b.dataset.t+'</b>'+b.dataset.d:b.dataset.t+'<br><small>(tap to reveal)</small>'; }; });
+  const ITEMS=[['Generate convincing music in almost any style, on command',0],['Who owns a track an AI generates?',1],['Imitate a specific artist\'s vocal sound from recordings',0],['May AI train on copyrighted recordings without permission or payment?',1],['Compose film cues and generate backing tracks',0],['Can AI music be authentic, or does meaning require a human maker?',1],['Produce pop songs polished enough to sell',0],['If a machine can replicate musical style, what is human creativity worth?',1]];
+  const done=JSON.parse(localStorage.getItem(P+'sort')||'{}'); let sel=null;
+  const pool=document.getElementById('pool'),bins=[document.getElementById('binC'),document.getElementById('binU')],msg=document.getElementById('sortMsg');
+  function build(){ pool.innerHTML=''; ITEMS.forEach(([t,b],i)=>{ if(done[i]){ if(!bins[b].querySelector('[data-i="'+i+'"]')){ const c=document.createElement('div'); c.className='chip placed'; c.dataset.i=i; c.textContent=t; bins[b].appendChild(c); } return; }
+    const c=document.createElement('button'); c.className='chip'; c.textContent=t; c.onclick=()=>{ sel=i; pool.querySelectorAll('.chip').forEach(x=>x.classList.remove('sel')); c.classList.add('sel'); msg.textContent='Now tap a box.'; }; pool.appendChild(c); }); }
+  bins.forEach((bn,bi)=>bn.onclick=()=>{ if(sel==null) return; if(ITEMS[sel][1]===bi){ done[sel]=1; localStorage.setItem(P+'sort',JSON.stringify(done)); sel=null; msg.textContent='Right.'; chime(); build(); } else { msg.textContent='Not that box. Does the lesson say this is already demonstrated, or not settled?'; } });
+  build();
+  window.lineDone=()=>!!localStorage.getItem(P+'pos5'); window.sortDone=()=>Object.keys(done).length>=ITEMS.length;
+  /* position line */
+  const L=document.getElementById('line5'); const lab=['1 · Does not matter','2','3 · Unsure','4','5 · Matters a great deal']; const cur=localStorage.getItem(P+'pos5')||'';
+  lab.forEach((t,i)=>{ const l=document.createElement('label'); l.innerHTML='<input type="radio" name="p5" value="'+(i+1)+'"'+(cur==String(i+1)?' checked':'')+'>'+t; l.querySelector('input').onchange=e=>{ localStorage.setItem(P+'pos5',e.target.value); }; L.appendChild(l); });
+  window.pdfExtra=()=>'<h3>My place on the line (1 to 5)</h3><p>'+(localStorage.getItem(P+'pos5')||'(not chosen)')+'</p>';
+})();
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300340-w35-l3", "title": "Lesson 3 \u00b7 AI and the Open Questions", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300340","tagged":"2026-12-11","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"al","state":"AL","label":"Alabama Course of Study"}],"item":[{"fw":"fl","code":"MU.912.F.1.1","role":"practice"},{"fw":"fl","code":"MU.912.F.3.2","role":"teach"},{"fw":"fl","code":"MU.912.C.1.1","role":"assess"},{"fw":"fl","code":"MU.912.H.2.4","role":"practice"},{"fw":"fl","code":"MU.912.F.2.2","role":"teach"},{"fw":"tx","code":"117.314(c)(5)(E)","role":"assess"},{"fw":"ar","code":"RE.7","role":"assess"},{"fw":"ar","code":"CN.11","role":"teach"}],"blocks":{"be-precise-about-what-ai-music-is":{"hash":"499b4d8d4c19","tags":[{"fw":"fl","code":"MU.912.F.1.1","role":"teach"},{"fw":"fl","code":"MU.912.F.2.2","role":"teach"},{"fw":"tx","code":"117.314(c)(5)(E)","role":"teach"},{"fw":"ar","code":"CN.11","role":"teach"}]},"where-the-law-stands-right-now":{"hash":"4ac4bfb205be","tags":[{"fw":"fl","code":"MU.912.F.3.2","role":"teach"},{"fw":"tx","code":"117.314(c)(5)(E)","role":"teach"}]},"already-demonstrated":{"hash":"2c759782f9c5","tags":[{"fw":"fl","code":"MU.912.F.3.2","role":"teach"},{"fw":"tx","code":"117.314(c)(5)(E)","role":"teach"}]},"ask-dr-cadence":{"hash":"fee15536baf7","tags":[{"fw":"tx","code":"117.314(c)(5)(E)","role":"teach"}]},"your-post-in-two-parts":{"hash":"8a65976e5d71","tags":[{"fw":"tx","code":"117.314(c)(5)(E)","role":"assess"}]},"listening-journal-entry-30-the-final-ent":{"hash":"aa39aa48665a","tags":[{"fw":"fl","code":"MU.912.C.1.1","role":"assess"},{"fw":"tx","code":"117.314(c)(5)(E)","role":"assess"},{"fw":"ar","code":"RE.7","role":"assess"}]},"3-cultural-context-note":{"hash":"21b0a04b9335","tags":[{"fw":"fl","code":"MU.912.F.1.1","role":"practice"},{"fw":"fl","code":"MU.912.H.2.4","role":"practice"},{"fw":"tx","code":"117.314(c)(5)(E)","role":"practice"}]}}}</script>
+</body></html>

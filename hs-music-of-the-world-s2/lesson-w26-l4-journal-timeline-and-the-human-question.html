@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 4 · Journal, Timeline, and the Human Question</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chips span{font-size:13px;border:1.5px solid var(--line);border-radius:999px;padding:3px 10px;background:#fff}
+.obs{border:1.5px dashed var(--line);border-radius:10px;padding:10px 14px;margin:10px 0;background:#fffdf8}
+.obs .row{display:grid;grid-template-columns:140px 1fr;gap:10px;align-items:center;margin:6px 0}
+.tlrow{border:1.5px solid var(--line);border-left:6px solid var(--navy);border-radius:10px;padding:10px 12px;margin:8px 0;background:#fff}
+.tlrow .top{display:grid;grid-template-columns:1.3fr 1fr;gap:10px}
+.tlrow textarea{min-height:60px;margin-top:6px}
+.tlstat{font-weight:700;color:var(--navy);margin:8px 0}
+.scale{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+.scale .box{border:2px solid var(--navy);border-radius:12px;padding:12px;background:#fff}
+.scale .box b{display:block;color:var(--red)}
+@media (max-width:760px){.obs .row,.tlrow .top,.scale{grid-template-columns:1fr}}
+</style></head>
+<body data-lesson="motw-w26-l4" data-hero="img/w26-theremin-termen.jpg" data-hero-credit="Photo: unknown photographer, about 1928 to 1930, public domain">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · MUSIC OF THE WORLD</div><h1><a href="index.html" title="Back to the semester map">Lesson 4 · Journal, Timeline, and the Human Question</a></h1><div class="meta">Week 26 · Electronic Music and Global Technology · Lesson 4 of 4 · 10 points · about 60 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Journal Entry #22">
+  <h2>Listening Journal Entry #22</h2>
+  <div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to describe a moment where technology itself shapes a recording's sound.</li><li>I will be able to use at least three of the six elements accurately with timestamps.</li><li>I will be able to take and defend a position on whether technology made music more or less human.</li></ul></div>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>This week's entry has one extra job: find a moment where you can hear the technology itself shaping the sound. A synthesizer sweep, a drum machine's steady grid, a looped sample. Describe the sound in your own words and copy no lyrics.</div></div>
+  <p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p>
+  <div class="act"><span class="num">1</span><h3>Your name</h3><input type="text" data-save="name" placeholder="First and last name"></div>
+  <p>Choose <b>one</b> recording: Wendy Carlos "Switched-On Bach," a Kraftwerk track, or a Frankie Knuckles house classic. Use the links from Lesson 3 if you need them.</p>
+  <div class="act g"><span class="num">2</span><h3>Header</h3>
+    <select data-save="jrec" data-label="Recording"><option value="">Choose a recording</option><option>Wendy Carlos, "Switched-On Bach" (1968)</option><option>Kraftwerk, a track of your choice</option><option>Frankie Knuckles, a house classic</option></select>
+    <input type="text" data-save="jtitle" data-label="Exact title and performer" placeholder="Exact title and performer">
+    <p class="credit">Module 26 · Tradition: electronic music, global</p>
+    <h3>Timestamp observations</h3>
+    <p>Describe at least two specific moments. Use at least three of the six elements across your observations. <b>At least one must be a moment where you hear the technology shaping the sound.</b></p>
+    <div class="chips"><span>pitch</span><span>rhythm</span><span>dynamics</span><span>timbre</span><span>texture</span><span>form</span></div>
+    <div class="obs"><div class="row"><b>Observation 1</b><input type="text" id="ans-t1" data-save="t1" data-label="Observation 1 timestamp" placeholder="Time, such as 0:45"></div><textarea id="ans-o1" data-save="o1" data-label="Observation 1" placeholder="At this moment I hear..."></textarea></div>
+    <div class="obs"><div class="row"><b>Observation 2 (the technology)</b><input type="text" id="ans-t2" data-save="t2" data-label="Observation 2 timestamp" placeholder="Time, such as 2:10"></div><textarea id="ans-o2" data-save="o2" data-label="Observation 2: the technology shaping the sound" placeholder="A synthesizer sweep... / The drum machine grid... / A looped sample..."></textarea></div>
+    <h3>Cultural context note</h3>
+    <p>One or two sentences connecting the recording to where it came from: a lab, a studio, Detroit, Chicago, or Germany.</p>
+    <textarea id="ans-ctx" data-save="ctx" data-label="Cultural context note" placeholder="This sound connects to..."></textarea>
+    <h3>Personal reflection</h3>
+    <p>If this music is familiar to you, what did you hear this time that you had not noticed? If it is unfamiliar, what surprised you?</p>
+    <textarea id="ans-refl" data-save="refl" data-label="Personal reflection" placeholder="This time I noticed..."></textarea>
+  </div>
+  <div class="next"><button class="btn">Continue to Timeline or Beat →</button></div>
+</section>
+<section class="tab" data-title="Timeline or Beat">
+  <h2>Music Technology Timeline or Make-a-Beat</h2>
+  <p>Choose <b>one</b> of two options. Option A is built on this page. Option B uses a free browser beat maker, and you record your thoughts here.</p>
+  <div class="act g"><span class="num">3</span><h3>Choose your option</h3>
+    <select data-save="opt" id="opt" data-label="Option chosen"><option value="">Choose A or B</option><option value="A">Option A: Electronic Music Milestones Timeline</option><option value="B">Option B: Make a 30-Second Beat</option></select>
+    <p class="credit">You never have to use any specific AI tool for either option.</p>
+  </div>
+  <div class="act" id="optA" data-done="tlDone"><span class="num">4</span><h3>Option A: build your timeline</h3>
+    <p>Build at least six milestones from the theremin (1928) to AI music tools today. For each: name it, give its approximate date, and write one sentence on what it changed about how music is made, heard, or sold. Include these anchors: <b>the theremin, the Moog synthesizer, the drum machine, the DAW, streaming, and AI music generation.</b></p>
+    <div id="tlRows"></div>
+    <p><button class="btn ghost" id="tlAdd">+ Add another milestone</button></p>
+    <div class="tlstat" id="tlStat"></div>
+    <p class="credit">Your timeline prints in your PDF. If your teacher asks for a PowerPoint, build it from these rows.</p>
+  </div>
+  <div class="act" id="optB" data-done="beatDone"><span class="num">5</span><h3>Option B: make a 30-second beat</h3>
+    <p>Use a free browser beat maker or loop sequencer (no purchase, no account beyond a free option) to build a 30-second beat or loop. Export the audio file or record your screen as it plays, and upload that file along with your PDF. Then write here:</p>
+    <p>Three sentences naming the elements you controlled: which sounds, the rhythm and tempo, and any layering.</p>
+    <textarea id="ans-bsent" data-save="bsent" data-label="Option B: the elements I controlled" placeholder="I chose these sounds... The tempo and rhythm were... I layered..."></textarea>
+    <p>One thing that surprised you about producing sound this way:</p>
+    <textarea id="ans-bsurp" data-save="bsurp" data-label="Option B: what surprised me" placeholder="I was surprised that..."></textarea>
+    <div class="checklist"><label><input type="checkbox"> My beat is a full 30 seconds.</label><label><input type="checkbox"> I have the audio file or screen recording ready to upload.</label></div>
+  </div>
+  <div class="next"><button class="btn">Continue to More or Less Human? →</button></div>
+</section>
+<section class="tab" data-title="More or Less Human?">
+  <h2>More or less human?</h2>
+  <p>Techno was built in Detroit and house in Chicago by Black producers who turned machines (synthesizers, drum machines, turntables) into deeply human, emotional music. Meanwhile, a laptop today can do what a million-dollar studio once did, and AI can now generate music on command.</p>
+  <div class="scale"><div class="box"><b>MORE HUMAN</b>Technology opened music to more people and more voices.</div><div class="box"><b>LESS HUMAN</b>Technology can replace the hands, the room, and the risk.</div></div>
+  <div class="act g"><span class="num">6</span><h3>Take a position</h3>
+    <p>Has music technology made music <b>more human or less human</b>? Take a clear position and support it with at least one specific example from this week (the theremin, the Moog, techno or house, the DAW, or AI). Name one thing gained and one thing lost.</p>
+    <select data-save="pos" data-label="My position"><option value="">Choose a position</option><option>More human</option><option>Less human</option></select>
+    <select data-save="exa" data-label="My example"><option value="">Choose my main example</option><option>The theremin</option><option>The Moog and "Switched-On Bach"</option><option>Techno</option><option>House</option><option>The DAW</option><option>AI music tools</option></select>
+    <textarea id="ans-why" data-save="why" data-label="My position and why, with the example" placeholder="I think technology has made music... because, for example..."></textarea>
+    <input type="text" id="ans-gain" data-save="gain" data-label="One thing gained" placeholder="One thing gained:">
+    <input type="text" id="ans-lose" data-save="lose" data-label="One thing lost" placeholder="One thing lost:">
+    <p>Optional: imagine a classmate who took the opposite position. Name one point they could make that you find genuinely persuasive.</p>
+    <textarea id="ans-opp" data-save="opp" data-label="Optional: a persuasive point from the other side" placeholder="A strong point on the other side is..."></textarea>
+  </div>
+  <div class="next"><button class="btn">Continue to Look Back →</button></div>
+</section>
+<section class="tab" data-title="Look Back">
+  <h2>Look back at your first instinct</h2>
+  <div class="act g"><span class="num">7</span>
+    <p>At the start of the week you guessed whether the laptop studio made music better, worse, or just different. Here is what you wrote:</p>
+    <div class="key" id="firstGuess"><b class="k">MY FIRST INSTINCT (LESSON 1)</b><span></span></div>
+    <h3>Now that you know how a synthesizer builds a sound and where techno and house came from, revise your answer.</h3>
+    <p>Has technology made music more human, less human, or just differently human?</p>
+    <textarea id="ans-revisit" data-save="revisit" data-label="My answer now: more human, less human, or differently human" placeholder="Now I think..."></textarea>
+    <h3>In one or two sentences, explain the job of the oscillator, the filter, and the amplifier.</h3>
+    <textarea id="ans-lb1" data-save="lb1" data-label="Job of the oscillator, filter, and amplifier" placeholder="The oscillator... the filter... the amplifier..."></textarea>
+    <h3>Name one way a city's circumstances can shape the music that comes out of it.</h3>
+    <textarea id="ans-lb2" data-save="lb2" data-label="How a city's circumstances shape its music" placeholder="For example, in Detroit..."></textarea>
+    <h3>AI can now generate music on command. Which question about music, value, or authorship matters most to you, and why?</h3>
+    <p class="credit">There is no required answer.</p>
+    <textarea id="ans-lb3" data-save="lb3" data-label="The AI question that matters most to me" placeholder="The question I care about most is..."></textarea>
+    <p>How confident are you now that you could explain, in plain language, how an electronic instrument produces a sound?</p>
+    <select data-save="conf2" data-label="Confidence at the end (1 to 5)"><option value="">Choose 1 to 5</option><option>1 · not yet</option><option>2</option><option>3</option><option>4</option><option>5 · very confident</option></select>
+  </div>
+  <div class="act"><span class="num">8</span><h3>Before you turn in</h3>
+    <div class="checklist"><label><input type="checkbox"> Entry #22 has all four parts and one technology moment.</label><label><input type="checkbox"> I completed Option A or Option B.</label><label><input type="checkbox"> I took a position and named one gain and one loss.</label><label><input type="checkbox"> I copied no lyrics.</label></div>
+    <p>Tap <b>Save my PDF</b>. Your timeline prints with it. Then upload the PDF to this lesson's assignment.</p>
+    <button class="btn green" id="pdfBtn">📄 Save my PDF</button>
+  </div>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Machines do not make music. People make music through machines. Every new tool, from the theremin to the DAW to AI, re-asks the same question: not "can a machine make music?" but "what do people want to say with it?"</div></div>
+</section>
+</main>
+<footer>Music of the World · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="deco.js"></script>
+<script>
+(function(){
+  const P='motw-w26-l4:';const $=id=>document.getElementById(id);
+  const ANCH=['The theremin','The Moog synthesizer','The drum machine','The DAW','Streaming','AI music generation'];
+  const OTH=['MIDI standard','The disco DJ','Techno and house','Bedroom producers','Sampling','Other (write it in the sentence)'];
+  let rows=JSON.parse(localStorage.getItem(P+'rows')||'null')||ANCH.map(n=>({n,d:'',s:''}));
+  function store(){localStorage.setItem(P+'rows',JSON.stringify(rows));info();document.dispatchEvent(new Event('input'));}
+  function info(){const ok=rows.filter(r=>r.n&&r.d.trim()&&r.s.trim().length>=20).length;const anc=ANCH.filter(a=>rows.some(r=>r.n===a)).length;$('tlStat').textContent=ok+' complete milestones (6 needed) · '+anc+' of 6 anchors included';}
+  function render(){const box=$('tlRows');box.innerHTML='';rows.forEach((r,i)=>{const d=document.createElement('div');d.className='tlrow';
+    d.innerHTML='<div class="top"><select aria-label="Milestone">'+ANCH.concat(OTH).map(x=>'<option'+(x===r.n?' selected':'')+'>'+x+'</option>').join('')+'</select><input type="text" aria-label="Approximate date" placeholder="Approximate date" value="'+r.d.replace(/"/g,'&quot;')+'"></div><textarea aria-label="What it changed" placeholder="One sentence: what it changed about how music is made, heard, or sold."></textarea>'+(i>=6?'<button class="btn ghost" style="margin-top:6px">Remove</button>':'');
+    d.querySelector('select').onchange=e=>{r.n=e.target.value;store();};d.querySelector('input').oninput=e=>{r.d=e.target.value;store();};const ta=d.querySelector('textarea');ta.value=r.s;ta.oninput=e=>{r.s=e.target.value;store();};
+    const rb=d.querySelector('.btn');if(rb)rb.onclick=()=>{rows.splice(i,1);store();render();};box.appendChild(d);});info();}
+  $('tlAdd').onclick=()=>{rows.push({n:OTH[0],d:'',s:''});store();render();};
+  render();
+  function opt(){const v=localStorage.getItem(P+'opt')||$('opt').value;$('optA').style.display=v==='B'?'none':'';$('optB').style.display=v==='A'?'none':'';}
+  opt();document.addEventListener('input',()=>setTimeout(opt,0));document.addEventListener('change',()=>setTimeout(opt,0));
+  window.tlDone=()=>{const v=$('opt').value;if(v==='B')return true;const ok=rows.filter(r=>r.n&&r.d.trim()&&r.s.trim().length>=20).length;return ok>=6&&ANCH.every(a=>rows.some(r=>r.n===a));};
+  window.beatDone=()=>{const v=$('opt').value;if(v==='A')return true;return $('ans-bsent').value.trim().length>20&&$('ans-bsurp').value.trim();};
+  const fg=localStorage.getItem('motw-w26-l1:instinct');$('firstGuess').querySelector('span').textContent=fg&&fg.trim()?fg:'(You have not written it yet. It is in Lesson 1, Start Here.)';
+  window.pdfExtra=()=>{const esc=x=>(x||'').replace(/</g,'&lt;');const v=$('opt').value;let h='';if(v!=='B')h+='<h3>My technology timeline</h3><ol>'+rows.map(r=>'<li><b>'+esc(r.n)+'</b> ('+esc(r.d)+'): '+esc(r.s)+'</li>').join('')+'</ol>';h+='<h3>My first instinct (Lesson 1)</h3><p>'+esc(fg||'')+'</p>';return h;};
+})();
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300340-w26-l4", "title": "Lesson 4 \u00b7 Journal, Timeline, and the Human Question", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300340","tagged":"2026-12-11","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"al","state":"AL","label":"Alabama Course of Study"}],"item":[{"fw":"fl","code":"MU.912.F.1.1","role":"assess"},{"fw":"fl","code":"MU.912.C.1.3","role":"assess"},{"fw":"fl","code":"MU.912.S.1.3","role":"practice"},{"fw":"fl","code":"MU.912.H.3.1","role":"teach"},{"fw":"tx","code":"117.314(c)(5)(E)","role":"assess"},{"fw":"tx","code":"117.314(c)(1)(E)","role":"practice"},{"fw":"ar","code":"CN.10","role":"assess"},{"fw":"ar","code":"RE.8","role":"practice"},{"fw":"ar","code":"CR.3","role":"practice"},{"fw":"al","code":"19","role":"assess"},{"fw":"al","code":"2","role":"practice"},{"fw":"al","code":"15","role":"practice"}],"blocks":{"listening-journal-entry-22":{"hash":"e56f028d67e2","tags":[{"fw":"fl","code":"MU.912.F.1.1","role":"assess"},{"fw":"fl","code":"MU.912.C.1.3","role":"assess"},{"fw":"tx","code":"117.314(c)(5)(E)","role":"assess"}]},"choose-your-option":{"hash":"ae78f4b3d25e","tags":[{"fw":"tx","code":"117.314(c)(5)(E)","role":"teach"}]},"option-a-build-your-timeline":{"hash":"1afda0ebb349","tags":[{"fw":"fl","code":"MU.912.F.1.1","role":"practice"},{"fw":"fl","code":"MU.912.C.1.3","role":"practice"},{"fw":"tx","code":"117.314(c)(5)(E)","role":"practice"},{"fw":"ar","code":"RE.8","role":"practice"},{"fw":"al","code":"2","role":"practice"}]},"option-b-make-a-30-second-beat":{"hash":"fa04391c6421","tags":[{"fw":"fl","code":"MU.912.S.1.3","role":"practice"},{"fw":"tx","code":"117.314(c)(1)(E)","role":"practice"},{"fw":"ar","code":"CR.3","role":"practice"},{"fw":"al","code":"15","role":"practice"}]},"more-or-less-human":{"hash":"67c28a8c5889","tags":[{"fw":"fl","code":"MU.912.F.1.1","role":"teach"},{"fw":"fl","code":"MU.912.C.1.3","role":"teach"},{"fw":"tx","code":"117.314(c)(5)(E)","role":"teach"}]},"take-a-position":{"hash":"f1ae1bffc8fb","tags":[{"fw":"fl","code":"MU.912.F.1.1","role":"assess"},{"fw":"fl","code":"MU.912.C.1.3","role":"assess"},{"fw":"tx","code":"117.314(c)(5)(E)","role":"assess"},{"fw":"ar","code":"CN.10","role":"assess"}]},"look-back-at-your-first-instinct":{"hash":"850f8c5b46dd","tags":[{"fw":"fl","code":"MU.912.F.1.1","role":"practice"},{"fw":"ar","code":"CN.10","role":"practice"},{"fw":"al","code":"19","role":"practice"}]},"my-first-instinct-lesson":{"hash":"3efafa8f2137","tags":[{"fw":"fl","code":"MU.912.F.1.1","role":"assess"},{"fw":"tx","code":"117.314(c)(5)(E)","role":"assess"},{"fw":"ar","code":"CN.10","role":"assess"},{"fw":"al","code":"19","role":"assess"}]},"in-one-or-two-sentences-explain-the-job-":{"hash":"5bc67a0f1447","tags":[{"fw":"fl","code":"MU.912.H.3.1","role":"teach"}]},"ai-can-now-generate-music-on-command-whi":{"hash":"3b22ffcf8f6c","tags":[{"fw":"fl","code":"MU.912.F.1.1","role":"assess"},{"fw":"fl","code":"MU.912.C.1.3","role":"assess"},{"fw":"tx","code":"117.314(c)(5)(E)","role":"assess"}]}}}</script>
+</body></html>

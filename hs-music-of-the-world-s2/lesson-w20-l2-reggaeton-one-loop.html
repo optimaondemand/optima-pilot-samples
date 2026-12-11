@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 2 · Reggaeton: One Loop Conquers the World</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.dgrid{display:grid;grid-template-columns:64px repeat(16,1fr);gap:3px;align-items:center;margin:6px 0}
+.dgrid .lab{font-size:13px;font-weight:700;color:var(--navy);letter-spacing:.5px}
+.dgrid .hd{font-size:11px;text-align:center;color:var(--muted)}
+.dgrid .cell{height:34px;border-radius:5px;border:1.5px solid var(--line);background:#fff;cursor:pointer;padding:0}
+.dgrid .cell.q{background:#f1ead8}
+.dgrid .cell.on{background:var(--red);border-color:var(--red)}
+.dgrid .cell.sn.on{background:var(--navy);border-color:var(--navy)}
+.dgrid .cell.ro{cursor:default}
+.dgrid .cell.ro.auto{background:#c9d3e8;border-color:#b5c2de}
+.dgrid .cell.now{outline:3px solid #f0a43a;outline-offset:1px}
+.stage{background:linear-gradient(135deg,#fff,#f1f3fb);border-radius:14px;padding:14px 16px;margin:10px 0}
+.modes{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.modes button{font:600 15px/1 inherit;font-family:inherit;padding:10px 16px;border-radius:999px;border:2px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer}
+.modes button.on{background:var(--navy);color:#fff}
+.labmsg{min-height:26px;font-size:16px;margin:6px 0;color:var(--navy);font-weight:600}
+.route{display:grid;grid-template-columns:1fr 40px 1fr 40px 1fr;gap:6px;align-items:center;margin:14px 0}
+.route .stop{background:#fff;border:2px solid var(--navy);border-radius:12px;padding:10px;text-align:center}
+.route .stop b{display:block;color:var(--red);letter-spacing:1px;font-size:14px}
+.route .ar{font-size:28px;color:var(--red);text-align:center}
+.tl{position:relative;margin:16px 0;padding-left:26px;border-left:4px solid var(--red)}
+.tl .ev{margin:0 0 14px;position:relative}
+.tl .ev::before{content:"";position:absolute;left:-35px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--navy);border:3px solid #fff;box-shadow:0 0 0 2px var(--red)}
+.tl .ev b{color:var(--red)}
+@media (max-width:760px){.route{grid-template-columns:1fr}.route .ar{transform:rotate(90deg)}.dgrid{grid-template-columns:44px repeat(16,1fr)}.dgrid .cell{height:26px}}
+</style></head>
+<body data-lesson="motw-w20-l2" data-hero="img/w20-hero-nyc.jpg" data-hero-credit="Photo: Danny Lyon, EPA DOCUMERICA project, July 1974. U.S. National Archives 555921. Public domain, via Wikimedia Commons.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · MUSIC OF THE WORLD</div><h1><a href="index.html" title="Back to the semester map">Lesson 2 · Reggaeton: One Loop Conquers the World</a></h1><div class="meta">Week 20 · Latin Diaspora and Urban Music · Lesson 2 of 4 · 10 points · about 50 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="The Underground">
+  <h2>From Jamaica to Panama to Puerto Rico</h2>
+  <div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to explain how reggaeton took shape in Panama and Puerto Rico on the dembow riddim.</li><li>I will be able to build the dembow pattern, step by step, and say how it differs from the clave.</li><li>I will be able to describe how Latin trap grew out of reggaeton and Atlanta trap.</li></ul></div>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Yesterday's rule was five clicks over two measures. Today's engine is one measure of drums that repeats for a whole song. You will build it yourself in the lab. First, where did it come from?</div></div>
+  <p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p>
+  <p>In the late 1980s and 1990s, two Caribbean scenes were listening closely to Jamaica. In <b>Panama</b>, artists began performing reggae and dancehall in Spanish. In <b>Puerto Rico</b>, an underground scene fused that Spanish-language dancehall with hip-hop's rapping and DJ culture. They traded homemade mixtapes because radio would not touch the music. Out of that exchange, <b>reggaeton</b> took shape in the 1990s and early 2000s.</p>
+  <div class="route"><div class="stop"><b>JAMAICA</b>dancehall riddims, about 1990</div><div class="ar" aria-hidden="true">→</div><div class="stop"><b>PANAMA</b>reggae and dancehall performed in Spanish</div><div class="ar" aria-hidden="true">→</div><div class="stop"><b>PUERTO RICO</b>Spanish dancehall meets hip-hop rapping and DJ culture</div></div>
+  <div class="key"><b class="k">A RIDDIM</b>In the Jamaican tradition, a <b>riddim</b> is an instrumental backing track that many different vocalists can ride. The <b>dembow</b> is named after a Jamaican dancehall riddim from around 1990. Panamanian and Puerto Rican producers looped it, resampled it, and made it their own.</div>
+  <div class="act g"><span class="num">1</span><h3>Check the origin</h3>
+    <p>Reggaeton took shape in the 1990s and early 2000s when...</p>
+    <div class="choice" data-q="q7" data-label="Quiz 9, item 7: where reggaeton came from" data-ans="artists in Panama and Puerto Rico fused Spanish-language reggae and dancehall with hip-hop's rapping and DJ culture" data-no="Reread the first paragraph: which two places, and which two styles?"><button>New York salsa bands began adding drum machines to their records</button><button>Cuban son musicians moved to Miami after the revolution</button><button>Jamaican DJs began touring South America with sound systems</button><button>artists in Panama and Puerto Rico fused Spanish-language reggae and dancehall with hip-hop's rapping and DJ culture</button></div>
+  </div>
+  <details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs">
+    <button data-a="Dancehall is a Jamaican style of popular music with a strong electronic or sparse drum track and a vocalist who chants or raps over it.">What is dancehall?</button>
+    <button data-a="Reggae and dancehall are both from Jamaica. Reggae is older and usually slower and warmer. Dancehall is faster and more built around the riddim.">Is reggae the same as dancehall?</button>
+    <button data-a="Many Puerto Rican and Panamanian artists passed songs on homemade tapes because radio stations would not play this music at first.">Why mixtapes?</button>
+  </div><div class="ans"></div></details>
+  <div class="next"><button class="btn">Continue to Dembow Lab →</button></div>
+</section>
+<section class="tab" data-title="Dembow Lab">
+  <h2>Dembow Lab: build the loop, then slow it into Latin trap</h2>
+  <p>The dembow is usually said in syllables: <b>boom, ch, boom, chick</b>. The <b>kick drum</b> strikes every beat. The <b>snare</b> leans across the grid in a long-short pattern. It is one measure long, sixteen steps, and a reggaeton track repeats it from start to finish.</p>
+  <div class="act g" data-done="dembowDone" data-obl-immersive><span class="num">2</span><h3>Place the kicks and snares, then change the genre</h3>
+    <div class="stage">
+      <p><b>Job 1.</b> Click boxes to build one measure. <b>Kick (red):</b> one on every beat, which is steps 1, 5, 9 and 13. <b>Snare (blue):</b> steps 4, 7, 12 and 15.</p>
+      <div class="dgrid" id="dg"></div>
+      <button class="btn" id="dPlayMine">▶ Hear my loop</button> <button class="btn ghost" id="dClear">Clear</button> <button class="btn green" id="dCheck">Check my dembow</button>
+      <div class="labmsg" id="dmsg1" aria-live="polite"></div>
+    </div>
+    <div class="stage" id="dj2" style="opacity:.5">
+      <p><b>Job 2.</b> Play it as a full reggaeton groove. A steady hi-hat and a bass note join your drums. Listen: it never stops.</p>
+      <div class="modes"><button id="mReg" class="on">Reggaeton · 95 beats a minute</button><button id="mTrap">Latin trap · 70 beats a minute</button><button id="dStop" style="border-color:var(--red);color:var(--red)">■ Stop</button></div>
+      <div class="dgrid" id="dlive" aria-hidden="true"></div>
+      <div class="labmsg" id="dmsg2" aria-live="polite"></div>
+      <p><b>Job 3.</b> Press <b>Latin trap</b> while the loop plays. It uses the same kick and snare but slows down, makes the bass a long booming 808, and fires the hi-hat in rapid rolls. What changed, and what stayed the same?</p>
+      <textarea id="ans-trap" data-save="trap" data-label="Dembow Lab: what changed and what stayed the same going from reggaeton to Latin trap" placeholder="The tempo..., the bass..., the hi-hat... The same..."></textarea>
+    </div>
+  </div>
+  <div class="act g"><span class="num">3</span><h3>Check the loop</h3>
+    <p>The dembow is...</p>
+    <div class="choice" data-q="dem1" data-label="What the dembow is" data-ans="the steady boom-ch-boom-chick drum loop underneath reggaeton" data-no="Think about the loop you just built."><button>a Cuban verse-and-chorus song form</button><button>the steady boom-ch-boom-chick drum loop underneath reggaeton</button><button>a Colombian flute melody played on gaitas</button><button>a style of rapping that alternates two languages</button></div>
+    <p>Check it again with the wording from Quiz 9, item 8. The dembow, the rhythmic engine of reggaeton, is...</p>
+    <div class="choice" data-q="q8" data-label="Quiz 9, item 8: the dembow" data-ans="a looping boom-ch-boom-chick drum pattern named after a Jamaican dancehall riddim" data-no="Compare with the clave: one measure or two? Sticks or drums?"><button>a two-measure stick pattern played on wooden claves</button><button>a looping boom-ch-boom-chick drum pattern named after a Jamaican dancehall riddim</button><button>a Colombian melody played on gaita flutes</button><button>a slow 808 bass drop borrowed from Atlanta trap</button></div>
+  </div>
+  <details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs">
+    <button data-a="The snare hits at steps 4 and 7 in the first half of the measure and steps 12 and 15 in the second. The gaps are 3, then 3, then 2 steps, a long-long-short lean that belongs to the same Caribbean family as the tresillo in son and cumbia.">Why does the snare lean?</button>
+    <button data-a="The clave is two measures of five strokes and the whole band aligns to it. The dembow is one measure of drums that repeats. One is a key pattern, the other is a loop.">Clave or dembow: what is the difference?</button>
+    <button data-a="An 808 is the name of a classic drum machine. Its long, low bass drum sound became the heart of trap and Latin trap.">What is an 808?</button>
+  </div><div class="ans"></div></details>
+  <div class="next"><button class="btn">Continue to Charts and Trap →</button></div>
+</section>
+<section class="tab" data-title="Charts and Trap">
+  <h2>From underground to the top of the world's charts</h2>
+  <div class="tl">
+    <div class="ev"><b>2004</b> · Daddy Yankee, a rapper and singer from San Juan, Puerto Rico, releases "Gasolina." The dembow goes global almost overnight.</div>
+    <div class="ev"><b>2017</b> · Daddy Yankee is featured on the remix of Luis Fonsi's "Despacito," which tops charts in dozens of countries and becomes one of the most-streamed songs ever recorded.</div>
+    <div class="ev"><b>2020 to 2022</b> · Bad Bunny, who went from bagging groceries and posting songs online to stardom, is the most-streamed artist in the world three years in a row, recording almost entirely in Spanish.</div>
+  </div>
+  <p>Meanwhile a younger Puerto Rican generation folded in the slow tempos, booming 808 bass, and rapid hi-hats of Atlanta trap to create <b>Latin trap</b>. You heard that switch in the lab. Spanish-language music no longer crosses over to the mainstream. On the global charts, it often is the mainstream.</p>
+  <div class="key"><b class="k">KEY POINT</b>The clave is a <b>two-measure</b> key pattern that a whole salsa band aligns with. The dembow is a <b>one-measure</b> drum loop that a reggaeton track repeats end to end. Clap the clave, say the dembow.</div>
+  <div class="act g"><span class="num">4</span><h3>Sort the sounds</h3>
+    <p>For each sound, choose the style it belongs to.</p>
+    <p>1. Slow tempo, long booming 808 bass, and rapid hi-hat rolls.</p>
+    <div class="choice" data-q="s1" data-label="Sort: 808 bass and hi-hat rolls" data-ans="Latin trap" data-no="Which one did you hear when you pressed the trap button?"><button>Salsa</button><button>Latin trap</button><button>Cumbia</button></div>
+    <p>2. Five wooden strokes over two measures that the whole band lines up with.</p>
+    <div class="choice" data-q="s2" data-label="Sort: five wooden strokes" data-ans="Salsa" data-no="Think of Lesson 1."><button>Salsa</button><button>Latin trap</button><button>Reggaeton</button></div>
+  </div>
+  <div class="act g"><span class="num">5</span><h3>Check Latin trap</h3>
+    <p>Latin trap, the style that made Bad Bunny a global star, was created when a younger Puerto Rican generation...</p>
+    <div class="choice" data-q="q10" data-label="Quiz 9, item 10: Latin trap" data-ans="folded the slow tempos, booming 808 bass, and rapid hi-hats of Atlanta trap into reggaeton" data-no="You heard this in the lab. What did the trap button change?"><button>sped reggaeton up to match salsa tempos</button><button>folded the slow tempos, booming 808 bass, and rapid hi-hats of Atlanta trap into reggaeton</button><button>replaced the dembow with the 3-2 clave</button><button>began recording entirely in English to reach American radio</button></div>
+  </div>
+  <div class="next"><button class="btn">Continue to Listen →</button></div>
+</section>
+<section class="tab" data-title="Listen">
+  <h2>Listen: count the dembow</h2>
+  <div class="listen">
+    <h3>Daddy Yankee, "Gasolina" (2004)</h3>
+    <div class="lf"><b>Listen for:</b> the recording that took reggaeton global. Count the dembow, boom-ch-boom-chick, and notice that it never stops.</div>
+    <p><a class="btn" href="https://www.youtube.com/results?search_query=Daddy+Yankee+Gasolina+official+video" target="_blank" rel="noopener">▶ Find it on YouTube</a></p>
+    <p class="credit">Choose the official channel's version and a clean version for school. The recording belongs to its creators and is linked here for learning.</p>
+  </div>
+  <div class="act g"><span class="num">6</span><h3>Your listening notes</h3>
+    <p>Choose a ten-second stretch. Say the time, and tell what you hear carrying the dembow: which sound is the kick, which is the snare, and what is on top.</p>
+    <input type="text" id="ans-t" data-save="t" data-label="Gasolina: time of my ten seconds" placeholder="A time, such as 1:05 to 1:15">
+    <textarea id="ans-o" data-save="o" data-label="Gasolina: what carries the dembow" placeholder="At this moment the kick is..., the snare is..."></textarea>
+  </div>
+  <div class="act"><span class="num">7</span><h3>Before you turn in</h3>
+    <div class="checklist"><label><input type="checkbox"> I built the dembow and heard it as reggaeton and as Latin trap.</label><label><input type="checkbox"> I wrote what changed and what stayed the same.</label><label><input type="checkbox"> I answered every check.</label></div>
+    <p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p>
+    <button class="btn green" id="pdfBtn">📄 Save my PDF</button>
+  </div>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Next lesson: the same songs switch languages in the middle of a line. You will map where.</div></div>
+</section>
+</main>
+<footer>Music of the World · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="deco.js"></script>
+<script>
+(function(){
+  const P='motw-w20-l2:', flags=JSON.parse(localStorage.getItem(P+'lab')||'{}'); const save=()=>localStorage.setItem(P+'lab',JSON.stringify(flags));
+  const KICK=[0,4,8,12], SNARE=[3,6,11,14];
+  const mine={k:new Set(JSON.parse(localStorage.getItem(P+'k')||'[]')),s:new Set(JSON.parse(localStorage.getItem(P+'s')||'[]'))};
+  const dg=document.getElementById('dg'), dl=document.getElementById('dlive');
+  function mk(g,rows,interactive){ const cells={}; const h=document.createElement('span'); h.className='lab'; h.textContent='step'; g.appendChild(h); for(let i=0;i<16;i++){ const s=document.createElement('span'); s.className='hd'; s.textContent=(i%4===0)?(i/4+1):['e','&','a'][i%4-1]; g.appendChild(s); }
+    rows.forEach(([key,label,cls])=>{ const l=document.createElement('span'); l.className='lab'; l.textContent=label; g.appendChild(l); cells[key]=[]; for(let i=0;i<16;i++){ const b=document.createElement('button'); b.className='cell '+(cls||'')+(i%4===0?' q':'')+(interactive?'':' ro'); b.tabindex=interactive?0:-1; if(interactive){ b.setAttribute('aria-label',label+' step '+(i+1)); b.onclick=()=>{ const set=mine[key]; set.has(i)?set.delete(i):set.add(i); localStorage.setItem(P+key,JSON.stringify([...set])); paintMine(); }; } g.appendChild(b); cells[key].push(b); } }); return cells; }
+  const mc=mk(dg,[['k','kick',''],['s','snare','sn']],true);
+  function paintMine(){ ['k','s'].forEach(key=>mc[key].forEach((b,i)=>b.classList.toggle('on',mine[key].has(i)))); }
+  paintMine();
+  /* sounds */
+  let N; function noise(){ if(N) return N; const c=ac(),b=c.createBuffer(1,c.sampleRate,c.sampleRate),d=b.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1; return N=b; }
+  function env(t,d,v){ const c=ac(),g=c.createGain(); g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(v,t+.004); g.gain.exponentialRampToValueAtTime(.001,t+d); g.connect(c.destination); return g; }
+  function kk(t,v=.8){ const c=ac(),o=c.createOscillator(); o.frequency.setValueAtTime(150,t); o.frequency.exponentialRampToValueAtTime(46,t+.12); o.connect(env(t,.3,v)); o.start(t); o.stop(t+.35); }
+  function sn(t,v=.45){ const c=ac(),n=c.createBufferSource(),f=c.createBiquadFilter(); n.buffer=noise(); f.type='highpass'; f.frequency.value=1700; n.connect(f); f.connect(env(t,.16,v)); n.start(t); n.stop(t+.2); const o=c.createOscillator(); o.frequency.value=210; o.connect(env(t,.07,v*.5)); o.start(t); o.stop(t+.1); }
+  function ht(t,v=.1){ const c=ac(),n=c.createBufferSource(),f=c.createBiquadFilter(); n.buffer=noise(); f.type='highpass'; f.frequency.value=7500; n.connect(f); f.connect(env(t,.04,v)); n.start(t,Math.random()*.5); n.stop(t+.06); }
+  function bs(t,f,d,v=.5){ const c=ac(),o=c.createOscillator(); o.type='triangle'; o.frequency.value=f; o.connect(env(t,d,v)); o.start(t); o.stop(t+d+.05); }
+  function b808(t,f,v=.7){ const c=ac(),o=c.createOscillator(); o.type='sine'; o.frequency.setValueAtTime(f*1.6,t); o.frequency.exponentialRampToValueAtTime(f,t+.08); o.connect(env(t,1.0,v)); o.start(t); o.stop(t+1.05); }
+  function tickc(t){ const c=ac(),o=c.createOscillator(); o.frequency.value=1000; o.connect(env(t,.04,.1)); o.start(t); o.stop(t+.06); }
+  function Loop(fn,getStep){ let on=false,next=0,n=0,timer=null,vis=()=>{};
+    function pump(){ const c=ac(); while(next<c.currentTime+.2){ const s=n%16, st=getStep(); fn(next,s,st); const d=(next-c.currentTime)*1000; setTimeout(()=>vis(s),Math.max(0,d)); next+=st; n++; } }
+    return { start(v){ if(on) return; on=true; vis=v||(()=>{}); n=0; next=ac().currentTime+.08; pump(); timer=setInterval(pump,40); }, stop(){ on=false; clearInterval(timer); }, get on(){return on;} }; }
+  const stepOf=bpm=>60/bpm/4;
+  /* job 1 */
+  const m1=document.getElementById('dmsg1');
+  const mineLoop=Loop((t,s)=>{ if(mine.k.has(s)) kk(t); if(mine.s.has(s)) sn(t); else if(s%4===0&&!mine.k.has(s)) tickc(t); },()=>stepOf(95));
+  document.getElementById('dPlayMine').onclick=()=>{ if(mineLoop.on){mineLoop.stop();return;} liveLoop.stop(); mineLoop.start(s=>{ ['k','s'].forEach(k=>mc[k].forEach((b,i)=>b.classList.toggle('now',i===s&&k==='k'))); }); setTimeout(()=>{ mineLoop.stop(); mc.k.forEach(b=>b.classList.remove('now')); },stepOf(95)*16*4*1000+300); };
+  document.getElementById('dClear').onclick=()=>{ mine.k.clear(); mine.s.clear(); localStorage.setItem(P+'k','[]'); localStorage.setItem(P+'s','[]'); paintMine(); m1.textContent=''; };
+  const eq=(set,arr)=>set.size===arr.length&&arr.every(x=>set.has(x));
+  function unlock(){ const d=document.getElementById('dj2'); d.style.opacity=flags.built?1:.5; }
+  document.getElementById('dCheck').onclick=()=>{
+    if(eq(mine.k,KICK)&&eq(mine.s,SNARE)){ flags.built=1; save(); m1.textContent='That is the dembow: boom (1), ch (4), boom (5), chick (7), then again. Job 2 is unlocked.'; chime(); unlock(); }
+    else { const kOk=eq(mine.k,KICK), sOk=eq(mine.s,SNARE); m1.textContent=(kOk?'Your kicks are right. ':'Kicks: one on every beat means steps 1, 5, 9 and 13. ')+(sOk?'Your snares are right.':'Snares: steps 4, 7, 12 and 15.'); } };
+  unlock();
+  /* job 2 + 3 */
+  const live=mk(dl,[['k','kick',''],['s','snare','sn'],['h','hi-hat','auto'],['b','bass','auto']],false);
+  let mode='reg';
+  const BASSREG=[[0,55],[4,55],[8,55],[10,65.41],[12,55],[14,73.42]];
+  const liveLoop=Loop((t,s)=>{
+    if(mine.k.has(s)) kk(t,mode==='reg'?.8:.5); if(mine.s.has(s)) sn(t,mode==='reg'?.45:.4);
+    if(mode==='reg'){ if(s%2===0) ht(t,s%4===0?.12:.08); const b=BASSREG.find(x=>x[0]===s); if(b) bs(t,b[1],.22,.5); }
+    else { ht(t,.07); ht(t+stepOf(70)/2,.05); if(s>=14){ ht(t+stepOf(70)/4,.05); ht(t+stepOf(70)*.75,.05); } if(s===0) b808(t,41.2,.8); if(s===10) b808(t,49,.7); }
+  },()=>stepOf(mode==='reg'?95:70));
+  function paintLive(){ ['k','s'].forEach(k=>live[k].forEach((b,i)=>b.classList.toggle('on',mine[k].has(i)))); live.h.forEach((b,i)=>b.classList.toggle('on',mode==='reg'?i%2===0:true)); live.b.forEach((b,i)=>b.classList.toggle('on',mode==='reg'?BASSREG.some(x=>x[0]===i):(i===0||i===10))); }
+  const msg2=document.getElementById('dmsg2'),bReg=document.getElementById('mReg'),bTr=document.getElementById('mTrap');
+  function go(m){ if(!flags.built){ msg2.textContent='Build and check your dembow first (Job 1).'; return; } mineLoop.stop(); mode=m; bReg.classList.toggle('on',m==='reg'); bTr.classList.toggle('on',m==='trap'); paintLive();
+    if(!liveLoop.on) liveLoop.start(s=>live.k.forEach((b,i)=>b.classList.toggle('now',i===s)));
+    if(m==='reg'){ flags.reg=1; msg2.textContent='Reggaeton: 95 beats a minute, steady hi-hat, a bouncing bass, and the dembow underneath.'; } else { flags.trap=1; msg2.textContent='Latin trap: slower, a long booming 808, and fast hi-hat rolls. Same kick and snare.'; } save(); }
+  bReg.onclick=()=>go('reg'); bTr.onclick=()=>go('trap');
+  document.getElementById('dStop').onclick=()=>{ liveLoop.stop(); live.k.forEach(b=>b.classList.remove('now')); };
+  document.addEventListener('tabshow',()=>{ mineLoop.stop(); liveLoop.stop(); });
+  paintLive();
+  window.dembowDone=()=>!!(flags.built&&flags.reg&&flags.trap&&document.getElementById('ans-trap').value.trim());
+  window.pdfExtra=()=>'<h3>Dembow Lab</h3><p>Dembow built correctly: '+(flags.built?'yes':'no')+'. Heard reggaeton: '+(flags.reg?'yes':'no')+'. Heard Latin trap: '+(flags.trap?'yes':'no')+'.</p>';
+})();
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300340-w20-l2", "title": "Lesson 2 \u00b7 Reggaeton: One Loop Conquers the World", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300340","tagged":"2026-12-11","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"al","state":"AL","label":"Alabama Course of Study"}],"item":[{"fw":"fl","code":"MU.912.O.1.1","role":"practice"},{"fw":"fl","code":"MU.912.S.1.3","role":"practice"},{"fw":"fl","code":"MU.912.C.1.1","role":"practice"},{"fw":"fl","code":"MU.912.H.1.4","role":"teach"},{"fw":"tx","code":"117.314(c)(1)(E)","role":"practice"},{"fw":"tx","code":"117.314(c)(1)(A)","role":"practice"},{"fw":"ar","code":"CR.1","role":"practice"},{"fw":"ar","code":"RE.7","role":"practice"},{"fw":"ar","code":"RE.8","role":"teach"},{"fw":"al","code":"3","role":"practice"}],"blocks":{"from-jamaica-to-panama-to-puerto-rico":{"hash":"1b05da882c53","tags":[{"fw":"fl","code":"MU.912.H.1.4","role":"teach"},{"fw":"ar","code":"RE.8","role":"teach"}]},"place-the-kicks-and-snares-then-change-t":{"hash":"fd0ef1cee84d","tags":[{"fw":"fl","code":"MU.912.O.1.1","role":"practice"},{"fw":"fl","code":"MU.912.S.1.3","role":"practice"},{"fw":"tx","code":"117.314(c)(1)(E)","role":"practice"},{"fw":"ar","code":"CR.1","role":"practice"},{"fw":"al","code":"3","role":"practice"}]},"ask-dr-cadence":{"hash":"d6a95df51c55","tags":[{"fw":"fl","code":"MU.912.O.1.1","role":"teach"}]},"sort-the-sounds":{"hash":"78f364cb742b","tags":[{"fw":"tx","code":"117.314(c)(1)(E)","role":"practice"}]},"your-listening-notes":{"hash":"1c8f6ba53545","tags":[{"fw":"fl","code":"MU.912.C.1.1","role":"practice"},{"fw":"tx","code":"117.314(c)(1)(A)","role":"practice"},{"fw":"ar","code":"RE.7","role":"practice"}]}}}</script>
+</body></html>

@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 2 · Build a Synthesizer Sound</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.sig{display:flex;align-items:stretch;gap:6px;margin:14px 0;flex-wrap:wrap}
+.sig .st{flex:1;min-width:150px;background:#fff;border:2px solid var(--navy);border-radius:12px;padding:12px;text-align:center}
+.sig .st b{display:block;color:var(--red);letter-spacing:1px}
+.sig .ar{align-self:center;font-size:30px;color:var(--red)}
+.sig .st small{display:block;color:var(--muted)}
+.synth{background:#15161b;color:#eee;border-radius:14px;padding:16px;margin:10px 0}
+.synth h4{margin:0 0 6px;color:#e9b9ab;letter-spacing:1px;font-size:14px}
+.sy-row{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:14px}
+.sy-box{background:#1f2128;border-radius:10px;padding:10px}
+.waves{display:flex;gap:6px;flex-wrap:wrap}
+.waves button{background:#2b2d35;color:#eee;border:2px solid transparent;border-radius:8px;padding:6px 10px;font:inherit;cursor:pointer}
+.waves button.on{border-color:#e9b9ab;background:#3a2c28}
+.synth label{display:block;font-size:13px;margin:6px 0 0}
+.synth input[type=range]{width:100%}
+.synth canvas{width:100%;height:70px;background:#101116;border-radius:6px;display:block;margin-top:6px}
+.keys{display:flex;gap:4px;margin-top:12px;justify-content:center}
+.keys button{width:56px;height:110px;border-radius:0 0 8px 8px;border:2px solid #444;background:#f4f0e6;color:#333;font:600 13px inherit;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;cursor:pointer;touch-action:manipulation}
+.keys button.dn{background:#e9b9ab}
+.miss{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.miss div{border:2px dashed var(--line);border-radius:10px;padding:10px;background:#fffdf8}
+.miss div.got{border-style:solid;border-color:var(--red);background:#fff}
+.miss div b{display:block;color:var(--navy)}
+.miss div .ck{float:right;color:var(--red);font-weight:700;display:none}
+.miss div.got .ck{display:block}
+@media (max-width:760px){.sy-row,.miss{grid-template-columns:1fr}.keys button{width:40px}}
+</style></head>
+<body data-lesson="motw-w26-l2" data-hero="img/w26-bob-moog.jpg" data-hero-credit="Photo: Moog Music / Norlin, public domain">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · MUSIC OF THE WORLD</div><h1><a href="index.html" title="Back to the semester map">Lesson 2 · Build a Synthesizer Sound</a></h1><div class="meta">Week 26 · Electronic Music and Global Technology · Lesson 2 of 4 · 10 points · about 50 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="The Signal Chain">
+  <h2>Three stages that explain fifty years of music</h2>
+  <div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to name the three stages of a synthesizer's signal chain and say what each does.</li><li>I will be able to design a sound by changing the waveform, the filter, and the envelope.</li><li>I will be able to connect each stage to an element of music.</li></ul></div>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Every synthesizer, from a 1967 Moog to the software instruments on a phone, follows the same three-stage chain. Learn it and you understand the machine behind fifty years of music. Then you get to play it.</div></div>
+  <p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p>
+  <div class="sig">
+    <div class="st"><b>1 · OSCILLATOR</b>generates the raw waveform<small>sine · square · sawtooth · triangle</small></div><div class="ar" aria-hidden="true">→</div>
+    <div class="st"><b>2 · FILTER</b>shapes the timbre<small>removes or boosts frequencies: buzzy, warm, muted, sharp</small></div><div class="ar" aria-hidden="true">→</div>
+    <div class="st"><b>3 · AMPLIFIER</b>shapes the volume<small>attack, decay, sustain, release</small></div><div class="ar" aria-hidden="true">→</div>
+    <div class="st"><b>🔊 SOUND</b>out to the world</div>
+  </div>
+  <p>In element terms: the <b>oscillator</b> sets the pitch and the raw material of the timbre. A sine wave is pure and hollow; a sawtooth is buzzy and bright. The <b>filter</b> sculpts that timbre the way a mute changes a trumpet. The <b>amplifier</b> controls dynamics over time: does the note strike like a hammer or swell like a bowed string? Three modules, all six elements within reach.</p>
+  <div class="act g"><span class="num">1</span><h3>Check the chain</h3>
+    <p>1. In a synthesizer, which component generates the raw waveform that everything else shapes?</p>
+    <div class="choice" data-q="osc" data-label="Generates the raw waveform" data-ans="the oscillator" data-no="The chain runs in order. Which stage comes first?"><button>the filter</button><button>the amplifier</button><button>the turntable</button><button>the oscillator</button></div>
+    <p>2. A player makes a note start instantly and die away fast, like a hammer strike. Which stage did they adjust?</p>
+    <div class="choice" data-q="env" data-label="Hammer-strike note" data-ans="the amplifier envelope (attack and decay)" data-no="Which stage controls how loud the note is over time?"><button>the oscillator's pitch</button><button>the amplifier envelope (attack and decay)</button><button>the speaker cable</button><button>the keyboard's color</button></div>
+    <p>3. Which element of music does the filter mainly change?</p>
+    <div class="choice" data-q="filt" data-label="What the filter changes" data-ans="Timbre" data-no="Think of the trumpet mute: what does it change about the sound?"><button>Form</button><button>Timbre</button><button>Texture</button><button>Rhythm</button></div>
+  </div>
+  <div class="next"><button class="btn">Continue to Synth Lab →</button></div>
+</section>
+<section class="tab" data-title="Synth Lab">
+  <h2>Synth Lab: design four sounds</h2>
+  <p>Change the controls, then play the keys (click them, or press the keys A S D F G H J K on your keyboard). Hold a key to hear the whole envelope. Complete all four sound missions.</p>
+  <div class="act" data-done="synthDone" data-obl-immersive><span class="num">2</span><h3>Design sounds on a working synthesizer</h3>
+    <div class="synth" id="synth">
+      <div class="sy-row">
+        <div class="sy-box"><h4>1 · OSCILLATOR</h4><div class="waves" id="waves"><button data-w="sine">sine</button><button data-w="square">square</button><button data-w="sawtooth" class="on">sawtooth</button><button data-w="triangle">triangle</button></div><canvas id="cvW" width="300" height="70"></canvas></div>
+        <div class="sy-box"><h4>2 · FILTER</h4><label>Cutoff (low = muted, high = bright)<input type="range" id="cut" min="0" max="100" value="70"></label><label>Resonance (a sharp peak)<input type="range" id="res" min="0" max="100" value="10"></label><canvas id="cvF" width="300" height="70"></canvas></div>
+        <div class="sy-box"><h4>3 · AMPLIFIER ENVELOPE</h4><label>Attack<input type="range" id="atk" min="0" max="100" value="5"></label><label>Decay<input type="range" id="dec" min="0" max="100" value="30"></label><label>Sustain<input type="range" id="sus" min="0" max="100" value="70"></label><label>Release<input type="range" id="rel" min="0" max="100" value="25"></label><canvas id="cvE" width="300" height="70"></canvas></div>
+      </div>
+      <div class="keys" id="keys"></div>
+    </div>
+    <div class="miss" id="miss">
+      <div data-m="bright"><span class="ck">✓</span><b>1. Buzzy and bright</b>Sawtooth or square wave, filter cutoff high. Play a note.</div>
+      <div data-m="warm"><span class="ck">✓</span><b>2. Warm and muted</b>Sawtooth or square wave, filter cutoff low. Play a note.</div>
+      <div data-m="pluck"><span class="ck">✓</span><b>3. A pluck</b>Fast attack, low sustain. Play a note.</div>
+      <div data-m="swell"><span class="ck">✓</span><b>4. A slow swell</b>Slow attack, like a bowed string. Hold a note.</div>
+    </div>
+    <p class="credit" id="missMsg">Missions finished: 0 of 4.</p>
+    <p>Pick the sound you liked best. Describe it using the three stages: which wave, how bright, and what shape of note?</p>
+    <textarea id="ans-sound" data-save="sound" data-label="My favorite synthesizer sound, described by oscillator, filter, and envelope" placeholder="I used a ... wave, the filter was ..., and the note ..."></textarea>
+  </div>
+  <details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs">
+    <button data-a="Attack is how fast the sound rises to full volume. Decay is how fast it falls to the sustain level. Sustain is the level it holds while the key is down. Release is how long it fades after you let go.">What are attack, decay, sustain, and release?</button>
+    <button data-a="A sine wave has only one pitch with no overtones, so it sounds pure and hollow. A sawtooth has many overtones, so it sounds buzzy and bright. The filter can then trim those overtones.">Why do the waves sound different?</button>
+    <button data-a="Resonance boosts the frequencies right around the cutoff. Turn it up and sweep the cutoff to hear the classic synthesizer wow.">What does resonance do?</button>
+  </div><div class="ans"></div></details>
+  <div class="next"><button class="btn">Continue to Check →</button></div>
+</section>
+<section class="tab" data-title="Check">
+  <h2>Hear it, name it</h2>
+  <div class="act" data-done="hearDone"><span class="num">3</span><h3>Which wave is it?</h3>
+    <p>Press play. Decide which waveform you heard, then pick. You may play each sound as often as you like.</p>
+    <p><button class="btn" id="hp1">▶ Sound A</button> <button class="btn" id="hp2">▶ Sound B</button></p>
+    <p>Sound A is the purer, hollower one. Which waveform is it?</p>
+    <div class="choice" data-q="hearA" data-label="Sound A" data-ans="sine" data-no="Pure and hollow means very few overtones."><button>sine</button><button>sawtooth</button></div>
+    <p>Sound B is the buzzier, brighter one. Which waveform is it?</p>
+    <div class="choice" data-q="hearB" data-label="Sound B" data-ans="sawtooth" data-no="Buzzy and bright means many overtones."><button>sine</button><button>sawtooth</button></div>
+  </div>
+  <div class="act g"><span class="num">4</span><h3>Say it in your own words</h3>
+    <p>Explain the job of the oscillator, the filter, and the amplifier in one or two sentences each.</p>
+    <textarea id="ans-chain" data-save="chain" data-label="The job of the oscillator, the filter, and the amplifier" placeholder="The oscillator... The filter... The amplifier..."></textarea>
+  </div>
+  <div class="act"><span class="num">5</span><h3>Before you turn in</h3>
+    <div class="checklist"><label><input type="checkbox"> I finished all four sound missions.</label><label><input type="checkbox"> I answered every check.</label><label><input type="checkbox"> I explained the three stages in my own words.</label></div>
+    <p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p>
+    <button class="btn green" id="pdfBtn">📄 Save my PDF</button>
+  </div>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Machines do not decide what music means. Next lesson two American cities show what people did with them.</div></div>
+</section>
+</main>
+<footer>Music of the World · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="deco.js"></script>
+<script>
+(function(){
+  const K='motw-w26-l2:miss',miss=JSON.parse(localStorage.getItem(K)||'{}');
+  let wave='sawtooth';const $=id=>document.getElementById(id);
+  const P=()=>({cut:+$('cut').value,res:+$('res').value,atk:+$('atk').value,dec:+$('dec').value,sus:+$('sus').value,rel:+$('rel').value});
+  const cutHz=v=>80*Math.pow(2,v/100*7.6), t=v=>.005+Math.pow(v/100,2)*2.5;
+  function draw(){const p=P();let c=$('cvW').getContext('2d');c.clearRect(0,0,300,70);c.strokeStyle='#e9b9ab';c.lineWidth=2;c.beginPath();
+    for(let x=0;x<=300;x++){const ph=(x/300*3)%1;let y=wave==='sine'?Math.sin(ph*6.283):wave==='square'?(ph<.5?1:-1):wave==='sawtooth'?(1-2*ph):(ph<.5?4*ph-1:3-4*ph);c[x?'lineTo':'moveTo'](x,35-y*26);}c.stroke();
+    c=$('cvF').getContext('2d');c.clearRect(0,0,300,70);c.strokeStyle='#9fe0bb';c.lineWidth=2;c.beginPath();const cx=p.cut/100*260+20;
+    for(let x=0;x<=300;x++){let y=x<cx?20:20+Math.min(46,(x-cx)*1.4);y-=Math.exp(-Math.pow((x-cx)/10,2))*(p.res/100)*18;c[x?'lineTo':'moveTo'](x,Math.max(3,y));}c.stroke();
+    c=$('cvE').getContext('2d');c.clearRect(0,0,300,70);c.strokeStyle='#e9b9ab';c.lineWidth=2;c.beginPath();let x=5;c.moveTo(x,65);x+=t(p.atk)/2.6*200+4;c.lineTo(x,8);const sy=65-p.sus/100*57;x+=t(p.dec)/2.6*200+4;c.lineTo(x,sy);x+=40;c.lineTo(x,sy);x+=t(p.rel)/2.6*200+4;c.lineTo(Math.min(x,298),65);c.stroke();}
+  document.querySelectorAll('#waves button').forEach(b=>b.onclick=()=>{wave=b.dataset.w;document.querySelectorAll('#waves button').forEach(x=>x.classList.toggle('on',x===b));draw();});
+  document.querySelectorAll('#synth input').forEach(i=>i.oninput=draw);
+  const NOTES=[261.63,293.66,329.63,349.23,392,440,493.88,523.25],KEYS='asdfghjk',LAB=['C','D','E','F','G','A','B','C'];
+  const live={};
+  function mark(m){if(miss[m])return;miss[m]=1;localStorage.setItem(K,JSON.stringify(miss));show();document.dispatchEvent(new Event('input'));}
+  function show(){document.querySelectorAll('#miss div').forEach(d=>d.classList.toggle('got',!!miss[d.dataset.m]));$('missMsg').textContent='Missions finished: '+Object.keys(miss).length+' of 4.';}
+  function on(i){if(live[i])return;const c=ac(),p=P(),now=c.currentTime;const o=c.createOscillator(),f=c.createBiquadFilter(),g=c.createGain();
+    o.type=wave;o.frequency.value=NOTES[i];f.type='lowpass';f.frequency.value=cutHz(p.cut);f.Q.value=.5+p.res/100*14;
+    const a=t(p.atk),d=t(p.dec),s=p.sus/100;g.gain.setValueAtTime(0,now);g.gain.linearRampToValueAtTime(.35,now+a);g.gain.linearRampToValueAtTime(.35*s,now+a+d);
+    o.connect(f);f.connect(g);g.connect(c.destination);o.start(now);live[i]={o,g,rel:t(p.rel),t0:now};
+    const br=(wave==='sawtooth'||wave==='square');
+    if(br&&p.cut>=72)mark('bright'); if(br&&p.cut<=35)mark('warm'); if(p.atk<=6&&p.sus<=20)mark('pluck');
+    if(p.atk>=45){setTimeout(()=>{if(live[i]&&live[i].o===o)mark('swell');},t(p.atk)*1000*.8);}
+    document.querySelector('#keys button[data-i="'+i+'"]').classList.add('dn');}
+  function off(i){const n=live[i];if(!n)return;const c=ac(),now=c.currentTime;n.g.gain.cancelScheduledValues(now);n.g.gain.setValueAtTime(Math.max(.0001,n.g.gain.value),now);n.g.gain.linearRampToValueAtTime(0,now+n.rel);n.o.stop(now+n.rel+.05);delete live[i];document.querySelector('#keys button[data-i="'+i+'"]').classList.remove('dn');}
+  NOTES.forEach((f,i)=>{const b=document.createElement('button');b.dataset.i=i;b.textContent=LAB[i]+' ('+KEYS[i].toUpperCase()+')';b.onpointerdown=e=>{e.preventDefault();on(i);};['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>off(i)));$('keys').appendChild(b);});
+  document.addEventListener('keydown',e=>{const i=KEYS.indexOf(e.key);if(i>=0&&!e.repeat&&e.target.tagName!=='TEXTAREA'&&e.target.tagName!=='INPUT'&&document.querySelectorAll('section.tab.on')[0].dataset.title==='Synth Lab')on(i);});
+  document.addEventListener('keyup',e=>{const i=KEYS.indexOf(e.key);if(i>=0)off(i);});
+  draw();show();
+  window.synthDone=()=>Object.keys(miss).length>=4&&$('ans-sound').value.trim();
+  function tone(type,f){const c=ac(),now=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,now);g.gain.linearRampToValueAtTime(.22,now+.03);g.gain.linearRampToValueAtTime(0,now+1.3);o.connect(g);g.connect(c.destination);o.start(now);o.stop(now+1.4);}
+  $('hp1').onclick=()=>tone('sine',220);$('hp2').onclick=()=>tone('sawtooth',220);
+  let heard=JSON.parse(localStorage.getItem('motw-w26-l2:heard')||'{}');
+  ['hp1','hp2'].forEach(id=>$(id).addEventListener('click',()=>{heard[id]=1;localStorage.setItem('motw-w26-l2:heard',JSON.stringify(heard));}));
+  window.hearDone=()=>heard.hp1&&heard.hp2&&!!localStorage.getItem('motw-w26-l2:q:hearA')&&!!localStorage.getItem('motw-w26-l2:q:hearB');
+  window.pdfExtra=()=>'<h3>Sound missions</h3><p>'+Object.keys(miss).length+' of 4 finished.</p>';
+})();
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300340-w26-l2", "title": "Lesson 2 \u00b7 Build a Synthesizer Sound", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300340","tagged":"2026-12-11","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"al","state":"AL","label":"Alabama Course of Study"}],"item":[{"fw":"fl","code":"MU.912.H.3.1","role":"assess"},{"fw":"fl","code":"MU.912.F.1.1","role":"practice"},{"fw":"fl","code":"MU.912.S.1.3","role":"practice"},{"fw":"tx","code":"117.314(c)(5)(E)","role":"assess"},{"fw":"ar","code":"CN.10","role":"assess"},{"fw":"al","code":"15","role":"practice"},{"fw":"al","code":"10","role":"practice"}],"blocks":{"three-stages-that-explain-fifty-years-of":{"hash":"ac79ddc85094","tags":[{"fw":"fl","code":"MU.912.H.3.1","role":"teach"},{"fw":"tx","code":"117.314(c)(5)(E)","role":"teach"},{"fw":"al","code":"15","role":"teach"}]},"check-the-chain":{"hash":"1742d6d71155","tags":[{"fw":"fl","code":"MU.912.F.1.1","role":"practice"},{"fw":"fl","code":"MU.912.H.3.1","role":"practice"},{"fw":"tx","code":"117.314(c)(5)(E)","role":"practice"},{"fw":"al","code":"15","role":"practice"}]},"synth-lab-design-four-sounds":{"hash":"c9d289a89349","tags":[{"fw":"fl","code":"MU.912.S.1.3","role":"practice"},{"fw":"al","code":"10","role":"practice"}]},"design-sounds-on-a-working-synthesizer":{"hash":"4818418a6920","tags":[{"fw":"fl","code":"MU.912.H.3.1","role":"practice"}]},"say-it-in-your-own-words":{"hash":"695fc3ea7e83","tags":[{"fw":"fl","code":"MU.912.H.3.1","role":"assess"},{"fw":"tx","code":"117.314(c)(5)(E)","role":"assess"},{"fw":"ar","code":"CN.10","role":"assess"}]}}}</script>
+</body></html>

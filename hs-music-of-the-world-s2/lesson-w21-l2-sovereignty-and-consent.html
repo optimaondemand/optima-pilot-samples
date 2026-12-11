@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 2 · Sovereignty, Consent, and the Studio</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.claims{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:14px 0}
+.claims .c{background:#fff;border:2px solid var(--navy);border-radius:12px;padding:12px 14px}
+.claims .c b{display:block;color:var(--red);letter-spacing:1px;font-size:14px}
+.claims .hub{grid-column:1/-1;text-align:center;background:var(--navy);color:#fff;border-radius:12px;padding:10px;font-weight:700;letter-spacing:2px}
+.stage{background:linear-gradient(135deg,#fff,#f1f3fb);border-radius:14px;padding:14px 16px;margin:10px 0}
+.sgrid{display:grid;grid-template-columns:90px repeat(8,1fr);gap:4px;align-items:center;margin:6px 0}
+.sgrid .lab{font-size:13px;font-weight:700;color:var(--navy);letter-spacing:.5px}
+.sgrid .cell{height:34px;border-radius:6px;border:1.5px solid var(--line);background:#fff;cursor:pointer;padding:0}
+.sgrid .cell:nth-child(even){background:#f4efe2}
+.sgrid .cell.on{background:var(--navy);border-color:var(--navy)}
+.sgrid .cell.on.r2{background:var(--red);border-color:var(--red)}
+.sgrid .cell.now{outline:3px solid #f0a43a;outline-offset:1px}
+.guest{margin:8px 0;padding:12px 16px;border:3px dashed var(--line);border-radius:12px;text-align:center;color:var(--muted);font-weight:600;letter-spacing:.5px}
+.guest.open{border-color:var(--red);color:var(--red);background:var(--red-l)}
+.guest.lit{box-shadow:0 0 0 4px rgba(240,164,58,.6)}
+.bars{display:flex;gap:4px;margin:6px 0}
+.bars span{flex:1;height:22px;border-radius:5px;background:#e7e0cf;font-size:11px;display:grid;place-items:center;color:#555}
+.bars span.now{outline:3px solid #f0a43a;outline-offset:-3px}
+.bars span.g{background:#f3c9bd}
+.cons{display:grid;grid-template-columns:1fr 190px;gap:8px 12px;align-items:center;margin:8px 0}
+.cons .it{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px}
+select{font:inherit;font-size:16px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);max-width:100%}
+.labmsg{min-height:26px;font-size:16px;margin:6px 0;color:var(--navy);font-weight:600}
+.defs{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:12px 0}
+.def{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;text-align:left;font:inherit;color:var(--ink)}
+.def .t{font-weight:700;color:var(--navy);display:block}
+.def .d{display:none;margin-top:6px;font-size:15px}
+.def.open{border-color:var(--navy);background:var(--navy-l)}
+.def.open .d{display:block}
+.def .hintx{font-size:13px;color:var(--muted)}
+.def.open .hintx{display:none}
+.note{border-left:5px solid var(--red);background:#fff;padding:10px 14px;border-radius:0 10px 10px 0;margin:12px 0;font-size:15px}
+@media (max-width:760px){.claims,.defs,.cons{grid-template-columns:1fr}.sgrid{grid-template-columns:60px repeat(8,1fr)}}
+</style></head>
+<body data-lesson="motw-w21-l2" data-hero="img/w21-national-pow-wow-2005.jpg" data-hero-credit="Photo: R.A. Whiteside, Smithsonian Institution, 2005. Public domain, via Wikimedia Commons.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · MUSIC OF THE WORLD</div><h1><a href="index.html" title="Back to the semester map">Lesson 2 · Sovereignty, Consent, and the Studio</a></h1><div class="meta">Week 21 · Native American Contemporary Music · Lesson 2 of 3 · 10 points · about 55 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Sovereignty">
+  <h2>Music as sovereignty</h2>
+  <div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to explain what it means to call this music an act of sovereignty and cultural revitalization.</li><li>I will be able to tell music shared by choice from sacred material that stays protected, and say why consent decides the difference.</li><li>I will be able to build a track and leave room for invited guests.</li></ul></div>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Last lesson was about the sounds. This one is about who decides. Two words carry the whole lesson: sovereignty and consent. After the reading you will work in a studio where the most important track is the one you leave empty until you have done the right thing.</div></div>
+  <p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p>
+  <p><b>Sovereignty</b> means a nation's right to govern itself: its land, its laws, its language, its story. Native nations in the Americas hold sovereignty as a legal and political reality, and contemporary artists extend it into sound. When The Halluci Nation fills a festival stage with the Drum, when Jeremy Dutcher sings in a language with only a few hundred fluent speakers left, when a rapper tells a reservation's story in the first person, the music itself makes a claim: this culture is not a museum exhibit or a costume. It belongs to living nations who decide what it becomes. Scholars and artists call this side of the work <b>cultural revitalization</b>: actively bringing languages, songs, and practices forward into daily life rather than preserving them behind glass.</p>
+  <div class="claims"><div class="hub">MUSIC AS SOVEREIGNTY</div>
+    <div class="c"><b>WE TELL OUR OWN STORY</b>artists control how their nations are heard and represented</div>
+    <div class="c"><b>OUR LANGUAGES LIVE</b>songs carry Indigenous languages to new generations of speakers</div>
+    <div class="c"><b>WE DECIDE WHAT IS SHARED</b>public music is offered by choice; sacred material stays protected</div>
+    <div class="c"><b>WE ARE THE FUTURE</b>tradition grows and adapts instead of being frozen in the past</div>
+  </div>
+  <figure class="fig"><img src="img/w21-national-pow-wow-2005.jpg" alt="Dancers in colorful feathered regalia crowd the floor at a powwow; a number tag is visible on one dancer at the upper right" loading="lazy" data-zoom="2.6"><figcaption>Dancers at a National Pow Wow in 2005. Move the magnifying glass over the dancer at the upper right.<span class="cr">Photo: R.A. Whiteside, Smithsonian Institution, 2005. Public domain, via Wikimedia Commons.</span></figcaption></figure>
+  <div class="act g"><span class="num">1</span><h3>Look closely</h3>
+    <p>Find the dancer at the upper right, next to the long feathered staff. What number is on the tag?</p>
+    <div class="choice" data-q="tag" data-label="The number on the dancer's tag" data-ans="509" data-ok="Yes: 509. Public powwow gatherings are open, organized events, and the dancers in this picture are sharing in public." data-no="Use the magnifying glass on the upper right of the photo."><button>305</button><button>509</button><button>590</button><button>905</button></div>
+  </div>
+  <div class="act g"><span class="num">2</span><h3>Check sovereignty</h3>
+    <p>In this module, calling Native contemporary music an act of sovereignty means...</p>
+    <div class="choice" data-q="sov" data-label="What sovereignty means here" data-ans="the nations and artists themselves decide how their culture is represented and shared" data-no="Reread the first paragraph: who decides?"><button>the artists own their own record labels</button><button>the music uses only traditional instruments</button><button>the nations and artists themselves decide how their culture is represented and shared</button><button>the music avoids all modern technology</button></div>
+  </div>
+  <details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs">
+    <button data-a="Sovereignty is a nation's right to govern itself: its land, its laws, its language, and its story. In music it means Native nations and artists decide how their traditions are used and shared.">What does sovereignty mean?</button>
+    <button data-a="Sovereignty is about who decides. Revitalization is about bringing songs and languages back into everyday use. One is authority, the other is activity.">Sovereignty or revitalization: which is which?</button>
+    <button data-a="Many ceremonial songs are not for outside performance. They are not missing from streaming sites; they are protected, and respecting that boundary is part of listening well.">Why can't I find ceremonial songs on streaming?</button>
+  </div><div class="ans"></div></details>
+  <div class="next"><button class="btn">Continue to The Consent Line →</button></div>
+</section>
+<section class="tab" data-title="The Consent Line">
+  <h2>Shared by choice or taken without asking</h2>
+  <p>Now the tension, and it is a real one. Reaching a global audience means putting the tradition where outsiders can hear it, remix it, and misunderstand it. Every contemporary Native artist navigates a version of the same question: how do we honor where this comes from while carrying it somewhere new?</p>
+  <p>Many songs are <b>sacred property</b>: owned by specific individuals, families, or clans, tied to ceremony, and not for outside performance at all. The public powwow music you can hear at an intertribal gathering, or in a Halluci Nation track made with the drum group's consent, is the part the tradition has chosen to share. The ceremonial songs you will never find on streaming platforms are not missing. They are protected, and respecting that boundary is part of listening well.</p>
+  <div class="key"><b class="k">KEY POINT</b>The line that matters is not traditional versus modern. It is <b>shared by consent</b> versus <b>taken without it</b>. The Halluci Nation working with Black Bear is consent. A stranger sampling a ceremonial recording is not. Same technology, opposite meaning.</div>
+  <div class="act g"><span class="num">3</span><h3>Which side of the line?</h3>
+    <p>Why does it matter that The Halluci Nation records <b>with</b> powwow drum groups such as Black Bear rather than sampling recordings without asking?</p>
+    <div class="choice" data-q="cons" data-label="Why consent matters" data-ans="many songs are owned or sacred property, so consent determines what may be shared" data-no="Reread the key point and the paragraph above it."><button>many songs are owned or sacred property, so consent determines what may be shared</button><button>it is cheaper than licensing commercial samples</button><button>powwow singing cannot be captured by ordinary microphones</button><button>copyright law forbids sampling drums of any kind</button></div>
+  </div>
+  <div class="next"><button class="btn">Continue to Consent Studio →</button></div>
+</section>
+<section class="tab" data-title="Consent Studio">
+  <h2>Consent Studio: build the bed, leave room for guests</h2>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Here is how a track like powwow step is built. The electronic bed is made in the studio: beat, bass, and synth. The guest track belongs to someone else, so it stays empty until you have done the right thing. This studio plays only the new toolbox. It never imitates the Drum or any song.</div></div>
+  <div class="act g" data-done="studioDone" data-obl-immersive><span class="num">4</span><h3>Make a track with a place for invited guests</h3>
+    <div class="stage">
+      <p><b>Job 1.</b> Build the bed. Click boxes to place hits: <b>beat</b> (a kick and snare, in navy), <b>bass</b> (low notes, navy), and <b>synth</b> (chord stabs, red). Put at least three in each row. Then press play.</p>
+      <div class="sgrid" id="sg"></div>
+      <button class="btn green" id="sPlay">▶ Play my bed</button> <button class="btn ghost" id="sStop">■ Stop</button> <button class="btn ghost" id="sClear">Clear</button>
+      <div class="bars" id="bars" aria-hidden="true"><span>bar 1</span><span>bar 2</span><span>bar 3</span><span class="g">bar 4</span></div>
+      <div class="labmsg" id="smsg1" aria-live="polite"></div>
+    </div>
+    <div class="stage">
+      <p><b>Job 2.</b> The guest track is empty. Before it opens, choose <b>yes</b> or <b>no</b> for each way of getting a drum group's voices into a track.</p>
+      <div class="cons" id="cons"></div>
+      <button class="btn" id="cCheck">Check my choices</button>
+      <div class="labmsg" id="smsg2" aria-live="polite"></div>
+      <div class="guest" id="guest">GUEST TRACK · locked until consent is settled</div>
+    </div>
+    <div class="stage">
+      <p><b>Job 3.</b> After consent is settled, the fourth bar opens a gap: the beat and synth drop out and the bass thins so there is room. Play it and listen for the gap.</p>
+      <button class="btn green" id="sPlay2">▶ Play with the guest bar open</button>
+      <div class="labmsg" id="smsg3" aria-live="polite"></div>
+      <p>In your own words: what belongs in the guest bar, and what must happen first?</p>
+      <textarea id="ans-studio" data-save="studio" data-label="Consent Studio: what belongs in the guest bar and what must happen first" placeholder="The guest bar is for... Before that happens..."></textarea>
+    </div>
+  </div>
+  <details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs">
+    <button data-a="No. These sounds are synthesized in your browser to stand for beat, bass and synth. A real producer uses the guest drum group's own recording, made with their agreement.">Is the guest bar supposed to sound like a drum?</button>
+    <button data-a="The Halluci Nation works directly with powwow drum groups such as Black Bear and Northern Voice, who record with them by consent. The guests are invited, not sampled without asking.">What does a real consent look like?</button>
+    <button data-a="Some songs are sacred or ceremonial and are not for outside performance at all. The studio never asks you to imitate or use those.">What about sacred songs?</button>
+  </div><div class="ans"></div></details>
+  <div class="next"><button class="btn">Continue to Words to Own →</button></div>
+</section>
+<section class="tab" data-title="Words to Own">
+  <h2>Words to own</h2>
+  <p>Decide what each term means in your own words first. Then tap the card to check yourself.</p>
+  <div class="defs" id="defs"></div>
+  <div class="act g"><span class="num">5</span><h3>Check revitalization</h3>
+    <p>Which of these is the clearest example of cultural revitalization?</p>
+    <div class="choice" data-q="rev" data-label="Clearest example of revitalization" data-ans="Jeremy Dutcher reworking his ancestors' 1907 recordings into new songs sung in Wolastoqey" data-no="Revitalization means bringing songs and languages into living use."><button>a museum sealing wax-cylinder recordings in climate-controlled storage</button><button>a filmmaker adding generic drum sounds to a movie soundtrack</button><button>a collector buying antique flutes for a private display case</button><button>Jeremy Dutcher reworking his ancestors' 1907 recordings into new songs sung in Wolastoqey</button></div>
+  </div>
+  <div class="next"><button class="btn">Continue to Listen →</button></div>
+</section>
+<section class="tab" data-title="Listen">
+  <h2>Three doors into the sound</h2>
+  <p>Three listenings, about fifteen minutes total. For each one, track the same three things: where you hear the <b>tradition</b> (the Drum, vocables, falsetto), where you hear the <b>new toolbox</b> (bass, synths, verses, production), and what the combination seems to say.</p>
+  <div class="listen">
+    <h3>1. The Halluci Nation (A Tribe Called Red)</h3>
+    <div class="lf"><b>Listen for:</b> powwow step at full power. Try "Electric Pow Wow Drum" or their collaborations with the drum group Black Bear.</div>
+    <p><a class="btn" href="https://www.youtube.com/results?search_query=The+Halluci+Nation+Electric+Pow+Wow+Drum+official" target="_blank" rel="noopener">▶ Find it on YouTube</a></p>
+  </div>
+  <div class="listen">
+    <h3>2. Buffy Sainte-Marie</h3>
+    <div class="lf"><b>Listen for:</b> how one voice and one guitar carry the weight. Start with a live performance of "Universal Soldier" or "Now That the Buffalo's Gone."</div>
+    <p><a class="btn" href="https://www.youtube.com/results?search_query=Buffy+Sainte-Marie+Universal+Soldier+live" target="_blank" rel="noopener">▶ Find it on YouTube</a></p>
+  </div>
+  <div class="listen">
+    <h3>3. A public powwow performance</h3>
+    <div class="lf"><b>Listen for:</b> the root sound itself. A grand entry is the public, welcoming opening of a powwow. This is music the tradition shares.</div>
+    <p><a class="btn" href="https://www.youtube.com/results?search_query=powwow+grand+entry+drum+group+performance" target="_blank" rel="noopener">▶ Find it on YouTube</a></p>
+    <p class="credit">Choose official uploads from the artist, venue, or organization. Recordings belong to their creators and are linked here for learning. Listen to publicly shared music only.</p>
+  </div>
+  <p>After the third listening, go back to the first track. You should now hear The Halluci Nation differently: not as electronic music with an exotic sample on top, but as powwow music that has picked up a second engine.</p>
+  <div class="act g"><span class="num">6</span><h3>Your listening notes</h3>
+    <p>For the first track you chose, write one moment where you hear the tradition and one where you hear the new toolbox, each with an approximate time.</p>
+    <input type="text" id="ans-nt" data-save="nt" data-label="Listening notes: the track I listened to" placeholder="Artist and track">
+    <textarea id="ans-n1" data-save="n1" data-label="Listening notes: a moment of the tradition and a moment of the new toolbox" placeholder="At about 0:20 I hear the tradition: ... At about 1:00 I hear the new toolbox: ..."></textarea>
+  </div>
+  <div class="act"><span class="num">7</span><h3>Before you turn in</h3>
+    <div class="checklist"><label><input type="checkbox"> I built a bed with at least three hits in each row.</label><label><input type="checkbox"> I settled consent before opening the guest bar.</label><label><input type="checkbox"> I flipped every word card and answered every check.</label></div>
+    <p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p>
+    <button class="btn green" id="pdfBtn">📄 Save my PDF</button>
+  </div>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Next lesson: your Listening Journal entries, your research on one artist, and a position on tradition and the new audience.</div></div>
+</section>
+</main>
+<footer>Music of the World · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="deco.js"></script>
+<script>
+(function(){
+  const P='motw-w21-l2:', flags=JSON.parse(localStorage.getItem(P+'lab')||'{}'); const save=()=>localStorage.setItem(P+'lab',JSON.stringify(flags));
+  /* word cards */
+  const DEF=[['powwow (recap)','A pan-Indian gathering combining drumming, singing, dancing, regalia, and community. It grew in the 20th century as a vehicle for intertribal exchange, and its public music is the root sound of powwow step.'],['Native hip-hop','Hip-hop made by Native artists that tells Native stories in the first person, often weaving in the Drum, vocables, or Indigenous languages. Frank Waln and Supaman are two artists to know.'],['sovereignty','A nation\'s right to govern itself and its culture. In music, it means Native nations and artists decide how their traditions are used, shared, and carried forward.'],['cultural revitalization','Actively bringing languages, songs, and practices into living use by new generations, rather than preserving them as artifacts. Jeremy Dutcher singing his ancestors\' 1907 songs in Wolastoqey is a textbook example.'],['Buffy Sainte-Marie','Singer-songwriter who rose through the 1960s folk revival and became popular music\'s most prominent voice for Indigenous rights; an early electronic experimenter and an Academy Award-winning songwriter.'],['A Tribe Called Red','Ottawa DJ collective, renamed The Halluci Nation in 2021, whose "powwow step" fuses consensually recorded powwow drum and vocals with electronic dance production.']];
+  const seenW=JSON.parse(localStorage.getItem(P+'words')||'{}'); const defs=document.getElementById('defs');
+  DEF.forEach(([t,d],i)=>{ const b=document.createElement('button'); b.className='def'; b.type='button'; b.innerHTML='<span class="t">'+t+'</span><span class="hintx">Tap to check yourself</span><span class="d">'+d+'</span>'; b.onclick=()=>{ b.classList.toggle('open'); seenW[i]=1; localStorage.setItem(P+'words',JSON.stringify(seenW)); }; defs.appendChild(b); });
+  window.wordsDone=()=>Object.keys(seenW).length>=DEF.length;
+  /* studio */
+  const ROWS=[['beat','beat'],['bass','bass'],['synth','synth']];
+  const mine={beat:new Set(JSON.parse(localStorage.getItem(P+'beat')||'[]')),bass:new Set(JSON.parse(localStorage.getItem(P+'bass')||'[]')),synth:new Set(JSON.parse(localStorage.getItem(P+'synth')||'[]'))};
+  const sg=document.getElementById('sg'); const cells={};
+  const hd=document.createElement('span'); hd.className='lab'; hd.textContent='step'; sg.appendChild(hd); for(let i=0;i<8;i++){ const s=document.createElement('span'); s.className='lab'; s.style.textAlign='center'; s.style.fontSize='12px'; s.textContent=i+1; sg.appendChild(s); }
+  ROWS.forEach(([k,label])=>{ const l=document.createElement('span'); l.className='lab'; l.textContent=label; sg.appendChild(l); cells[k]=[]; for(let i=0;i<8;i++){ const b=document.createElement('button'); b.className='cell'+(k==='synth'?' r2':''); b.setAttribute('aria-label',label+' step '+(i+1)); b.onclick=()=>{ const st=mine[k]; st.has(i)?st.delete(i):st.add(i); localStorage.setItem(P+k,JSON.stringify([...st])); paint(); }; sg.appendChild(b); cells[k].push(b); } });
+  function paint(){ ROWS.forEach(([k])=>cells[k].forEach((b,i)=>b.classList.toggle('on',mine[k].has(i)))); }
+  paint();
+  function env(t,d,v){ const c=ac(),g=c.createGain(); g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(v,t+.006); g.gain.exponentialRampToValueAtTime(.001,t+d); g.connect(c.destination); return g; }
+  let N; function noise(){ if(N) return N; const c=ac(),b=c.createBuffer(1,c.sampleRate,c.sampleRate),d=b.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1; return N=b; }
+  function kk(t,v=.8){ const c=ac(),o=c.createOscillator(); o.frequency.setValueAtTime(150,t); o.frequency.exponentialRampToValueAtTime(45,t+.12); o.connect(env(t,.3,v)); o.start(t); o.stop(t+.35); }
+  function sn(t,v=.4){ const c=ac(),n=c.createBufferSource(),f=c.createBiquadFilter(); n.buffer=noise(); f.type='highpass'; f.frequency.value=1600; n.connect(f); f.connect(env(t,.15,v)); n.start(t); n.stop(t+.2); }
+  function bass(t,f,d,v=.6){ const c=ac(),o=c.createOscillator(); o.type='sine'; o.frequency.value=f; const o2=c.createOscillator(); o2.type='triangle'; o2.frequency.value=f*2; const g=env(t,d,v); o.connect(g); const g2=env(t,d,v*.25); o2.connect(g2); o.start(t); o2.start(t); o.stop(t+d+.05); o2.stop(t+d+.05); }
+  function stab(t,ch,v=.07){ const c=ac(); ch.forEach(f=>{ const o=c.createOscillator(); o.type='sawtooth'; o.frequency.value=f; const lp=c.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=1800; o.connect(lp); lp.connect(env(t,.3,v)); o.start(t); o.stop(t+.34); }); }
+  const STEP8=60/100/2; /* eighth notes at 100 bpm */
+  function Loop(fn,len,every){ let on=false,next=0,n=0,timer=null,vis=()=>{};
+    function pump(){ const c=ac(); while(next<c.currentTime+.2){ const s=n%len; fn(next,s,n); const d=(next-c.currentTime)*1000; setTimeout(()=>vis(s,n),Math.max(0,d)); next+=STEP8; n++; if(every&&n>=every){ setTimeout(()=>loop.stop(),Math.max(0,(next-c.currentTime)*1000)); break; } } }
+    const loop={ start(v){ if(on) return; on=true; vis=v||(()=>{}); n=0; next=ac().currentTime+.08; pump(); timer=setInterval(pump,40); }, stop(){ on=false; clearInterval(timer); document.querySelectorAll('.bars span').forEach(x=>x.classList.remove('now')); ROWS.forEach(([k])=>cells[k].forEach(b=>b.classList.remove('now'))); }, get on(){return on;} }; return loop; }
+  const BASSF=[55,55,65.41,49];
+  let guestOpen=false;
+  function play(bar,s,t,gbar){ const bi=bar; const open=guestOpen&&gbar;
+    if(!open){ if(mine.beat.has(s)){ (s%2===0)?kk(t):sn(t); } if(mine.synth.has(s)) stab(t,bi%2?[220,277.18,329.63]:[196,246.94,293.66]); }
+    if(mine.bass.has(s)) bass(t,BASSF[bi%4],open?.5:.3,open?.4:.6); }
+  const loop=Loop((t,s,n)=>{ const bar=Math.floor(n/8)%4; play(bar,s,t,bar===3); },8,32);
+  function startBed(withGuest){ guestOpen=withGuest; loop.stop(); loop.start((s,n)=>{ const bar=Math.floor((n-1)/8)%4; document.querySelectorAll('.bars span').forEach((x,i)=>x.classList.toggle('now',i===bar)); ROWS.forEach(([k])=>cells[k].forEach((b,i)=>b.classList.toggle('now',i===s))); document.getElementById('guest').classList.toggle('lit',withGuest&&bar===3); }); }
+  const m1=document.getElementById('smsg1'),m3=document.getElementById('smsg3');
+  const enough=()=>mine.beat.size>=3&&mine.bass.size>=3&&mine.synth.size>=3;
+  document.getElementById('sPlay').onclick=()=>{ if(!enough()){ m1.textContent='Place at least three hits in each row first: beat, bass, and synth.'; return; } m1.textContent='Four bars of your bed, looping once through. Bar 4 is the one that will become the guest bar.'; flags.bed=1; save(); startBed(false); };
+  document.getElementById('sStop').onclick=()=>loop.stop();
+  document.getElementById('sClear').onclick=()=>{ ROWS.forEach(([k])=>mine[k].clear()); ROWS.forEach(([k])=>localStorage.setItem(P+k,'[]')); paint(); m1.textContent=''; };
+  /* consent */
+  const CONS=[['Ask the drum group directly, then record together with their agreement','yes'],['Download a powwow recording you found online and drop it in','no'],['Sample a ceremonial recording because it sounds powerful','no'],['Invite a drum group that shares public powwow music to record with you, and credit them','yes'],['Use it because it was posted publicly, so asking is not needed','no']];
+  const cs=JSON.parse(localStorage.getItem(P+'cons')||'{}'); const cons=document.getElementById('cons');
+  CONS.forEach(([t,a],i)=>{ const d=document.createElement('div'); d.className='it'; d.textContent=t; const s=document.createElement('select'); s.innerHTML='<option value="">yes or no?</option><option>yes</option><option>no</option>'; s.value=cs[i]||''; s.onchange=()=>{ cs[i]=s.value; localStorage.setItem(P+'cons',JSON.stringify(cs)); document.getElementById('smsg2').textContent=''; }; cons.append(d,s); });
+  const g=document.getElementById('guest');
+  function unlock(){ if(flags.consent){ guestOpen=true; g.classList.add('open'); g.textContent='GUEST TRACK · open. Nothing is faked here: this bar is held for the drum group\'s own recording, made with their agreement.'; } }
+  document.getElementById('cCheck').onclick=()=>{ const m=document.getElementById('smsg2'); if(CONS.some((c,i)=>!cs[i])){ m.textContent='Choose yes or no for every way first.'; return; } const ok=CONS.filter(([t,a],i)=>cs[i]===a).length; if(ok===5){ flags.consent=1; save(); m.textContent='Settled. Yes means consent and credit. No means taken without asking, or reaching for sacred material.'; chime(); unlock(); } else m.textContent=ok+' of 5 are right. Ask yourself: did the drum group choose to share this, and were they asked?'; };
+  unlock();
+  document.getElementById('sPlay2').onclick=()=>{ if(!flags.consent){ m3.textContent='Settle consent first (Job 2).'; return; } if(!enough()){ m3.textContent='Build your bed first (Job 1).'; return; } flags.gap=1; save(); m3.textContent='Listen to bar 4: the beat and synth step back and the bass thins. That space is the invited guests\' place.'; startBed(true); };
+  document.addEventListener('tabshow',()=>loop.stop());
+  window.studioDone=()=>!!(flags.bed&&flags.consent&&flags.gap&&document.getElementById('ans-studio').value.trim());
+  window.pdfExtra=()=>'<h3>Consent Studio</h3><p>Bed built and played: '+(flags.bed?'yes':'no')+'. Consent choices settled: '+(flags.consent?'yes':'no')+'. Guest bar played: '+(flags.gap?'yes':'no')+'. Word cards flipped: '+Object.keys(seenW).length+' of '+DEF.length+'.</p>';
+  /* the word cards count toward the step through the Words tab check */
+  const wordsAct=document.querySelector('[data-q="rev"]').closest('.act'); wordsAct.dataset.done='wordsAndRev';
+  window.wordsAndRev=()=>{ const r=JSON.parse(localStorage.getItem('motw-w21-l2:q:rev')||'{}'); return window.wordsDone()&&!!r.got; };
+})();
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300340-w21-l2", "title": "Lesson 2 \u00b7 Sovereignty, Consent, and the Studio", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300340","tagged":"2026-12-11","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"al","state":"AL","label":"Alabama Course of Study"}],"item":[{"fw":"fl","code":"MU.912.H.1.1","role":"practice"},{"fw":"fl","code":"MU.912.C.1.1","role":"practice"},{"fw":"tx","code":"117.314(c)(5)(C)","role":"practice"},{"fw":"tx","code":"117.314(c)(2)(E)","role":"practice"},{"fw":"tx","code":"117.314(c)(5)(E)","role":"practice"},{"fw":"tx","code":"117.314(c)(1)(A)","role":"practice"},{"fw":"ar","code":"RE.7","role":"practice"},{"fw":"ar","code":"CN.11","role":"teach"},{"fw":"al","code":"20","role":"practice"},{"fw":"al","code":"2","role":"practice"}],"blocks":{"music-as-sovereignty":{"hash":"0db9f5799609","tags":[{"fw":"fl","code":"MU.912.H.1.1","role":"teach"},{"fw":"tx","code":"117.314(c)(5)(C)","role":"teach"},{"fw":"al","code":"20","role":"teach"}]},"look-closely":{"hash":"7419713fdc5e","tags":[{"fw":"fl","code":"MU.912.H.1.1","role":"teach"},{"fw":"tx","code":"117.314(c)(5)(C)","role":"teach"},{"fw":"al","code":"20","role":"teach"}]},"ask-dr-cadence":{"hash":"574e01c07553","tags":[{"fw":"fl","code":"MU.912.H.1.1","role":"teach"},{"fw":"tx","code":"117.314(c)(5)(C)","role":"teach"},{"fw":"ar","code":"CN.11","role":"teach"},{"fw":"al","code":"20","role":"teach"}]},"consent-studio-build-the-bed-leave-room-":{"hash":"d5d63df264f8","tags":[{"fw":"tx","code":"117.314(c)(2)(E)","role":"practice"}]},"make-a-track-with-a-place-for-invited-gu":{"hash":"8e166fc2429c","tags":[{"fw":"tx","code":"117.314(c)(5)(E)","role":"practice"},{"fw":"al","code":"2","role":"practice"}]},"three-doors-into-the-sound":{"hash":"ce158d1fb961","tags":[{"fw":"fl","code":"MU.912.H.1.1","role":"practice"},{"fw":"fl","code":"MU.912.C.1.1","role":"practice"},{"fw":"tx","code":"117.314(c)(5)(C)","role":"practice"},{"fw":"ar","code":"RE.7","role":"practice"},{"fw":"al","code":"20","role":"practice"}]},"your-listening-notes":{"hash":"8767157982d4","tags":[{"fw":"fl","code":"MU.912.C.1.1","role":"practice"},{"fw":"tx","code":"117.314(c)(1)(A)","role":"practice"},{"fw":"ar","code":"RE.7","role":"practice"}]}}}</script>
+</body></html>

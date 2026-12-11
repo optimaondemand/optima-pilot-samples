@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 1 · The Session: Music With No One in Charge</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+
+.anat{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:12px;align-items:center;margin:14px 0}
+.anat .no{background:#fff;border:2px dashed var(--red);border-radius:12px;padding:12px;text-align:center;color:var(--red);font-weight:700}
+.anat .no span{display:block;font-weight:400;color:var(--muted);font-size:14px}
+.ring{position:relative;width:260px;height:260px;margin:0 auto;border-radius:50%;background:radial-gradient(circle,var(--navy-l) 0 48%,transparent 49%);border:3px solid var(--navy)}
+.ring .hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;font-weight:700;color:var(--navy);font-size:15px;width:110px}
+.ring i{position:absolute;width:62px;height:62px;border-radius:50%;background:#fff;border:2px solid var(--red);display:grid;place-items:center;font-style:normal;font-size:12px;text-align:center;font-weight:700;color:var(--red);line-height:1.1}
+.ring i:nth-child(1){left:99px;top:-31px}.ring i:nth-child(2){right:-31px;top:99px}.ring i:nth-child(3){left:99px;bottom:-31px}.ring i:nth-child(4){left:-31px;top:99px}
+.ring i:nth-child(5){left:30px;top:20px}.ring i:nth-child(6){right:30px;bottom:20px}
+.stage3{display:grid;grid-template-columns:1fr 40px 1fr 40px 1fr;gap:6px;align-items:stretch;margin:14px 0}
+.stage3 .s{background:#fff;border:2px solid var(--navy);border-radius:12px;padding:12px}
+.stage3 .s b{display:block;color:var(--red);letter-spacing:1px;font-size:14px}
+.stage3 .ar{align-self:center;text-align:center;font-size:30px;color:var(--red)}
+.pair2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.valrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0}
+@media (max-width:760px){.anat,.stage3,.pair2,.valrow{grid-template-columns:1fr}.stage3 .ar{transform:rotate(90deg)}}
+
+</style></head>
+<body data-lesson="motw-w29-l1" data-hero="img/w29-chieftains-westport-pub.jpg" data-hero-credit="Photo: David Lienemann, Official White House Photo. Public domain.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · MUSIC OF THE WORLD</div><h1><a href="index.html" title="Back to the semester map">Lesson 1 · The Session: Music With No One in Charge</a></h1><div class="meta">Week 29 · Celtic and Irish Traditional Music · Lesson 1 of 3 · 10 points · about 50 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Start Here">
+
+<h2>Week 29: what lets a music survive when nobody is in charge?</h2>
+<div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to explain how Irish traditional music is organized: a shared tune repertoire played in sessions, learned by ear, with no conductor, no scores, and no set list.</li><li>I will be able to describe how the tradition was suppressed and how it survived and went global.</li><li>I will be able to compare the session with another way of organizing music-making and say what the difference reveals about values.</li></ul></div>
+<div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>This week you sit in on an Irish session. You will hear what a jig and a reel feel like, work out which is which by counting, meet the instruments, and write your Listening Journal entry. No conductor. No sheet music. Pull up a chair.</div></div>
+<p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p>
+<div class="act"><span class="num">1</span><h3>Your name</h3><input type="text" data-save="name" data-label="Name" placeholder="First and last name"></div>
+<div class="act g"><span class="num">2</span><h3>First instinct</h3><p>For long stretches of Irish history under British rule, carrying the native culture, its language, and at times its music and gatherings, could be dangerous. Yet the music survived, and today it is played every week in cities all over the world. <b>What do you think lets a music survive suppression when books, buildings, and institutions can be taken away?</b> Two or three sentences. There is no wrong answer.</p><textarea id="ans-instinct" data-save="instinct" data-label="My first instinct: what lets a music survive suppression" placeholder="I think..."></textarea><p>How confident are you that you could tell what meter a piece of music is in just by tapping along?</p><select data-save="conf1" data-label="Confidence at the start (1 to 5)"><option value="">Choose 1 to 5</option><option>1 · not yet</option><option>2</option><option>3</option><option>4</option><option>5 · very confident</option></select></div>
+<div class="next"><button class="btn">Continue to The Session →</button></div>
+
+</section>
+<section class="tab" data-title="The Session">
+
+<h2>A pub, a kitchen, a circle of chairs</h2>
+<p>Irish traditional music, which its players simply call <b>trad</b>, is organized around a shared repertoire of several thousand tunes that every serious player carries in memory. Its home is the <b>session</b>: an informal gathering in a pub or a house where musicians play together with no conductor, no written music, and no set list.</p>
+<p>Someone starts a tune. The others recognize it within a bar or two and join in. Tunes are chosen by consensus in the moment and strung together in <b>sets</b> of three or four, played back to back.</p>
+<div class="anat">
+  <div class="no">✕ no conductor<span>nobody stands in front</span></div>
+  <div class="ring" aria-label="Musicians seated in a circle around the shared tunes"><span class="hub">THE TUNES<br><small style="font-weight:400">thousands, shared by ear</small></span><i>fiddle</i><i>whistle</i><i>pipes</i><i>bodhrán</i><i>flute</i><i>concertina</i></div>
+  <div><div class="no">✕ no sheet music<span>the tunes live in memory</span></div><div class="no" style="margin-top:10px">✕ no set list<span>chosen on the spot</span></div></div>
+</div>
+<div class="key"><b class="k">KEY POINT</b>The session is both the concert hall and the classroom of Irish trad. A session is not a concert: there is no stage, and the players usually face each other, not the room. New players learn tunes by ear, sitting slightly outside the circle until they can keep up. Because the repertoire is shared and carried in memory, the music needs no institution to survive: wherever two or three players sit down together, the whole tradition is present.</div>
+<div class="act g"><span class="num">3</span><h3>Warm up: no wrong answer</h3>
+  <p>Imagine walking into a crowded pub in County Clare just as a session starts. What would strike you first?</p>
+  <select data-save="warm" data-label="What would strike me first in the session"><option value="">Choose one</option><option>Nobody seems to be in charge</option><option>Not a page of sheet music anywhere</option><option>The sound of instruments I cannot name yet</option><option>The musicians face each other, not the audience</option></select>
+  <p>Say why in one sentence.</p>
+  <input type="text" id="ans-warmwhy" data-save="warmwhy" data-label="Why that would strike me first" placeholder="I would notice that first because...">
+</div>
+<div class="act g"><span class="num">4</span><h3>Check it: inside the session</h3>
+  <p>Which of these describes a true Irish session?</p>
+  <div class="choice" data-q="sess1" data-label="A true Irish session" data-ans="an informal gathering where musicians choose tunes by consensus and play by ear" data-ok="Right. Consensus and ear are the whole system." data-no="Reread the first two paragraphs: who chooses the tune, and what do they read from?"><button>a ticketed concert where a band performs a rehearsed set list on stage</button><button>an informal gathering where musicians choose tunes by consensus and play by ear</button><button>a solo competition judged from written notation</button><button>a studio date where hired players read parts</button></div>
+  <p>How do new players learn the tunes?</p>
+  <div class="choice" data-q="sess2" data-label="How new players learn" data-ans="By ear, sitting at the edge of the circle until they can keep up" data-ok="Yes. The session is the classroom too." data-no="Look at the key point box again."><button>From sheet music handed out by a conductor</button><button>By ear, sitting at the edge of the circle until they can keep up</button><button>In a school with a written exam</button><button>By recording a set list in advance</button></div>
+</div>
+<details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="Trad is short for traditional. Players use it as the everyday name for Irish traditional music.">What does trad mean?</button><button data-a="A set is three or four tunes played back to back, without stopping, as one run.">What is a set?</button><button data-a="Anyone in the circle can. The others listen for a bar or two, recognize it, and join in.">Who starts a tune?</button><button data-a="The music is made by and for the musicians. It is a conversation in a circle, not a show for an audience.">Why do players face each other?</button></div><div class="ans"></div></details>
+<div class="next"><button class="btn">Continue to Look Closely →</button></div>
+
+</section>
+<section class="tab" data-title="Look Closely">
+
+<h2>Read a photograph of a session room</h2>
+<p>A picture can tell you how music is organized without a word of explanation. Use the magnifying glass. Every question below is about what you can see.</p>
+<figure class="fig"><img src="img/w29-chieftains-westport-pub.jpg" alt="A crowded pub with a wooden floor and a glass roof: seated and standing people applaud while a performer walks across the floor and the neck and body of a fiddle show at the right edge" loading="lazy" data-zoom="2.4"><figcaption>A packed pub in Westport, Ireland, June 2016, where the band The Chieftains played. Move the magnifying glass over the picture.<span class="cr">Photo: David Lienemann, Official White House Photo, 2016. Public domain, via Wikimedia Commons. <a href="https://commons.wikimedia.org/wiki/File:Vice_President_Joe_Biden_applauds_for_Irish_dancers_and_the_band_the_Chieftains,_at_Matt_Malloy%27s_pub_in_Westport,_Ireland.jpg" target="_blank" rel="noopener">Source</a></span></figcaption></figure>
+<div class="act g"><span class="num">5</span><h3>What can you see?</h3>
+  <p>1. Which instrument shows at the right edge of the picture?</p>
+  <div class="choice" data-q="pic1" data-label="Instrument at the right edge" data-ans="A fiddle" data-ok="Yes. You can see its scroll end, neck and body." data-no="Look at the lower right corner and zoom in."><button>A tin whistle</button><button>A fiddle</button><button>Uilleann pipes</button><button>A bodhrán</button></div>
+  <p>2. What are most of the people in the crowd doing?</p>
+  <div class="choice" data-q="pic2" data-label="What the crowd is doing" data-ans="Clapping" data-ok="Yes. The room is part of the music." data-no="Look at their hands."><button>Dancing</button><button>Reading music</button><button>Clapping</button><button>Eating dinner</button></div>
+  <p>3. Where is the performer standing?</p>
+  <div class="choice" data-q="pic3" data-label="Where the performer stands" data-ans="On the same wooden floor as the listeners, with no raised stage" data-ok="Yes. There is no stage between the music and the people." data-no="Follow the wooden floor from the listeners to the performer."><button>On a raised stage</button><button>In front of a conductor</button><button>On the same wooden floor as the listeners, with no raised stage</button><button>Behind a curtain</button></div>
+  <p>Write two things you can see in this room that tell you it is not a formal concert hall.</p>
+  <textarea id="ans-look" data-save="look" data-label="Two things that tell me this is not a formal concert hall" placeholder="1. ... 2. ..."></textarea>
+</div>
+<div class="next"><button class="btn">Continue to Silenced, Not Stilled →</button></div>
+
+</section>
+<section class="tab" data-title="Silenced, Not Stilled">
+
+<h2>Suppression, survival, and the global revival</h2>
+<p>This music was not always safe to play. Under British rule, Irish culture, including the language and at times its music and gatherings, was suppressed for centuries. Carrying the tradition could be an act of quiet defiance.</p>
+<div class="stage3">
+  <div class="s"><b>SUPPRESSED</b>The language and at times the music and gatherings are pushed down under British rule.</div><div class="ar" aria-hidden="true">→</div>
+  <div class="s"><b>CARRIED IN MEMORY</b>No score to seize and no building to close. Every player was the archive.</div><div class="ar" aria-hidden="true">→</div>
+  <div class="s"><b>REVIVED WORLDWIDE</b>Emigrants carry tunes to Boston, Chicago, and London. Recordings carry them everywhere else.</div>
+</div>
+<p>In the twentieth century the tradition roared back. Groups like <b>The Chieftains</b> put uilleann pipes and bodhrán on the world's biggest stages, and today you can find a weekly Irish session in nearly any major city on earth, played by locals who may have no Irish ancestry at all. A suppressed village tradition became one of the most influential folk musics in the world, shaping folk revivals, film scores, and pop.</p>
+<div class="figs">
+<figure class="fig"><img src="img/w29-tin-whistle-space.jpg" alt="An astronaut floats inside a space station module holding a small whistle to her mouth" loading="lazy"><figcaption>March 17, 2011: astronaut Catherine Coleman plays a tin whistle belonging to Paddy Moloney of The Chieftains, on the International Space Station.<span class="cr">Photo: NASA TV, 2011. Public domain, via Wikimedia Commons. <a href="https://commons.wikimedia.org/wiki/File:Catherine_Coleman_plays_Paddy_Maloney%27s_tin_whistle_in_the_Space_Station.jpg" target="_blank" rel="noopener">Source</a></span></figcaption></figure>
+<figure class="fig"><img src="img/w29-uilleann-piper-burke.jpg" alt="A seated man in a bowler hat holds a set of uilleann pipes across his lap" loading="lazy"><figcaption>Mr. Nicholas Burke, uilleann piper, from an old printed photograph. Notice that he is seated.<span class="cr">Photo: photographer not stated, undated. Public domain, via Wikimedia Commons. <a href="https://commons.wikimedia.org/wiki/File:Nicholas_Burke_uilleann_piper.jpg" target="_blank" rel="noopener">Source</a></span></figcaption></figure>
+</div>
+<div class="act g"><span class="num">6</span><h3>Why was it so hard to stamp out?</h3>
+  <p>1. A music that lived in memory and community, not in printed scores, proved nearly impossible to stamp out because...</p>
+  <div class="choice" data-q="surv1" data-label="Why trad was hard to stamp out" data-ans="every player was the archive" data-ok="Yes. You cannot confiscate what people carry in their heads." data-no="Reread the first paragraph and the middle box above."><button>it was protected by the army</button><button>every player was the archive</button><button>it was written in a secret code</button><button>it was only played in churches</button></div>
+  <p>2. Which of these helped trad go global in the twentieth century?</p>
+  <div class="choice" data-q="surv2" data-label="What spread trad worldwide" data-ans="Emigrants carried the tunes abroad and recordings carried them everywhere else" data-ok="Right. People and records, not a central institution." data-no="Look at the right-hand box in the three-step diagram."><button>A ban on all recordings</button><button>Emigrants carried the tunes abroad and recordings carried them everywhere else</button><button>A single national conductor</button><button>Printed scores sold in every country</button></div>
+  <p>3. In your own words: why can a music kept in people survive when a music kept in buildings or books may not?</p>
+  <textarea id="ans-whyalive" data-save="whyalive" data-label="Why a music kept in people can survive suppression" placeholder="A music kept in people survives because..."></textarea>
+</div>
+<div class="next"><button class="btn">Continue to The Leaderless Orchestra →</button></div>
+
+</section>
+<section class="tab" data-title="The Leaderless Orchestra">
+
+<h2>What does a session tell us about the people who made it?</h2>
+<div class="key"><b class="k">THE QUESTION</b>A session has no conductor, no sheet music, and no set list. Tunes are chosen by consensus, learned by ear, and the musicians face each other rather than an audience. <b>What does this way of making music tell us about the values of the community that created it?</b></div>
+<p>Answer in two parts. Name titles and artists if you like. Do not paste any lyrics.</p>
+<div class="act g"><span class="num">7</span><h3>Part 1: two features and the values they show</h3>
+  <p>Pick <b>two</b> specific features of the session, and name the value each one shows. Values you can defend include equality, hospitality, shared memory, listening, and patience, or one you think fits better.</p>
+  <div class="valrow"><select data-save="f1" data-label="Feature 1"><option value="">Feature 1</option><option>No conductor</option><option>No notation</option><option>Consensus tune choice</option><option>Learning by ear</option><option>Sets played facing inward</option><option>Newcomers sit at the edge until ready</option></select><input type="text" id="ans-v1" data-save="v1" data-label="Value shown by feature 1" placeholder="The value it shows"></div>
+  <textarea id="ans-e1" data-save="e1" data-label="Why feature 1 shows that value" placeholder="Because..."></textarea>
+  <div class="valrow"><select data-save="f2" data-label="Feature 2"><option value="">Feature 2</option><option>No conductor</option><option>No notation</option><option>Consensus tune choice</option><option>Learning by ear</option><option>Sets played facing inward</option><option>Newcomers sit at the edge until ready</option></select><input type="text" id="ans-v2" data-save="v2" data-label="Value shown by feature 2" placeholder="The value it shows"></div>
+  <textarea id="ans-e2" data-save="e2" data-label="Why feature 2 shows that value" placeholder="Because..."></textarea>
+</div>
+<div class="act g"><span class="num">8</span><h3>Part 2: compare with one other way of making music</h3>
+  <p>Choose one other way of organizing music-making, from this course or your own life.</p>
+  <select data-save="cmp" data-label="The other way of organizing music"><option value="">Choose one</option><option>A conducted orchestra</option><option>A West African drum ensemble</option><option>A gamelan</option><option>A pop concert</option><option>A DJ set</option><option>Something from my own life</option></select>
+  <textarea id="ans-cmpwhy" data-save="cmpwhy" data-label="What the difference in organization reveals about a difference in values" placeholder="The session and this other way differ because..."></textarea>
+</div>
+<details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="A value is something a community treats as important, such as fairness, welcome, patience, or taking care of a shared inheritance. Name the value, then point to the feature that shows it.">What counts as a value?</button><button data-a="Yes. A school band, a family singalong, or a team chant all work if you say how it is organized.">Can I use my own life as the comparison?</button><button data-a="No. This lesson only needs your own answer.">Do I have to reply to a classmate?</button></div><div class="ans"></div></details>
+<div class="next"><button class="btn">Continue to My Pass →</button></div>
+
+</section>
+<section class="tab" data-title="My Pass">
+
+<h2>Before you turn in</h2>
+<div class="act"><span class="num">9</span><h3>Check your work</h3>
+<div class="checklist"><label><input type="checkbox"> I wrote my first instinct.</label><label><input type="checkbox"> I answered every graded check.</label><label><input type="checkbox"> I gave two session features with a value for each, and one comparison.</label></div><p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p><button class="btn green" id="pdfBtn">📄 Save my PDF</button>
+</div>
+<div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Next lesson you will count your way into a jig and a reel, and then sit in with a four-player session of your own.</div></div>
+
+</section>
+</main>
+<footer>Music of the World · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="deco.js"></script>
+<script>
+
+(function(){
+  window.pdfExtra=()=>'';
+})();
+
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300340-w29-l1", "title": "Lesson 1 \u00b7 The Session: Music With No One in Charge", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300340","tagged":"2026-12-11","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"al","state":"AL","label":"Alabama Course of Study"}],"item":[{"fw":"fl","code":"MU.912.H.1.5","role":"assess"},{"fw":"fl","code":"MU.912.H.1.1","role":"teach"},{"fw":"fl","code":"MU.912.O.1.1","role":"teach"},{"fw":"fl","code":"MU.912.C.1.3","role":"teach"},{"fw":"tx","code":"117.314(c)(5)(C)","role":"teach"},{"fw":"tx","code":"117.314(c)(1)(D)","role":"teach"},{"fw":"ar","code":"CN.11","role":"teach"},{"fw":"al","code":"20","role":"teach"}],"blocks":{"week-29-what-lets-a-music-survive-when-n":{"hash":"db99f3c37353","tags":[{"fw":"fl","code":"MU.912.O.1.1","role":"teach"},{"fw":"fl","code":"MU.912.C.1.3","role":"teach"},{"fw":"tx","code":"117.314(c)(1)(D)","role":"teach"}]},"a-pub-a-kitchen-a-circle-of-chairs":{"hash":"23ee410255b7","tags":[{"fw":"fl","code":"MU.912.H.1.1","role":"teach"},{"fw":"fl","code":"MU.912.H.1.5","role":"teach"},{"fw":"tx","code":"117.314(c)(5)(C)","role":"teach"},{"fw":"ar","code":"CN.11","role":"teach"},{"fw":"al","code":"20","role":"teach"}]},"the-tunes":{"hash":"ac30e099d04d","tags":[{"fw":"fl","code":"MU.912.H.1.1","role":"teach"},{"fw":"fl","code":"MU.912.H.1.5","role":"teach"},{"fw":"tx","code":"117.314(c)(5)(C)","role":"teach"},{"fw":"ar","code":"CN.11","role":"teach"},{"fw":"al","code":"20","role":"teach"}]},"warm-up-no-wrong-answer":{"hash":"ac0988392031","tags":[{"fw":"fl","code":"MU.912.H.1.5","role":"assess"}]},"check-it-inside-the-session":{"hash":"863e11b3147b","tags":[{"fw":"fl","code":"MU.912.H.1.5","role":"practice"}]},"suppression-survival-and-the-global-revi":{"hash":"8a6d5a9605a3","tags":[{"fw":"fl","code":"MU.912.H.1.1","role":"teach"},{"fw":"fl","code":"MU.912.H.1.5","role":"teach"},{"fw":"tx","code":"117.314(c)(5)(C)","role":"teach"},{"fw":"ar","code":"CN.11","role":"teach"},{"fw":"al","code":"20","role":"teach"}]},"why-was-it-so-hard-to-stamp-out":{"hash":"249234b05277","tags":[{"fw":"fl","code":"MU.912.H.1.1","role":"teach"},{"fw":"tx","code":"117.314(c)(5)(C)","role":"teach"},{"fw":"al","code":"20","role":"teach"}]},"what-does-a-session-tell-us-about-the-pe":{"hash":"72414c40a8d0","tags":[{"fw":"fl","code":"MU.912.H.1.5","role":"teach"}]},"part-1-two-features-and-the-values-they-":{"hash":"d75eee86d23d","tags":[{"fw":"fl","code":"MU.912.H.1.5","role":"assess"}]}}}</script>
+</body></html>

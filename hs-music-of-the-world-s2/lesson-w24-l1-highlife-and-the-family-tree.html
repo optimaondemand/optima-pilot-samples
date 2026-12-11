@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 1 · Highlife, Fela, and the Family Tree</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.tree{display:grid;grid-template-columns:1fr 40px 1fr 40px 1fr;align-items:stretch;gap:6px;margin:14px 0}
+.tree .st{background:#fff;border:2px solid var(--navy);border-radius:12px;padding:10px;text-align:center;font-size:15px}
+.tree .st b{display:block;color:var(--red);letter-spacing:1px;font-size:18px}
+.tree .ar{align-self:center;text-align:center;font-size:26px;color:var(--red)}
+.sortrow{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;margin:6px 0}
+.sortrow.ok{border-color:var(--ok);background:var(--ok-l)}
+.sortrow.no{border-color:var(--no);background:var(--red-l)}
+.sortrow .bt{display:flex;flex-wrap:wrap;gap:6px}
+.sortrow button{font:inherit;font-size:14px;padding:6px 10px;border-radius:8px;border:1.5px solid var(--line);background:#fff;cursor:pointer}
+.sortrow button:hover{border-color:var(--navy)}
+.sortrow button.pick{border-color:var(--navy);background:var(--navy-l)}
+.twin{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.twin .card h4{margin:0 0 4px;color:var(--navy)}
+.twin .card ul{margin:6px 0 0;padding-left:20px}
+.band{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+.mus{font:inherit;text-align:center;padding:14px 6px;border-radius:14px;border:2.5px solid var(--line);background:#fff;cursor:pointer;position:relative;transition:transform .08s}
+.mus .ic{display:block;font-size:34px;line-height:1.1}
+.mus b{display:block;font-size:14px;letter-spacing:1px;color:var(--navy)}
+.mus small{display:block;color:var(--muted);font-size:12px}
+.mus.on{border-color:var(--red);background:var(--red-l)}
+.mus.hit{transform:scale(1.07)}
+.mus.on::after{content:"ON";position:absolute;right:8px;top:6px;font-size:11px;font-weight:700;color:var(--red)}
+.pads{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.pads button{font:700 20px/1 inherit;font-family:inherit;width:70px;height:70px;border-radius:14px;border:3px solid var(--navy);background:var(--navy-l);color:var(--navy);cursor:pointer}
+.pads button:active,.pads button.lit{background:var(--red);color:#fff;border-color:var(--red)}
+.layerbar{display:flex;gap:4px;margin:6px 0}
+.layerbar i{flex:1;height:10px;border-radius:5px;background:#ebe4d4}
+.layerbar i.on{background:var(--red)}
+@media (max-width:760px){.tree{grid-template-columns:1fr}.tree .ar{transform:rotate(90deg)}.twin{grid-template-columns:1fr}.band{grid-template-columns:1fr 1fr}}
+</style></head>
+<body data-lesson="motw-w24-l1" data-hero="img/w24-lagos-skyline.jpg" data-hero-credit="Photo: kopee15, Lagos Marina skyline. Public domain, via Wikimedia Commons.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · MUSIC OF THE WORLD</div><h1><a href="index.html" title="Back to the semester map">Lesson 1 · Highlife, Fela, and the Family Tree</a></h1><div class="meta">Week 24 · Afrobeats and Pan-African Music · Lesson 1 of 4 · 10 points · about 55 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Start Here">
+  <h2>Week 24: when the current of pop music turns around</h2>
+  <div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to describe highlife and name the traditions and instruments it combined.</li><li>I will be able to tell Fela Kuti's Afrobeat (no "s") apart from today's Afrobeats (with an "s").</li><li>I will be able to hear how layers of West African percussion and melody lock together.</li></ul></div>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Last week South Korea built an export machine. This week the story moves to West Africa, where one of the biggest sounds in global pop was made. You will trace a family line across fifty years, build a band layer by layer, chart the lineage, and take a quiz that covers last week too. Headphones on.</div></div>
+  <p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p>
+  <div class="act"><span class="num">1</span><h3>Your name</h3>
+    <input type="text" data-save="name" placeholder="First and last name">
+  </div>
+  <div class="act g"><span class="num">2</span><h3>First instinct</h3>
+    <p>For about a hundred years, most globally popular music started in the United States or Britain and traveled outward. <b>What do you think it would take for that current to reverse</b>, for a region that mostly received music to start setting the world's sound instead? Two or three sentences of your first instinct. No wrong answer.</p>
+    <textarea id="ans-instinct" data-save="instinct" data-label="My first instinct: what would it take for the current of global pop to reverse" placeholder="I think it would take..."></textarea>
+    <p>Before we start: how much West African popular music, past or present, have you knowingly listened to?</p>
+    <select data-save="conf1" data-label="How much West African popular music I have knowingly heard (1 to 5)"><option value="">Choose 1 to 5</option><option>1 · none that I know of</option><option>2</option><option>3</option><option>4</option><option>5 · a lot</option></select>
+  </div>
+  <div class="key"><b class="k">HEADS UP</b>A quiz lives in this week and covers K-pop <b>and</b> Afrobeats. Keep last week's terms handy: Hallyu, HYBE, ARMY, soft power, and cultural diplomacy.</div>
+  <div class="next"><button class="btn">Continue to Highlife →</button></div>
+</section>
+<section class="tab" data-title="Highlife">
+  <h2>Highlife: where the lineage begins</h2>
+  <p>The story starts in the cities of Ghana and Nigeria in the early 20th century. <b>Highlife</b> combined West African musical traditions, especially the melodic and rhythmic patterns of Akan and Yoruba music, with European instruments that arrived through colonial contact: guitars, horns, and eventually electric instruments. The name comes from the aspirational image of the "high life," the elegant urban dance culture the music accompanied.</p>
+  <p>Highlife became the urban popular sound of West Africa's <b>independence era</b>, the soundtrack of a continent imagining its modern self. Virtually every West African popular style that followed grew out of it. Here is the full family line you will trace this week.</p>
+  <div class="tree">
+    <div class="st"><b>HIGHLIFE</b>Ghana and Nigeria<br>early 1900s to the independence era</div><div class="ar">→</div>
+    <div class="st"><b>AFROBEAT</b>Fela Kuti, Lagos<br>late 1960s and 1970s</div><div class="ar">→</div>
+    <div class="st"><b>AFROBEATS</b>pan-African global pop<br>2010s and 2020s</div>
+  </div>
+  <div class="key"><b class="k">KEY POINT</b>Highlife is the trunk of this family tree. It already contains the pattern you will see twice more: West African rhythm and melody absorbing outside instruments and styles, and making them African. Nothing in this week is imitation; all of it is absorption.</div>
+  <div class="act g" data-done="ingDone"><span class="num">3</span><h3>What did each stage absorb?</h3>
+    <p>Put each ingredient where it first appears in the family line.</p>
+    <div id="ing"></div>
+    <p class="credit" id="ingMsg" aria-live="polite"></p>
+  </div>
+  <div class="act g"><span class="num">4</span><h3>Graded check</h3>
+    <p>Highlife is best described as...</p>
+    <div class="choice" data-q="hl1" data-label="What highlife is" data-ans="Akan and Yoruba musical traditions fused with European instruments in independence-era West Africa" data-no="Reread the first paragraph on this tab."><button>a purely traditional style with no outside instruments</button><button>a 2010s streaming genre invented in London</button><button>Fela Kuti's name for his own band</button><button>Akan and Yoruba musical traditions fused with European instruments in independence-era West Africa</button></div>
+  </div>
+  <div class="next"><button class="btn">Continue to Fela and Afrobeat →</button></div>
+</section>
+<section class="tab" data-title="Fela and Afrobeat">
+  <h2>Fela Kuti and Afrobeat (no "s")</h2>
+  <p>Fela Kuti (1938 to 1997) is the most internationally recognized figure in African popular music history. Drawing on highlife, American jazz and funk (especially James Brown), Yoruba musical traditions, and the political philosophy of Pan-Africanism (the movement promoting the unity and liberation of African peoples worldwide), Fela created <b>Afrobeat</b>: extended jazz improvisation over relentless funk grooves and layered Yoruba percussion, topped with sharp political lyrics attacking Nigeria's military government. Many of his tracks run past twenty minutes, built for a big band and a dance floor with something urgent to say.</p>
+  <p>Fela did not just sing opposition; he lived it. He named his Lagos compound the <b>Kalakuta Republic</b> and declared it independent from Nigeria. The military raided it repeatedly. His songs documented specific government crimes by name, and for that he was arrested more than 200 times.</p>
+  <figure class="fig"><img src="img/w24-fela-kuti-1986.jpg" alt="Black and white photo of Fela Kuti on stage, both arms raised with fists clenched, a heavy chain of large links around his neck" loading="lazy" data-zoom="2.2" style="max-width:420px;margin:0 auto"><figcaption>Fela Kuti on stage, circa 1986. Move the magnifying glass over the picture.<span class="cr">Photo: distributed as a promotional photo by Celluloid Records, 1986 (Billboard, July 19, 1986). Public domain, via Wikimedia Commons. <a href="https://commons.wikimedia.org/wiki/File:Fela_Kuti_circa_1986.jpg" target="_blank" rel="noopener">Source</a></span></figcaption></figure>
+  <div class="act g"><span class="num">5</span><h3>Look closely</h3>
+    <p>1. What is the performer doing with his arms?</p>
+    <div class="choice" data-q="fp1" data-label="What his arms are doing" data-ans="Both arms are raised, fists clenched" data-no="Look at the top of the picture."><button>Both arms are raised, fists clenched</button><button>He is playing a saxophone</button><button>Both arms are folded across his chest</button><button>He is holding a microphone with one hand</button></div>
+    <p>2. What does he wear around his neck?</p>
+    <div class="choice" data-q="fp2" data-label="What he wears around his neck" data-ans="A heavy chain of large links" data-no="Use the magnifying glass just below his chin."><button>A scarf</button><button>A heavy chain of large links</button><button>A pair of headphones</button><button>Nothing at all</button></div>
+    <p>The text says Fela did not just sing opposition; he lived it. Describe only what you can see in this photo (his face, his arms, the way he stands), then say how it fits what you read.</p>
+    <textarea id="ans-fela" data-save="fela" data-label="What I see in the Fela photo and how it fits what I read" placeholder="In the photo I can see... This fits what I read because..."></textarea>
+  </div>
+  <div class="twin">
+    <div class="card"><h4>AFROBEAT · no "s"</h4><ul><li>one man's genre: Fela Kuti, Lagos, 1970s</li><li>big band: horns and Yoruba percussion</li><li>jazz improvisation over funk grooves</li><li>tracks often run past 20 minutes</li><li>fiercely political: names the regime's crimes</li></ul></div>
+    <div class="card"><h4>AFROBEATS · with the "s"</h4><ul><li>an umbrella genre: 2010s and 2020s</li><li>many artists: Burna Boy, Wizkid, Davido, Tiwa Savage, Tems</li><li>highlife, Afrobeat, hip-hop, R&amp;B, and dancehall in pop-length songs</li><li>complex rhythm layers, rich melody</li><li>built for global charts and streaming</li></ul></div>
+  </div>
+  <p class="credit">The "s" is not a typo. It marks fifty years of history between a protest big band and a global pop movement.</p>
+  <div class="act g" data-done="stDone"><span class="num">6</span><h3>Afrobeat or Afrobeats?</h3>
+    <div id="st"></div>
+    <p class="credit" id="stMsg" aria-live="polite"></p>
+  </div>
+  <div class="act g"><span class="num">7</span><h3>Two graded checks</h3>
+    <p>1. Which description fits AFROBEAT, without the "s"?</p>
+    <div class="choice" data-q="ab1" data-label="Which description fits Afrobeat" data-ans="extended big-band jazz-funk with Yoruba percussion and fierce political lyrics" data-no="Reread the first paragraph on this tab."><button>short, melodic pop songs built for global streaming charts</button><button>extended big-band jazz-funk with Yoruba percussion and fierce political lyrics</button><button>an umbrella term for many artists across Nigeria and Ghana today</button><button>a colonial-era dance style that predates highlife</button></div>
+    <p>2. The Kalakuta Republic was...</p>
+    <div class="choice" data-q="ab2" data-label="The Kalakuta Republic" data-ans="Fela Kuti's Lagos compound, which he declared independent from Nigeria" data-no="Reread the second paragraph on this tab."><button>Fela Kuti's Lagos compound, which he declared independent from Nigeria</button><button>the recording label that signed Burna Boy</button><button>the first radio station to play highlife</button><button>a short-lived West African nation of the 1960s</button></div>
+  </div>
+  <details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs">
+    <button data-a="Afrobeat, without the s, is Fela Kuti's specific genre from 1970s Lagos. Afrobeats, with the s, is the broad label for today's pan-African pop. If you write one letter wrong, you name the wrong music.">Why does the "s" matter?</button>
+    <button data-a="Pan-Africanism is the movement promoting the unity and liberation of African peoples worldwide. Fela drew on its political philosophy.">What is Pan-Africanism?</button>
+    <button data-a="Akan and Yoruba are two of West Africa's musical and cultural traditions, in present-day Ghana and Nigeria. Highlife took melodic and rhythmic patterns from them.">What are Akan and Yoruba music?</button>
+    <button data-a="No. Describe what you hear in your own words. When you write a journal entry, never copy lyrics; name the title and artist instead.">Do I need to know Fela's lyrics?</button>
+  </div><div class="ans"></div></details>
+  <div class="next"><button class="btn">Continue to Build the Band →</button></div>
+</section>
+<section class="tab" data-title="Build the Band">
+  <h2>Build the Band: seven layers, one groove</h2>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Afrobeat is built from layers that interlock, like a machine with many hands. Start the groove, then add the players one at a time. Listen for what each layer adds, and for the hole it leaves when you take it away. Then answer the band leader's call.</div></div>
+  <div class="act" data-done="bandDone" data-obl-immersive><span class="num">8</span><h3>Switch on all seven layers, then answer the call</h3>
+    <div class="band" id="band"></div>
+    <div class="layerbar" id="lbar" aria-hidden="true"></div>
+    <p><button class="btn green" id="bPlay">▶ Start the groove</button> <button class="btn ghost" id="bStop">■ Stop</button></p>
+    <p class="credit" id="bMsg" aria-live="polite">Press Start, then tap a player to switch that layer on or off. The groove is made in your browser.</p>
+    <h3>The call</h3>
+    <p>When all seven layers are on, the horn plays a short call. Echo it by tapping the pads in the same order. This is <b>call and response</b>, the same idea as a singer answered by a chorus.</p>
+    <p><button class="btn" id="callBtn">♪ Play the call</button></p>
+    <div class="pads" id="pads"></div>
+    <p class="credit" id="callMsg" aria-live="polite">Switch on every layer first.</p>
+    <p>Take the bass or the bell away, then put it back. What changed in the groove? What did the conga and the guitar do that the drums did not?</p>
+    <textarea id="ans-band" data-save="band" data-label="Build the Band: what each layer added and what I heard when I removed one" placeholder="When I took away the bass... When I added the guitar..."></textarea>
+  </div>
+  <div class="next"><button class="btn">Continue to My Pass →</button></div>
+</section>
+<section class="tab" data-title="My Pass">
+  <h2>Your lineage pass</h2>
+  <div class="act g"><span class="num">9</span><h3>One line each</h3>
+    <p>In your own words, in one sentence each: what did highlife do, what did Fela's Afrobeat add, and why is the "s" at the end of Afrobeats more than a typo?</p>
+    <textarea id="ans-lineage" data-save="lineage" data-label="Highlife, Afrobeat, and the s in Afrobeats, in my own words" placeholder="Highlife... Afrobeat added... The s matters because..."></textarea>
+  </div>
+  <div class="act"><span class="num">10</span><h3>Before you turn in</h3>
+    <div class="checklist"><label><input type="checkbox"> I sorted every ingredient and every statement.</label><label><input type="checkbox"> I switched on all seven layers and answered the call.</label><label><input type="checkbox"> I wrote my first instinct and my lineage sentences.</label></div>
+    <p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p>
+    <button class="btn green" id="pdfBtn">📄 Save my PDF</button>
+  </div>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Next lesson the family line reaches today: Afrobeats, the reversal of the old current, and your own map of the lineage.</div></div>
+</section>
+</main>
+<footer>Music of the World · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="deco.js"></script>
+<script>
+(function(){
+  const P='motw-w24-l1:';
+  function sorter(hostId,msgId,key,items,bins,words){ const host=document.getElementById(hostId), sv=JSON.parse(localStorage.getItem(P+key)||'{}');
+    items.forEach((x,i)=>{ const r=document.createElement('div'); r.className='sortrow'; r.innerHTML='<span>'+x[0]+'</span><span class="bt">'+bins.map((b,j)=>'<button data-j="'+j+'">'+b+'</button>').join('')+'</span>';
+      function paint(){ r.classList.remove('ok','no'); r.querySelectorAll('button').forEach(b=>b.classList.toggle('pick',+b.dataset.j===sv[i])); if(sv[i]!==undefined) r.classList.add(sv[i]===x[1]?'ok':'no'); }
+      r.querySelectorAll('button').forEach(b=>b.onclick=()=>{ sv[i]=+b.dataset.j; localStorage.setItem(P+key,JSON.stringify(sv)); paint(); upd(); }); paint(); host.appendChild(r); });
+    function upd(){ const n=items.filter((x,i)=>sv[i]===x[1]).length; document.getElementById(msgId).textContent=n===items.length?words:n+' of '+items.length+' correct so far. Red rows need another look.'; }
+    upd(); return ()=>items.every((x,i)=>sv[i]===x[1]); }
+  window.ingDone=sorter('ing','ingMsg','ing',[['Akan and Yoruba melody and rhythm',0],['European guitars and horns',0],['American jazz and funk, especially James Brown',1],['Pan-Africanism and sharp political lyrics',1],['Hip-hop, R&B, and dancehall',2],['Streaming and social platforms as the road to the world',2]],['Highlife','Afrobeat','Afrobeats'],'Every ingredient is in its stage.');
+  window.stDone=sorter('st','stMsg','st',[['One man\'s genre: Fela Kuti, Lagos, 1970s',0],['Many artists: Burna Boy, Wizkid, Davido, Tiwa Savage, Tems',1],['Big band of horns and Yoruba percussion; tracks often past 20 minutes',0],['Pop-length songs built for global charts and streaming',1],['Fiercely political: names the regime\'s crimes',0],['An umbrella genre of the 2010s and 2020s',1]],['Afrobeat (no s)','Afrobeats (with s)'],'All six statements sorted.');
+  /* Build the Band */
+  const BPM=108, SB=60/BPM/4; /* sixteenth */
+  const LAY=[['Drums','🥁','kick and rimshot'],['Shaker','🌾','steady sixteenths'],['Bell','🔔','the timeline'],['Conga','🪘','open and slap'],['Bass','🎸','the riff'],['Guitar','🎶','highlife picking'],['Horns','🎺','riff and stabs']];
+  const on=JSON.parse(localStorage.getItem(P+'on')||'[1,0,1,0,0,0,0]'), band=document.getElementById('band'), lbar=document.getElementById('lbar'), bMsg=document.getElementById('bMsg');
+  let allSeen=localStorage.getItem(P+'all')==='1', callOK=localStorage.getItem(P+'call')==='1';
+  const cards=LAY.map((l,i)=>{ const b=document.createElement('button'); b.className='mus'; b.innerHTML='<span class="ic">'+l[1]+'</span><b>'+l[0].toUpperCase()+'</b><small>'+l[2]+'</small>'; b.onclick=()=>{ on[i]=on[i]?0:1; paintB(); }; band.appendChild(b); const s=document.createElement('i'); lbar.appendChild(s); return b; });
+  function paintB(){ cards.forEach((c,i)=>c.classList.toggle('on',!!on[i])); [...lbar.children].forEach((s,i)=>s.classList.toggle('on',!!on[i])); localStorage.setItem(P+'on',JSON.stringify(on)); if(on.every(Boolean)&&run){ allSeen=true; localStorage.setItem(P+'all','1'); bMsg.textContent='All seven layers are on. Now play the call below.'; document.dispatchEvent(new Event('input')); } }
+  const KI=[1,0,0,0, 0,0,1,0, 0,0,1,0, 0,0,0,0], SN=[0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0], BE=[1,0,0,1, 0,0,1,0, 0,0,1,0, 1,0,0,0], CG=[0,0,1,0, 0,1,0,1, 0,0,1,0, 0,1,1,0];
+  const BS=[[0,73.42],[3,73.42],[6,87.31],[8,98],[10,110],[12,87.31],[14,73.42]], GT=[[0,293.66],[2,440],[3,349.23],[5,440],[7,293.66],[8,349.23],[10,440],[11,392],[13,349.23],[15,293.66]], HN=[[0,[293.66,349.23,440],2],[6,[349.23,440,523.25],2],[12,[293.66,392,466.16],3]];
+  let run=false, timer=null, nextT=0, step=0; let NB=null;
+  function noise(){ if(NB) return NB; const c=ac(),b=c.createBuffer(1,c.sampleRate,c.sampleRate),d=b.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1; return NB=b; }
+  function nz(t,f,type,v,dur){ const c=ac(),s=c.createBufferSource(),fl=c.createBiquadFilter(),g=c.createGain(); s.buffer=noise(); fl.type=type; fl.frequency.value=f; g.gain.setValueAtTime(v,t); g.gain.exponentialRampToValueAtTime(.001,t+dur); s.connect(fl); fl.connect(g); g.connect(c.destination); s.start(t,Math.random()*.5); s.stop(t+dur+.02); }
+  function boom(t,f0,f1,v,dur){ const c=ac(),o=c.createOscillator(),g=c.createGain(); o.frequency.setValueAtTime(f0,t); o.frequency.exponentialRampToValueAtTime(f1,t+dur*.5); g.gain.setValueAtTime(v,t); g.gain.exponentialRampToValueAtTime(.001,t+dur); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t+dur+.02); }
+  function flash(i){ cards[i].classList.add('hit'); setTimeout(()=>cards[i].classList.remove('hit'),90); }
+  function play(i,t,fn){ if(!on[i]) return; fn(); setTimeout(()=>flash(i),Math.max(0,(t-ac().currentTime)*1000)); }
+  function sched(t,s){ if(on[0]){ if(KI[s]) play(0,t,()=>boom(t,150,45,.8,.3)); if(SN[s]) play(0,t,()=>nz(t,1800,'bandpass',.4,.12)); }
+    if(on[1]) play(1,t,()=>nz(t,7000,'highpass',s%4===0?.14:.07,.05));
+    if(BE[s]) play(2,t,()=>{ tone(t,1180,.07,'square',.05,3000); tone(t,1770,.05,'triangle',.03,3000); });
+    if(CG[s]) play(3,t,()=>boom(t,s%2?330:240,s%2?200:150,.35,.14));
+    BS.forEach(([k,f])=>{ if(k===s) play(4,t,()=>tone(t,f,SB*2.2,'triangle',.2,500)); });
+    GT.forEach(([k,f])=>{ if(k===s) play(5,t,()=>tone(t,f,SB*1.4,'triangle',.07,3500)); });
+    HN.forEach(([k,fs,l])=>{ if(k===s) play(6,t,()=>fs.forEach(f=>tone(t,f,SB*l*.9,'sawtooth',.045,2600))); }); }
+  function tick(){ const c=ac(); while(nextT<c.currentTime+.2){ sched(nextT,step%16); step++; nextT+=SB; } }
+  function start(){ stopB(); const c=ac(); run=true; step=0; nextT=c.currentTime+.1; timer=setInterval(tick,50); tick(); bMsg.textContent='Playing. Tap a player to add or remove that layer.'; paintB(); }
+  function stopB(){ run=false; clearInterval(timer); }
+  document.getElementById('bPlay').onclick=start; document.getElementById('bStop').onclick=stopB;
+  document.addEventListener('tabshow',e=>{ if(e.detail!==3) stopB(); });
+  /* call and response */
+  const NT=[[293.66,'D'],[349.23,'F'],[440,'A'],[523.25,'C']]; let call=[], got=[], listening=false; const pads=document.getElementById('pads'), cm=document.getElementById('callMsg');
+  NT.forEach((n,i)=>{ const b=document.createElement('button'); b.textContent=n[1]; b.setAttribute('aria-label','Note '+n[1]); b.onclick=()=>{ tone(ac().currentTime,n[0],.45,'sawtooth',.1,2600); if(!listening) return; got.push(i); if(got[got.length-1]!==call[got.length-1]){ cm.textContent='Not quite. Press Play the call and listen again.'; got=[]; listening=false; return; } if(got.length===call.length){ callOK=true; localStorage.setItem(P+'call','1'); listening=false; cm.textContent='Answered. That is call and response.'; chime(); document.dispatchEvent(new Event('input')); } }; pads.appendChild(b); });
+  document.getElementById('callBtn').onclick=()=>{ if(!on.every(Boolean)||!run){ cm.textContent='Start the groove and switch on every layer first.'; return; } call=[0,1,2].map(()=>Math.floor(Math.random()*4)); got=[]; listening=false; const c=ac(); call.forEach((k,j)=>{ tone(c.currentTime+.1+j*.5,NT[k][0],.4,'sawtooth',.12,2600); setTimeout(()=>{ pads.children[k].classList.add('lit'); setTimeout(()=>pads.children[k].classList.remove('lit'),300); },100+j*500); }); setTimeout(()=>{ listening=true; cm.textContent='Your turn: tap the three notes in the same order.'; },1700); };
+  window.bandDone=()=>allSeen&&callOK&&document.getElementById('ans-band').value.trim().length>0;
+  paintB();
+  window.pdfExtra=()=>'<h3>Build the Band</h3><p>All seven layers on at once: '+(allSeen?'yes':'not yet')+'. Call answered: '+(callOK?'yes':'not yet')+'.</p>';
+})();
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300340-w24-l1", "title": "Lesson 1 \u00b7 Highlife, Fela, and the Family Tree", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300340","tagged":"2026-12-11","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"al","state":"AL","label":"Alabama Course of Study"}],"item":[{"fw":"fl","code":"MU.912.H.1.4","role":"teach"},{"fw":"tx","code":"117.314(c)(1)(E)","role":"teach"},{"fw":"ar","code":"CN.11","role":"teach"},{"fw":"ar","code":"RE.8","role":"teach"},{"fw":"al","code":"15","role":"teach"}],"blocks":{"highlife-where-the-lineage-begins":{"hash":"443b25ad77c3","tags":[{"fw":"fl","code":"MU.912.H.1.4","role":"teach"},{"fw":"tx","code":"117.314(c)(1)(E)","role":"teach"},{"fw":"ar","code":"CN.11","role":"teach"},{"fw":"al","code":"15","role":"teach"}]},"what-did-each-stage-absorb":{"hash":"79bd664cc885","tags":[{"fw":"ar","code":"RE.8","role":"teach"}]}}}</script>
+</body></html>

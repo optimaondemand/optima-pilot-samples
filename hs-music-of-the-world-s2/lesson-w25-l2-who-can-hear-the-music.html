@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 2 · Who Can Hear the Music?</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.world{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:10px;margin:14px 0;align-items:stretch}
+.world .zone{border-radius:14px;padding:12px;text-align:center;font-size:15px}
+.world .story{background:var(--navy-l);border:2px solid var(--navy)}
+.world .score{background:var(--red-l);border:2px dashed var(--red)}
+.world .aud{background:#fff;border:2px solid var(--line)}
+.world b{display:block;letter-spacing:1px;font-size:13px;color:var(--navy)}
+.world .score b{color:var(--red)}
+.blur{background:#14152a;border-radius:14px;padding:16px;color:#fff;margin:10px 0}
+.blur .lab{font:700 18px/1.2 inherit;letter-spacing:1px;margin:8px 0}
+.blur input[type=range]{width:100%}
+.blur .state{display:inline-block;border-radius:999px;padding:4px 14px;font-weight:700;background:#e9b9ab;color:#14284b}
+.sortrow{display:grid;grid-template-columns:1fr;gap:6px;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0}
+.sortrow.ok{border-color:var(--ok);background:var(--ok-l)}
+.sortrow.no{border-color:var(--no);background:var(--red-l)}
+.sortrow .bt{display:flex;flex-wrap:wrap;gap:6px}
+.sortrow button{font:inherit;font-size:14px;padding:6px 10px;border-radius:8px;border:1.5px solid var(--line);background:#fff;cursor:pointer}
+.sortrow button.pick{border-color:var(--navy);background:var(--navy-l)}
+.trad{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}
+.tr{position:relative;min-height:340px;border:0;padding:0;background:none;cursor:pointer;font:inherit;perspective:800px}
+.tr .in{position:absolute;inset:0;transition:transform .55s;transform-style:preserve-3d}
+.tr.flip .in{transform:rotateY(180deg)}
+.tr .fr,.tr .bk{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;padding:14px;display:flex;flex-direction:column;justify-content:center;box-shadow:0 3px 9px rgba(0,0,0,.15)}
+.tr .fr{background:var(--c);color:#fff;text-align:center}.tr .fr b{font-size:20px}.tr .fr small{opacity:.85}
+.tr .bk{transform:rotateY(180deg);background:#fff;border:2px solid var(--navy);font-size:14px;text-align:left;overflow:auto}
+.tr.seen .fr::after{content:"✓ opened";position:absolute;top:8px;right:12px;font-size:12px}
+.cmp{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px;background:#fff}
+.cmp th,.cmp td{border:1.5px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.cmp th{background:var(--navy);color:#fff}
+@media (max-width:760px){.world,.trad{grid-template-columns:1fr}}
+</style></head>
+<body data-lesson="motw-w25-l2" data-hero="img/w25-mr-wu-band-1927.jpg" data-hero-credit="Photo: musicians for the film Mr. Wu, 1927. Library of Congress, National Photo Company. No known restrictions.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · MUSIC OF THE WORLD</div><h1><a href="index.html" title="Back to the semester map">Lesson 2 · Who Can Hear the Music?</a></h1><div class="meta">Week 25 · Film Music and World Soundtracks · Lesson 2 of 4 · 10 points · about 50 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="The Diegetic Line">
+  <h2>One question sorts every sound in a film</h2>
+  <div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to tell apart diegetic sound (inside the story world) and non-diegetic sound (the score only the audience hears).</li><li>I will be able to apply the one question that sorts every sound: can the characters hear it?</li><li>I will be able to compare three world film-scoring traditions through John Williams, A.R. Rahman, and Joe Hisaishi.</li></ul></div>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Ask one question about any music in any film: can the characters hear it? Today that one question does a lot of work. Then we travel to Hollywood, Mumbai, and Studio Ghibli.</div></div>
+  <p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p>
+  <p>If a character turns on a car radio, plays a guitar, or walks past a street band, that music exists inside the story world. Film scholars call it <b>diegetic</b> sound (from <i>diegesis</i>, the world of the story). The orchestral score swelling under a farewell exists only for you, the audience; no character can hear it. That is <b>non-diegetic</b> sound.</p>
+  <div class="world">
+    <div class="zone story"><b>THE STORY WORLD (on screen)</b>a character's radio, a character, music the character hears<br><br><i>DIEGETIC: you hear it too</i></div>
+    <div class="zone score"><b>THE SCORE (orchestra the film adds)</b>music the filmmakers lay over the scene<br><br><i>NON-DIEGETIC: only you hear it</i></div>
+    <div class="zone aud"><b>THE AUDIENCE (you)</b>hears everything</div>
+  </div>
+  <div class="act g" data-done="sortDone"><span class="num">1</span><h3>Can the characters hear it?</h3>
+    <div id="sorter"></div>
+    <p class="credit" id="sortMsg" aria-live="polite"></p>
+  </div>
+  <div class="key"><b class="k">THE TRICK TO CATCH</b>Filmmakers love to blur the line. A song starts on a character's headphones (diegetic), then swells into full orchestral sound as the scene turns emotional (now non-diegetic). Once you can name the two categories, you will catch this trick everywhere.</div>
+  <div class="act" data-done="blurDone"><span class="num">2</span><h3>Turn the camera in</h3>
+    <p>Press play. A song begins on a character's headphones. Slide the camera closer and watch the label change as the orchestra joins.</p>
+    <div class="blur">
+      <button class="btn green" id="blPlay">▶ Play the scene</button> <button class="btn ghost" style="color:#fff" id="blStop">■ Stop</button>
+      <div class="lab">Camera: <span id="blWhere">outside the headphones</span></div>
+      <input type="range" id="blRange" min="0" max="100" value="0" aria-label="Camera distance from the headphones">
+      <p>The music is: <span class="state" id="blState">diegetic</span></p>
+    </div>
+    <p>Move the slider all the way to the right, then back to the left. Where did the music stop being something the character could hear? Describe the moment in your own words.</p>
+    <textarea id="ans-blur" data-save="blur" data-label="Where the headphone song stopped being something the character could hear" placeholder="It changed when..."></textarea>
+  </div>
+  <div class="act g"><span class="num">3</span><h3>Two graded checks</h3>
+    <p>1. A character turns on a car radio and a song plays. Within the film, that song is...</p>
+    <div class="choice" data-q="dg1" data-label="Radio song is" data-ans="diegetic" data-no="Can the characters hear a song on their own radio?"><button>non-diegetic</button><button>an overture</button><button>diegetic</button></div>
+    <p>2. Orchestral music swells under a farewell scene. No character reacts to it, because none of them can hear it. That music is...</p>
+    <div class="choice" data-q="dg2" data-label="Orchestral swell is" data-ans="non-diegetic underscore" data-no="Remember the test: can the characters hear it?"><button>diegetic sound from the story world</button><button>non-diegetic underscore</button><button>music one of the characters chose</button><button>a sound effect</button></div>
+  </div>
+  <div class="next"><button class="btn">Continue to Three Traditions →</button></div>
+</section>
+<section class="tab" data-title="Three Traditions">
+  <h2>Three answers to "what should music do in a movie?"</h2>
+  <p>Every film culture answers the same question differently. Open each card to compare three of the most influential answers.</p>
+  <div class="act" data-done="tradDone"><span class="num">4</span><h3>Open all three cards</h3>
+    <div class="trad" id="trad"></div>
+  </div>
+  <figure class="fig"><img src="img/w25-mr-wu-band-1927.jpg" alt="A man in a long white robe holds a large brass horn near his face while a band of women in dresses plays trombones, saxophones, violins and a cello on a sunny patio" loading="lazy" data-zoom="2.4"><figcaption>"All-girl's band supplies music for 'Mr. Wu' film," 1927. Live musicians playing music for a film. Move the magnifying glass over the players.<span class="cr">Photo: National Photo Company collection, photo from Metro-Goldwyn-Mayer, 1927. Library of Congress, no known restrictions. <a href="https://www.loc.gov/pictures/item/95504264/" target="_blank" rel="noopener">Source</a></span></figcaption></figure>
+  <div class="act g"><span class="num">5</span><h3>Look closely</h3>
+    <p>1. What instrument does the player at the far right hold upright, with the neck over her shoulder?</p>
+    <div class="choice" data-q="ph1" data-label="The instrument at the far right" data-ans="A cello" data-no="Look at the right edge, below the player's chin."><button>A flute</button><button>A cello</button><button>A trumpet</button><button>A drum</button></div>
+    <p>2. What does the man in the long white robe hold up near his face?</p>
+    <div class="choice" data-q="ph2" data-label="What the man in white holds" data-ans="A large brass horn" data-no="Use the magnifying glass on the upper middle of the picture."><button>A large brass horn</button><button>A violin</button><button>A film camera</button><button>A microphone</button></div>
+    <p>This is a 1927 photograph of live musicians supplying music for a film. Today most film music is recorded by an orchestra and laid over the finished picture. In your own words: what is one thing a recorded score can do that musicians playing live beside the cameras could not?</p>
+    <textarea id="ans-live" data-save="live" data-label="What a recorded score can do that live musicians beside the cameras could not" placeholder="A recorded score can..."></textarea>
+  </div>
+  <div class="act g"><span class="num">6</span><h3>Two graded checks</h3>
+    <p>1. A.R. Rahman won two Academy Awards for his music for which film?</p>
+    <div class="choice" data-q="tr1" data-label="Rahman's Academy Awards" data-ans="Slumdog Millionaire" data-no="Open the Bollywood card again."><button>Star Wars</button><button>Spirited Away</button><button>Slumdog Millionaire</button><button>The Good, the Bad and the Ugly</button></div>
+    <p>2. Whose decades-long partnership with director Hayao Miyazaki gave Studio Ghibli films their sound?</p>
+    <div class="choice" data-q="tr2" data-label="Miyazaki's composer" data-ans="Joe Hisaishi" data-no="Open the Japan card again."><button>John Williams</button><button>Ennio Morricone</button><button>Joe Hisaishi</button><button>A.R. Rahman</button></div>
+  </div>
+  <details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs">
+    <button data-a="Playback singers are professional singers who record the songs. The actors lip-sync to those recordings on screen.">What is a playback singer?</button>
+    <button data-a="Ennio Morricone was an Italian composer who scored hundreds of films and reinvented the Western with whistling, electric guitar, cracking whips, and wordless voice.">Who was Ennio Morricone?</button>
+    <button data-a="Sometimes both at once. A song can begin on a character's radio, which is diegetic, and then swell into the full score, which is non-diegetic. Name the moment where it changes.">Can one song be both diegetic and non-diegetic?</button>
+    <button data-a="Spirited Away won the Academy Award for Best Animated Feature. Joe Hisaishi composed the score for Studio Ghibli films such as My Neighbor Totoro, Princess Mononoke, and Spirited Away.">What did Spirited Away win?</button>
+  </div><div class="ans"></div></details>
+  <div class="next"><button class="btn">Continue to Three Listening Stops →</button></div>
+</section>
+<section class="tab" data-title="Listen">
+  <h2>Three listening stops</h2>
+  <div class="listen"><h3>Hollywood · John Williams, "Star Wars" Main Title</h3>
+    <div class="lf"><b>Listen for:</b> the opening brass fanfare, and how the theme keeps coming back in new clothing.</div>
+    <p><a class="btn" href="https://www.youtube.com/results?search_query=Star+Wars+Main+Title+John+Williams+orchestra" target="_blank" rel="noopener">▶ Find an official upload on YouTube</a></p></div>
+  <div class="listen"><h3>Bollywood · A.R. Rahman, "Jai Ho" (from Slumdog Millionaire)</h3>
+    <div class="lf"><b>Listen for:</b> the driving rhythm and layered voices. This is a film cue that lives a second life as a pop hit.</div>
+    <p><a class="btn" href="https://www.youtube.com/results?search_query=Jai+Ho+A.+R.+Rahman+Slumdog+Millionaire+official" target="_blank" rel="noopener">▶ Find an official upload on YouTube</a></p></div>
+  <div class="listen"><h3>Studio Ghibli · Joe Hisaishi, "One Summer's Day" (from Spirited Away)</h3>
+    <div class="lf"><b>Listen for:</b> patience and space. A live orchestral performance is ideal. Compare it with the Star Wars fanfare: same job, opposite personality.</div>
+    <p><a class="btn" href="https://www.youtube.com/results?search_query=Joe+Hisaishi+One+Summer%27s+Day+Spirited+Away+orchestra" target="_blank" rel="noopener">▶ Find an official upload on YouTube</a></p></div>
+  <p class="credit">For each, choose an official artist, orchestra, or label upload. The videos belong to their creators.</p>
+  <div class="act g" data-done="cmpDone"><span class="num">7</span><h3>Compare the three personalities</h3>
+    <p>After listening, fill in one short phrase in each box. Use words about the sound: instruments, rhythm, how much space the music leaves.</p>
+    <table class="cmp"><tr><th>Tradition</th><th>What the music does</th><th>What I heard</th></tr>
+      <tr><td>Hollywood (Williams)</td><td>The invisible orchestra: non-diegetic underscore built on leitmotifs.</td><td><input type="text" id="ans-c1" data-save="c1" data-label="Hollywood: what I heard" placeholder="I heard..."></td></tr>
+      <tr><td>Bollywood (Rahman)</td><td>The song is the star: full song-and-dance numbers.</td><td><input type="text" id="ans-c2" data-save="c2" data-label="Bollywood: what I heard" placeholder="I heard..."></td></tr>
+      <tr><td>Japan (Hisaishi)</td><td>Space and melody: quiet moments stay quiet.</td><td><input type="text" id="ans-c3" data-save="c3" data-label="Japan: what I heard" placeholder="I heard..."></td></tr></table>
+  </div>
+  <div class="next"><button class="btn">Continue to My Pass →</button></div>
+</section>
+<section class="tab" data-title="My Pass">
+  <h2>Before you turn in</h2>
+  <div class="act"><span class="num">8</span><h3>Check your work</h3>
+    <div class="checklist"><label><input type="checkbox"> I sorted the sounds and turned the camera in.</label><label><input type="checkbox"> I opened all three traditions and compared what I heard.</label><label><input type="checkbox"> I answered every check.</label></div>
+    <p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p>
+    <p>Your name for the PDF:</p>
+    <input type="text" data-save="name" placeholder="First and last name">
+    <button class="btn green" id="pdfBtn">📄 Save my PDF</button>
+  </div>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Next lesson you write Listening Journal Entry #21: a Hollywood theme tracked across its returns, and a world film cue.</div></div>
+</section>
+</main>
+<footer>Music of the World · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="deco.js"></script>
+<script>
+(function(){
+  const P='motw-w25-l2:';
+  const IT=[['A character turns on a car radio and a song plays.',0],['An orchestra swells under a farewell. No one on screen reacts to it.',1],['A band plays in a street the character walks past.',0],['A low drone builds dread, and the character never notices it.',1],['A character plays a guitar by a campfire.',0],['A song starts on a character\'s headphones, then grows into a full orchestra as the scene turns emotional.',2]];
+  const B=['Diegetic','Non-diegetic','Both: the line blurs'], sh=document.getElementById('sorter'), sv=JSON.parse(localStorage.getItem(P+'sort')||'{}');
+  IT.forEach((x,i)=>{ const r=document.createElement('div'); r.className='sortrow'; r.innerHTML='<span>'+x[0]+'</span><span class="bt">'+B.map((b,j)=>'<button data-j="'+j+'">'+b+'</button>').join('')+'</span>';
+    function paint(){ r.classList.remove('ok','no'); r.querySelectorAll('button').forEach(b=>b.classList.toggle('pick',+b.dataset.j===sv[i])); if(sv[i]!==undefined) r.classList.add(sv[i]===x[1]?'ok':'no'); }
+    r.querySelectorAll('button').forEach(b=>b.onclick=()=>{ sv[i]=+b.dataset.j; localStorage.setItem(P+'sort',JSON.stringify(sv)); paint(); u(); }); paint(); sh.appendChild(r); });
+  function u(){ const n=IT.filter((x,i)=>sv[i]===x[1]).length; document.getElementById('sortMsg').textContent=n===IT.length?'All six sorted. One question did it: can the characters hear it?':n+' of '+IT.length+' correct so far. Red rows need another look.'; }
+  window.sortDone=()=>IT.every((x,i)=>sv[i]===x[1]); u();
+  /* headphones to orchestra */
+  let bl=null, flt=null, mg=null, padg=null, moved=JSON.parse(localStorage.getItem(P+'moved')||'{}');
+  const rg=document.getElementById('blRange'), where=document.getElementById('blWhere'), state=document.getElementById('blState');
+  function blStart(){ blStop(); const c=ac(); flt=c.createBiquadFilter(); flt.type='bandpass'; flt.frequency.value=1800; flt.Q.value=.7; mg=c.createGain(); mg.gain.value=.4; flt.connect(mg); mg.connect(c.destination);
+    padg=c.createGain(); padg.gain.value=0; padg.connect(c.destination);
+    const mel=[392,440,523.25,440,392,329.63,349.23,392], bt=.42; let n=0, t=c.currentTime+.1;
+    bl=setInterval(()=>{ while(t<c.currentTime+.25){ const f=mel[n%8]; const o=c.createOscillator(),g=c.createGain(); o.type='square'; o.frequency.value=f; g.gain.setValueAtTime(.1,t); g.gain.exponentialRampToValueAtTime(.001,t+bt*.9); o.connect(g); g.connect(flt); o.start(t); o.stop(t+bt); if(n%4===0){ [130.81,164.81,196,261.63].forEach(ff=>{ const o2=c.createOscillator(),g2=c.createGain(); o2.type='sawtooth'; o2.frequency.value=ff; g2.gain.setValueAtTime(.0001,t); g2.gain.linearRampToValueAtTime(.05,t+.3); g2.gain.setValueAtTime(.05,t+bt*3.4); g2.gain.linearRampToValueAtTime(.0001,t+bt*4); o2.connect(padg); o2.start(t); o2.stop(t+bt*4+.05); }); } n++; t+=bt; } },60); upd(); }
+  function blStop(){ clearInterval(bl); bl=null; }
+  function upd(){ const v=+rg.value/100; if(flt){ flt.frequency.value=1800+v*9000; mg.gain.value=.35+.3*v; padg.gain.setTargetAtTime(v*1.3,ac().currentTime,.05); }
+    const near=v>.55; where.textContent=near?'inside the scene, full orchestra':(v>.25?'moving closer':'outside the headphones'); state.textContent=near?'non-diegetic':'diegetic'; state.style.background=near?'#c8462b':'#e9b9ab'; state.style.color=near?'#fff':'#14284b';
+    if(bl){ moved[near?'in':'out']=1; localStorage.setItem(P+'moved',JSON.stringify(moved)); document.dispatchEvent(new Event('input')); } }
+  document.getElementById('blPlay').onclick=blStart; document.getElementById('blStop').onclick=blStop; rg.oninput=upd;
+  document.addEventListener('tabshow',()=>blStop());
+  window.blurDone=()=>moved.in&&moved.out&&document.getElementById('ans-blur').value.trim().length>0;
+  /* traditions */
+  const TR=[['HOLLYWOOD','the invisible orchestra','#14284b','The classic Hollywood model uses a symphony orchestra as non-diegetic underscore, built on leitmotifs. John Williams is its living standard-bearer. Its great outsider was the Italian composer Ennio Morricone, who scored hundreds of films and reinvented the Western in movies like The Good, the Bad and the Ugly (1966) with whistling, electric guitar, cracking whips, and wordless voice: proof that a score does not have to mean strings.'],['BOLLYWOOD','the song is the star','#c8462b','In India\'s Hindi-language film industry, centered in Mumbai, music does not hide. Films feature full song-and-dance numbers, and those film songs have long served as India\'s mainstream popular music, released and charted like albums. The songs are recorded by professional playback singers and lip-synced on screen by the actors. The tradition\'s global face is A.R. Rahman, who won two Academy Awards (Best Original Score and Best Original Song, for "Jai Ho") for Slumdog Millionaire (2008).'],['JAPAN','space, melody, Studio Ghibli','#1f6b45','Japanese film and anime scoring is best known worldwide through Joe Hisaishi, whose decades-long partnership with director Hayao Miyazaki gave Studio Ghibli films like My Neighbor Totoro, Princess Mononoke, and Spirited Away their sound: clear piano melodies, patient orchestration, and a willingness to let quiet moments stay quiet instead of filling every second. Spirited Away won the Academy Award for Best Animated Feature.']];
+  const ts=JSON.parse(localStorage.getItem(P+'trad')||'{}'), th=document.getElementById('trad');
+  TR.forEach((x,i)=>{ const b=document.createElement('button'); b.className='tr'+(ts[i]?' seen':''); b.style.setProperty('--c',x[2]); b.setAttribute('aria-label','Open the card: '+x[0]); b.innerHTML='<span class="in"><span class="fr"><b>'+x[0]+'</b><small>'+x[1]+'</small></span><span class="bk">'+x[3]+'</span></span>'; b.onclick=()=>{ b.classList.toggle('flip'); ts[i]=1; b.classList.add('seen'); localStorage.setItem(P+'trad',JSON.stringify(ts)); }; th.appendChild(b); });
+  window.tradDone=()=>Object.keys(ts).length>=3;
+  window.cmpDone=()=>['ans-c1','ans-c2','ans-c3'].every(id=>document.getElementById(id).value.trim());
+  window.pdfExtra=()=>'';
+})();
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300340-w25-l2", "title": "Lesson 2 \u00b7 Who Can Hear the Music?", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300340","tagged":"2026-12-11","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"al","state":"AL","label":"Alabama Course of Study"}],"item":[{"fw":"fl","code":"MU.912.O.3.1","role":"assess"},{"fw":"fl","code":"MU.912.H.1.2","role":"assess"},{"fw":"tx","code":"117.314(c)(5)(D)","role":"assess"},{"fw":"tx","code":"117.314(c)(5)(A)","role":"assess"},{"fw":"tx","code":"117.314(c)(1)(E)","role":"teach"},{"fw":"ar","code":"RE.8","role":"practice"},{"fw":"al","code":"8","role":"assess"}],"blocks":{"one-question-sorts-every-sound-in-a-film":{"hash":"cbbe40ec5b4e","tags":[{"fw":"fl","code":"MU.912.O.3.1","role":"assess"},{"fw":"tx","code":"117.314(c)(5)(D)","role":"assess"}]},"can-the-characters-hear-it":{"hash":"a4706c33a394","tags":[{"fw":"tx","code":"117.314(c)(5)(D)","role":"teach"}]},"two-graded-checks":{"hash":"aaf03e4537a8","tags":[{"fw":"tx","code":"117.314(c)(5)(D)","role":"assess"}]},"three-answers-to-what-should-music-do-in":{"hash":"2a071ecbc0d7","tags":[{"fw":"tx","code":"117.314(c)(5)(A)","role":"assess"},{"fw":"al","code":"8","role":"assess"}]},"open-all-three-cards":{"hash":"a1fdf764de38","tags":[{"fw":"tx","code":"117.314(c)(5)(D)","role":"practice"},{"fw":"ar","code":"RE.8","role":"practice"}]},"look-closely":{"hash":"a7a00e82aa1a","tags":[{"fw":"tx","code":"117.314(c)(5)(D)","role":"teach"}]},"two-graded-checks-2":{"hash":"2eb71fd9fbdd","tags":[{"fw":"fl","code":"MU.912.H.1.2","role":"assess"},{"fw":"tx","code":"117.314(c)(5)(D)","role":"assess"}]},"bollywood-a-r-rahman-jai-ho-from-slumdog":{"hash":"c9b4b528bcd0","tags":[{"fw":"tx","code":"117.314(c)(5)(D)","role":"teach"}]},"studio-ghibli-joe-hisaishi-one-summer-s-":{"hash":"61f616681c51","tags":[{"fw":"tx","code":"117.314(c)(5)(A)","role":"practice"}]},"compare-the-three-personalities":{"hash":"675fdd2f13b3","tags":[{"fw":"fl","code":"MU.912.O.3.1","role":"teach"},{"fw":"tx","code":"117.314(c)(1)(E)","role":"teach"}]}}}</script>
+</body></html>

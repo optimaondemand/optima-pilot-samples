@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 4 · Business Ears, Artistic Ears</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.stops{display:grid;gap:14px}
+.ledger{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.ledger label{display:block;font-weight:700;font-size:14px;color:var(--navy)}
+.ledger input{width:100%}
+.obs{border:1.5px dashed var(--line);border-radius:10px;padding:10px 14px;margin:10px 0;background:#fffdf8}
+.obs .row{display:grid;grid-template-columns:150px 1fr 1fr;gap:10px;align-items:center;margin:6px 0}
+.obs select{font:inherit;font-size:15px;padding:6px;border-radius:6px;border:1.5px solid var(--line);width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chips span{font-size:13px;border:1.5px solid var(--line);border-radius:999px;padding:3px 10px;background:#fff}
+.chips span.pickd{border-color:var(--red);color:var(--red);font-weight:700}
+.match{display:grid;gap:8px}
+.match .row{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px}
+.match .row.ok{border-color:var(--ok);background:var(--ok-l)}
+.match .row.no{border-color:var(--no)}
+.match select{font:inherit;font-size:15px;padding:6px;border-radius:6px;border:1.5px solid var(--line);width:100%}
+@media (max-width:760px){.ledger{grid-template-columns:1fr}.obs .row,.match .row{grid-template-columns:1fr}}
+</style></head>
+<body data-lesson="motw-w23-l4" data-hero="img/w23-bts-white-house-2022.jpg" data-hero-credit="Photo: The White House, 2022. Public domain.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · MUSIC OF THE WORLD</div><h1><a href="index.html" title="Back to the semester map">Lesson 4 · Business Ears, Artistic Ears</a></h1><div class="meta">Week 23 · K-Pop, BTS and the Korean Wave · Lesson 4 of 4 · 10 points · about 55 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Two Ways to Listen">
+  <h2>The same group, heard two ways</h2>
+  <div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to listen to a pop recording as a product and point to the money, strategy, and coordination I hear and see.</li><li>I will be able to listen to the same group's art song and describe its dynamics, timbre, and pacing.</li><li>I will be able to write Listening Journal Entry #19 using this week's vocabulary accurately.</li></ul></div>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>This time you are not mapping song structure. Listen like an analyst: where do you hear money, strategy, and coordination, and where do you hear an artist? Do not read along with any lyrics. Work from the sound and the images.</div></div>
+  <p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p>
+  <div class="stops">
+    <div class="listen"><h3>Stop 1 · BTS, "Dynamite" (HYBE, 2020)</h3>
+      <div class="lf"><b>Business ears:</b> this song is a textbook of the pop formula. It is BTS's first all-English single, released mid-pandemic when touring stopped, and it became their first US number-one hit. Ask what the choice of English was for, and who it was aimed at.</div>
+      <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/gdZLi9oWNZg" title="BTS Dynamite Official MV, HYBE LABELS" allowfullscreen></iframe></div>
+      <p class="credit">BTS Dynamite Official MV, HYBE LABELS. <a href="https://www.youtube.com/watch?v=gdZLi9oWNZg" target="_blank" rel="noopener">▶ Watch on YouTube</a> · The video belongs to its creators and is shared here for learning.</p></div>
+    <div class="listen"><h3>Stop 2 · BLACKPINK, "DDU-DU DDU-DU" (YG Entertainment, 2018)</h3>
+      <div class="lf"><b>Business ears:</b> one of the most-watched music videos in YouTube history. Watch it as a production budget: count the set changes, costume changes, and camera setups in about three and a half minutes, then connect what you see to the investment side of the comeback diagram.</div>
+      <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/IHNzOHi8sJs" title="BLACKPINK DDU-DU DDU-DU M/V" allowfullscreen></iframe></div>
+      <p class="credit">BLACKPINK, DDU-DU DDU-DU M/V, BLACKPINK. <a href="https://www.youtube.com/watch?v=IHNzOHi8sJs" target="_blank" rel="noopener">▶ Watch on YouTube</a> · The video belongs to its creators and is shared here for learning.</p></div>
+    <div class="listen"><h3>Stop 3 · BTS, "Black Swan" (HYBE, 2020)</h3>
+      <div class="lf"><b>Artistic ears:</b> the artier face of the same group: a brooding, orchestral-tinged song about a performer's fear of losing the love of performing, released with an art film danced by a modern dance company. This is the machine funding a meditation on what the machine costs. Which one sounds like strategy and which like confession, or does that line even hold?</div>
+      <p><a class="btn" href="https://www.youtube.com/results?search_query=BTS+Black+Swan+art+film+official" target="_blank" rel="noopener">▶ Find the official art film on YouTube</a></p>
+      <p class="credit">Choose the official BANGTANTV or HYBE LABELS result. Give it at least two full minutes.</p></div>
+  </div>
+  <div class="act" data-done="ledgerDone"><span class="num">1</span><h3>The production ledger</h3>
+    <p>Watch "DDU-DU DDU-DU" once with your eyes open for the investment. Write your counts for about three and a half minutes of video.</p>
+    <div class="ledger"><div><label for="ans-sets">Set changes</label><input type="text" id="ans-sets" data-save="sets" data-label="Production ledger: set changes" placeholder="a number"></div><div><label for="ans-costs">Costume changes</label><input type="text" id="ans-costs" data-save="costs" data-label="Production ledger: costume changes" placeholder="a number"></div><div><label for="ans-cams">Camera setups</label><input type="text" id="ans-cams" data-save="cams" data-label="Production ledger: camera setups" placeholder="a number"></div></div>
+    <p>Which box of the comeback diagram did these counts help you see? Say how.</p>
+    <textarea id="ans-ledger" data-save="ledger" data-label="Which comeback box the counts show, and how" placeholder="The counts show the... box because..."></textarea>
+  </div>
+  <div class="act g"><span class="num">2</span><h3>Two graded checks</h3>
+    <p>1. What makes "Dynamite" a good song to listen to with business ears?</p>
+    <div class="choice" data-q="ls1" data-label="Why Dynamite suits business ears" data-ans="It was BTS's first all-English single, released mid-pandemic when touring stopped" data-no="Reread the note under Stop 1."><button>It was recorded without any production team</button><button>It was BTS's first all-English single, released mid-pandemic when touring stopped</button><button>It was never released in the United States</button><button>It has no hook</button></div>
+    <p>2. "Black Swan" was released with an art film danced by...</p>
+    <div class="choice" data-q="ls2" data-label="Black Swan's art film" data-ans="a modern dance company" data-no="Reread the note under Stop 3."><button>a modern dance company</button><button>a marching band</button><button>the fan club only</button><button>a symphony orchestra on stage</button></div>
+  </div>
+  <div class="next"><button class="btn">Continue to Journal: Business Ears →</button></div>
+</section>
+<section class="tab" data-title="Journal #19: Business">
+  <h2>Listening Journal Entry #19, part 1: business ears</h2>
+  <p>Add Entry #19 to your Listening Journal, the same Word document you keep all year. This page builds the entry in four parts; you can paste it into your journal or turn in the PDF. Choose <b>one</b> of the first two stops and write about it as a <b>product</b>. Do not copy or quote any lyrics.</p>
+  <div class="act g"><span class="num">3</span><h3>Header</h3>
+    <select data-save="jrec1" data-label="Part 1 recording"><option value="">Choose a recording</option><option>BTS, "Dynamite" (2020)</option><option>BLACKPINK, "DDU-DU DDU-DU" (2018)</option></select>
+    <p class="credit">Module 23 · Tradition: K-pop, South Korea</p>
+    <h3>Timestamp observations</h3>
+    <p>Point to at least two timestamped moments (a set change, a hook placement, an English-language line choice, a synchronized formation). Connect each to one investment or revenue box from the comeback diagram.</p>
+    <div class="chips"><span>pitch</span><span>rhythm</span><span>dynamics</span><span>timbre</span><span>texture</span><span>form</span></div>
+    <div class="obs"><div class="row"><b>Moment 1</b><input type="text" id="ans-bt1" data-save="bt1" data-label="Part 1 moment 1 timestamp" placeholder="Time, such as 0:45"><select data-save="bb1" data-label="Part 1 moment 1 diagram box"><option value="">Diagram box</option><option>Music video</option><option>Choreography</option><option>Styling and training</option><option>Albums and photocards</option><option>Streaming</option><option>Tours and concerts</option><option>Merch and fan platforms</option></select></div>
+      <textarea id="ans-bo1" data-save="bo1" data-label="Part 1 moment 1" placeholder="At this moment I see or hear money, strategy, or coordination..."></textarea></div>
+    <div class="obs"><div class="row"><b>Moment 2</b><input type="text" id="ans-bt2" data-save="bt2" data-label="Part 1 moment 2 timestamp" placeholder="Time, such as 2:10"><select data-save="bb2" data-label="Part 1 moment 2 diagram box"><option value="">Diagram box</option><option>Music video</option><option>Choreography</option><option>Styling and training</option><option>Albums and photocards</option><option>Streaming</option><option>Tours and concerts</option><option>Merch and fan platforms</option></select></div>
+      <textarea id="ans-bo2" data-save="bo2" data-label="Part 1 moment 2" placeholder="At this moment I see or hear..."></textarea></div>
+    <h3>Cultural context note</h3>
+    <p>One or two sentences connecting the recording to what you learned. Use this week's vocabulary: Hallyu, soft power, cultural diplomacy, fandom, comeback.</p>
+    <textarea id="ans-bctx" data-save="bctx" data-label="Part 1 cultural context note" placeholder="This recording connects to... because..."></textarea>
+    <h3>Personal reflection</h3>
+    <p>What was unfamiliar, what surprised you, what did you respond to? Describe the sound in your own words.</p>
+    <textarea id="ans-brefl" data-save="brefl" data-label="Part 1 personal reflection" placeholder="What surprised me was..."></textarea>
+  </div>
+  <div class="next"><button class="btn">Continue to Journal: Artistic Ears →</button></div>
+</section>
+<section class="tab" data-title="Journal #19: Art">
+  <h2>Listening Journal Entry #19, part 2: artistic ears</h2>
+  <p>Now write a full four-part entry on BTS's "Black Swan" as a <b>work of art</b>. Describe its dynamics, timbre, and pacing with at least three of the six elements. Say honestly whether it sounds different to you from the first piece, and how. Do not copy or quote any lyrics: describe the sound, not the words.</p>
+  <div class="act g" data-done="artDone"><span class="num">4</span><h3>Part 2 entry</h3>
+    <p class="credit">Module 23 · Tradition: K-pop, South Korea · BTS, "Black Swan" (2020)</p>
+    <h3>Timestamp observations</h3>
+    <p>Two or three specific moments. Name the element each one is about. Across your observations, use at least three of the six.</p>
+    <div class="chips" id="elchips"><span>pitch</span><span>rhythm</span><span>dynamics</span><span>timbre</span><span>texture</span><span>form</span></div>
+    <div class="obs"><div class="row"><b>Moment 1</b><input type="text" data-save="at1" data-label="Part 2 moment 1 timestamp" placeholder="Time, such as 0:30"><select class="el" data-save="ae1" data-label="Part 2 moment 1 element"><option value="">Element</option><option>pitch</option><option>rhythm</option><option>dynamics</option><option>timbre</option><option>texture</option><option>form</option></select></div>
+      <textarea id="ans-ao1" data-save="ao1" data-label="Part 2 moment 1" placeholder="At this moment I hear..."></textarea></div>
+    <div class="obs"><div class="row"><b>Moment 2</b><input type="text" data-save="at2" data-label="Part 2 moment 2 timestamp" placeholder="Time, such as 1:20"><select class="el" data-save="ae2" data-label="Part 2 moment 2 element"><option value="">Element</option><option>pitch</option><option>rhythm</option><option>dynamics</option><option>timbre</option><option>texture</option><option>form</option></select></div>
+      <textarea id="ans-ao2" data-save="ao2" data-label="Part 2 moment 2" placeholder="At this moment I hear..."></textarea></div>
+    <div class="obs"><div class="row"><b>Moment 3</b><input type="text" data-save="at3" data-label="Part 2 moment 3 timestamp" placeholder="Time, such as 2:15"><select class="el" data-save="ae3" data-label="Part 2 moment 3 element"><option value="">Element</option><option>pitch</option><option>rhythm</option><option>dynamics</option><option>timbre</option><option>texture</option><option>form</option></select></div>
+      <textarea id="ans-ao3" data-save="ao3" data-label="Part 2 moment 3" placeholder="At this moment I hear..."></textarea></div>
+    <p class="credit" id="elmsg" aria-live="polite"></p>
+    <h3>Cultural context note</h3>
+    <p>One or two sentences. Use at least two of this week's terms across the whole entry: Hallyu, soft power, cultural diplomacy, fandom, comeback.</p>
+    <textarea id="ans-actx" data-save="actx" data-label="Part 2 cultural context note" placeholder="This art film and song connect to... because..."></textarea>
+    <h3>Does it sound different?</h3>
+    <p>Say honestly whether "Black Swan" sounds different to you from the first piece you chose, and how.</p>
+    <textarea id="ans-adiff" data-save="adiff" data-label="Part 2: does it sound different from Part 1, and how" placeholder="Compared with the first piece, this one sounds..."></textarea>
+    <h3>Personal reflection</h3>
+    <textarea id="ans-arefl" data-save="arefl" data-label="Part 2 personal reflection" placeholder="What I responded to was..."></textarea>
+  </div>
+  <div class="next"><button class="btn">Continue to Look Back →</button></div>
+</section>
+<section class="tab" data-title="Look Back">
+  <h2>Look back at your first instinct</h2>
+  <div class="act g"><span class="num">5</span>
+    <p>In the first lesson of the week you answered a question about who gains when a song tops the charts in thirty countries. Here is what you wrote:</p>
+    <div class="key" id="firstGuess"><b class="k">MY FIRST INSTINCT (LESSON 1)</b><span></span></div>
+    <h3>Has your answer changed since the start of the week? Say what moved it, or what confirmed it.</h3>
+    <textarea id="ans-revisit" data-save="revisit" data-label="My answer now: who gains when a song tops the charts in thirty countries" placeholder="Now I think... because..."></textarea>
+  </div>
+  <div class="act g" data-done="matchDone"><span class="num">6</span><h3>Match the week's five terms</h3>
+    <p>Choose the one-line definition for each term. This is a self-check.</p>
+    <div class="match" id="match"></div>
+    <p class="credit" id="matchMsg" aria-live="polite"></p>
+  </div>
+  <div class="act g"><span class="num">7</span><h3>Two short answers</h3>
+    <p>In your own words, what is the difference between <b>soft power</b> and <b>cultural diplomacy</b>?</p>
+    <textarea id="ans-diff" data-save="diff" data-label="The difference between soft power and cultural diplomacy" placeholder="Soft power is... Cultural diplomacy is..."></textarea>
+    <p>Afrobeats, from West Africa, is another regional sound that went global in the same decade as K-pop. Predict one way the Afrobeats story will look like the K-pop story, and one way you suspect it will be different.</p>
+    <textarea id="ans-predict" data-save="predict" data-label="Prediction: how Afrobeats will be like and unlike K-pop" placeholder="It will be similar because... It might differ because..."></textarea>
+    <p>How ready do you feel to explain who gains from a global hit?</p>
+    <select data-save="conf2" data-label="Confidence at the end (1 to 5)"><option value="">Choose 1 to 5</option><option>1 · not yet</option><option>2</option><option>3</option><option>4</option><option>5 · very confident</option></select>
+  </div>
+  <div class="act"><span class="num">8</span><h3>Before you turn in</h3>
+    <div class="checklist"><label><input type="checkbox"> Both journal parts have all four sections.</label><label><input type="checkbox"> I used at least two of this week's terms correctly.</label><label><input type="checkbox"> No lyrics are copied.</label></div>
+    <p>Tap <b>Save my PDF</b>. Both journal parts print with it. Then upload the PDF to this lesson's assignment.</p>
+    <p>Your name for the PDF:</p>
+    <input type="text" data-save="name" placeholder="First and last name">
+    <button class="btn green" id="pdfBtn">📄 Save my PDF</button>
+  </div>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Same group, two sets of ears. Next week the story moves to West Africa, where another sound reached the whole world by a very different road.</div></div>
+</section>
+</main>
+<footer>Music of the World · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="deco.js"></script>
+<script>
+(function(){
+  const P='motw-w23-l4:';
+  const fg=localStorage.getItem('motw-w23-l1:instinct'); document.querySelector('#firstGuess span').textContent=fg&&fg.trim()?fg:'(You have not written it yet. It is in Lesson 1, Start Here.)';
+  window.ledgerDone=()=>['ans-sets','ans-costs','ans-cams','ans-ledger'].every(id=>document.getElementById(id).value.trim());
+  const els=[...document.querySelectorAll('select.el')];
+  function elUpd(){ const v=new Set(els.map(s=>s.value).filter(Boolean)); document.querySelectorAll('#elchips span').forEach(s=>s.classList.toggle('pickd',v.has(s.textContent))); document.getElementById('elmsg').textContent=v.size+' of the six elements used so far (at least 3 needed).'; }
+  els.forEach(s=>s.addEventListener('change',elUpd)); setTimeout(elUpd,0);
+  window.artDone=()=>{ const need=['ans-ao1','ans-ao2','ans-actx','ans-adiff','ans-arefl']; return need.every(id=>document.getElementById(id).value.trim())&&new Set(els.map(s=>s.value).filter(Boolean)).size>=3; };
+  /* term matching */
+  const T=[['Hallyu','the global spread of South Korean culture: music, film, TV, food, fashion'],['Soft power','a nation\'s ability to get what it wants through attraction rather than force or payment'],['Cultural diplomacy','a government deliberately using culture to build relationships between nations'],['Fandom','an organized, named community of fans with its own infrastructure'],['Comeback','a new release campaign, designed, funded, and owned by the company']];
+  const mh=document.getElementById('match'), mv=JSON.parse(localStorage.getItem(P+'match')||'{}'), defs=T.map(x=>x[1]), order=[2,4,0,3,1];
+  T.forEach((x,i)=>{ const r=document.createElement('div'); r.className='row'; r.innerHTML='<b>'+x[0]+'</b><select aria-label="Definition for '+x[0]+'"><option value="">Choose a definition</option>'+order.map(j=>'<option value="'+j+'">'+defs[j]+'</option>').join('')+'</select>';
+    const s=r.querySelector('select'); s.value=mv[i]===undefined?'':mv[i]; function paint(){ r.classList.remove('ok','no'); if(s.value!==''){ r.classList.add(+s.value===i?'ok':'no'); } }
+    s.onchange=()=>{ mv[i]=s.value; localStorage.setItem(P+'match',JSON.stringify(mv)); paint(); mu(); }; paint(); mh.appendChild(r); });
+  function mu(){ const n=T.filter((x,i)=>mv[i]!==undefined&&mv[i]!==''&&+mv[i]===i).length; document.getElementById('matchMsg').textContent=n===5?'All five matched.':n+' of 5 matched so far. Red rows need another look.'; }
+  window.matchDone=()=>T.every((x,i)=>mv[i]!==undefined&&mv[i]!==''&&+mv[i]===i); mu();
+  window.pdfExtra=()=>'<h3>My first instinct (Lesson 1)</h3><p>'+(fg||'').replace(/</g,'&lt;')+'</p>';
+})();
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300340-w23-l4", "title": "Lesson 4 \u00b7 Business Ears, Artistic Ears", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300340","tagged":"2026-12-11","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"al","state":"AL","label":"Alabama Course of Study"}],"item":[{"fw":"fl","code":"MU.912.F.2.2","role":"assess"},{"fw":"fl","code":"MU.912.H.2.1","role":"assess"},{"fw":"fl","code":"MU.912.C.1.1","role":"assess"},{"fw":"tx","code":"117.314(c)(5)(E)","role":"assess"},{"fw":"tx","code":"117.314(c)(1)(A)","role":"assess"},{"fw":"tx","code":"117.314(c)(3)(B)","role":"practice"},{"fw":"ar","code":"CN.10","role":"assess"},{"fw":"ar","code":"RE.7","role":"assess"},{"fw":"al","code":"19","role":"assess"}],"blocks":{"the-same-group-heard-two-ways":{"hash":"b5c45108ee9d","tags":[{"fw":"tx","code":"117.314(c)(5)(E)","role":"teach"}]},"stop-1-bts-dynamite-hybe-2020":{"hash":"fc43d7b0c5eb","tags":[{"fw":"fl","code":"MU.912.F.2.2","role":"practice"}]},"stop-2-blackpink-ddu-du-ddu-du-yg-entert":{"hash":"954df7e0efb9","tags":[{"fw":"fl","code":"MU.912.F.2.2","role":"practice"},{"fw":"tx","code":"117.314(c)(5)(E)","role":"practice"}]},"stop-3-bts-black-swan-hybe-2020":{"hash":"bbcd106fc5b9","tags":[{"fw":"tx","code":"117.314(c)(3)(B)","role":"practice"}]},"the-production-ledger":{"hash":"6c8bf56d23dc","tags":[{"fw":"fl","code":"MU.912.F.2.2","role":"assess"},{"fw":"tx","code":"117.314(c)(5)(E)","role":"assess"}]},"two-graded-checks":{"hash":"40690832fcd4","tags":[{"fw":"fl","code":"MU.912.F.2.2","role":"assess"}]},"listening-journal-entry-19-part-1-busine":{"hash":"33e5ebdc46a6","tags":[{"fw":"fl","code":"MU.912.C.1.1","role":"assess"},{"fw":"tx","code":"117.314(c)(1)(A)","role":"assess"},{"fw":"ar","code":"RE.7","role":"assess"}]},"cultural-context-note":{"hash":"2fdeb83d2c4e","tags":[{"fw":"fl","code":"MU.912.H.2.1","role":"practice"}]},"personal-reflection":{"hash":"1b69c3e65feb","tags":[{"fw":"ar","code":"CN.10","role":"assess"},{"fw":"al","code":"19","role":"assess"}]},"cultural-context-note-2":{"hash":"e2c57ca88e35","tags":[{"fw":"fl","code":"MU.912.H.2.1","role":"practice"}]},"does-it-sound-different":{"hash":"2fe414577af2","tags":[{"fw":"fl","code":"MU.912.F.2.2","role":"teach"}]},"my-first-instinct-lesson":{"hash":"82a9c760f2f3","tags":[{"fw":"ar","code":"CN.10","role":"assess"},{"fw":"al","code":"19","role":"assess"}]},"two-short-answers":{"hash":"c24e202eb41b","tags":[{"fw":"fl","code":"MU.912.H.2.1","role":"assess"}]}}}</script>
+</body></html>

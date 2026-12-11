@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 2 · Jig or Reel: Count It</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+
+.cmp2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+.cmp2 .box{background:#fff;border:2px solid var(--navy);border-radius:12px;padding:12px}
+.cmp2 .box h4{margin:0;color:var(--red);letter-spacing:1px}
+.cells{display:flex;gap:4px;margin:8px 0}
+.cells span{flex:1;text-align:center;padding:8px 0;border-radius:6px;background:#ebe4d4;font-weight:700}
+.cells span.big{background:var(--navy);color:#fff}
+.cells span.on{outline:3px solid var(--red)}
+.cells.six span:nth-child(3n+1){background:var(--navy);color:#fff}
+.say{font:700 18px Georgia,serif;color:var(--navy);margin:6px 0}
+.table{position:relative;max-width:560px;height:360px;margin:12px auto;border-radius:50%;background:radial-gradient(circle,#6b4a2c 0 36%,#4d331d 37% 40%,transparent 41%),radial-gradient(circle,var(--navy-l),#fff 70%);border:3px solid var(--navy)}
+.table .mid{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#fff;text-align:center;font-weight:700;font-size:15px;width:160px}
+.table .mid small{display:block;font-weight:400;font-size:12px;color:#f1e3cf}
+.seat{position:absolute;width:104px;height:104px;border-radius:50%;border:3px solid var(--line);background:#fff;font:inherit;cursor:pointer;display:grid;place-items:center;text-align:center;font-size:14px;font-weight:700;color:var(--muted);transition:transform .15s,box-shadow .15s}
+.seat .ic{display:block;font-size:34px;line-height:1}
+.seat.on{border-color:var(--red);color:var(--red);box-shadow:0 0 0 5px var(--red-l)}
+.seat.pulse{transform:scale(1.1)}
+.seat:nth-of-type(1){left:calc(50% - 52px);top:-34px}.seat:nth-of-type(2){right:-26px;top:calc(50% - 52px)}.seat:nth-of-type(3){left:calc(50% - 52px);bottom:-34px}.seat:nth-of-type(4){left:-26px;top:calc(50% - 52px)}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin:26px 0 56px}
+.ctl .tune.on{background:var(--red);color:#fff;border-color:var(--red)}
+.ctl label{font-size:15px}
+.beats{display:flex;gap:4px;justify-content:center;margin:8px auto;max-width:560px}
+.beats i{flex:1;height:22px;border-radius:5px;background:#ebe4d4}
+.beats i.hint{background:#cdd8ee}
+.beats i.now{background:var(--red)}
+.myst{background:var(--navy-l);border:2px solid var(--navy);border-radius:14px;padding:14px;margin:14px 0}
+.myst .ans2{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.chips2{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chips2 span{font-size:13px;border:1.5px dashed var(--line);border-radius:999px;padding:3px 10px;background:#fff;color:var(--muted)}
+.chips2 span.got{border-style:solid;border-color:var(--red);color:var(--red);font-weight:700}
+.ent{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0;background:#fffdf8}
+.ent h4{margin:0 0 6px;color:var(--navy)}
+.ent .r{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0}
+@media (max-width:760px){.cmp2,.ent .r{grid-template-columns:1fr}.table{height:420px;border-radius:30px}.seat{width:92px;height:92px}}
+
+</style></head>
+<body data-lesson="motw-w29-l2" data-hero="img/w29-chieftains-westport-pub.jpg" data-hero-credit="Photo: David Lienemann, Official White House Photo. Public domain.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · MUSIC OF THE WORLD</div><h1><a href="index.html" title="Back to the semester map">Lesson 2 · Jig or Reel: Count It</a></h1><div class="meta">Week 29 · Celtic and Irish Traditional Music · Lesson 2 of 3 · 10 points · about 60 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Count It">
+
+<h2>Do the beats split into twos or into threes?</h2>
+<div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to tell a jig from a reel by counting how each big beat splits.</li><li>I will be able to name the other tune types in the repertoire.</li><li>I will be able to sort real tunes into jigs and reels and give my counting evidence.</li></ul></div>
+<div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Speed will not help you here: both can be fast. The difference is how each big beat divides. Say the two phrases below out loud before you read the grid. Your mouth will feel the difference first.</div></div>
+<p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p>
+<p>The shared repertoire sorts itself into <b>tune types</b>, and each type is defined by its rhythm. The two you must be able to tell apart are the <b>reel</b>, a fast tune in 4/4 whose beats split into twos, and the <b>jig</b>, a lively dance tune in 6/8 whose beats split into threes.</p>
+<div class="act g"><span class="num">1</span><h3>Say it out loud</h3>
+  <p>At a steady speed, say <b>"DOU-ble-deck-er, DOU-ble-deck-er"</b> (even twos). Then say <b>"RASH-ers-and-SAUS-a-ges"</b> (rolling threes). You just performed the difference between a reel and a jig. Press a button to hear each count as clicks, with the big beats louder.</p>
+  <p><button class="btn" id="hearReel">▶ Hear the reel count</button> <button class="btn" id="hearJig">▶ Hear the jig count</button></p>
+</div>
+<div class="cmp2">
+  <div class="box"><h4>REEL</h4><b>4/4, beats split in twos</b><div class="cells" id="cReel"><span class="big">1</span><span>&amp;</span><span class="big">2</span><span>&amp;</span><span class="big">3</span><span>&amp;</span><span class="big">4</span><span>&amp;</span></div><div class="say">"DOU-ble-deck-er, DOU-ble-deck-er"</div></div>
+  <div class="box"><h4>JIG</h4><b>6/8, beats split in threes</b><div class="cells six" id="cJig"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div><div class="say">"RASH-ers-and-SAUS-a-ges"</div></div>
+</div>
+<div class="key"><b class="k">THE TEST</b>It is not speed. Ask: do the big beats split into <b>twos</b> (reel) or into <b>threes</b> (jig)? Dancers can tell instantly, because their feet have to.</div>
+<div class="act g"><span class="num">2</span><h3>Check it: jig or reel</h3>
+  <p>1. A fast tune rolls by with two big beats per bar, each split into three. It is a...</p>
+  <div class="choice" data-q="jr1" data-label="Two big beats, each split in three" data-ans="jig" data-ok="Yes. Two big beats of three is 6/8, the jig." data-no="Count the splits: threes means jig."><button>reel</button><button>slow air</button><button>hornpipe</button><button>jig</button></div>
+  <p>2. A tune has four big beats per bar, and each big beat splits into two. It is a...</p>
+  <div class="choice" data-q="jr2" data-label="Four big beats, each split in two" data-ans="reel" data-ok="Yes. 4/4 with twos is the reel." data-no="Twos means reel."><button>jig</button><button>reel</button><button>slow air</button><button>sean-nós song</button></div>
+  <p>3. What is the real test for telling a jig from a reel?</p>
+  <div class="choice" data-q="jr3" data-label="The real test" data-ans="Whether the beats split into twos or threes" data-ok="Yes. Both can be fast, so speed tells you nothing." data-no="Reread the key box above."><button>How fast it is played</button><button>Which instrument plays the melody</button><button>Whether the beats split into twos or threes</button><button>Whether it has a drum</button></div>
+</div>
+<div class="next"><button class="btn">Continue to Sit In →</button></div>
+
+</section>
+<section class="tab" data-title="Sit In">
+
+<h2>Pull up a chair at the session table</h2>
+<div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Four players, four chairs. Nobody is in charge, so you decide who joins in. Tap a chair to bring that player in or send them out, and switch between a reel and a jig. Then play the mystery tunes and name each one by counting.</div></div>
+<div class="act" data-done="sitDone" data-obl-immersive><span class="num">3</span><h3>Sit in on the session</h3>
+  <div class="ctl"><button class="btn tune on" data-t="reel">Reel (4/4)</button><button class="btn tune" data-t="jig">Jig (6/8)</button><button class="btn green" id="sPlay">▶ Start the session</button><label><input type="checkbox" id="sHint"> Show the big beats</label></div>
+  <div class="table" id="table">
+    <button class="seat" data-v="fiddle"><span><span class="ic">🎻</span>Fiddle</span></button>
+    <button class="seat" data-v="whistle"><span><span class="ic">🎶</span>Tin whistle</span></button>
+    <button class="seat" data-v="pipes"><span><span class="ic">🎵</span>Pipes</span></button>
+    <button class="seat" data-v="bodhran"><span><span class="ic">🥁</span>Bodhrán</span></button>
+    <div class="mid">THE TUNE<small id="midTxt">Tap a chair</small></div>
+  </div>
+  <div class="beats" id="beats" aria-hidden="true"></div>
+  <p class="credit">All sounds are synthesized in your browser as stand-ins for the real instruments. They give you the rhythm and the idea of each voice, not the real timbres.</p>
+  <div class="myst">
+    <h3 style="margin-top:0">Mystery tunes</h3>
+    <p>Press <b>Play a mystery tune</b>. Count the big beats and listen to how each one splits. Then choose <b>Jig</b> or <b>Reel</b>. Both types can be played fast or slow here.</p>
+    <p><button class="btn" id="mPlay">▶ Play a mystery tune</button> <span id="mRound" class="credit"></span></p>
+    <div class="ans2"><button class="btn ghost" id="mJig" disabled>Jig</button><button class="btn ghost" id="mReel" disabled>Reel</button></div>
+    <div class="card" id="mFb" aria-live="polite"><b>Round 1 of 4.</b> Press the play button to begin.</div>
+  </div>
+  <div class="chips2" id="sChips"><span data-k="fiddle">fiddle in</span><span data-k="whistle">whistle in</span><span data-k="pipes">pipes in</span><span data-k="bodhran">bodhrán in</span><span data-k="reel">reel heard</span><span data-k="jig">jig heard</span><span data-k="m">4 mystery tunes answered</span></div>
+</div>
+<div class="act g"><span class="num">4</span><h3>What did the room do?</h3>
+  <p>With all four players in, which voice kept the beat steady? Which voice carried the melody? Say what changed when you took one player out.</p>
+  <textarea id="ans-sitnote" data-save="sitnote" data-label="What I noticed when I changed who was playing" placeholder="When I took out the ... the session ..."></textarea>
+</div>
+<details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="In a real session nobody is in charge. Someone starts a tune, the others recognize it and join in, and the players listen to each other to stay together.">Why is there no leader at the table?</button><button data-a="No. They are synthesized stand-ins that copy the job of each voice: a steady frame-drum pulse, a bowed melody, a breathy whistle, and pipes with a drone.">Are these the real instruments?</button><button data-a="A steady low note played under the melody. The uilleann pipes can hold one while the chanter plays the tune.">What is the drone under the pipes?</button></div><div class="ans"></div></details>
+<div class="next"><button class="btn">Continue to Three Tunes →</button></div>
+
+</section>
+<section class="tab" data-title="Three Tunes">
+
+<h2>Celtic Rhythm Identification: jig or reel</h2>
+<p>This is ear training, not research. You will classify <b>three Irish tunes by ear</b> and prove each label with your counting.</p>
+<div class="act g"><span class="num">5</span><h3>Find three recordings</h3>
+  <p>Use the search buttons, or reuse anything you found in Lesson 3 or this week. Pick three recordings. It is fine, even encouraged, if the video title names the tune type. Your job is to prove the label with your ears. At least one jig and at least one reel must be among your three.</p>
+  <p><a class="btn" href="https://www.youtube.com/results?search_query=Irish+reel+set" target="_blank" rel="noopener">▶ Search: Irish reel set</a> <a class="btn" href="https://www.youtube.com/results?search_query=Irish+jig+set" target="_blank" rel="noopener">▶ Search: Irish jig set</a> <a class="btn" href="https://www.youtube.com/results?search_query=Irish+session+tunes" target="_blank" rel="noopener">▶ Search: Irish session tunes</a></p>
+  <p class="credit">Choose official or archival uploads when you can. The videos belong to their creators.</p>
+</div>
+<div class="act" data-done="tunesDone"><span class="num">6</span><h3>Write your three entries</h3>
+  <p>For each tune: the title and performer, your verdict, and <b>your evidence in two or three sentences</b>: what you tapped as the big beat, whether each beat split into twos or threes, and which phrase fit ("DOU-ble-deck-er" for reels, "RASH-ers-and-SAUS-a-ges" for jigs). In at least one entry, also name one instrument you hear and one word about its timbre. Use your own words. Do not paste any lyrics.</p>
+  <div class="ent"><h4>Tune 1</h4>
+  <input type="text" id="ans-tt1" data-save="t1title" data-label="Tune 1 title and performer" placeholder="Title and performer (link optional)">
+  <div class="r"><select data-save="t1verdict" data-label="Tune 1 verdict"><option value="">My verdict: jig or reel?</option><option>Jig</option><option>Reel</option></select><select data-save="t1inst" data-label="Tune 1 instrument I hear"><option value="">One instrument I hear</option><option>uilleann pipes</option><option>fiddle</option><option>tin whistle</option><option>flute</option><option>bodhrán</option><option>concertina</option><option>another instrument</option></select></div>
+  <div class="r"><input type="text" id="ans-tw1" data-save="t1timbre" data-label="Tune 1 timbre word" placeholder="One word for how it sounds"><span></span></div>
+  <textarea id="ans-te1" data-save="t1ev" data-label="Tune 1 evidence from counting" placeholder="My evidence: the big beat I tapped was... Each beat split into twos or threes because... The phrase that fit was..."></textarea>
+</div><div class="ent"><h4>Tune 2</h4>
+  <input type="text" id="ans-tt2" data-save="t2title" data-label="Tune 2 title and performer" placeholder="Title and performer (link optional)">
+  <div class="r"><select data-save="t2verdict" data-label="Tune 2 verdict"><option value="">My verdict: jig or reel?</option><option>Jig</option><option>Reel</option></select><select data-save="t2inst" data-label="Tune 2 instrument I hear"><option value="">One instrument I hear</option><option>uilleann pipes</option><option>fiddle</option><option>tin whistle</option><option>flute</option><option>bodhrán</option><option>concertina</option><option>another instrument</option></select></div>
+  <div class="r"><input type="text" id="ans-tw2" data-save="t2timbre" data-label="Tune 2 timbre word" placeholder="One word for how it sounds"><span></span></div>
+  <textarea id="ans-te2" data-save="t2ev" data-label="Tune 2 evidence from counting" placeholder="My evidence: the big beat I tapped was... Each beat split into twos or threes because... The phrase that fit was..."></textarea>
+</div><div class="ent"><h4>Tune 3</h4>
+  <input type="text" id="ans-tt3" data-save="t3title" data-label="Tune 3 title and performer" placeholder="Title and performer (link optional)">
+  <div class="r"><select data-save="t3verdict" data-label="Tune 3 verdict"><option value="">My verdict: jig or reel?</option><option>Jig</option><option>Reel</option></select><select data-save="t3inst" data-label="Tune 3 instrument I hear"><option value="">One instrument I hear</option><option>uilleann pipes</option><option>fiddle</option><option>tin whistle</option><option>flute</option><option>bodhrán</option><option>concertina</option><option>another instrument</option></select></div>
+  <div class="r"><input type="text" id="ans-tw3" data-save="t3timbre" data-label="Tune 3 timbre word" placeholder="One word for how it sounds"><span></span></div>
+  <textarea id="ans-te3" data-save="t3ev" data-label="Tune 3 evidence from counting" placeholder="My evidence: the big beat I tapped was... Each beat split into twos or threes because... The phrase that fit was..."></textarea>
+</div>
+  <div class="chips2" id="tChips"><span data-k="n">3 entries with a verdict and evidence</span><span data-k="jr">a jig and a reel among them</span><span data-k="i">one instrument with a timbre word</span></div>
+</div>
+<div class="act g"><span class="num">7</span><h3>Optional challenge: a fourth tune</h3>
+  <p>Add a hornpipe or a slow air and explain why it is neither a jig nor a reel. This part is optional.</p>
+  <input type="text" id="ans-h4" data-save="h4title" data-label="Fourth tune title and performer" placeholder="Title and performer">
+  <textarea id="ans-h4why" data-save="h4why" data-label="Why the fourth tune is neither a jig nor a reel" placeholder="It is neither because..."></textarea>
+</div>
+<details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="Yes. A wrong label with honest, well-described counting still earns strong credit. The skill you are building is the counting.">Can my verdict be wrong?</button><button data-a="Tap your foot along first. Tap only on the beats that feel strongest, then listen to how many notes fit between your taps.">What if I cannot find the big beat?</button><button data-a="Two or three sentences per tune: what you tapped, how it split, and which phrase fit.">How long should my evidence be?</button></div><div class="ans"></div></details>
+<div class="next"><button class="btn">Continue to Other Tune Types →</button></div>
+
+</section>
+<section class="tab" data-title="Other Tune Types">
+
+<h2>Not everything is a jig or a reel</h2>
+<p>The tradition also plays <b>hornpipes</b>, <b>polkas</b>, <b>slides</b>, and <b>slow airs</b>.</p>
+<div class="grid g2">
+  <div class="card"><div class="word">Hornpipe</div>moderate 4/4 with a swung, dotted bounce</div>
+  <div class="card"><div class="word">Slow air</div>a free, unmetered melody, often taken from an old song, where the pulse breathes with the player</div>
+</div>
+<div class="act g"><span class="num">8</span><h3>Check it: tune types</h3>
+  <p>1. A slow air is best described as...</p>
+  <div class="choice" data-q="tt1" data-label="What a slow air is" data-ans="a free, unmetered melody where the pulse breathes with the player" data-ok="Yes. There is no steady beat to tap." data-no="Look at the card above."><button>a fast tune in 6/8</button><button>a free, unmetered melody where the pulse breathes with the player</button><button>a tune in 4/4 split into twos</button><button>a frame drum pattern</button></div>
+  <p>2. A hornpipe is...</p>
+  <div class="choice" data-q="tt2" data-label="What a hornpipe is" data-ans="moderate 4/4 with a swung, dotted bounce" data-ok="Yes. It has a pulse, but a swung one." data-no="Look at the card above."><button>moderate 4/4 with a swung, dotted bounce</button><button>a free, unmetered melody</button><button>a fast 6/8 dance</button><button>unaccompanied singing in Irish</button></div>
+  <p>3. Which tune type can you NOT tap a steady beat to?</p>
+  <div class="choice" data-q="tt3" data-label="Which type has no steady beat" data-ans="Slow air" data-ok="Yes. A slow air stretches and breathes." data-no="Which one is described as unmetered?"><button>Reel</button><button>Jig</button><button>Slow air</button><button>Hornpipe</button></div>
+  <p>In your own words: why is a slow air neither a jig nor a reel?</p>
+  <textarea id="ans-slowwhy" data-save="slowwhy" data-label="Why a slow air is neither a jig nor a reel" placeholder="A slow air is neither because..."></textarea>
+</div>
+<div class="next"><button class="btn">Continue to My Pass →</button></div>
+
+</section>
+<section class="tab" data-title="My Pass">
+
+<h2>Before you turn in</h2>
+<div class="act"><span class="num">9</span><h3>Check your work</h3>
+<div class="checklist"><label><input type="checkbox"> I sat in with the session and answered four mystery tunes.</label><label><input type="checkbox"> I wrote three tune entries with counting evidence.</label><label><input type="checkbox"> I answered every graded check.</label></div><p>Tap <b>Save my PDF</b>. Your three tune entries print with it. Then upload the PDF to this lesson's assignment.</p><button class="btn green" id="pdfBtn">📄 Save my PDF</button>
+</div>
+<div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Next lesson you meet the voices of trad, listen on your own, and write Listening Journal Entry #24.</div></div>
+
+</section>
+</main>
+<footer>Music of the World · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="deco.js"></script>
+<script>
+
+(function(){
+  const P='motw-w29-l2:';
+  const N={D4:293.66,E4:329.63,Fs4:369.99,G4:392,A4:440,B4:493.88,Cs5:554.37,D5:587.33,E5:659.25,Fs5:739.99,A5:880};
+  const MEL={
+    reel:'A4 A4 B4 A4 Fs4 A4 D5 A4  B4 B4 Cs5 B4 A4 Fs4 E4 Fs4  A4 A4 B4 A4 Fs4 A4 D5 E5  Fs5 E5 D5 B4 A4 Fs4 D4 D4'.split(/\s+/).map(x=>N[x]),
+    jig:'D5 Fs5 A4 D5 Fs5 A4  B4 Cs5 D5 A4 Fs4 A4  D5 Fs5 A4 D5 Fs5 E5  D5 B4 A4 D4 Fs4 D4'.split(/\s+/).map(x=>N[x])};
+  const PER={reel:8,jig:6};
+  const BOD={reel:{0:1,2:.55,4:.9,6:.55},jig:{0:1,2:.35,3:.8,5:.35}};
+  const BIG={reel:[0,2,4,6],jig:[0,3]};
+  const on={fiddle:false,whistle:false,pipes:false,bodhran:false};
+  let type='reel',playing=false,timer=null,next=0,step=0,ei=.23,mode='free',noiseB=null;
+  const seen=JSON.parse(localStorage.getItem(P+'seen')||'{}'); const mR=JSON.parse(localStorage.getItem(P+'myst')||'{"n":0,"ok":0}');
+  function noise(){ if(noiseB) return noiseB; const c=ac(),b=c.createBuffer(1,c.sampleRate,c.sampleRate),d=b.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1; return noiseB=b; }
+  function env(g,t,a,d,v,r){ g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+a); g.gain.setValueAtTime(v,t+Math.max(a,d-r)); g.gain.linearRampToValueAtTime(0,t+d); }
+  function fiddle(f,t,d,v){ const c=ac(),o=c.createOscillator(),o2=c.createOscillator(),fl=c.createBiquadFilter(),g=c.createGain(); o.type='sawtooth';o2.type='sawtooth'; o.frequency.value=f;o2.frequency.value=f*1.004; fl.type='lowpass';fl.frequency.value=2600;fl.Q.value=1.4; env(g,t,.012,d,.07*v,.04); o.connect(fl);o2.connect(fl);fl.connect(g);g.connect(c.destination); o.start(t);o2.start(t);o.stop(t+d+.02);o2.stop(t+d+.02); }
+  function whistle(f,t,d,v,cut){ const c=ac(); const w=(ff,tt,dd,vv)=>{ const o=c.createOscillator(),g=c.createGain(),n=c.createBufferSource(),nf=c.createBiquadFilter(),ng=c.createGain(); o.type='sine'; o.frequency.value=ff; env(g,tt,.02,dd,.09*vv,.03); o.connect(g);g.connect(c.destination); o.start(tt);o.stop(tt+dd+.02);
+      n.buffer=noise(); nf.type='bandpass'; nf.frequency.value=ff*2; nf.Q.value=3; env(ng,tt,.02,dd,.02*vv,.03); n.connect(nf);nf.connect(ng);ng.connect(c.destination); n.start(tt);n.stop(tt+dd+.02); };
+    if(cut) w(f*1.1225,t-.045,.035,.8); w(f*2,t,d,v); }
+  function pipes(f,t,d,v){ const c=ac(),o=c.createOscillator(),o2=c.createOscillator(),fl=c.createBiquadFilter(),g=c.createGain(); o.type='square';o2.type='sawtooth'; o.frequency.value=f;o2.frequency.value=f; fl.type='lowpass';fl.frequency.value=1500;fl.Q.value=2; env(g,t,.01,d,.045*v,.02); o.connect(fl);o2.connect(fl);fl.connect(g);g.connect(c.destination); o.start(t);o2.start(t);o.stop(t+d+.02);o2.stop(t+d+.02); }
+  function drone(t,d){ const c=ac(); [73.42,146.83].forEach((f,i)=>{ const o=c.createOscillator(),fl=c.createBiquadFilter(),g=c.createGain(); o.type='sawtooth'; o.frequency.value=f; fl.type='lowpass'; fl.frequency.value=420; env(g,t,.05,d+.08,.05,.05); o.connect(fl);fl.connect(g);g.connect(c.destination); o.start(t);o.stop(t+d+.1); }); }
+  function bodhran(t,v){ const c=ac(),o=c.createOscillator(),g=c.createGain(),n=c.createBufferSource(),nf=c.createBiquadFilter(),ng=c.createGain(); o.type='sine'; o.frequency.setValueAtTime(150,t); o.frequency.exponentialRampToValueAtTime(70,t+.12); g.gain.setValueAtTime(.5*v,t); g.gain.exponentialRampToValueAtTime(.001,t+.22); o.connect(g);g.connect(c.destination); o.start(t);o.stop(t+.25);
+    n.buffer=noise(); nf.type='bandpass'; nf.frequency.value=500; nf.Q.value=.8; ng.gain.setValueAtTime(.25*v,t); ng.gain.exponentialRampToValueAtTime(.001,t+.07); n.connect(nf);nf.connect(ng);ng.connect(c.destination); n.start(t,Math.random()*.4);n.stop(t+.08); }
+  function tick(t,acc){ const c=ac(),o=c.createOscillator(),g=c.createGain(); o.type='triangle'; o.frequency.value=acc?1300:850; g.gain.setValueAtTime(acc?.35:.16,t); g.gain.exponentialRampToValueAtTime(.001,t+.07); o.connect(g);g.connect(c.destination); o.start(t);o.stop(t+.09); }
+  const beats=document.getElementById('beats'), seats=[...document.querySelectorAll('.seat')], mid=document.getElementById('midTxt'), hint=document.getElementById('sHint');
+  function drawBeats(){ beats.innerHTML=''; for(let i=0;i<PER[type];i++){ const x=document.createElement('i'); beats.appendChild(x); } markHint(); }
+  function markHint(){ [...beats.children].forEach((x,i)=>x.classList.toggle('hint',hint.checked&&BIG[type].includes(i))); }
+  function chips(){ const m=Object.assign({},seen,{m:mR.n>=4}); document.querySelectorAll('#sChips span').forEach(s=>s.classList.toggle('got',!!m[s.dataset.k])); }
+  function save(){ localStorage.setItem(P+'seen',JSON.stringify(seen)); localStorage.setItem(P+'myst',JSON.stringify(mR)); chips(); document.dispatchEvent(new Event('input')); }
+  function sched(){ const c=ac(); while(next<c.currentTime+.25){ const per=PER[type],idx=step%(per*4),pos=idx%per,m=MEL[type][idx];
+      const d=ei*.92; if(on.fiddle) fiddle(m,next,d,pos%(type==='reel'?2:3)===0?1:.8);
+      if(on.whistle) whistle(m,next,d*.8,1,pos===0&&idx%per===0&&Math.floor(idx/per)%2===0);
+      if(on.pipes){ pipes(m,next,ei*.98,1); if(pos===0) drone(next,per*ei); }
+      if(on.bodhran&&BOD[type][pos]) bodhran(next,BOD[type][pos]);
+      const k=pos, tm=(next-c.currentTime)*1000;
+      setTimeout(()=>{ [...beats.children].forEach((x,i)=>x.classList.toggle('now',i===k)); if(BIG[type].includes(k)) seats.forEach(s=>{ if(on[s.dataset.v]){ s.classList.add('pulse'); setTimeout(()=>s.classList.remove('pulse'),110);} }); },Math.max(0,tm));
+      next+=ei; step++; } }
+  function start(){ if(playing) return; ac(); playing=true; next=ac().currentTime+.08; step=0; timer=setInterval(sched,30); document.getElementById('sPlay').textContent='■ Stop the session'; }
+  function stop(){ playing=false; clearInterval(timer); [...beats.children].forEach(x=>x.classList.remove('now')); document.getElementById('sPlay').textContent='▶ Start the session'; }
+  function setType(t,fixEi){ type=t; ei=fixEi||(t==='reel'?.23:.19); step=0; drawBeats(); document.querySelectorAll('.tune').forEach(b=>b.classList.toggle('on',b.dataset.t===t)); }
+  document.querySelectorAll('.tune').forEach(b=>b.onclick=()=>{ if(mode==='myst') return; setType(b.dataset.t); seen[b.dataset.t]=1; save(); mid.textContent=(type==='reel'?'A reel, 4/4':'A jig, 6/8'); if(!playing){ if(!Object.values(on).some(Boolean)){ on.fiddle=true; paintSeats(); seen.fiddle=1; save(); } start(); } });
+  function paintSeats(){ seats.forEach(s=>s.classList.toggle('on',on[s.dataset.v])); }
+  seats.forEach(s=>s.onclick=()=>{ if(mode==='myst') return; const v=s.dataset.v; on[v]=!on[v]; if(on[v]) seen[v]=1; paintSeats(); save(); if(on[v]&&!playing){ if(!seen[type]){seen[type]=1;} mid.textContent=(type==='reel'?'A reel, 4/4':'A jig, 6/8'); start(); } });
+  document.getElementById('sPlay').onclick=()=>{ if(playing){ stop(); } else { mode='free'; if(!Object.values(on).some(Boolean)){ on.fiddle=true; seen.fiddle=1; paintSeats(); } seen[type]=1; mid.textContent=(type==='reel'?'A reel, 4/4':'A jig, 6/8'); start(); save(); } };
+  hint.onchange=markHint;
+  /* mystery tunes */
+  let mystType=null; const mFb=document.getElementById('mFb'), mJ=document.getElementById('mJig'), mR2=document.getElementById('mReel'), mRound=document.getElementById('mRound');
+  function roundTxt(){ mRound.textContent=mR.n>=4?'All four answered. You may keep playing for practice.':'Round '+(mR.n+1)+' of 4 · '+mR.ok+' right so far'; }
+  document.getElementById('mPlay').onclick=()=>{ stop(); mode='myst'; mystType=Math.random()<.5?'reel':'jig'; Object.keys(on).forEach(k=>on[k]=true); paintSeats(); type=mystType; ei=.18+Math.random()*.08; drawBeats(); mid.textContent='A mystery tune'; document.querySelectorAll('.tune').forEach(b=>b.classList.remove('on')); start(); mJ.disabled=false; mR2.disabled=false; mFb.innerHTML='<b>Listening...</b> Tap the big beat with your foot. Do the beats split into twos or threes?'; roundTxt(); };
+  function answer(a){ if(!mystType) return; const ok=a===mystType; mR.n++; if(ok) mR.ok++; save(); mJ.disabled=true; mR2.disabled=true;
+    mFb.innerHTML=(ok?'<b>Yes.</b> ':'<b>Not this time.</b> ')+'That was a <b>'+mystType+'</b>: '+(mystType==='reel'?'4/4, big beats split into twos.':'6/8, big beats split into threes.')+' Press play for the next one.'; mode='free'; document.querySelectorAll('.tune').forEach(x=>x.classList.toggle('on',x.dataset.t===type)); mid.textContent=(type==='reel'?'A reel, 4/4':'A jig, 6/8'); mystType=null; roundTxt(); }
+  mJ.onclick=()=>answer('jig'); mR2.onclick=()=>answer('reel'); mode='free';
+  document.addEventListener('tabshow',()=>{ stop(); });
+  seats.forEach(s=>s.classList.remove('on')); drawBeats(); chips(); roundTxt();
+  window.sitDone=()=>['fiddle','whistle','pipes','bodhran','reel','jig'].every(k=>seen[k])&&mR.n>=4;
+  /* click demo */
+  function demo(kind){ const c=ac(),t0=c.currentTime+.1,e=.32; const n=kind==='reel'?16:12; const cells=[...document.getElementById(kind==='reel'?'cReel':'cJig').children];
+    for(let i=0;i<n;i++){ const p=i%(kind==='reel'?8:6); const acc=kind==='reel'?p%2===0:p%3===0; tick(t0+i*e*(kind==='reel'?.85:.7),acc); setTimeout(()=>{ cells.forEach((x,j)=>x.classList.toggle('on',j===p)); },(.1+i*e*(kind==='reel'?.85:.7))*1000); }
+    setTimeout(()=>cells.forEach(x=>x.classList.remove('on')),(.2+n*e*(kind==='reel'?.85:.7))*1000); }
+  document.getElementById('hearReel').onclick=()=>demo('reel'); document.getElementById('hearJig').onclick=()=>demo('jig');
+  /* tune entries */
+  const g=id=>localStorage.getItem('motw-w29-l2:'+id)||'';
+  function tunes(){ let n=0,verd=[],ins=false; for(let i=1;i<=3;i++){ const ok=g('t'+i+'title').trim()&&g('t'+i+'verdict')&&g('t'+i+'ev').trim().length>=40; if(ok){n++; verd.push(g('t'+i+'verdict'));} if(g('t'+i+'inst')&&g('t'+i+'timbre').trim()) ins=true; } return {n,jr:verd.includes('Jig')&&verd.includes('Reel'),i:ins}; }
+  function tchips(){ const s=tunes(); const m={n:s.n>=3,jr:s.jr,i:s.i}; document.querySelectorAll('#tChips span').forEach(x=>x.classList.toggle('got',!!m[x.dataset.k])); }
+  document.addEventListener('input',()=>setTimeout(tchips,20)); tchips();
+  window.tunesDone=()=>{ const s=tunes(); return s.n>=3&&s.jr&&s.i; };
+  window.pdfExtra=()=>'<h3>Sitting in</h3><p>Mystery tunes answered: '+mR.n+' of 4 ('+mR.ok+' right).</p>';
+})();
+
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300340-w29-l2", "title": "Lesson 2 \u00b7 Jig or Reel: Count It", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300340","tagged":"2026-12-11","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"al","state":"AL","label":"Alabama Course of Study"}],"item":[{"fw":"fl","code":"MU.912.O.1.1","role":"practice"},{"fw":"fl","code":"MU.912.C.1.3","role":"teach"},{"fw":"tx","code":"117.314(c)(1)(E)","role":"practice"},{"fw":"tx","code":"117.314(c)(1)(D)","role":"practice"},{"fw":"ar","code":"CR.1","role":"practice"},{"fw":"ar","code":"CN.11","role":"teach"},{"fw":"al","code":"15","role":"practice"}],"blocks":{"do-the-beats-split-into-twos-or-into-thr":{"hash":"126076726641","tags":[{"fw":"fl","code":"MU.912.O.1.1","role":"teach"},{"fw":"tx","code":"117.314(c)(1)(E)","role":"teach"},{"fw":"al","code":"15","role":"teach"}]},"say-it-out-loud":{"hash":"3d303bd78763","tags":[{"fw":"fl","code":"MU.912.O.1.1","role":"practice"},{"fw":"tx","code":"117.314(c)(1)(D)","role":"practice"}]},"check-it-jig-or-reel":{"hash":"f0997b020e52","tags":[{"fw":"fl","code":"MU.912.O.1.1","role":"practice"},{"fw":"tx","code":"117.314(c)(1)(E)","role":"practice"}]},"sit-in-on-the-session":{"hash":"f16e631e2695","tags":[{"fw":"tx","code":"117.314(c)(1)(E)","role":"practice"},{"fw":"ar","code":"CR.1","role":"practice"},{"fw":"al","code":"15","role":"practice"}]},"mystery-tunes":{"hash":"d3caf533dc15","tags":[{"fw":"tx","code":"117.314(c)(1)(D)","role":"teach"}]},"find-three-recordings":{"hash":"e73cfa21d8b1","tags":[{"fw":"fl","code":"MU.912.O.1.1","role":"teach"},{"fw":"tx","code":"117.314(c)(1)(D)","role":"teach"}]},"write-your-three-entries":{"hash":"e8ee959801e7","tags":[{"fw":"fl","code":"MU.912.C.1.3","role":"teach"},{"fw":"tx","code":"117.314(c)(1)(E)","role":"teach"},{"fw":"al","code":"15","role":"teach"}]},"ask-dr-cadence-2":{"hash":"8f4f5aecebcb","tags":[{"fw":"ar","code":"CN.11","role":"teach"}]},"check-it-tune-types":{"hash":"352fb95a64d0","tags":[{"fw":"fl","code":"MU.912.O.1.1","role":"practice"},{"fw":"tx","code":"117.314(c)(1)(E)","role":"practice"}]}}}</script>
+</body></html>

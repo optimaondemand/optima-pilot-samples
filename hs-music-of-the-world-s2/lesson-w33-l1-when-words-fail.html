@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 1 · When Words Fail</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.spec{position:relative;margin:16px 0 8px;padding:14px 12px 10px;background:linear-gradient(90deg,var(--navy-l),#fff 50%,var(--red-l));border-radius:14px}
+.spec .ends{display:flex;justify-content:space-between;font-size:12px;letter-spacing:3px;color:var(--muted);margin-bottom:8px}
+.spec .stops{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.spec button{font:inherit;text-align:left;background:#fff;border:2px solid var(--navy);border-radius:12px;padding:10px;cursor:pointer;color:var(--ink)}
+.spec button b{display:block;color:var(--navy);letter-spacing:1px;font-size:14px}
+.spec button small{color:var(--muted);font-size:13px}
+.spec button.on{border-color:var(--red);background:var(--red-l)}
+.spec button.seen::after{content:"✓";float:right;color:var(--ok);font-weight:700}
+.spec .line{height:4px;background:linear-gradient(90deg,var(--navy),var(--red));border-radius:2px;margin:10px 4px 0}
+.wheel3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}
+.wheel3 div{background:#fff;border:2px solid var(--navy);border-radius:12px;padding:12px;text-align:center;font-size:15px}
+.wheel3 div b{display:block;color:var(--red);letter-spacing:2px;font-size:18px}
+.mom{display:grid;gap:10px;margin:10px 0}
+.mom .m{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:10px 14px}
+.mom .m p{margin:0 0 6px}
+.mom .m button{font:inherit;font-size:15px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;cursor:pointer;margin:2px 6px 2px 0}
+.mom .m button:hover{border-color:var(--navy);background:var(--navy-l)}
+.mom .m.ok{border-color:var(--ok);background:var(--ok-l)}
+.mom .m .fbk{font-size:14px;margin-top:6px;min-height:18px}
+.tally{font-weight:700;margin:8px 0}
+@media (max-width:760px){.spec .stops,.wheel3{grid-template-columns:1fr 1fr}}
+</style></head>
+<body data-lesson="motw-w33-l1" data-hero="img/w33-taps-bugler.jpg" data-hero-credit="Photo: USDAgov, 2018. Public domain, via Wikimedia Commons.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · MUSIC OF THE WORLD</div><h1><a href="index.html" title="Back to the semester map">Lesson 1 · When Words Fail</a></h1><div class="meta">Week 33 · War, Mourning and Memorial Music · Lesson 1 of 4 · 10 points · about 50 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Start Here">
+  <h2>Week 33: when words fail</h2>
+  <div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to define and tell apart the lament, the elegy, and the requiem, and place examples from private grief to public memorial.</li><li>I will be able to explain the three jobs music does in wartime: morale, propaganda, and protest.</li><li>I will be able to ask who made a piece of wartime music, who paid for it, and what it wants me to feel.</li></ul></div>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>This week asks a serious question with a remarkably consistent answer. Across cultures and centuries, when a community loses someone, when a nation goes to war, or when history leaves a wound too large for one person to hold, people turn to music. Some of this week is heavy. It is also some of the most honest music you will hear all year. You will never be asked to share anything personal.</div></div>
+  <p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p>
+  <div class="act"><span class="num">1</span><h3>Your name</h3>
+    <input type="text" data-save="name" placeholder="First and last name">
+  </div>
+  <div class="act g"><span class="num">2</span><h3>First instinct</h3>
+    <p>When something is too sad or too large for words, people in almost every culture turn to music. <b>Why do you think music can carry what speech cannot?</b> Two or three sentences. There is no wrong answer.</p>
+    <textarea id="ans-instinct" data-save="instinct" data-label="My first instinct: why music can carry what speech cannot" placeholder="I think..."></textarea>
+    <p>How confident are you that you could explain what a <b>requiem</b> is and where you might hear one?</p>
+    <select data-save="conf1" data-label="Confidence at the start (1 to 5)"><option value="">Choose 1 to 5</option><option>1 · not yet</option><option>2</option><option>3</option><option>4</option><option>5 · very confident</option></select>
+  </div>
+  <div class="next"><button class="btn">Continue to Lament and Elegy →</button></div>
+</section>
+<section class="tab" data-title="Lament and Elegy">
+  <h2>Private grief, public memorial</h2>
+  <p>The oldest mourning music is the <b>lament</b>: a song of grief performed around a death, often at the wake, the funeral, or the graveside. Laments appear in tradition after tradition. In Ireland, <b>keening</b> was a wailing lament traditionally sung by women over the body at a wake. In Greece, mourning songs called <b>moirologia</b> have been sung at funerals since ancient times, and in several cultures skilled mourners could be invited to lead the community's weeping. A lament is not a performance about grief. It is grief given a voice, usually raw, often partly improvised, and meant to help the living let sorrow out rather than hold it in.</p>
+  <p>An <b>elegy</b> is the lament's more composed cousin. The word comes from poetry: an elegy is a poem written in memory of someone who has died. In music, an elegy is a reflective piece of mourning, usually written after the fact, shaped and polished rather than wailed. Where a lament happens at the loss, an elegy looks back on it. At the far public end stands the <b>requiem</b> and the state memorial ceremony, where an entire community mourns together. You will meet those next lesson.</p>
+  <div class="act" data-done="specDone"><span class="num">3</span><h3>Walk the spectrum</h3>
+    <p>The same grief, carried at different scales. Open each stop.</p>
+    <div class="spec"><div class="ends"><span>PRIVATE</span><span>PUBLIC</span></div>
+      <div class="stops" id="spec">
+        <button data-i="0"><b>LAMENT</b><small>one voice, graveside</small></button>
+        <button data-i="1"><b>COMMUNITY MOURNING</b><small>keening, funeral procession</small></button>
+        <button data-i="2"><b>CIVIC CEREMONY</b><small>Taps, moment of silence</small></button>
+        <button data-i="3"><b>CONCERT MEMORIAL</b><small>requiem, memorial concert</small></button>
+      </div><div class="line"></div></div>
+    <div class="card" id="specCard" aria-live="polite"><b>Choose a stop on the line.</b></div>
+  </div>
+  <div class="act g" data-done="placeDone"><span class="num">4</span><h3>Where does it sit?</h3>
+    <div class="mom" id="place"></div>
+    <div class="tally" id="placeTally" aria-live="polite"></div>
+  </div>
+  <div class="key"><b class="k">KEY POINT</b>Mourning music does real work. It gives grief a shape (a beginning, a middle, and an end), it gives mourners permission to feel in public, and it lets a whole community grieve together, in time, the way no spoken words can.</div>
+  <div class="act g"><span class="num">5</span><h3>Check the terms</h3>
+    <p>Which statement best separates a lament from an elegy?</p>
+    <div class="choice" data-q="lel" data-label="Lament versus elegy" data-ans="A lament happens at the loss; an elegy looks back on it" data-ok="Yes. One is grief given a voice at the moment; the other is a composed look back." data-no="Reread the second paragraph: when does each one happen?"><button>A lament is always instrumental; an elegy is always sung</button><button>A lament happens at the loss; an elegy looks back on it</button><button>They are two names for the same thing</button><button>A lament is for soldiers only; an elegy is for children</button></div>
+  </div>
+  <details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs">
+    <button data-a="Not at all. A lament is a very old tradition, found in many cultures. It is grief given a voice at the moment of loss, and its job is to help the living let sorrow out.">Is a lament just sad music?</button>
+    <button data-a="Keening is a wailing lament traditionally sung by women over the body at a wake in Ireland. Moirologia are the mourning songs sung at Greek funerals since ancient times.">What are keening and moirologia?</button>
+    <button data-a="The line is a map from private to public, not a ranking. A single mourner and a whole nation are doing the same thing at different scales: giving grief a shape.">Is public mourning better than private mourning?</button>
+  </div><div class="ans"></div></details>
+  <div class="next"><button class="btn">Continue to Three Jobs →</button></div>
+</section>
+<section class="tab" data-title="Three Jobs">
+  <h2>Three jobs music does in wartime</h2>
+  <p>War concentrates everything music can do. Throughout history, music in wartime has served three distinct functions, and the same song can even move between them depending on who is singing it and why.</p>
+  <div class="wheel3">
+    <div><b>MORALE</b>sustains courage and connection to home: marches, home-front songs</div>
+    <div><b>PROPAGANDA</b>commissioned to shape opinion and build support for one side's cause</div>
+    <div><b>PROTEST</b>questions or resists a war: dissent set to music, sung where speech is risky</div>
+  </div>
+  <p><b>Morale</b> music keeps people going: the march that steadies soldiers' steps, and the home-front song that promises reunion. In World War II Britain, Vera Lynn's "We'll Meet Again" became exactly that promise for millions of separated families. <b>Propaganda</b> music is commissioned or promoted by a government or movement to shape what people believe about a war, and in the twentieth century every major power produced it, on every side. <b>Protest</b> music pushes the other way: during the Vietnam War era, American popular music produced a wave of protest songs, such as Creedence Clearwater Revival's "Fortunate Son" (1969), that questioned who fights and who decides. These songs are named by title only here, so you can find them yourself.</p>
+  <div class="key"><b class="k">KEY POINT</b>The line between morale and propaganda is intent and control. Morale music mostly grows from what people already feel and helps them bear it. Propaganda is engineered to change what they feel, usually by someone with power. The sound alone will not always tell you which is which. You have to ask who made it and why.</div>
+  <div class="act g" data-done="jobsDone"><span class="num">6</span><h3>Which job is it?</h3>
+    <p>Each situation below is imaginary, written for this exercise. Choose the job the music is doing.</p>
+    <div class="mom" id="jobs"></div>
+    <div class="tally" id="jobsTally" aria-live="polite"></div>
+  </div>
+  <div class="act g"><span class="num">7</span><h3>Check the difference</h3>
+    <p>What most reliably separates propaganda music from morale music in wartime?</p>
+    <div class="choice" data-q="pm" data-label="Propaganda versus morale" data-ans="Purpose and control: propaganda is engineered to shape opinion, morale music sustains what people already feel" data-ok="Yes. Ask who made it and why." data-no="The sound alone cannot tell you. What does?"><button>Propaganda is always faster in tempo</button><button>Morale music never uses words</button><button>Purpose and control: propaganda is engineered to shape opinion, morale music sustains what people already feel</button><button>Propaganda is always classical, morale music is always popular</button></div>
+  </div>
+  <div class="act g"><span class="num">8</span><h3>Ask the three questions</h3>
+    <p>Think of any wartime song, march, or anthem you know, from any country. Name the title only and do not copy any words. Then ask the three questions from this lesson: <b>Who is it for? Who paid for it or promoted it? What does it want you to feel?</b> Decide which job it mainly does.</p>
+    <input type="text" id="ans-song" data-save="song" data-label="A wartime piece I know (title only)" placeholder="Title and artist">
+    <textarea id="ans-3q" data-save="threeq" data-label="Who it is for, who paid for or promoted it, what it wants me to feel, and which job it does" placeholder="It is for... It was promoted by... It wants me to feel... So its main job is..."></textarea>
+  </div>
+  <div class="next"><button class="btn">Continue to My Pass →</button></div>
+</section>
+<section class="tab" data-title="My Pass">
+  <h2>Before you turn in</h2>
+  <div class="act"><span class="num">9</span><h3>Before you turn in</h3>
+    <div class="checklist"><label><input type="checkbox"> I opened all four stops on the spectrum and placed every example.</label><label><input type="checkbox"> I chose a job for every wartime situation.</label><label><input type="checkbox"> I answered both graded checks.</label></div>
+    <p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p>
+    <button class="btn green" id="pdfBtn">📄 Save my PDF</button>
+  </div>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Next lesson we meet two memorial traditions at opposite ends of the line: one bugler with twenty-four notes, and a sung mass for the dead. We also study two twentieth-century works that carry history. Read that part slowly.</div></div>
+</section>
+</main>
+<footer>Music of the World · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="deco.js"></script>
+<script>
+(function(){
+  const P='motw-w33-l1:'; const store=(k,v)=>localStorage.setItem(P+k,JSON.stringify(v)), load=(k,d)=>JSON.parse(localStorage.getItem(P+k)||JSON.stringify(d));
+  const SP=[['Lament','One voice at the graveside. Raw, often partly improvised, grief given a voice at the moment of loss.'],['Community mourning','Keening at a wake and the funeral procession: the community gathers, and the mourning is shared.'],['Civic ceremony','Taps and the moment of silence: a formal act that a whole society recognizes. You will study Taps next lesson.'],['Concert memorial','The requiem and the memorial concert: hundreds of performers, an audience of thousands, one shared act of remembering.']];
+  const seen=load('spec',{}), card=document.getElementById('specCard'), btns=[...document.querySelectorAll('#spec button')];
+  function mk(){ btns.forEach(b=>b.classList.toggle('seen',!!seen[b.dataset.i])); }
+  btns.forEach(b=>b.onclick=()=>{ const i=b.dataset.i; btns.forEach(x=>x.classList.remove('on')); b.classList.add('on'); card.innerHTML='<b>'+SP[i][0]+'</b><p>'+SP[i][1]+'</p>'; seen[i]=1; store('spec',seen); mk(); }); mk();
+  window.specDone=()=>Object.keys(seen).length>=4;
+  function sorter(id,items,opts,key,tallyId,fb){ const box=document.getElementById(id), got=load(key,{}), tl=document.getElementById(tallyId);
+    const tally=()=>{ tl.textContent=Object.keys(got).length+' of '+items.length+' correct'; };
+    items.forEach(([t,a,why],i)=>{ const d=document.createElement('div'); d.className='m'+(got[i]?' ok':''); d.innerHTML='<p>'+(i+1)+'. '+t+'</p>'+opts.map(o=>'<button>'+o+'</button>').join('')+'<div class="fbk" aria-live="polite">'+(got[i]?'Correct: '+a+'. '+why:'')+'</div>';
+      d.querySelectorAll('button').forEach(b=>b.onclick=()=>{ const f=d.querySelector('.fbk'); if(b.textContent===a){ got[i]=1; store(key,got); d.classList.add('ok'); f.textContent='Correct: '+a+'. '+why; chime(); tally(); } else f.textContent=fb; });
+      box.appendChild(d); });
+    tally(); return ()=>Object.keys(got).length>=items.length; }
+  window.placeDone=sorter('place',[['A mourner sings alone at the graveside.','Lament','One voice, grief given a voice at the moment of loss.'],['Keening at a wake, with the community gathered around.','Community mourning','The mourning is shared by the people in the room.'],['A single bugler sounds Taps at a military funeral.','Civic ceremony','A formal act recognized by a whole society.'],['A choir and orchestra perform a requiem for an audience of thousands.','Concert memorial','Grief at civic scale.']],['Lament','Community mourning','Civic ceremony','Concert memorial'],'place','placeTally','Not quite. How many people are mourning together, and how formal is it?');
+  window.jobsDone=sorter('jobs',[['A song promises families on the home front that they will see their loved ones again, and people sing it to keep their spirits up.','Morale','It grows from what people already feel and helps them bear it.'],['A government commissions a catchy tune telling citizens the enemy is wicked and the war is just.','Propaganda','Someone with power is engineering what people believe.'],['A band plays a march that steadies soldiers\' steps.','Morale','It sustains courage.'],['Singers in the street set their doubts about who fights and who decides to a simple melody.','Protest','It questions the war.'],['A radio network is told to play only songs that praise one side\'s cause.','Propaganda','Control over what the public hears is the signal.'],['A folk singer performs where speaking out would be risky, because a song can get past what a speech cannot.','Protest','Dissent set to music, sung where speech is risky.']],['Morale','Propaganda','Protest'],'jobs','jobsTally','Not quite. Ask: who is it for, and does it help people bear what they feel, change what they believe, or push back?');
+  window.pdfExtra=()=>'<h3>Practice results</h3><p>Spectrum stops opened: '+Object.keys(seen).length+' of 4.</p>';
+})();
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300340-w33-l1", "title": "Lesson 1 \u00b7 When Words Fail", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300340","tagged":"2026-12-11","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"al","state":"AL","label":"Alabama Course of Study"}],"item":[{"fw":"fl","code":"MU.912.H.1.1","role":"practice"},{"fw":"fl","code":"MU.912.H.2.1","role":"practice"},{"fw":"fl","code":"MU.912.O.3.1","role":"assess"},{"fw":"tx","code":"117.314(c)(5)(C)","role":"practice"},{"fw":"ar","code":"RE.8","role":"teach"},{"fw":"ar","code":"CN.11","role":"teach"},{"fw":"al","code":"20","role":"practice"},{"fw":"al","code":"17","role":"assess"}],"blocks":{"week-33-when-words-fail":{"hash":"275e64ce51c8","tags":[{"fw":"fl","code":"MU.912.H.1.1","role":"teach"},{"fw":"fl","code":"MU.912.H.2.1","role":"teach"},{"fw":"tx","code":"117.314(c)(5)(C)","role":"teach"},{"fw":"ar","code":"RE.8","role":"teach"},{"fw":"al","code":"20","role":"teach"}]},"private-grief-public-memorial":{"hash":"f8c514ae350a","tags":[{"fw":"fl","code":"MU.912.H.1.1","role":"teach"},{"fw":"fl","code":"MU.912.H.2.1","role":"teach"},{"fw":"tx","code":"117.314(c)(5)(C)","role":"teach"},{"fw":"ar","code":"CN.11","role":"teach"},{"fw":"al","code":"20","role":"teach"}]},"walk-the-spectrum":{"hash":"a418d939cc3c","tags":[{"fw":"fl","code":"MU.912.O.3.1","role":"practice"}]},"check-the-terms":{"hash":"60265ebccd56","tags":[{"fw":"fl","code":"MU.912.H.1.1","role":"practice"},{"fw":"fl","code":"MU.912.H.2.1","role":"practice"},{"fw":"tx","code":"117.314(c)(5)(C)","role":"practice"},{"fw":"al","code":"20","role":"practice"}]},"ask-the-three-questions":{"hash":"9ce2d6e13d96","tags":[{"fw":"fl","code":"MU.912.O.3.1","role":"assess"},{"fw":"al","code":"17","role":"assess"}]}}}</script>
+</body></html>

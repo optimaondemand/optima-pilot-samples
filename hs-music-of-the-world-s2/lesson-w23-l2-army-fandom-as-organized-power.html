@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 2 · ARMY: Fandom as Organized Power</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.levers{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+.lv{font:inherit;text-align:left;padding:12px;border-radius:12px;border:2px solid var(--navy);background:#fff;cursor:pointer;font-size:15px}
+.lv b{display:block;color:var(--red);letter-spacing:1px;font-size:14px}
+.lv.seen{background:var(--navy-l)}
+.lv.seen::after{content:"✓ opened";display:block;color:var(--ok);font-size:12px;font-weight:700;margin-top:4px}
+.fandomhub{margin:10px auto;max-width:360px;text-align:center;background:var(--navy);color:#fff;border:4px solid var(--red);border-radius:999px;padding:10px 16px;font-weight:700;letter-spacing:1px}
+.lvcard{min-height:90px}
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.rules .card h4{margin:0 0 4px;color:var(--navy)}
+.sortrow{display:grid;grid-template-columns:1fr;gap:6px;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0}
+.sortrow.ok{border-color:var(--ok);background:var(--ok-l)}
+.sortrow.no{border-color:var(--no);background:var(--red-l)}
+.sortrow .bt{display:flex;flex-wrap:wrap;gap:6px}
+.sortrow button{font:inherit;font-size:14px;padding:6px 10px;border-radius:8px;border:1.5px solid var(--line);background:#fff;cursor:pointer}
+.sortrow button:hover{border-color:var(--navy)}
+.sortrow button.pick{border-color:var(--navy);background:var(--navy-l)}
+.brief{display:grid;gap:4px}
+.brief .pt{border-left:5px solid var(--red);background:#fff;border-radius:0 10px 10px 0;padding:6px 14px;margin:10px 0}
+.brief .pt b.k{color:var(--red);letter-spacing:2px;font-size:13px}
+.wc{font-weight:700;margin:8px 0}
+.wc.good{color:var(--ok)}
+.rev3{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.rev3 select{font:inherit;font-size:15px;padding:6px;border-radius:6px;border:1.5px solid var(--line)}
+@media (max-width:760px){.levers,.rules{grid-template-columns:1fr 1fr}}
+</style></head>
+<body data-lesson="motw-w23-l2" data-hero="img/w23-bts-white-house-2022.jpg" data-hero-credit="Photo: The White House, 2022. Public domain.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · MUSIC OF THE WORLD</div><h1><a href="index.html" title="Back to the semester map">Lesson 2 · ARMY: Fandom as Organized Power</a></h1><div class="meta">Week 23 · K-Pop, BTS and the Korean Wave · Lesson 2 of 4 · 10 points · about 50 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Fandom as Power">
+  <h2>A fandom with infrastructure</h2>
+  <div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to explain how an organized fandom like ARMY turns enthusiasm into measurable commercial and cultural power.</li><li>I will be able to name the four levers of organized fan labor and match each to a goal.</li><li>I will be able to write a short analyst's briefing on how one company's system works.</li></ul></div>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Last lesson we followed the company's money. Today we follow the people who make that money move. Notice the word <b>organized</b>. It is doing most of the work.</div></div>
+  <p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p>
+  <p>A fandom in the K-pop sense is not just "people who like a group." It is an organized, named community with its own infrastructure. BTS's fandom, <b>ARMY</b>, formed at the group's 2013 debut and grew into one of the largest and most coordinated fan communities in the world. What makes ARMY historically significant is not its size but its organization.</p>
+  <div class="act" data-done="lvDone"><span class="num">1</span><h3>Open the four levers</h3>
+    <div class="fandomhub">FANDOM · e.g. ARMY</div>
+    <div class="levers" id="levers"></div>
+    <div class="card lvcard" id="lvcard" aria-live="polite"><b>Tap a lever.</b> Each one is work that fans organize themselves.</div>
+  </div>
+  <div class="key"><b class="k">ORGANIZED FAN LABOR</b>Sociologists call this work skilled, unpaid, and powerful enough to move markets and charts. Fans run accounts that schedule global streaming pushes, coordinate purchases, mobilize millions of votes, and translate Korean-language content into dozens of languages within hours of release, for free, because they believe the work matters.</div>
+  <div class="next"><button class="btn">Continue to Moving a Chart →</button></div>
+</section>
+<section class="tab" data-title="Moving a Chart">
+  <h2>Measurable results</h2>
+  <p>The results are measurable. In 2017, ARMY's global voting won BTS the Billboard Music Award for Top Social Artist, ending a six-year winning streak by Justin Bieber and announcing to the Western industry that a Korean-language act had arrived. Fandom-coordinated streaming and buying have repeatedly pushed BTS releases to the top of the US Billboard charts. And the same machinery works outside music: in 2020, after BTS donated one million dollars to the Black Lives Matter movement, ARMY organized a matching campaign that raised another million dollars from fans in roughly a day.</p>
+  <div class="rules">
+    <div class="card"><h4>The fandom studies the chart</h4>Modern charts are data systems: they count streams, downloads, sales, and radio play by published formulas. Organized fandoms study those formulas and schedule streams and purchases where they count most.</div>
+    <div class="card"><h4>The chart changes the rules</h4>Chart companies respond by changing how they count, for example limiting how many copies per buyer count toward a chart week. Neither side is cheating; both are working a measurable system.</div>
+  </div>
+  <p>It is worth knowing that the "biggest song in the world" is partly a fact about music and partly a fact about coordinated data.</p>
+  <div class="act g" data-done="matchDone"><span class="num">2</span><h3>Match the goal to the lever</h3>
+    <p>For each goal, choose the lever that fits best.</p>
+    <div id="match"></div>
+    <p class="credit" id="matchMsg" aria-live="polite"></p>
+  </div>
+  <div class="act g"><span class="num">3</span><h3>Three graded checks</h3>
+    <p>1. Researchers describe ARMY's streaming, voting, buying, and translating campaigns as "organized fan labor" because they are...</p>
+    <div class="choice" data-q="fl1" data-label="Why it is organized fan labor" data-ans="scheduled, skilled, coordinated work done without pay" data-no="Reread the box about organized fan labor."><button>secretly funded and staffed by the label</button><button>required by law for chart eligibility</button><button>scheduled, skilled, coordinated work done without pay</button><button>random bursts of enthusiasm with no structure</button></div>
+    <p>2. What did ARMY's global voting win BTS in 2017?</p>
+    <div class="choice" data-q="fl2" data-label="The 2017 award" data-ans="The Billboard Music Award for Top Social Artist" data-no="Look at the first paragraph on this tab."><button>A Grammy for Best Pop Album</button><button>The Billboard Music Award for Top Social Artist</button><button>A seat on a chart company's board</button><button>The Academy Award for Best Song</button></div>
+    <p>3. When fandoms optimize against the published chart formulas, chart companies often respond by...</p>
+    <div class="choice" data-q="fl3" data-label="How charts respond" data-ans="changing the counting rules, such as limiting copies per buyer" data-no="Reread the card called The chart changes the rules."><button>banning the group from the chart</button><button>changing the counting rules, such as limiting copies per buyer</button><button>paying the fandom to stop</button><button>ignoring the data completely</button></div>
+  </div>
+  <details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs">
+    <button data-a="Fan translators are volunteers. They subtitle and translate Korean-language content into dozens of languages within hours of release, for free, because they believe the work matters.">Who does the translating?</button>
+    <button data-a="No. Neither side is cheating. Fandoms study published chart formulas, and chart companies change the formulas when they want a different count. Both are working a measurable system.">Is it cheating to organize like this?</button>
+    <button data-a="The lesson does not need exact numbers. What matters is the pattern: organized streaming, voting, buying, and translating add up to results you can measure.">How many people are in ARMY?</button>
+    <button data-a="Choose any one company from the lesson: HYBE, SM Entertainment, JYP Entertainment, or YG Entertainment. The briefing asks you to explain how its system works, and the diagram from last lesson is your map.">Which company should I pick for my briefing?</button>
+  </div><div class="ans"></div></details>
+  <div class="next"><button class="btn">Continue to Your Briefing →</button></div>
+</section>
+<section class="tab" data-title="Your Briefing">
+  <h2>K-Pop Business Analysis: brief a client</h2>
+  <p>You are a business analyst briefing a client who has never heard of K-pop. Choose <b>one</b> company and write a short analysis of how its system works. Write as an analyst, not a fan or a critic: claims need reasons. Name song titles and groups freely, but do not paste any lyrics.</p>
+  <div class="act g" data-done="briefDone"><span class="num">4</span><h3>Your four points</h3>
+    <p>Which company?</p>
+    <select id="co" data-save="co" data-label="Company I chose"><option value="">Choose one</option><option>HYBE</option><option>SM Entertainment</option><option>JYP Entertainment</option><option>YG Entertainment</option></select>
+    <div class="brief">
+      <div class="pt"><b class="k">1 · STRUCTURE</b> What does the company actually own and control (training pipeline, labels, platforms, the artist relationship)? In your own words.</div>
+      <textarea class="bw" id="ans-b1" data-save="b1" data-label="Briefing point 1: structure" placeholder="This company owns and controls..."></textarea>
+      <div class="pt"><b class="k">2 · REVENUE STREAMS</b> Name at least three distinct streams from the comeback diagram, and explain in one sentence each how the money flows.</div>
+      <div class="rev3"><select aria-label="Revenue stream one" class="rs"><option value="">Stream 1</option><option>Albums and photocards</option><option>Streaming</option><option>Tours and concerts</option><option>Merch and fan platforms</option></select><select aria-label="Revenue stream two" class="rs"><option value="">Stream 2</option><option>Albums and photocards</option><option>Streaming</option><option>Tours and concerts</option><option>Merch and fan platforms</option></select><select aria-label="Revenue stream three" class="rs"><option value="">Stream 3</option><option>Albums and photocards</option><option>Streaming</option><option>Tours and concerts</option><option>Merch and fan platforms</option></select></div>
+      <textarea class="bw" id="ans-b2" data-save="b2" data-label="Briefing point 2: revenue streams" placeholder="First, albums and photocards bring in money because..."></textarea>
+      <div class="pt"><b class="k">3 · THE FANDOM'S ROLE</b> Choose one way an organized fandom (streaming, voting, buying, or translating) makes those revenue streams stronger than a Western label's.</div>
+      <textarea class="bw" id="ans-b3" data-save="b3" data-label="Briefing point 3: the fandom's role" placeholder="An organized fandom strengthens revenue by..."></textarea>
+      <div class="pt"><b class="k">4 · ONE ANALYST'S JUDGMENT</b> Name the single biggest strength or the single biggest vulnerability of this business model. Defend your pick in a sentence or two.</div>
+      <textarea class="bw" id="ans-b4" data-save="b4" data-label="Briefing point 4: strength or vulnerability" placeholder="The biggest strength is... because..."></textarea>
+    </div>
+    <div class="wc" id="wc" aria-live="polite">0 words</div>
+    <p class="credit">Aim for 150 to 250 words across the four points. The activity counts as finished at 150 words with three different revenue streams chosen.</p>
+  </div>
+  <div class="card"><b>Optional reply (not required).</b> Think of a classmate who analyzed a different company or picked the opposite judgment. Name one thing their analysis sees that yours missed.
+    <textarea id="ans-reply" data-save="reply" data-label="Optional reply: one thing another analysis sees that mine missed" placeholder="Optional. One thing a different analysis would see..."></textarea></div>
+  <div class="next"><button class="btn">Continue to My Pass →</button></div>
+</section>
+<section class="tab" data-title="My Pass">
+  <h2>Before you turn in</h2>
+  <div class="act"><span class="num">5</span><h3>Check your briefing</h3>
+    <div class="checklist"><label><input type="checkbox"> All four points are covered.</label><label><input type="checkbox"> I named three revenue streams.</label><label><input type="checkbox"> No lyrics are pasted.</label></div>
+    <p>Tap <b>Save my PDF</b>. Your briefing prints with it. Then upload the PDF to this lesson's assignment.</p>
+    <p>Your name for the PDF:</p>
+    <input type="text" data-save="name" placeholder="First and last name">
+    <button class="btn green" id="pdfBtn">📄 Save my PDF</button>
+  </div>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Next lesson the lens widens again, from the fandom to the nation. A government decided music could be a national strategy. Was it right?</div></div>
+</section>
+</main>
+<footer>Music of the World · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="deco.js"></script>
+<script>
+(function(){
+  const P='motw-w23-l2:';
+  const LV=[['STREAMING','Scheduled global listening pushes that move the official charts.'],['VOTING','Mass mobilization for awards, polls, and fan-choice honors.'],['BUYING','Coordinated purchases inside the first-week window that charts measure.'],['TRANSLATING','Volunteer teams subtitle and translate content into dozens of languages.']];
+  const seen=JSON.parse(localStorage.getItem(P+'lv')||'{}'), host=document.getElementById('levers'), card=document.getElementById('lvcard');
+  LV.forEach((x,i)=>{ const b=document.createElement('button'); b.className='lv'+(seen[i]?' seen':''); b.innerHTML='<b>'+x[0]+'</b>'+x[1].split(' ').slice(0,3).join(' ')+'...'; b.onclick=()=>{ seen[i]=1; localStorage.setItem(P+'lv',JSON.stringify(seen)); b.classList.add('seen'); card.innerHTML='<b>'+x[0]+'</b><p>'+x[1]+'</p>'; }; host.appendChild(b); });
+  window.lvDone=()=>Object.keys(seen).length>=4;
+  /* matcher */
+  const GOALS=[['Help a fan-voted award go to your group',1],['Get a new song noticed on the official charts the day it drops',0],['Make the first-week sales number as large as possible',2],['Let fans who do not read Korean understand a new release hours after it appears',3]];
+  const sv=JSON.parse(localStorage.getItem(P+'match')||'{}'), mh=document.getElementById('match');
+  GOALS.forEach((g,i)=>{ const r=document.createElement('div'); r.className='sortrow'; r.innerHTML='<span>'+g[0]+'</span><span class="bt">'+LV.map((l,j)=>'<button data-j="'+j+'">'+l[0].charAt(0)+l[0].slice(1).toLowerCase()+'</button>').join('')+'</span>';
+    function paint(){ r.classList.remove('ok','no'); r.querySelectorAll('button').forEach(b=>b.classList.toggle('pick',+b.dataset.j===sv[i])); if(sv[i]!==undefined){ r.classList.add(sv[i]===g[1]?'ok':'no'); } }
+    r.querySelectorAll('button').forEach(b=>b.onclick=()=>{ sv[i]=+b.dataset.j; localStorage.setItem(P+'match',JSON.stringify(sv)); paint(); upd(); }); paint(); mh.appendChild(r); });
+  function upd(){ const n=GOALS.filter((g,i)=>sv[i]===g[1]).length; document.getElementById('matchMsg').textContent=n===4?'All four matched.':n+' of 4 matched. Red rows need another look.'; }
+  window.matchDone=()=>GOALS.every((g,i)=>sv[i]===g[1]); upd();
+  /* briefing */
+  const bw=[...document.querySelectorAll('.bw')], rs=[...document.querySelectorAll('.rs')], wc=document.getElementById('wc');
+  const rsv=JSON.parse(localStorage.getItem(P+'rs')||'[]'); rs.forEach((s,i)=>{ s.value=rsv[i]||''; s.onchange=()=>{ localStorage.setItem(P+'rs',JSON.stringify(rs.map(x=>x.value))); count(); }; });
+  function words(){ return bw.map(t=>t.value.trim()).join(' ').split(/\s+/).filter(Boolean).length; }
+  function count(){ const n=words(); wc.textContent=n+' words'+(n>=150?' (long enough)':' (aim for 150 to 250)'); wc.classList.toggle('good',n>=150&&n<=250); }
+  bw.forEach(t=>t.addEventListener('input',count)); count();
+  window.briefDone=()=>{ const v=rs.map(s=>s.value).filter(Boolean); return words()>=150&&new Set(v).size>=3&&document.getElementById('co').value&&bw.every(t=>t.value.trim()); };
+  window.pdfExtra=()=>'<h3>Revenue streams I named</h3><p>'+(rs.map(s=>s.value).filter(Boolean).join(', ')||'<i>(none chosen)</i>')+'</p><p>Briefing length: '+words()+' words.</p>';
+})();
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300340-w23-l2", "title": "Lesson 2 \u00b7 ARMY: Fandom as Organized Power", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300340","tagged":"2026-12-11","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"al","state":"AL","label":"Alabama Course of Study"}],"item":[{"fw":"fl","code":"MU.912.F.2.2","role":"assess"},{"fw":"fl","code":"MU.912.H.2.1","role":"teach"},{"fw":"tx","code":"117.314(c)(5)(E)","role":"assess"}],"blocks":{"a-fandom-with-infrastructure":{"hash":"bcd1803e10d3","tags":[{"fw":"tx","code":"117.314(c)(5)(E)","role":"teach"}]},"open-the-four-levers":{"hash":"a7a50f29ff3b","tags":[{"fw":"tx","code":"117.314(c)(5)(E)","role":"practice"}]},"measurable-results":{"hash":"6350a155bf5c","tags":[{"fw":"fl","code":"MU.912.H.2.1","role":"teach"},{"fw":"fl","code":"MU.912.F.2.2","role":"teach"},{"fw":"tx","code":"117.314(c)(5)(E)","role":"teach"}]},"the-fandom-studies-the-chart":{"hash":"0faf57c7fa32","tags":[{"fw":"fl","code":"MU.912.F.2.2","role":"teach"}]},"the-chart-changes-the-rules":{"hash":"a7f0de0a7592","tags":[{"fw":"fl","code":"MU.912.F.2.2","role":"teach"}]},"match-the-goal-to-the-lever":{"hash":"13eb46ac63ad","tags":[{"fw":"fl","code":"MU.912.F.2.2","role":"practice"},{"fw":"tx","code":"117.314(c)(5)(E)","role":"practice"}]},"ask-dr-cadence":{"hash":"9ed26cd962e7","tags":[{"fw":"fl","code":"MU.912.F.2.2","role":"teach"}]},"your-four-points":{"hash":"f51c708d2dc9","tags":[{"fw":"fl","code":"MU.912.F.2.2","role":"assess"},{"fw":"tx","code":"117.314(c)(5)(E)","role":"assess"}]}}}</script>
+</body></html>

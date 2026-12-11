@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 3 · Detroit, Chicago, and the Laptop Studio</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.map2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+.map2 .city{background:#fff;border:2px solid var(--navy);border-radius:12px;padding:14px}
+.map2 .city h4{margin:0 0 4px;color:var(--red);letter-spacing:1px;font-size:18px}
+.map2 .city .tag{display:inline-block;background:var(--navy);color:#fff;border-radius:999px;padding:2px 10px;font-size:13px;margin-bottom:6px}
+.roots{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.roots span{border:1.5px solid var(--line);border-radius:8px;padding:6px 10px;background:#fffdf8;font-size:14px}
+.seq{background:#15161b;color:#eee;border-radius:14px;padding:14px;margin:10px 0}
+.seq .row{display:grid;grid-template-columns:70px repeat(16,1fr);gap:3px;align-items:center;margin:4px 0}
+.seq .row b{font-size:13px;color:#e9b9ab}
+.seq .row button{height:30px;border-radius:4px;border:0;background:#2b2d35;cursor:pointer;padding:0}
+.seq .row button:nth-child(5n+2){background:#34373f}
+.seq .row button.on{background:var(--red)}
+.seq .row button.now{outline:2px solid #fff;outline-offset:-2px}
+.seq .ctl{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.seq .ctl label{font-size:14px}
+.era{display:flex;flex-wrap:wrap;margin:10px 0;border-radius:10px;overflow:hidden;border:1.5px solid var(--line)}
+.era div{flex:1;min-width:150px;padding:10px;font-size:14px;background:#fff;border-right:1px solid var(--line)}
+.era div b{display:block;color:var(--navy);font-size:16px}
+.era .a{border-top:6px solid #8a6f3e}.era .d{border-top:6px solid var(--navy)}.era .i{border-top:6px solid var(--red)}
+.ai3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.ai3 div{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:10px}
+.ai3 b{display:block;color:var(--red)}
+@media (max-width:760px){.map2,.ai3{grid-template-columns:1fr}.seq .row{grid-template-columns:50px repeat(16,1fr)}}
+</style></head>
+<body data-lesson="motw-w26-l3" data-hero="img/w26-bob-moog.jpg" data-hero-credit="Photo: Moog Music / Norlin, public domain">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · MUSIC OF THE WORLD</div><h1><a href="index.html" title="Back to the semester map">Lesson 3 · Detroit, Chicago, and the Laptop Studio</a></h1><div class="meta">Week 26 · Electronic Music and Global Technology · Lesson 3 of 4 · 10 points · about 55 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Two Cities">
+  <h2>Two cities, two genres</h2>
+  <div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to describe where and by whom techno and house were created.</li><li>I will be able to tell techno and house apart by what each drew from its city.</li><li>I will be able to explain what the DAW and AI tools changed about who can make music.</li></ul></div>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Electronic dance music needed more than machines. It needed a new kind of musician: the DJ. In the disco era, roughly 1975 to 1980, club DJs used two turntables to blend one record into the next and held a dance floor at steady energy for hours. That craft grew up alongside the hip-hop DJ techniques you met earlier this year. From it, two Midwestern cities built two genres.</div></div>
+  <p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p>
+  <div class="map2">
+    <div class="city"><span class="tag">DETROIT · MID-1980s</span><h4>TECHNO</h4>Created by the <b>Belleville Three</b>: Juan Atkins, Derrick May, and Kevin Saunderson, Black producers who met as high schoolers in the suburb of Belleville. They fused the sleek synthesizer music of the German group <b>Kraftwerk</b> with the rhythmic energy of <b>funk</b>, in a city living through massive de-industrialization. Where others saw closed factories, they heard a machine future worth imagining: precise, minimal, relentlessly forward-moving.<div class="roots"><span>Kraftwerk · German synth pioneers</span><span>Funk · rhythmic drive</span></div></div>
+    <div class="city"><span class="tag">CHICAGO · THE WAREHOUSE CLUB</span><h4>HOUSE</h4>Born in Chicago's Black and Latino club scene, and named for one club, the <b>Warehouse</b>, where DJ <b>Frankie Knuckles</b> built a new sound from synthesizers, drum machines, and soulful vocal sampling. Where techno leans cool and mechanical, house keeps the warmth of disco, gospel, and soul running through the machines.<div class="roots"><span>Disco</span><span>Gospel</span><span>Soul</span></div></div>
+  </div>
+  <div class="key"><b class="k">SAME TOOLS, DIFFERENT SOULS</b>Both genres were built by Black innovators in Midwestern cities, then spread to dance floors worldwide. The tools never decide what the music means. People do.</div>
+  <div class="act g"><span class="num">1</span><h3>Sort it out</h3>
+    <p>1. Techno was born in which city, created by the Black producers known as the Belleville Three?</p>
+    <div class="choice" data-q="city" data-label="Techno's city" data-ans="Detroit" data-no="Reread the Detroit card."><button>Chicago</button><button>Detroit</button><button>Berlin</button><button>New York</button></div>
+    <p>2. Where does house music get its name?</p>
+    <div class="choice" data-q="house" data-label="Why it is called house" data-ans="from the Warehouse, the Chicago club where Frankie Knuckles was the DJ" data-no="Reread the Chicago card."><button>from producers recording in their own houses</button><button>from the Warehouse, the Chicago club where Frankie Knuckles was the DJ</button><button>from a brand of drum machine</button><button>from a radio show in Detroit</button></div>
+  </div>
+  <div class="next"><button class="btn">Continue to Drum Machine →</button></div>
+</section>
+<section class="tab" data-title="Drum Machine">
+  <h2>Program the grid</h2>
+  <p>A drum machine plays a pattern on a grid, sixteen steps per bar, the same every time. That steady grid is part of the sound of both genres. Load the two starter patterns, listen, then make one of your own.</p>
+  <div class="act" data-done="seqDone"><span class="num">2</span><h3>Techno grid and house grid</h3>
+    <div class="seq" id="seq"></div>
+    <div class="seq" style="background:none;padding:0"><div class="ctl">
+      <button class="btn green" id="sPlay">▶ Play</button>
+      <button class="btn ghost" id="sHouse">Load a house groove</button><button class="btn ghost" id="sTech">Load a techno groove</button><button class="btn ghost" id="sClear">Clear</button>
+      <label>Tempo <input type="range" id="sBpm" min="100" max="150" value="124"> <span id="sBpmV">124</span> BPM</label>
+    </div></div>
+    <p class="credit">Both starter grids are original patterns written for this lesson in the style of the genres. Press the squares to add or remove hits.</p>
+    <p>Load each groove, play it, and listen to the kick. Which pattern has a kick on every main beat (four on the floor)?</p>
+    <div class="choice" data-q="floor" data-label="Which has four on the floor" data-ans="The house groove loaded here" data-no="Load both grooves and look at the KICK row. Count the lit squares."><button>The techno groove loaded here</button><button>The house groove loaded here</button><button>Neither has a steady kick</button></div>
+    <p>Now clear the grid and build your own 16-step pattern with at least a kick, a clap, and a hat. Describe it: where are the hits, and does it feel more like house or techno?</p>
+    <textarea id="ans-grid" data-save="grid" data-label="My drum pattern and how it feels" placeholder="My kick is on... and it feels like..."></textarea>
+  </div>
+  <div class="next"><button class="btn">Continue to The Laptop Studio →</button></div>
+</section>
+<section class="tab" data-title="The Laptop Studio">
+  <h2>The studio in your backpack</h2>
+  <p>In the 1970s, producing a professional record required a studio that cost millions of dollars and a staff of engineers. Today the <b>DAW</b> (Digital Audio Workstation), software such as Ableton Live, Logic Pro, FL Studio, and GarageBand, puts a close approximation of that studio on an ordinary laptop. The result is one of the largest shifts in music history: an explosion in who gets to produce music, and a dramatic widening of whose recordings reach the world. Techniques that define modern popular production, such as <b>sampling</b>, <b>quantization</b> (snapping rhythms to a grid), pitch correction, and layering synthesized and sampled sounds, all grew up inside DAW culture.</p>
+  <div class="era"><div class="a"><b>1928</b>theremin</div><div class="a"><b>1967 to 68</b>Moog synthesizer; "Switched-On Bach"</div><div class="a"><b>about 1975</b>the disco DJ</div><div class="d"><b>mid-1980s</b>techno (Detroit), house (Chicago)</div><div class="d"><b>1983</b>MIDI standard</div><div class="d"><b>1990s to 2000s</b>the DAW: a studio on a laptop</div><div class="d"><b>2010s</b>bedroom producers, streaming</div><div class="i"><b>2020s</b>generative audio tools</div></div>
+  <p class="credit">Analog, then digital, then AI. Each era lowered the cost of making music and raised new questions about what a musician is.</p>
+  <figure class="fig"><img src="img/w26-ai-bedroom-producer.jpg" alt="A teenager wearing headphones makes music on a laptop and a small keyboard at a desk in a bedroom" loading="lazy"><figcaption>A bedroom producer today: a laptop, a small keyboard, headphones.<span class="cr">AI-generated image. An imagined scene, not a photograph.</span></figcaption></figure>
+  <div class="key"><b class="k">AI IN MUSIC: WHAT IT DOES, AND WHAT IS UNSETTLED</b>Current AI music systems can generate audio from a text description, separate a finished recording into its individual parts (vocals, drums, bass), clean up noisy recordings, and suggest mixing or mastering settings. They learn to do this by training on very large collections of existing recordings, most made by human musicians. You do not need to use any AI tool in this course. You do need to understand what these systems do.</div>
+  <div class="ai3"><div><b>1 · Consent</b>Most artists whose work trained these systems were never asked.</div><div><b>2 · Ownership</b>In the United States, works must have human authorship to receive copyright, so purely AI-generated music currently cannot be registered.</div><div><b>3 · Livelihood</b>It is not yet clear how working musicians, session players, and composers will be affected.</div></div>
+  <div class="key"><b class="k">KEY POINT: SAMPLING AND THE LAW</b>Sampling, using a digital piece of an existing recording as raw material, is fundamental to hip-hop, house, and EDM. It is also a use of someone else's copyrighted work, so commercial releases must clear samples: get permission and usually pay the rights holders. Lawsuits in the early 1990s reshaped how producers work. Keep this in mind for AI training data; it is the same question at a much larger scale.</div>
+  <div class="act g"><span class="num">3</span><h3>Check it</h3>
+    <p>The lesson says the DAW "democratized" music production. What does that mean?</p>
+    <div class="choice" data-q="daw" data-label="DAW democratized production" data-ans="studio-quality production that once cost millions is now possible on a laptop, so far more people can make and release music" data-no="Think about cost and who can afford to make a record."><button>DAWs are given away free by the government</button><button>listeners now vote on which songs get released</button><button>studio-quality production that once cost millions is now possible on a laptop, so far more people can make and release music</button><button>all music made in a DAW sounds the same</button></div>
+    <p>Which of these is one of the three open questions about AI and music?</p>
+    <div class="choice" data-q="ai" data-label="An open AI question" data-ans="Whether artists whose work trained the systems consented" data-no="Look at the three boxes: consent, ownership, livelihood."><button>Whether laptops can play audio</button><button>Whether artists whose work trained the systems consented</button><button>Whether drum machines have a kick sound</button><button>Whether a cantor can sing in a studio</button></div>
+  </div>
+  <details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs">
+    <button data-a="MIDI is a standard from 1983 that lets electronic instruments and computers send note information to each other, so a keyboard can play a synthesizer or a DAW.">What is MIDI?</button>
+    <button data-a="Quantization snaps notes to the nearest step of a grid, so a slightly early or late rhythm becomes perfectly even. That is why machine music can feel so precise.">What does quantization do?</button>
+    <button data-a="Clearing a sample means getting permission from the owners of the recording, and usually paying them, before releasing music that uses it.">What does clearing a sample mean?</button>
+  </div><div class="ans"></div></details>
+  <div class="next"><button class="btn">Continue to Listen →</button></div>
+</section>
+<section class="tab" data-title="Listen">
+  <h2>Three stops on the timeline</h2>
+  <p>Three recordings, three eras. For each one, listen for <b>timbre</b> first (what is a machine doing that no acoustic instrument could?) and then <b>rhythm</b> (is it played by hands or programmed on a grid?). Use headphones.</p>
+  <div class="listen"><h3>1. Wendy Carlos, from "Switched-On Bach" (1968)</h3><div class="lf">Bach's counterpoint performed entirely on a Moog synthesizer, one line at a time. Every voice has a designed timbre.</div><p><a class="btn" href="https://www.youtube.com/results?search_query=Wendy+Carlos+Switched-On+Bach" target="_blank" rel="noopener">▶ Find it on YouTube</a></p></div>
+  <div class="listen"><h3>2. Kraftwerk, "Trans-Europe Express" (1977)</h3><div class="lf">The German group whose gleaming, machine-precise sound the Belleville Three heard in Detroit. Listen for the relentless, quantized pulse. This is the rhythmic DNA of techno.</div><p><a class="btn" href="https://www.youtube.com/results?search_query=Kraftwerk+Trans-Europe+Express" target="_blank" rel="noopener">▶ Find it on YouTube</a></p></div>
+  <div class="listen"><h3>3. Frankie Knuckles, "Your Love" (1987)</h3><div class="lf">A house classic from the Chicago DJ they called the Godfather of House. Same machines as techno, but hear the warmth: gospel and disco soul flowing through the synthesizers.</div><p><a class="btn" href="https://www.youtube.com/results?search_query=Frankie+Knuckles+Your+Love" target="_blank" rel="noopener">▶ Find it on YouTube</a></p></div>
+  <p class="credit">For each search, choose the official upload from the artist or label channel. Two of these recordings feed into Journal Entry #22 in the next lesson, so take timestamped notes.</p>
+  <div class="act g"><span class="num">4</span><h3>Listening notes</h3>
+    <p>For one recording, write a timestamp and what the machine is doing that no acoustic instrument could.</p>
+    <input type="text" id="ans-ln1" data-save="ln1" data-label="Listening notes: recording and timestamp" placeholder="Recording and time, such as Kraftwerk at 0:40">
+    <textarea id="ans-ln2" data-save="ln2" data-label="Listening notes: what the machine does" placeholder="At this moment the machine..."></textarea>
+    <p>Which of the three would you most want to hear again, and why?</p>
+    <textarea id="ans-ln3" data-save="ln3" data-label="Which recording I would hear again, and why" placeholder="I would choose... because..."></textarea>
+  </div>
+  <div class="act"><span class="num">5</span><h3>Before you turn in</h3>
+    <div class="checklist"><label><input type="checkbox"> I played both starter grooves and built my own.</label><label><input type="checkbox"> I answered every check.</label><label><input type="checkbox"> I wrote listening notes with a timestamp.</label></div>
+    <p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p>
+    <button class="btn green" id="pdfBtn">📄 Save my PDF</button>
+  </div>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Next you write Journal Entry #22, build a timeline or a beat, and take a position on whether technology made music more human or less.</div></div>
+</section>
+</main>
+<footer>Music of the World · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="deco.js"></script>
+<script>
+(function(){
+  const ROWS=[['KICK','k'],['CLAP','c'],['HAT','h'],['OPEN HAT','o']];
+  const HOUSE={k:[1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0],c:[0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0],h:[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],o:[0,0,1,0,0,0,1,0,0,0,1,0,0,0,1,0]};
+  const TECH={k:[1,0,0,0,1,0,0,1,1,0,0,0,1,0,1,0],c:[0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0],h:[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],o:[0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0]};
+  const KEY='motw-w26-l3:grid';let G=JSON.parse(localStorage.getItem(KEY)||'null')||JSON.parse(JSON.stringify(HOUSE));
+  const seq=document.getElementById('seq');const cells={};
+  ROWS.forEach(([n,k])=>{const r=document.createElement('div');r.className='row';r.innerHTML='<b>'+n+'</b>';cells[k]=[];for(let i=0;i<16;i++){const b=document.createElement('button');b.setAttribute('aria-label',n+' step '+(i+1));b.onclick=()=>{G[k][i]=G[k][i]?0:1;save();};r.appendChild(b);cells[k].push(b);}seq.appendChild(r);});
+  const flags=JSON.parse(localStorage.getItem('motw-w26-l3:flags')||'{}');
+  function save(){localStorage.setItem(KEY,JSON.stringify(G));paint();document.dispatchEvent(new Event('input'));}
+  function paint(){ROWS.forEach(([n,k])=>cells[k].forEach((b,i)=>b.classList.toggle('on',!!G[k][i])));}
+  function flag(f){flags[f]=1;localStorage.setItem('motw-w26-l3:flags',JSON.stringify(flags));}
+  const $=id=>document.getElementById(id);
+  $('sHouse').onclick=()=>{G=JSON.parse(JSON.stringify(HOUSE));save();flag('house');};
+  $('sTech').onclick=()=>{G=JSON.parse(JSON.stringify(TECH));save();flag('tech');};
+  $('sClear').onclick=()=>{G={k:Array(16).fill(0),c:Array(16).fill(0),h:Array(16).fill(0),o:Array(16).fill(0)};save();};
+  $('sBpm').oninput=e=>{$('sBpmV').textContent=e.target.value;};
+  let timer=null,step=0,next=0;
+  function open(t){const c=ac(),n=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();n.buffer=noiseBuf();f.type='highpass';f.frequency.value=7000;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.22);n.connect(f);f.connect(g);g.connect(c.destination);n.start(t,Math.random()*.4);n.stop(t+.25);}
+  function clap(t){snare(t,.35);}
+  function play(){const c=ac();const sp=60/(+$('sBpm').value)/4;while(next<c.currentTime+.15){const i=step%16;
+      if(G.k[i])kick(next,.9);if(G.c[i])clap(next);if(G.h[i])hat(next,.12);if(G.o[i])open(next);
+      const s=step,tt=(next-c.currentTime)*1000;setTimeout(()=>{ROWS.forEach(([n,k])=>cells[k].forEach((b,j)=>b.classList.toggle('now',j===s%16)));},Math.max(0,tt));
+      next+=sp;step++;}}
+  function stop(){clearInterval(timer);timer=null;$('sPlay').textContent='▶ Play';ROWS.forEach(([n,k])=>cells[k].forEach(b=>b.classList.remove('now')));}
+  $('sPlay').onclick=()=>{if(timer){stop();return;}step=0;next=ac().currentTime+.08;timer=setInterval(play,40);$('sPlay').textContent='■ Stop';flag('played');};
+  document.addEventListener('tabshow',stop);
+  paint();
+  window.seqDone=()=>flags.house&&flags.tech&&flags.played&&!!localStorage.getItem('motw-w26-l3:q:floor')&&document.getElementById('ans-grid').value.trim();
+  window.pdfExtra=()=>'<h3>My drum pattern (16 steps)</h3><p>'+ROWS.map(([n,k])=>n+': '+G[k].map(x=>x?'X':'.').join('')).join('<br>')+'</p>';
+})();
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300340-w26-l3", "title": "Lesson 3 \u00b7 Detroit, Chicago, and the Laptop Studio", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300340","tagged":"2026-12-11","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"al","state":"AL","label":"Alabama Course of Study"}],"item":[{"fw":"fl","code":"MU.912.C.1.3","role":"practice"},{"fw":"fl","code":"MU.912.F.1.1","role":"practice"},{"fw":"fl","code":"MU.912.S.1.3","role":"practice"},{"fw":"fl","code":"MU.912.C.1.1","role":"practice"},{"fw":"fl","code":"MU.912.H.3.1","role":"teach"},{"fw":"tx","code":"117.314(c)(5)(E)","role":"practice"},{"fw":"tx","code":"117.314(c)(1)(E)","role":"practice"},{"fw":"tx","code":"117.314(c)(2)(E)","role":"practice"},{"fw":"tx","code":"117.314(c)(1)(A)","role":"practice"},{"fw":"ar","code":"CR.2","role":"practice"},{"fw":"ar","code":"RE.7","role":"practice"},{"fw":"ar","code":"CN.11","role":"teach"},{"fw":"al","code":"3","role":"practice"},{"fw":"al","code":"15","role":"teach"}],"blocks":{"two-cities-two-genres":{"hash":"c9a9c4a31854","tags":[{"fw":"tx","code":"117.314(c)(5)(E)","role":"teach"},{"fw":"ar","code":"CN.11","role":"teach"}]},"techno":{"hash":"bf1ade78fbdd","tags":[{"fw":"fl","code":"MU.912.F.1.1","role":"teach"},{"fw":"tx","code":"117.314(c)(5)(E)","role":"teach"}]},"chicago-the-warehouse-club":{"hash":"4ff301a4e420","tags":[{"fw":"fl","code":"MU.912.C.1.3","role":"teach"}]},"program-the-grid":{"hash":"5d299384f0cd","tags":[{"fw":"fl","code":"MU.912.C.1.3","role":"practice"},{"fw":"tx","code":"117.314(c)(2)(E)","role":"practice"},{"fw":"ar","code":"CR.2","role":"practice"},{"fw":"al","code":"3","role":"practice"}]},"techno-grid-and-house-grid":{"hash":"30fff022ab73","tags":[{"fw":"tx","code":"117.314(c)(1)(E)","role":"practice"},{"fw":"ar","code":"CR.2","role":"practice"},{"fw":"al","code":"3","role":"practice"}]},"the-studio-in-your-backpack":{"hash":"99fb812b5706","tags":[{"fw":"fl","code":"MU.912.F.1.1","role":"practice"},{"fw":"fl","code":"MU.912.S.1.3","role":"practice"},{"fw":"tx","code":"117.314(c)(5)(E)","role":"practice"},{"fw":"ar","code":"CR.2","role":"practice"},{"fw":"al","code":"3","role":"practice"}]},"check-it":{"hash":"959ef6c25b06","tags":[{"fw":"tx","code":"117.314(c)(5)(E)","role":"practice"}]},"ask-dr-cadence":{"hash":"7ae22385b595","tags":[{"fw":"fl","code":"MU.912.C.1.3","role":"teach"},{"fw":"fl","code":"MU.912.H.3.1","role":"teach"},{"fw":"tx","code":"117.314(c)(1)(E)","role":"teach"},{"fw":"al","code":"15","role":"teach"}]},"1-wendy-carlos-from-switched-on-bach-196":{"hash":"7c51b40a72e1","tags":[{"fw":"fl","code":"MU.912.F.1.1","role":"practice"},{"fw":"tx","code":"117.314(c)(5)(E)","role":"practice"}]},"listening-notes":{"hash":"b0cb74b513bd","tags":[{"fw":"fl","code":"MU.912.C.1.1","role":"practice"},{"fw":"fl","code":"MU.912.C.1.3","role":"practice"},{"fw":"tx","code":"117.314(c)(1)(A)","role":"practice"},{"fw":"ar","code":"RE.7","role":"practice"}]}}}</script>
+</body></html>

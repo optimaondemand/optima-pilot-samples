@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 1 · From the Phonograph to Streaming</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.tline{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:12px 0}
+.tline button{font:inherit;text-align:center;background:#fff;border:2px solid var(--navy);border-radius:12px;padding:10px 6px;cursor:pointer;color:var(--ink)}
+.tline button b{display:block;font-size:15px;letter-spacing:1px;color:var(--navy)}
+.tline button .yr{display:block;font-size:22px;font-weight:700;color:var(--red)}
+.tline button.on{background:var(--navy);color:#fff}.tline button.on b,.tline button.on .yr{color:#fff}
+.tline button.seen::after{content:"✓";display:block;font-size:13px;color:var(--ok)}
+.tline button.on.seen::after{color:#9fe0bb}
+.tlcard{min-height:92px}
+.era{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:12px 0}
+.era button{font:inherit;cursor:pointer;background:#fff;border:2px solid var(--line);border-radius:12px;padding:12px 6px;text-align:center}
+.era button b{display:block;color:var(--navy)}.era button.seen{border-color:var(--ok)}.era button.now{background:var(--navy-l);border-color:var(--navy)}
+.pairs{display:grid;gap:10px;margin:10px 0}
+.pairs .pr{display:grid;grid-template-columns:1fr 200px;gap:10px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px}
+.pairs .pr.ok{border-color:var(--ok);background:var(--ok-l)}.pairs .pr.bad{border-color:var(--no)}
+.ladder{margin:10px 0}.ladder .row{display:grid;grid-template-columns:150px 1fr 190px;gap:10px;align-items:center;margin:8px 0}
+.ladder .bar{height:26px;border-radius:6px;background:var(--navy);min-width:3px}.ladder .bar.r{background:var(--red)}
+.ladder .lab{font-weight:700;color:var(--navy)}.ladder .val{font-size:15px;color:var(--muted)}
+.calc{display:grid;gap:10px;grid-template-columns:1fr 1fr;margin:10px 0}
+.calc .out{background:var(--navy-l);border-radius:12px;padding:14px;font-size:20px;color:var(--navy)}
+.calc .out small{display:block;font-size:14px;color:var(--muted)}
+.hot{position:relative;display:inline-block;max-width:100%}
+.term{font:inherit;text-align:center;cursor:pointer;background:#fff;border:2px dashed var(--navy);border-radius:12px;padding:16px;min-height:130px;width:100%}
+.term b{display:block;font-size:20px;color:var(--navy)}.term.flip{border-style:solid;background:var(--navy-l);text-align:left}
+@media (max-width:760px){.tline,.era{grid-template-columns:repeat(2,1fr)}.ladder .row{grid-template-columns:1fr}.pairs .pr{grid-template-columns:1fr}.calc{grid-template-columns:1fr}}
+</style></head>
+<body data-lesson="motw-w35-l1" data-hero="img/w35-berliner.jpg" data-hero-credit="Photo: unknown photographer, c. 1910 to 1929. Public domain.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · MUSIC OF THE WORLD</div><h1><a href="index.html" title="Back to the semester map">Lesson 1 · From the Phonograph to Streaming</a></h1><div class="meta">Week 35 · Music Production and the Creative Future · Lesson 1 of 4 · 10 points · about 50 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Start Here">
+<h2>Week 35: who makes music now, and who gets paid?</h2>
+<div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to trace the recorded-music formats from the phonograph to streaming and say how each shift changed the way music was made, sold, and heard.</li><li>I will be able to explain what one stream pays and why enormous stream counts still earn little.</li><li>I will be able to say why live performance is now the main income source for most artists.</li></ul></div><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>This is the last content week of the course, and it looks forward. A century and a half ago, hearing music meant standing in the room where it was played. This week you trace the technology that got us here, follow the money, and face the questions artificial intelligence is putting to every musician. Headphones one last time.</div></div><p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p><div class="act"><span class="num">1</span><h3>Your name</h3><input type="text" data-save="name" placeholder="First and last name"></div>
+<div class="act g"><span class="num">2</span><h3>First instinct</h3>
+<p>If an AI creates a piece of music that you genuinely love, does it matter that no human wrote it? Two or three sentences of your first instinct. There is no wrong answer. You will come back to this at the end of the week.</p>
+<textarea id="ans-instinct" data-save="instinct" data-label="My first instinct: does it matter that no human wrote the music I love?" placeholder="I think..."></textarea>
+<p>How confident are you explaining where the money actually goes when you stream a song?</p>
+<select data-save="conf1" data-label="Confidence at the start: where the money goes when I stream a song (1 to 5)"><option value="">Choose 1 to 5</option><option>1 · not yet</option><option>2</option><option>3</option><option>4</option><option>5 · very confident</option></select>
+</div>
+<div class="key"><b class="k">THIS WEEK AT A GLANCE</b>Four lessons: formats and money, the studio in your bedroom, AI and the open questions, then your essay, Quiz 15, and a look back. Quiz 15 also covers world fusion and the appropriation debate from last week. It doubles as the course Copyright and Ethics check.</div>
+<div class="next"><button class="btn">Continue to Six Formats →</button></div></section>
+<section class="tab" data-title="Six Formats">
+<h2>How recorded music reached you</h2>
+<p>Before the phonograph, music existed only where performers were physically present. The phonograph made sound recordable and replayable, and that changed everything: music became a product that could be purchased, owned, and reproduced at will. Historians rank this with the invention of music notation itself, because it rewired the economics of music, the setting where people listen, and the relationship between performers and audiences.</p><p>Tap each format to find out what it changed.</p><div class="tline" id="tline"><button data-i="0"><b>PHONOGRAPH</b><span class="yr">1877</span></button><button data-i="1"><b>VINYL LP</b><span class="yr">1948</span></button><button data-i="2"><b>CASSETTE</b><span class="yr">1960s</span></button><button data-i="3"><b>CD</b><span class="yr">1982</span></button><button data-i="4"><b>MP3</b><span class="yr">1993</span></button><button data-i="5"><b>STREAMING</b><span class="yr">2008</span></button></div><div class="card tlcard" id="tlcard" aria-live="polite"><b>Choose a format on the line.</b></div><p class="credit">Shellac 78s carried the first half-century of recording. Spotify launched in 2008, and Apple Music in 2015 sealed the streaming era.</p><div class="key"><b class="k">KEY POINT</b>Every format shift did three things at once: it changed how music <b>sounded</b>, it changed who could <b>reach an audience</b>, and it changed who got <b>paid</b>. The move from owning music to streaming it is the most dramatic economic change in the history of recorded sound, and it is the one you are living through.</div><div class="figs"><figure class="fig"><img src="img/w35-edison-phonograph.jpg" alt="Thomas Edison seated beside an early phonograph on a small draped table: a metal cylinder on a long shaft, a heavy wheel on the left, and a hand crank on the right" loading="lazy" data-zoom="2.4"><figcaption>Thomas Edison with an early phonograph, about 1878. Move the magnifying glass over the machine on the table.<span class="cr">Photo: Levin C. Handy, Library of Congress, about 1878. Public domain, via Wikimedia Commons. <a href="https://commons.wikimedia.org/wiki/File:Edison_and_phonograph.jpg" target="_blank" rel="noopener">Source</a></span></figcaption></figure><figure class="fig"><img src="img/w35-berliner.jpg" alt="Emile Berliner standing at a table with a flat disc record on a turntable, a long curved tube, and a large black horn" loading="lazy" data-zoom="2.4"><figcaption>Emile Berliner with an early disc gramophone and a large horn. A flat disc sits on the turntable in front of him.<span class="cr">Photo: unknown photographer, dated between 1910 and 1929 on Wikimedia Commons. Public domain, via Wikimedia Commons. <a href="https://commons.wikimedia.org/wiki/File:Emile_Berliner_with_phonograph.jpg" target="_blank" rel="noopener">Source</a></span></figcaption></figure></div><div class="act g"><span class="num">3</span><h3>Look closely at two machines</h3><p>1. In the first photo, what is Edison holding with his right hand?</p><div class="choice" data-q="p1" data-label="What Edison holds" data-ans="a hand crank" data-ok="Yes. The crank turned the cylinder by hand." data-no="Use the magnifying glass on the right end of the shaft, just past the cylinder."><button>a microphone</button><button>a hand crank</button><button>a pair of headphones</button><button>a tuning fork</button></div><p>2. Compare the two photos. What shape is the thing that holds the recording in each machine?</p><div class="choice" data-q="p2" data-label="Recording surface in each machine" data-ans="a cylinder for Edison, a flat disc for Berliner" data-ok="Right. Edison used a cylinder. Berliner&#x27;s gramophone played a flat disc, and discs became the main format." data-no="Look at the middle of each machine: one is a drum on a shaft, the other lies flat."><button>a flat disc for both</button><button>a cylinder for both</button><button>a cylinder for Edison, a flat disc for Berliner</button><button>a flat disc for Edison, a cylinder for Berliner</button></div><p>3. Write one thing you can see in these photos that a modern listener would no longer need to play music.</p><textarea id="ans-pic" data-save="pic" data-label="One thing in the photos we no longer need" placeholder="We no longer need..."></textarea></div><div class="act g" data-done="pairsDone"><span class="num">4</span><h3>What did each format change?</h3>
+<p>Match each change to its format. Use what you tapped above.</p>
+<div class="pairs" id="pairs"></div>
+<button class="btn" id="pairCheck">Check my matches</button> <span id="pairMsg" class="credit"></span>
+</div>
+<details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="Thomas Edison invented the phonograph in 1877. Emile Berliner developed the disc gramophone in the 1890s, and discs became the main format for decades.">Who invented the phonograph?</button><button data-a="Before recording, you had to be in the room with the performers. After it, a performance could be bought, owned, and replayed anywhere. That changed who listened, who earned money, and how musicians worked.">Why does the course say recorded music changed everything?</button><button data-a="No. Early discs were shellac records that played at 78 revolutions per minute. The LP arrived in 1948 and held album-length music on one disc.">Is the vinyl LP the same as a 78?</button></div><div class="ans"></div></details><div class="next"><button class="btn">Continue to Time Machine →</button></div></section>
+<section class="tab" data-title="Time Machine">
+<h2>Hear the formats</h2>
+<div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Each button plays the same short tune through a sound-alike of one format. These are simulations built in your browser, not real recordings from each era. Use headphones and listen for what is added or taken away.</div></div>
+<div class="act g" data-done="eraDone"><span class="num">5</span><h3>Play all six</h3>
+<div class="era" id="era"></div>
+<div class="card" id="eracard" aria-live="polite"><b>Pick a format to hear it.</b></div>
+<p>Which format sounded narrowest and scratchiest to you, and which sounded cleanest? Write one sentence about what you noticed.</p>
+<textarea id="ans-era" data-save="era" data-label="What I noticed across the six formats" placeholder="The narrowest sound was... The cleanest was..."></textarea>
+</div>
+<div class="next"><button class="btn">Continue to The Pay-Per-Stream Ladder →</button></div></section>
+<section class="tab" data-title="Pay Per Stream">
+<h2>What a stream actually pays</h2>
+<p>Streaming solved a problem for listeners: for one subscription, nearly every recording in history is instantly available. It created a new problem for artists. Platforms pay fractions of a cent per stream. Spotify pays roughly $0.003 to $0.005 each time a track is played.</p>
+<div class="fig" style="padding:14px"><b>Streams to dollars: the pay-per-stream ladder</b>
+<div class="ladder">
+<div class="row"><span class="lab">1 stream</span><span><div class="bar" style="width:0;min-width:2px"></div></span><span class="val">less than half a cent</span></div>
+<div class="row"><span class="lab">1,000 streams</span><span><div class="bar" style="width:.1%;min-width:3px"></div></span><span class="val">about $3 to $5</span></div>
+<div class="row"><span class="lab">100,000 streams</span><span><div class="bar" style="width:10%"></div></span><span class="val">about $300 to $500</span></div>
+<div class="row"><span class="lab">250,000 streams</span><span><div class="bar r" style="width:20%"></div></span><span class="val">about $1,000</span></div>
+<div class="row"><span class="lab">1,000,000 streams</span><span><div class="bar" style="width:100%"></div></span><span class="val">about $3,000 to $5,000</span></div>
+</div>
+<span class="credit">Bar length shows approximate dollars earned, on the same scale for every row. Rates vary by platform and by deal.</span></div>
+<div class="act g"><span class="num">6</span><h3>Run the numbers</h3>
+<p>Type a number of streams. The tool uses the range of $0.003 to $0.005 per stream.</p>
+<div class="calc"><div><label>Streams<br><input type="text" id="strN" value="250000" inputmode="numeric"></label></div><div class="out" id="strOut" aria-live="polite"></div></div>
+<p>Now work backward. Type a dollar goal, and see how many streams it takes.</p>
+<div class="calc"><div><label>Dollar goal<br><input type="text" id="goalN" value="1000" inputmode="numeric"></label></div><div class="out" id="goalOut" aria-live="polite"></div></div>
+<p>Choose a goal that means something to you, such as one month of a phone bill, a concert ticket, or rent. Write the goal, the streams it takes, and your reaction.</p>
+<textarea id="ans-goal" data-save="goal" data-label="My dollar goal, the streams it takes, and my reaction" placeholder="My goal is... It takes about... streams. I think..."></textarea>
+</div>
+<p>An artist needs roughly 200,000 to 300,000 streams to earn $1,000. A quarter of a million plays for a thousand dollars. That is why a song can go viral and still not pay its creator's rent, and why for most artists streaming income alone cannot sustain a career. The result is a return to something very old: <b>live performance is once again the primary source of income for most working musicians</b>, along with merchandise, teaching, and licensing music for film, television, and games. The recording, for many artists, now functions less like the product and more like the advertisement for everything else.</p>
+<div class="key"><b class="k">KEY POINT</b>Streaming did not end the music business; it moved the money. Recorded music generates enormous value, but very little of it reaches the average artist per play. Who can afford to be a professional musician under these conditions is a live question, and you will write about it in this week's essay.</div>
+<div class="act g"><span class="num">7</span><h3>Check it: formats and money</h3>
+<p>Three questions with real answers. Decide in your head first, then tap.</p>
+<p>1. Which invention first separated hearing music from being in the room with the performers?</p>
+<div class="choice" data-q="q1" data-label="Which invention first separated hearing music from the room" data-ans="the phonograph" data-ok="Yes. The phonograph turned music from a live event into a product." data-no="Think about the first format on the timeline."><button>the vinyl LP</button><button>the phonograph</button><button>the MP3</button><button>streaming</button></div>
+<p>2. Roughly how many streams does an artist need to earn $1,000?</p>
+<div class="choice" data-q="q2" data-label="Streams needed to earn $1,000" data-ans="about 200,000 to 300,000" data-ok="Right. At about a third of a cent to half a cent each, it takes hundreds of thousands." data-no="Use the ladder: what do 250,000 streams earn?"><button>about 1,000</button><button>about 20,000</button><button>about 200,000 to 300,000</button><button>about 10 million</button></div>
+<p>3. For most working musicians in the streaming era, the largest source of income is...</p>
+<div class="choice" data-q="q3" data-label="Largest income source for most working musicians" data-ans="live performance" data-ok="Yes. Live performance is the main income source for most artists." data-no="Reread the paragraph under the calculator."><button>live performance</button><button>streaming royalties</button><button>album sales</button><button>music video views</button></div>
+</div>
+<div class="next"><button class="btn">Continue to My Pass →</button></div></section>
+<section class="tab" data-title="My Pass">
+<h2>Check in, then turn in</h2>
+<div class="act g"><span class="num">8</span><h3>Warm-up: how has streaming shaped the way you listen?</h3>
+<p>Nearly every recording in history is one search away. Choose the sentence that fits you best. No wrong answer.</p>
+<select data-save="listen" data-label="How streaming shapes my listening"><option value="">Choose one</option><option>I explore constantly and find new artists all the time</option><option>I mostly stay inside my own playlists</option><option>Honestly, the algorithm picks for me</option><option>I still buy or collect music I care about</option></select>
+<p>Explain your choice in one sentence.</p>
+<input type="text" id="ans-listen2" data-save="listen2" data-label="Why that choice" placeholder="I chose this because...">
+</div>
+<div class="card"><h3>Go further, if you want</h3><p>Hear the phonograph era for yourself: search the Library of Congress National Jukebox (loc.gov/collections/national-jukebox) for free historical recordings from the earliest days of recorded sound.</p></div>
+<div class="act"><span class="num">9</span><h3>Before you turn in</h3><div class="checklist"><label><input type="checkbox"> I tapped every format and played all six sounds.</label><label><input type="checkbox"> I ran the numbers and wrote my goal.</label><label><input type="checkbox"> I answered all three checks and wrote my first instinct.</label></div><p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p><button class="btn green" id="pdfBtn">📄 Save my PDF</button></div><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Next lesson you step into the bedroom studio and build a layered loop of your own.</div></div></section>
+</main>
+<footer>Music of the World · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="deco.js"></script>
+<script>
+(function(){
+  const P='motw-w35-l1:';
+  const FM=[["PHONOGRAPH", "1877", "Music becomes a product you can own. Edison invented the phonograph in 1877; Berliner's disc gramophone followed in the 1890s."], ["VINYL LP", "1948", "Album-length listening. The album became an art form."], ["CASSETTE", "1960s", "Portable and recordable. The mixtape era begins."], ["CD", "1982", "Digital sound on a disc. Industry sales peak."], ["MP3", "1993", "Music becomes a file. Downloads disrupt sales."], ["STREAMING", "2008", "Access replaces ownership. Subscriptions dominate."]];
+  const tl=document.getElementById('tline'),card=document.getElementById('tlcard');
+  const seen=JSON.parse(localStorage.getItem(P+'tl')||'{}');
+  function mark(){ tl.querySelectorAll('button').forEach(b=>b.classList.toggle('seen',!!seen[b.dataset.i])); }
+  tl.querySelectorAll('button').forEach(b=>b.onclick=()=>{ const i=+b.dataset.i; tl.querySelectorAll('button').forEach(x=>x.classList.remove('on')); b.classList.add('on'); card.innerHTML='<b>'+FM[i][0]+' · '+FM[i][1]+'</b><p>'+FM[i][2]+'</p>'; seen[i]=1; localStorage.setItem(P+'tl',JSON.stringify(seen)); mark(); });
+  mark();
+  /* matching */
+  const pairs=document.getElementById('pairs');
+  const ORDER=[3,0,5,1,4,2];
+  const DESC=['A product you can own','Album-length listening; the album as an art form','Portable and recordable; the mixtape era','Digital sound on a disc','Music becomes a file; downloads disrupt sales','Access replaces ownership; subscriptions dominate'];
+  const saved=JSON.parse(localStorage.getItem(P+'pairs')||'{}');
+  ORDER.forEach(i=>{ const d=document.createElement('div'); d.className='pr'; d.innerHTML='<span>'+DESC[i]+'</span><select aria-label="Format for: '+DESC[i]+'"><option value="">Choose a format</option>'+FM.map((f,j)=>'<option value="'+j+'">'+f[0]+'</option>').join('')+'</select>'; const s=d.querySelector('select'); s.value=saved[i]==null?'':saved[i]; s.onchange=()=>{ saved[i]=s.value; localStorage.setItem(P+'pairs',JSON.stringify(saved)); d.className='pr'; }; d.dataset.i=i; pairs.appendChild(d); });
+  function pairsOk(){ return ORDER.every(i=>String(saved[i])===String(i)); }
+  document.getElementById('pairCheck').onclick=()=>{ let right=0; pairs.querySelectorAll('.pr').forEach(d=>{ const i=+d.dataset.i, ok=String(saved[i])===String(i); d.className='pr '+(ok?'ok':'bad'); if(ok) right++; }); document.getElementById('pairMsg').textContent=right+' of 6 matched. '+(right===6?'All six.':'Fix the red ones and check again.'); if(right===6) chime(); };
+  /* time machine */
+  const ERAS=[
+   {n:'Phonograph',t:'Narrow and scratchy. Only the middle of the sound gets through, and the surface noise is loud. Early recordings were limited this way.',f:[[ 'highpass',450],['lowpass',2600]],noise:.05,pops:46,wow:0},
+   {n:'Vinyl LP',t:'Warm and full, with a little surface crackle between the notes.',f:[['lowpass',9000]],noise:.006,pops:9,wow:0},
+   {n:'Cassette',t:'Soft highs, a steady tape hiss, and a slight wobble in the pitch.',f:[['lowpass',6000]],noise:.03,pops:0,wow:1},
+   {n:'CD',t:'Clean and wide, with a silent background. Nothing added, nothing missing that you can hear.',f:[],noise:0,pops:0,wow:0},
+   {n:'MP3',t:'To most ears it sounds close to a CD. What changed was the size: music became a small file you could copy and send.',f:[['lowpass',16000]],noise:0,pops:0,wow:0},
+   {n:'Streaming',t:'The sound is close to a CD or an MP3. What changed is delivery: no file to own, just instant access.',f:[['lowpass',18000]],noise:0,pops:0,wow:0}];
+  const era=document.getElementById('era'),ecard=document.getElementById('eracard');
+  const heard=JSON.parse(localStorage.getItem(P+'heard')||'{}');
+  function emark(){ era.querySelectorAll('button').forEach(b=>b.classList.toggle('seen',!!heard[b.dataset.i])); }
+  ERAS.forEach((e,i)=>{ const b=document.createElement('button'); b.dataset.i=i; b.innerHTML='<b>'+e.n+'</b>▶ Play'; b.onclick=()=>{ era.querySelectorAll('button').forEach(x=>x.classList.remove('now')); b.classList.add('now'); playEra(e); ecard.innerHTML='<b>'+e.n+'</b><p>'+e.t+'</p>'; heard[i]=1; localStorage.setItem(P+'heard',JSON.stringify(heard)); emark(); }; era.appendChild(b); });
+  emark();
+  function playEra(e){ const c=ac(), t0=c.currentTime+.05, bus=c.createGain(); bus.gain.value=.9; let last=bus;
+    e.f.forEach(([ty,fr])=>{ const f=c.createBiquadFilter(); f.type=ty; f.frequency.value=fr; last.connect(f); last=f; });
+    last.connect(c.destination);
+    const mel=[[0,392],[.38,440],[.76,494],[1.14,587],[1.52,523],[1.9,440],[2.28,392]];
+    mel.forEach(([s,fr])=>{ const o=c.createOscillator(),g=c.createGain(),lp=c.createBiquadFilter(); o.type='sawtooth'; o.frequency.value=fr; lp.type='lowpass'; lp.frequency.value=3200; g.gain.setValueAtTime(0,t0+s); g.gain.linearRampToValueAtTime(.16,t0+s+.02); g.gain.exponentialRampToValueAtTime(.001,t0+s+.5);
+      if(e.wow){ const l=c.createOscillator(),lg=c.createGain(); l.frequency.value=1.7; lg.gain.value=14; l.connect(lg); lg.connect(o.detune); l.start(t0); l.stop(t0+3.2); }
+      o.connect(lp); lp.connect(g); g.connect(bus); o.start(t0+s); o.stop(t0+s+.55); });
+    if(e.noise){ const n=c.createBufferSource(),ng=c.createGain(),hp=c.createBiquadFilter(); n.buffer=noiseBuf(); n.loop=true; hp.type='highpass'; hp.frequency.value=e.n==='Cassette'?4500:1200; ng.gain.value=e.noise; n.connect(hp); hp.connect(ng); ng.connect(bus); n.start(t0); n.stop(t0+3.2); }
+    for(let i=0;i<e.pops;i++){ const n=c.createBufferSource(),ng=c.createGain(),t=t0+Math.random()*3; n.buffer=noiseBuf(); ng.gain.setValueAtTime(.18+Math.random()*.2,t); ng.gain.exponentialRampToValueAtTime(.001,t+.012); n.connect(ng); ng.connect(bus); n.start(t,Math.random()*.5); n.stop(t+.02); } }
+  window.pairsDone=pairsOk; window.eraDone=()=>Object.keys(heard).length>=6;
+  /* calculator */
+  function fmt(n){ return n.toLocaleString('en-US'); }
+  function money(n){ return '$'+(n<10?n.toFixed(2):Math.round(n).toLocaleString('en-US')); }
+  const sN=document.getElementById('strN'),sO=document.getElementById('strOut'),gN=document.getElementById('goalN'),gO=document.getElementById('goalOut');
+  const num=v=>Math.max(0,parseFloat(String(v).replace(/[^0-9.]/g,''))||0);
+  function c1(){ const n=num(sN.value); sO.innerHTML=fmt(n)+' streams earn about<br><b>'+money(n*.003)+' to '+money(n*.005)+'</b><small>at $0.003 to $0.005 per stream</small>'; }
+  function c2(){ const d=num(gN.value); if(!d){ gO.innerHTML='Type a dollar goal.'; return; } gO.innerHTML='$'+fmt(d)+' takes about<br><b>'+fmt(Math.round(d/.005))+' to '+fmt(Math.round(d/.003))+' streams</b><small>at $0.003 to $0.005 per stream</small>'; }
+  sN.oninput=c1; gN.oninput=c2; c1(); c2();
+  window.pdfExtra=()=>'<h3>Formats heard</h3><p>'+Object.keys(heard).length+' of 6</p>';
+})();
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300340-w35-l1", "title": "Lesson 1 \u00b7 From the Phonograph to Streaming", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300340","tagged":"2026-12-11","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"al","state":"AL","label":"Alabama Course of Study"}],"item":[{"fw":"fl","code":"MU.912.F.1.1","role":"practice"},{"fw":"fl","code":"MU.912.H.2.4","role":"practice"},{"fw":"tx","code":"117.314(c)(5)(E)","role":"practice"}],"blocks":{"week-35-who-makes-music-now-and-who-gets":{"hash":"f2223dc5d8db","tags":[{"fw":"fl","code":"MU.912.F.1.1","role":"teach"},{"fw":"tx","code":"117.314(c)(5)(E)","role":"teach"}]},"how-recorded-music-reached-you":{"hash":"56e75ec1deef","tags":[{"fw":"fl","code":"MU.912.F.1.1","role":"teach"},{"fw":"fl","code":"MU.912.H.2.4","role":"teach"},{"fw":"tx","code":"117.314(c)(5)(E)","role":"teach"}]},"play-all-six":{"hash":"0b736b33ad77","tags":[{"fw":"fl","code":"MU.912.H.2.4","role":"practice"}]},"what-a-stream-actually-pays":{"hash":"a66a2195fee2","tags":[{"fw":"fl","code":"MU.912.F.1.1","role":"teach"},{"fw":"fl","code":"MU.912.H.2.4","role":"teach"},{"fw":"tx","code":"117.314(c)(5)(E)","role":"teach"}]},"run-the-numbers":{"hash":"4f9ef392bbe2","tags":[{"fw":"fl","code":"MU.912.F.1.1","role":"practice"},{"fw":"fl","code":"MU.912.H.2.4","role":"practice"},{"fw":"tx","code":"117.314(c)(5)(E)","role":"practice"}]},"check-it-formats-and-money":{"hash":"4eb8e65652bb","tags":[{"fw":"fl","code":"MU.912.F.1.1","role":"practice"},{"fw":"fl","code":"MU.912.H.2.4","role":"practice"},{"fw":"tx","code":"117.314(c)(5)(E)","role":"practice"}]},"check-in-then-turn-in":{"hash":"a2ac3bcc99df","tags":[{"fw":"fl","code":"MU.912.F.1.1","role":"practice"},{"fw":"fl","code":"MU.912.H.2.4","role":"practice"},{"fw":"tx","code":"117.314(c)(5)(E)","role":"practice"}]}}}</script>
+</body></html>

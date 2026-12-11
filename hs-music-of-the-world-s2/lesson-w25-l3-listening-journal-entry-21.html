@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 3 · Listening Journal Entry #21</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.watch{background:#14152a;color:#fff;border-radius:14px;padding:16px;margin:10px 0}
+.watch .clock{font:700 44px/1 "Segoe UI",system-ui,sans-serif;letter-spacing:2px}
+.watch .marks{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0;min-height:30px}
+.watch .marks span{background:#e9b9ab;color:#14284b;border-radius:999px;padding:3px 12px;font-weight:700}
+.obs{border:1.5px dashed var(--line);border-radius:10px;padding:10px 14px;margin:10px 0;background:#fffdf8}
+.obs .row{display:grid;grid-template-columns:130px 1fr 1fr;gap:10px;align-items:center;margin:6px 0}
+.obs select{font:inherit;font-size:15px;padding:6px;border-radius:6px;border:1.5px solid var(--line);width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chips span{font-size:13px;border:1.5px solid var(--line);border-radius:999px;padding:3px 10px;background:#fff}
+.chips span.pickd{border-color:var(--red);color:var(--red);font-weight:700}
+.pt{border-left:5px solid var(--red);background:#fff;border-radius:0 10px 10px 0;padding:6px 14px;margin:10px 0}
+.pt b.k{color:var(--red);letter-spacing:2px;font-size:13px}
+@media (max-width:760px){.obs .row{grid-template-columns:1fr}}
+</style></head>
+<body data-lesson="motw-w25-l3" data-hero="img/w25-mr-wu-band-1927.jpg" data-hero-credit="Photo: musicians for the film Mr. Wu, 1927. Library of Congress, National Photo Company. No known restrictions.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · MUSIC OF THE WORLD</div><h1><a href="index.html" title="Back to the semester map">Lesson 3 · Listening Journal Entry #21</a></h1><div class="meta">Week 25 · Film Music and World Soundtracks · Lesson 3 of 4 · 10 points · about 55 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Listen and Track">
+  <h2>Track a theme as it returns</h2>
+  <div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to track a leitmotif's returns with timestamps and describe how it changes.</li><li>I will be able to describe a world film cue with at least three of the six elements.</li><li>I will be able to label diegetic and non-diegetic moments and say how I decided.</li></ul></div>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Entry #21 is two entries in one lesson. First you track a theme as it comes back in a Hollywood piece. Then you listen to a world film cue. Use the stopwatch below to catch the exact times, then write.</div></div>
+  <p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p>
+  <p>When you track a leitmotif, you are listening for the <b>same melodic idea</b> in new clothing. Each time it returns, note two things: <b>when</b> (the timestamp) and <b>how it changed</b>: the instruments, the volume, the speed, the mood.</p>
+  <div class="listen"><h3>Your stops</h3>
+    <p><a class="btn" href="https://www.youtube.com/results?search_query=Star+Wars+Main+Title+John+Williams+orchestra" target="_blank" rel="noopener">▶ John Williams, "Star Wars" Main Title</a> <a class="btn" href="https://www.youtube.com/results?search_query=Jai+Ho+A.+R.+Rahman+Slumdog+Millionaire+official" target="_blank" rel="noopener">▶ A.R. Rahman, "Jai Ho"</a> <a class="btn" href="https://www.youtube.com/results?search_query=Joe+Hisaishi+One+Summer%27s+Day+Spirited+Away+orchestra" target="_blank" rel="noopener">▶ Joe Hisaishi, "One Summer's Day"</a></p>
+    <p class="credit">Choose official artist, orchestra, or label uploads. Or choose any other John Williams theme you know: Jaws, Indiana Jones, E.T., or Harry Potter. The videos belong to their creators.</p></div>
+  <div class="act" data-done="watchDone"><span class="num">1</span><h3>Listening stopwatch</h3>
+    <p>Start the stopwatch at the same moment you start the recording. Press <b>Mark</b> each time the main theme comes back. You need at least two marks.</p>
+    <div class="watch"><div class="clock" id="clock">0:00</div><div class="marks" id="marks" aria-live="polite"></div>
+      <button class="btn green" id="wStart">▶ Start</button> <button class="btn" id="wMark">⚑ Mark a return</button> <button class="btn ghost" style="color:#fff" id="wReset">Reset</button></div>
+    <p class="credit">Your marks are saved on this page so you can copy them into your entry below.</p>
+  </div>
+  <div class="act g"><span class="num">2</span><h3>Two graded checks</h3>
+    <p>1. When you track a leitmotif's returns, what do you note about each return?</p>
+    <div class="choice" data-q="tk1" data-label="What to note about each return" data-ans="when it comes back and how it changed: instruments, volume, speed, mood" data-no="Reread the paragraph above the stopwatch."><button>only the title of the song</button><button>when it comes back and how it changed: instruments, volume, speed, mood</button><button>how many people are in the audience</button><button>the year the film was released</button></div>
+    <p>2. The single test that sorts diegetic from non-diegetic sound is...</p>
+    <div class="choice" data-q="tk2" data-label="The diegetic test" data-ans="can the characters hear it?" data-no="One question sorts every sound in a film."><button>is the music loud?</button><button>can the characters hear it?</button><button>is it played on an orchestra?</button><button>does it have words?</button></div>
+  </div>
+  <div class="next"><button class="btn">Continue to Entry 21a →</button></div>
+</section>
+<section class="tab" data-title="Entry 21a">
+  <h2>Entry 21a: a Hollywood leitmotif cue</h2>
+  <p>Choose one John Williams theme. In your timestamp observations, track the theme itself: note at least two moments where the main melodic idea returns, and describe how it changes between those returns. Do not copy any lyrics or quote words; name titles, composers, and performers.</p>
+  <div class="act g" data-done="aDone"><span class="num">3</span><h3>Header</h3>
+    <select id="athm" data-save="athm" data-label="21a theme"><option value="">Choose a John Williams theme</option><option>Star Wars main title</option><option>Jaws</option><option>Indiana Jones</option><option>E.T.</option><option>Harry Potter</option></select>
+    <input type="text" id="arec" data-save="arec" data-label="21a recording or performance" placeholder="Which recording or orchestra did you listen to?">
+    <p class="credit">Module 25 · Tradition: Hollywood film scoring, United States</p>
+    <h3>Timestamp observations: the theme's returns</h3>
+    <div class="obs"><div class="row"><b>Return 1</b><input type="text" id="at1" data-save="at1" data-label="21a return 1 timestamp" placeholder="Time, such as 0:08"><select data-save="ac1" data-label="21a return 1 what changed"><option value="">What changed?</option><option>instruments</option><option>volume</option><option>speed</option><option>mood</option></select></div>
+      <textarea id="ao1" data-save="ao1" data-label="21a return 1" placeholder="The main idea comes in here, played by..."></textarea></div>
+    <div class="obs"><div class="row"><b>Return 2</b><input type="text" id="at2" data-save="at2" data-label="21a return 2 timestamp" placeholder="Time, such as 1:05"><select data-save="ac2" data-label="21a return 2 what changed"><option value="">What changed?</option><option>instruments</option><option>volume</option><option>speed</option><option>mood</option></select></div>
+      <textarea id="ao2" data-save="ao2" data-label="21a return 2" placeholder="It returns, and this time it is different because..."></textarea></div>
+    <h3>How did the theme change between the returns?</h3>
+    <textarea id="achg" data-save="achg" data-label="21a how the theme changed between returns" placeholder="Between the first and second return, the theme became..."></textarea>
+    <h3>Cultural context note</h3>
+    <p>One or two sentences: how does this theme tie music to a character or idea across a film?</p>
+    <textarea id="actx" data-save="actx" data-label="21a cultural context note" placeholder="This theme is tied to..."></textarea>
+    <h3>Personal reflection</h3>
+    <textarea id="arefl" data-save="arefl" data-label="21a personal reflection" placeholder="What I noticed this time was..."></textarea>
+  </div>
+  <div class="next"><button class="btn">Continue to Entry 21b →</button></div>
+</section>
+<section class="tab" data-title="Entry 21b">
+  <h2>Entry 21b: a world film cue</h2>
+  <p>Choose one piece by <b>A.R. Rahman</b> or <b>Joe Hisaishi</b>. "Jai Ho" and "One Summer's Day" both qualify. Describe it with the six elements as usual, and add one sentence comparing its personality to your Hollywood cue.</p>
+  <div class="act g" data-done="bDone"><span class="num">4</span><h3>Header</h3>
+    <select id="bpc" data-save="bpc" data-label="21b piece"><option value="">Choose a piece</option><option>A.R. Rahman, "Jai Ho" (Slumdog Millionaire)</option><option>Joe Hisaishi, "One Summer's Day" (Spirited Away)</option><option>Another piece by Rahman or Hisaishi (I will name it below)</option></select>
+    <input type="text" id="bnm" data-save="bnm" data-label="21b piece name or note" placeholder="Title and composer, if you chose another piece">
+    <p class="credit">Module 25 · Tradition: Bollywood or Japanese film scoring</p>
+    <h3>Timestamp observations</h3>
+    <p>Two or three moments. Name the element each is about. Across your observations use at least three of the six elements.</p>
+    <div class="chips" id="elchips"><span>pitch</span><span>rhythm</span><span>dynamics</span><span>timbre</span><span>texture</span><span>form</span></div>
+    <div class="obs"><div class="row"><b>Moment 1</b><input type="text" id="bt1" data-save="bt1" data-label="21b moment 1 timestamp" placeholder="Time, such as 0:30"><select class="el" data-save="be1" data-label="21b moment 1 element"><option value="">Element</option><option>pitch</option><option>rhythm</option><option>dynamics</option><option>timbre</option><option>texture</option><option>form</option></select></div>
+      <textarea id="bo1" data-save="bo1" data-label="21b moment 1" placeholder="At this moment I hear..."></textarea></div>
+    <div class="obs"><div class="row"><b>Moment 2</b><input type="text" id="bt2" data-save="bt2" data-label="21b moment 2 timestamp" placeholder="Time, such as 1:20"><select class="el" data-save="be2" data-label="21b moment 2 element"><option value="">Element</option><option>pitch</option><option>rhythm</option><option>dynamics</option><option>timbre</option><option>texture</option><option>form</option></select></div>
+      <textarea id="bo2" data-save="bo2" data-label="21b moment 2" placeholder="At this moment I hear..."></textarea></div>
+    <div class="obs"><div class="row"><b>Moment 3</b><input type="text" id="bt3" data-save="bt3" data-label="21b moment 3 timestamp" placeholder="Time, such as 2:15"><select class="el" data-save="be3" data-label="21b moment 3 element"><option value="">Element</option><option>pitch</option><option>rhythm</option><option>dynamics</option><option>timbre</option><option>texture</option><option>form</option></select></div>
+      <textarea id="bo3" data-save="bo3" data-label="21b moment 3" placeholder="At this moment I hear..."></textarea></div>
+    <p class="credit" id="elmsg" aria-live="polite"></p>
+    <h3>One sentence of comparison</h3>
+    <p>How does this piece's personality compare with your Hollywood cue?</p>
+    <textarea id="bcmp" data-save="bcmp" data-label="21b comparison with the Hollywood cue" placeholder="Compared with my Hollywood cue, this piece is..."></textarea>
+    <h3>Cultural context note</h3>
+    <textarea id="bctx" data-save="bctx" data-label="21b cultural context note" placeholder="This piece connects to its film tradition because..."></textarea>
+    <h3>Personal reflection</h3>
+    <textarea id="brefl" data-save="brefl" data-label="21b personal reflection" placeholder="What I responded to was..."></textarea>
+  </div>
+  <div class="next"><button class="btn">Continue to The Diegetic Label →</button></div>
+</section>
+<section class="tab" data-title="The Diegetic Label">
+  <h2>Label the line</h2>
+  <p>In <b>one</b> of your two entries, or in the film scene each piece comes from, label at least one moment <b>diegetic</b> and at least one moment <b>non-diegetic</b>, and say how you decided. The test is one question: can the characters hear it?</p>
+  <div class="act g" data-done="lblDone"><span class="num">5</span><h3>Your two labels</h3>
+    <div class="pt"><b class="k">A DIEGETIC MOMENT</b> Name the piece or film scene, the approximate time, and what makes the characters able to hear it.</div>
+    <input type="text" id="dt" data-save="dt" data-label="Diegetic moment: piece or scene and time" placeholder="Piece or scene, and time">
+    <textarea id="dh" data-save="dh" data-label="Diegetic moment: how I decided" placeholder="The characters can hear it because..."></textarea>
+    <div class="pt"><b class="k">A NON-DIEGETIC MOMENT</b> Name the piece or film scene, the approximate time, and why the characters cannot hear it.</div>
+    <input type="text" id="nt" data-save="nt" data-label="Non-diegetic moment: piece or scene and time" placeholder="Piece or scene, and time">
+    <textarea id="nh" data-save="nh" data-label="Non-diegetic moment: how I decided" placeholder="The characters cannot hear it because..."></textarea>
+  </div>
+  <details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs">
+    <button data-a="No. Name titles, composers, and performers, and describe the sound in your own words. Never copy lyrics into your journal.">Can I quote lyrics in my journal?</button>
+    <button data-a="Pitch, rhythm, dynamics, timbre, texture, and form. Use at least three across your observations.">Which are the six elements?</button>
+    <button data-a="Pick one moment in the recording or in the film scene it comes from. Say what the characters can hear and what only the audience hears.">Where do I find diegetic moments in an orchestral piece?</button>
+    <button data-a="Yes. Write the title and composer in the box below the dropdown. It must be a piece by A.R. Rahman or Joe Hisaishi.">Can I choose another Rahman or Hisaishi piece?</button>
+  </div><div class="ans"></div></details>
+  <div class="next"><button class="btn">Continue to My Pass →</button></div>
+</section>
+<section class="tab" data-title="My Pass">
+  <h2>Before you turn in</h2>
+  <div class="act"><span class="num">6</span><h3>Check your entries</h3>
+    <div class="checklist"><label><input type="checkbox"> Both entries are written here, with all their parts.</label><label><input type="checkbox"> The theme's returns have timestamps.</label><label><input type="checkbox"> Both labels are used correctly.</label><label><input type="checkbox"> I copied no lyrics.</label></div>
+    <p>Tap <b>Save my PDF</b>. Both entries print with it. Then upload the PDF to this lesson's assignment, or paste both entries into your Listening Journal.</p>
+    <p>Your name for the PDF:</p>
+    <input type="text" data-save="name" placeholder="First and last name">
+    <button class="btn green" id="pdfBtn">📄 Save my PDF</button>
+  </div>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Last lesson of the week: you study one scene twice, with the music and without it, then rescore it in words.</div></div>
+</section>
+</main>
+<footer>Music of the World · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="deco.js"></script>
+<script>
+(function(){
+  const P='motw-w25-l3:'; let marks=JSON.parse(localStorage.getItem(P+'marks')||'[]'), t0=0, tm=null, el=0;
+  const ck=document.getElementById('clock'), mk=document.getElementById('marks');
+  const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+  function showMarks(){ mk.innerHTML=marks.map(m=>'<span>'+m+'</span>').join('')||'<em>No marks yet.</em>'; }
+  document.getElementById('wStart').onclick=e=>{ if(tm){ clearInterval(tm); tm=null; e.target.textContent='▶ Start'; return; } t0=Date.now()-el*1000; e.target.textContent='❚❚ Pause'; tm=setInterval(()=>{ el=(Date.now()-t0)/1000; ck.textContent=fmt(el); },200); };
+  document.getElementById('wMark').onclick=()=>{ marks.push(fmt(el)); localStorage.setItem(P+'marks',JSON.stringify(marks)); showMarks(); document.dispatchEvent(new Event('input')); };
+  document.getElementById('wReset').onclick=()=>{ clearInterval(tm); tm=null; el=0; ck.textContent='0:00'; marks=[]; localStorage.setItem(P+'marks','[]'); document.getElementById('wStart').textContent='▶ Start'; showMarks(); };
+  showMarks(); window.watchDone=()=>marks.length>=2;
+  const g=id=>document.getElementById(id).value.trim();
+  window.aDone=()=>['athm','arec','at1','ao1','at2','ao2','achg','actx','arefl'].every(g);
+  const els=[...document.querySelectorAll('select.el')];
+  function elUpd(){ const v=new Set(els.map(s=>s.value).filter(Boolean)); document.querySelectorAll('#elchips span').forEach(s=>s.classList.toggle('pickd',v.has(s.textContent))); document.getElementById('elmsg').textContent=v.size+' of the six elements named so far (at least 3 needed).'; }
+  els.forEach(s=>s.addEventListener('change',elUpd)); setTimeout(elUpd,0);
+  window.bDone=()=>['bpc','bt1','bo1','bt2','bo2','bcmp','bctx','brefl'].every(g)&&new Set(els.map(s=>s.value).filter(Boolean)).size>=3;
+  window.lblDone=()=>['dt','dh','nt','nh'].every(g);
+  window.pdfExtra=()=>'<h3>Theme returns I marked with the stopwatch</h3><p>'+(marks.join(', ')||'<i>(none)</i>')+'</p>';
+})();
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300340-w25-l3", "title": "Lesson 3 \u00b7 Listening Journal Entry #21", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300340","tagged":"2026-12-11","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"al","state":"AL","label":"Alabama Course of Study"}],"item":[{"fw":"fl","code":"MU.912.O.3.1","role":"assess"},{"fw":"fl","code":"MU.912.H.1.2","role":"assess"},{"fw":"fl","code":"MU.912.C.1.2","role":"assess"},{"fw":"tx","code":"117.314(c)(1)(E)","role":"assess"},{"fw":"tx","code":"117.314(c)(5)(A)","role":"assess"},{"fw":"tx","code":"117.314(c)(5)(D)","role":"assess"},{"fw":"ar","code":"CN.10","role":"assess"},{"fw":"al","code":"19","role":"assess"},{"fw":"al","code":"8","role":"assess"}],"blocks":{"track-a-theme-as-it-returns":{"hash":"64706aac21c8","tags":[{"fw":"fl","code":"MU.912.O.3.1","role":"teach"},{"fw":"tx","code":"117.314(c)(1)(E)","role":"teach"}]},"your-stops":{"hash":"21dae487eafa","tags":[{"fw":"fl","code":"MU.912.O.3.1","role":"assess"},{"fw":"fl","code":"MU.912.H.1.2","role":"assess"}]},"two-graded-checks":{"hash":"e89d2a769bc0","tags":[{"fw":"fl","code":"MU.912.O.3.1","role":"assess"}]},"entry-21a-a-hollywood-leitmotif-cue":{"hash":"2f7a9df3e5fd","tags":[{"fw":"fl","code":"MU.912.O.3.1","role":"assess"},{"fw":"fl","code":"MU.912.H.1.2","role":"assess"},{"fw":"tx","code":"117.314(c)(1)(E)","role":"assess"}]},"personal-reflection":{"hash":"4a9bb0857742","tags":[{"fw":"tx","code":"117.314(c)(5)(A)","role":"assess"},{"fw":"ar","code":"CN.10","role":"assess"},{"fw":"al","code":"19","role":"assess"}]},"one-sentence-of-comparison":{"hash":"76efb5ef2e63","tags":[{"fw":"fl","code":"MU.912.C.1.2","role":"assess"},{"fw":"tx","code":"117.314(c)(5)(A)","role":"assess"},{"fw":"al","code":"8","role":"assess"}]},"your-two-labels":{"hash":"80207eff6a1b","tags":[{"fw":"tx","code":"117.314(c)(5)(D)","role":"assess"}]}}}</script>
+</body></html>

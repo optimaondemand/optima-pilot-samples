@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 3 · Two Languages, One Flow</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.anat{margin:14px 0;display:grid;gap:8px}
+.anat .row{display:grid;grid-template-columns:90px 1fr;gap:10px;align-items:stretch}
+.anat .ln{font-weight:700;color:var(--navy);align-self:center;font-size:14px;letter-spacing:.5px}
+.anat .blk{border-radius:10px;padding:10px 14px;color:#fff;font-size:15px}
+.anat .es{background:var(--navy)}
+.anat .en{background:var(--red)}
+.anat .mix{background:linear-gradient(90deg,var(--navy) 0 55%,var(--red) 55% 100%)}
+.anat .blk b{display:block;font-size:12px;letter-spacing:1.5px;opacity:.85}
+.mapbar{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:10px 0}
+.mapbar .seg{background:#fff;border:2px solid var(--navy);border-radius:12px;padding:10px;text-align:center}
+.mapbar .seg b{display:block;color:var(--red);letter-spacing:1px;margin-bottom:6px}
+.mapbar .seg.es{border-color:var(--navy);background:var(--navy-l)}
+.mapbar .seg.en{border-color:var(--red);background:var(--red-l)}
+.sw{display:grid;grid-template-columns:120px 1fr 1fr;gap:10px;align-items:center;margin:8px 0}
+.sort{display:grid;grid-template-columns:1fr 240px;gap:8px 12px;align-items:center;margin:8px 0}
+.sort .it{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px}
+.sort select{width:100%}
+.sort .res{grid-column:1/-1;font-size:14px;min-height:0}
+select{font:inherit;font-size:16px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);max-width:100%}
+.obs{border:1.5px dashed var(--line);border-radius:10px;padding:10px 14px;margin:10px 0;background:#fffdf8}
+.pickrow{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}
+@media (max-width:760px){.sort{grid-template-columns:1fr}.sw{grid-template-columns:1fr}.mapbar{grid-template-columns:1fr}.anat .row{grid-template-columns:1fr}}
+</style></head>
+<body data-lesson="motw-w20-l3" data-hero="img/w20-hero-nyc.jpg" data-hero-credit="Photo: Danny Lyon, EPA DOCUMERICA project, July 1974. U.S. National Archives 555921. Public domain, via Wikimedia Commons.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · MUSIC OF THE WORLD</div><h1><a href="index.html" title="Back to the semester map">Lesson 3 · Two Languages, One Flow</a></h1><div class="meta">Week 20 · Latin Diaspora and Urban Music · Lesson 3 of 4 · 10 points · about 50 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Code-Switching">
+  <h2>Two languages, one voice</h2>
+  <div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to explain what code-switching is and what jobs each language does in a song.</li><li>I will be able to map the switches in a real bilingual track by time and direction, without quoting lyrics.</li><li>I will be able to tie one recording to diaspora experience using a specific musical detail.</li></ul></div>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>You have the rhythm keys now, the clave and the dembow. Today is about the voice on top. Many Latin urban hits change language in the middle of a verse, sometimes in the middle of a line. Today you map where, and decide what it means.</div></div>
+  <p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p>
+  <div class="act" data-done="warmDone"><span class="num">1</span><h3>Warm up: no wrong answer</h3>
+    <p>Have you ever heard a song switch languages mid-verse? What did that moment do for you as a listener?</p>
+    <select data-save="warm" data-label="Warm up: a song switching languages mid-verse"><option value="">Choose one</option><option>It hooked me / pulled me in</option><option>I wanted to know what it meant</option><option>It felt normal; I hear it all the time</option><option>I have never noticed it</option></select>
+  </div>
+  <p>Listen to almost any Latin urban hit and you will hear the language change mid-song: a Spanish verse, an English hook, an English phrase dropped inside a Spanish sentence. Linguists call this <b>code-switching</b>: moving between two languages or dialects within a single conversation, or a single song. It is not indecision and it is not a marketing gimmick added afterward. For millions of bilingual people in the Latin diaspora, switching is simply how speech works at the kitchen table, and the music is honest about it.</p>
+  <p>The diagram shows the <b>shape</b> of a code-switched verse without quoting anyone's lyrics. Each block is a phrase.</p>
+  <div class="anat" role="img" aria-label="Diagram of a verse: line 1 Spanish carrying the story, line 2 with a mid-line English phrase for emphasis and rhyme, line 3 Spanish carrying the story, and an English hook">
+    <div class="row"><span class="ln">LINE 1</span><div class="blk es"><b>SPANISH · THE STORY</b>one language carries the verse</div></div>
+    <div class="row"><span class="ln">LINE 2</span><div class="blk mix"><b>MID-LINE SWITCH · EMPHASIS AND RHYME</b>a borrowed English phrase lands inside a Spanish line</div></div>
+    <div class="row"><span class="ln">LINE 3</span><div class="blk es"><b>SPANISH · THE STORY</b>back to the first language</div></div>
+    <div class="row"><span class="ln">HOOK</span><div class="blk en"><b>ENGLISH · THE HOOK</b>the other language punches the hook</div></div>
+  </div>
+  <div class="key"><b class="k">KEY POINT</b>Read the switches as <b>identity</b>, not translation. An artist who raps a verse in Spanish and lands the hook in English is performing what diaspora life feels like: belonging to two worlds at once and refusing to choose. Celia Cruz sang in Spanish for a Spanish-speaking public inside an English-speaking country. Bad Bunny sings in Spanish and the English-speaking world adjusts. That reversal is one of the biggest shifts in the history of the music industry.</div>
+  <div class="act g"><span class="num">2</span><h3>Check the idea</h3>
+    <p>When a reggaeton artist moves between Spanish and English inside one song, the lesson says this expresses...</p>
+    <div class="choice" data-q="cs1" data-label="What code-switching expresses" data-ans="a bicultural identity that lives in two languages at once" data-no="Read the key point again: identity or translation?"><button>that the artist could not decide which language sounded better</button><button>a legal requirement for radio play in two countries</button><button>a bicultural identity that lives in two languages at once</button><button>that two different songwriters wrote the two halves</button></div>
+    <p>Check it again with the wording from Quiz 9, item 9. According to the lesson, when a Latin urban artist code-switches between Spanish and English inside one song, the switching expresses...</p>
+    <div class="choice" data-q="q9" data-label="Quiz 9, item 9: code-switching" data-ans="a bicultural diaspora identity that belongs to two worlds at once and refuses to choose" data-no="Is it a rule, an accident, or an identity?"><button>a record label requirement for chart eligibility in two markets</button><button>that two different songwriters wrote the two halves of the song</button><button>a bicultural diaspora identity that belongs to two worlds at once and refuses to choose</button><button>that the artist is still learning one of the two languages</button></div>
+  </div>
+  <details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs">
+    <button data-a="Code-switching is how many bilingual speakers talk with family and friends. It is a skill, not a mistake, because you need to know both languages well to switch smoothly.">Is code-switching a mistake?</button>
+    <button data-a="No. Describe where a switch lands, such as the hook or about 1:45, and what job it does. Do not quote, copy, transcribe or paraphrase lyrics.">Can I write down the words?</button>
+    <button data-a="Pick a track with an official upload and a clean version. If you are not sure, ask your teacher.">How do I pick a school-appropriate track?</button>
+  </div><div class="ans"></div></details>
+  <div class="next"><button class="btn">Continue to Jobs of Each Language →</button></div>
+</section>
+<section class="tab" data-title="Jobs">
+  <h2>What work does each language do?</h2>
+  <p>In a code-switched track, each language is assigned a job. Match each moment to its job. These are described in general terms, with no real lyrics.</p>
+  <div class="act g" data-done="sortDone"><span class="num">3</span><h3>Match the moment to the job</h3>
+    <p>Jobs: <b>story</b> (carries the narrative), <b>hook</b> (the part everyone sings back), <b>emphasis</b> (a phrase that punches), <b>rhyme</b> (a word chosen for how it lands), <b>wink</b> (a line aimed at one side of the audience).</p>
+    <div class="sort" id="sort"></div>
+    <button class="btn" id="sortCheck">Check my matches</button>
+    <div class="labmsg" id="sortMsg" aria-live="polite" style="min-height:24px;font-weight:600;color:var(--navy)"></div>
+  </div>
+  <div class="next"><button class="btn">Continue to Map a Track →</button></div>
+</section>
+<section class="tab" data-title="Map a Track">
+  <h2>Two Languages, One Flow: map a real track</h2>
+  <p>Choose <b>one bilingual reggaeton or Latin trap track</b> that switches between Spanish and English. Use the official artist or label upload and a clean version appropriate for school. Listen at least twice. On the second pass, note <b>where</b> the switches land.</p>
+  <p><a class="btn" href="https://www.youtube.com/results?search_query=bilingual+reggaeton+official+video+clean" target="_blank" rel="noopener">▶ Search YouTube for an official upload</a></p>
+  <div class="key"><b class="k">NO LYRICS</b>Describe the structure and the sound. Do not quote, copy, transcribe, or paraphrase any lyrics. Point to places instead, such as "the hook," "the second verse," or "a short English phrase around 1:45."</div>
+  <div class="act g"><span class="num">4</span><h3>The track</h3>
+    <input type="text" id="ans-track" data-save="track" data-label="Part 1: the track (title, artist, year)" placeholder="Title, artist, year">
+    <p>One sentence on where it sits in this week's story: reggaeton, Latin trap, or somewhere between.</p>
+    <textarea id="ans-where" data-save="where" data-label="Part 1: where it sits in the story" placeholder="This track sits..."></textarea>
+  </div>
+  <div class="act g"><span class="num">5</span><h3>The switch map</h3>
+    <p>Which language carries each part? Then name two switch points with a time or location and the direction each one moves.</p>
+    <div class="mapbar">
+      <div class="seg" id="seg1"><b>VERSE</b><select data-save="lang1" data-label="Part 2: language of the verse" onchange="paintSeg()"><option value="">which language?</option><option>Spanish</option><option>English</option><option>A mix</option></select></div>
+      <div class="seg" id="seg2"><b>HOOK</b><select data-save="lang2" data-label="Part 2: language of the hook" onchange="paintSeg()"><option value="">which language?</option><option>Spanish</option><option>English</option><option>A mix</option></select></div>
+      <div class="seg" id="seg3"><b>VERSE 2</b><select data-save="lang3" data-label="Part 2: language of the second verse" onchange="paintSeg()"><option value="">which language?</option><option>Spanish</option><option>English</option><option>A mix</option></select></div>
+    </div>
+    <div class="sw"><b>Switch point 1</b><input type="text" data-save="sw1t" data-label="Switch point 1: time or location" placeholder="Time or place, such as 0:48 or the hook"><select data-save="sw1d" data-label="Switch point 1: direction"><option value="">direction</option><option>Spanish to English</option><option>English to Spanish</option></select></div>
+    <div class="sw"><b>Switch point 2</b><input type="text" data-save="sw2t" data-label="Switch point 2: time or location" placeholder="Time or place, such as 1:45"><select data-save="sw2d" data-label="Switch point 2: direction"><option value="">direction</option><option>Spanish to English</option><option>English to Spanish</option></select></div>
+  </div>
+  <div class="act g"><span class="num">6</span><h3>The job of each language</h3>
+    <p>Using the lesson's terms (story, hook, emphasis, rhyme, a wink to one side of the audience), what work does each language do in this track?</p>
+    <textarea id="ans-jobs" data-save="jobs" data-label="Part 3: the job of each language" placeholder="Spanish does the job of... English does the job of..."></textarea>
+  </div>
+  <div class="act g"><span class="num">7</span><h3>Underneath it all</h3>
+    <p>What is the beat doing while the languages trade off? Is the dembow present, slowed into Latin trap territory, or absent? Point to one time.</p>
+    <textarea id="ans-beat" data-save="beat" data-label="Part 4: what the beat is doing underneath (with one time)" placeholder="At about 0:30 the beat is..."></textarea>
+  </div>
+  <div class="act g"><span class="num">8</span><h3>Identity read</h3>
+    <p>Two or three sentences. What does this track's code-switching express about bicultural identity that a single-language version of the same song could not?</p>
+    <textarea id="ans-ident" data-save="ident" data-label="Part 5: identity read" placeholder="The switching shows that..."></textarea>
+  </div>
+  <div class="next"><button class="btn">Continue to Two Worlds, One Voice →</button></div>
+</section>
+<section class="tab" data-title="One Voice">
+  <h2>Two Worlds, One Voice</h2>
+  <p>The music this week was made by people who carry one home inside another: Puerto Rican and Cuban musicians assembling salsa in New York, Panamanian and Puerto Rican artists reshaping Jamaican dancehall into reggaeton, and a generation of stars who switch languages mid-song because that is how their communities actually speak.</p>
+  <div class="pickrow"><span class="credit">Pick one stop in the story:</span><select data-save="stop" data-label="Discussion: my stop in the story"><option value="">Choose one</option><option>Salsa, New York</option><option>Reggaeton, Puerto Rico and Panama</option><option>Latin trap, the global charts</option></select></div>
+  <div class="act g"><span class="num">9</span><h3>Your response</h3>
+    <p>Choose <b>one recording</b> you listened to this week. Name the title and performer. Do not write any lyrics.</p>
+    <input type="text" id="ans-dr" data-save="drec" data-label="Discussion: recording (title and performer)" placeholder="Title and performer">
+    <p><b>Part 1.</b> How does this recording reflect diaspora experience or bicultural identity? Point to something from the lessons: the clave organizing a New York band's Cuban and Puerto Rican traditions, the dembow's journey from Jamaica to Panama to Puerto Rico, or a code-switch doing identity work. A general vibe is not enough.</p>
+    <textarea id="ans-d1" data-save="d1" data-label="Discussion, Part 1: diaspora experience or bicultural identity" placeholder="This recording reflects..."></textarea>
+    <p><b>Part 2.</b> Name one <b>musical</b> detail, not the words: a pattern, an instrument, a texture, a production choice, or a language switch at a specific moment. Say where you hear it doing that identity work.</p>
+    <textarea id="ans-d2" data-save="d2" data-label="Discussion, Part 2: one musical detail and where it does identity work" placeholder="At about 1:10 I hear..."></textarea>
+  </div>
+  <div class="obs"><p class="credit">Optional extra: name one thing that a recording from a different generation of this story (salsa, reggaeton, or Latin trap) shares with yours.</p>
+    <textarea id="ans-d3" data-save="d3" data-label="Discussion, optional: what another generation's recording shares with mine" placeholder="Optional: both recordings share..." style="min-height:70px"></textarea></div>
+  <div class="act"><span class="num">10</span><h3>Before you turn in</h3>
+    <div class="checklist"><label><input type="checkbox"> My track map has two switch points with times or places and directions.</label><label><input type="checkbox"> I quoted no lyrics anywhere.</label><label><input type="checkbox"> My discussion response names a recording and a musical detail, not just words.</label></div>
+    <p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p>
+    <button class="btn green" id="pdfBtn">📄 Save my PDF</button>
+  </div>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Next lesson you write your Listening Journal entry, review last week's hip-hop, and look back at your first instinct.</div></div>
+</section>
+</main>
+<footer>Music of the World · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="deco.js"></script>
+<script>
+function paintSeg(){ [['seg1','lang1'],['seg2','lang2'],['seg3','lang3']].forEach(([id,k])=>{ const el=document.getElementById(id); const v=(el.querySelector('select').value||''); el.classList.remove('es','en'); if(v==='Spanish') el.classList.add('es'); if(v==='English') el.classList.add('en'); }); }
+(function(){
+  const P='motw-w20-l3:';
+  document.querySelectorAll('.mapbar select').forEach(s=>s.addEventListener('change',paintSeg)); setTimeout(paintSeg,50);
+  const ITEMS=[['Line 1: a Spanish verse that tells what happened','story'],['The English chorus line the whole room sings back','hook'],['A short English phrase dropped into a Spanish line so a word lands hard','emphasis'],['An English word chosen because it ends the line on the same sound','rhyme'],['A phrase that only listeners who speak both languages fully catch','wink']];
+  const JOBS=['story','hook','emphasis','rhyme','wink'];
+  const sort=document.getElementById('sort'); const saved=JSON.parse(localStorage.getItem(P+'sort')||'{}');
+  ITEMS.forEach(([t,a],i)=>{ const d=document.createElement('div'); d.className='it'; d.textContent=(i+1)+'. '+t; const s=document.createElement('select'); s.innerHTML='<option value="">choose a job</option>'+JOBS.map(j=>'<option>'+j+'</option>').join(''); s.value=saved[i]||''; s.onchange=()=>{ saved[i]=s.value; localStorage.setItem(P+'sort',JSON.stringify(saved)); document.getElementById('sortMsg').textContent=''; }; sort.append(d,s); });
+  document.getElementById('sortCheck').onclick=()=>{ const ok=ITEMS.filter(([t,a],i)=>saved[i]===a).length; const m=document.getElementById('sortMsg'); if(ok===5){ localStorage.setItem(P+'sortok','1'); m.textContent='All five match. Each language has a job, and the switch itself is part of the composition.'; chime(); } else if(Object.keys(saved).filter(k=>saved[k]).length<5){ m.textContent='Choose a job for every moment first.'; } else m.textContent=ok+' of 5 match. Reread the key words: story, hook, emphasis, rhyme, wink.'; };
+  window.warmDone=()=>!!document.querySelector('[data-save="warm"]').value;
+  window.sortDone=()=>localStorage.getItem(P+'sortok')==='1';
+  window.pdfExtra=()=>'<h3>Job matching</h3><p>'+(window.sortDone()?'All five moments matched to their job.':'Not finished.')+'</p>';
+})();
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300340-w20-l3", "title": "Lesson 3 \u00b7 Two Languages, One Flow", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300340","tagged":"2026-12-11","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"al","state":"AL","label":"Alabama Course of Study"}],"item":[{"fw":"fl","code":"MU.912.O.1.1","role":"assess"},{"fw":"fl","code":"MU.912.H.1.1","role":"assess"},{"fw":"tx","code":"117.314(c)(5)(C)","role":"assess"},{"fw":"tx","code":"117.314(c)(1)(E)","role":"assess"},{"fw":"al","code":"20","role":"assess"},{"fw":"al","code":"15","role":"assess"}],"blocks":{"two-languages-one-voice":{"hash":"6f5707907bf0","tags":[{"fw":"fl","code":"MU.912.O.1.1","role":"teach"}]},"warm-up-no-wrong-answer":{"hash":"9862ad3cc8cf","tags":[{"fw":"fl","code":"MU.912.H.1.1","role":"assess"},{"fw":"fl","code":"MU.912.O.1.1","role":"assess"},{"fw":"tx","code":"117.314(c)(5)(C)","role":"assess"},{"fw":"al","code":"20","role":"assess"}]},"line-2":{"hash":"e998b772a1a3","tags":[{"fw":"fl","code":"MU.912.O.1.1","role":"teach"}]},"two-worlds-one-voice":{"hash":"29853d745089","tags":[{"fw":"fl","code":"MU.912.H.1.1","role":"teach"},{"fw":"tx","code":"117.314(c)(5)(C)","role":"teach"},{"fw":"al","code":"20","role":"teach"}]},"your-response":{"hash":"5da5a82225f4","tags":[{"fw":"fl","code":"MU.912.O.1.1","role":"assess"},{"fw":"tx","code":"117.314(c)(1)(E)","role":"assess"},{"fw":"al","code":"15","role":"assess"}]}}}</script>
+</body></html>

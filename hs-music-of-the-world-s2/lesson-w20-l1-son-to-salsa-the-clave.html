@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 1 · From Son to Salsa: The Clave</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.cgrid{display:grid;grid-template-columns:70px repeat(8,1fr);gap:4px;align-items:center;margin:6px 0}
+.cgrid .lab{font-size:13px;font-weight:700;color:var(--navy);letter-spacing:.5px}
+.cgrid .hd{font-size:12px;text-align:center;color:var(--muted)}
+.cgrid .cell{height:36px;border-radius:6px;border:1.5px solid var(--line);background:#fff;cursor:pointer;padding:0;position:relative}
+.cgrid .cell:nth-child(odd){background:#f4efe2}
+.cgrid .cell.on{background:var(--red);border-color:var(--red)}
+.cgrid .cell.show{background:var(--navy);border-color:var(--navy)}
+.cgrid .cell.now{outline:3px solid var(--navy);outline-offset:1px}
+.cgrid .cell.ro{cursor:default}
+.mhead{font-weight:700;color:var(--navy);margin:10px 0 0}
+.layers{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.layers button{font:600 15px/1 inherit;font-family:inherit;padding:10px 14px;border-radius:999px;border:2px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer}
+.layers button.on{background:var(--navy);color:#fff}
+.layers button.flip{border-color:var(--red);color:var(--red)}
+.layers button.flip.on{background:var(--red);color:#fff}
+.labmsg{min-height:26px;font-size:16px;margin:6px 0;color:var(--navy);font-weight:600}
+.stage{background:linear-gradient(135deg,#fff,#f1f3fb);border-radius:14px;padding:14px 16px;margin:10px 0}
+.route{display:grid;grid-template-columns:1fr 40px 1fr 40px 1fr;gap:6px;align-items:center;margin:14px 0}
+.route .stop{background:#fff;border:2px solid var(--navy);border-radius:12px;padding:10px;text-align:center}
+.route .stop b{display:block;color:var(--red);letter-spacing:1px;font-size:14px}
+.route .ar{font-size:28px;color:var(--red);text-align:center}
+@media (max-width:760px){.route{grid-template-columns:1fr}.route .ar{transform:rotate(90deg)}.cgrid{grid-template-columns:50px repeat(8,1fr)}}
+</style></head>
+<body data-lesson="motw-w20-l1" data-hero="img/w20-celia-cruz-sonora-matancera.jpg" data-hero-credit="Photo: Ibrahim Arce, Narcy Studios (most likely), 1950s. Public domain, via Wikimedia Commons.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · MUSIC OF THE WORLD</div><h1><a href="index.html" title="Back to the semester map">Lesson 1 · From Son to Salsa: The Clave</a></h1><div class="meta">Week 20 · Latin Diaspora and Urban Music · Lesson 1 of 4 · 10 points · about 50 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Start Here">
+  <h2>Week 20: music made between two homes</h2>
+  <div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to trace salsa from the Cuban son to New York City.</li><li>I will be able to explain what the clave does inside a salsa band.</li><li>I will be able to clap and place the 3-2 clave and hear what happens when it is wrong.</li></ul></div>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Last week you followed hip-hop out of the South Bronx. This week the same city gives us salsa, and then a drum loop from the Caribbean that took over the charts. Today we start with one pattern of five wooden clicks that holds a whole band together. Headphones on, because the low drums matter.</div></div>
+  <p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p>
+  <div class="act"><span class="num">1</span><h3>Your name</h3>
+    <input type="text" data-save="name" placeholder="First and last name">
+  </div>
+  <div class="act g"><span class="num">2</span><h3>First instinct</h3>
+    <p>Some of the most-streamed music on the planet right now is sung in Spanish by artists from the Caribbean. <b>Before this week, how would you explain that?</b> Two or three sentences. There is no wrong answer.</p>
+    <textarea id="ans-instinct" data-save="instinct" data-label="My first instinct: why Spanish-language Caribbean music is among the most streamed" placeholder="I think..."></textarea>
+    <p>How confident are you that you could clap a rhythm back after seeing it written out on a grid?</p>
+    <select data-save="conf1" data-label="Confidence at the start: clapping a written rhythm (1 to 5)"><option value="">Choose 1 to 5</option><option>1 · not yet</option><option>2</option><option>3</option><option>4</option><option>5 · very confident</option></select>
+  </div>
+  <div class="next"><button class="btn">Continue to Son to Salsa →</button></div>
+</section>
+<section class="tab" data-title="Son to Salsa">
+  <h2>Salsa was assembled in New York</h2>
+  <p>Salsa as the world knows it was largely created in New York City in the late 1960s and early 1970s by Puerto Rican and Cuban musicians. It was not imported ready-made. It was <b>assembled in the diaspora</b>. A diaspora is a community living far from the place its people came from, carrying one home inside another.</p>
+  <div class="route"><div class="stop"><b>CUBAN SON</b>early 1900s, Cuba: Spanish guitar plus African rhythm and call-and-response</div><div class="ar" aria-hidden="true">→</div><div class="stop"><b>NEW YORK</b>late 1960s and 1970s: Puerto Rican and Cuban musicians build a new sound</div><div class="ar" aria-hidden="true">→</div><div class="stop"><b>SALSA</b>sung and danced around the world</div></div>
+  <p>The <b>son</b> gave salsa its basic shape: a melodic verse, then an improvised call-and-response chorus called the <b>montuno</b>. Under the Cuban story is a bigger family tree. In Colombia, <b>cumbia</b> grew up in the eighteenth century among enslaved African communities and Indigenous peoples: two drums (the tambora and the llamador) driving a bass-heavy pulse, gaita flutes carrying the melody, and voices answering each other. Everything this week stands on that African, Indigenous, and European mix.</p>
+  <figure class="fig"><img src="img/w20-celia-cruz-sonora-matancera.jpg" alt="Celia Cruz in a long white gown stands among eight men in light jackets and bow ties, posed for a band portrait" loading="lazy" data-zoom="2.6"><figcaption>Celia Cruz with La Sonora Matancera, the Cuban dance band she sang with in the 1950s. A band portrait like this was how a group introduced itself to the public. Move the magnifying glass over the faces and clothes.<span class="cr">Photo: Ibrahim Arce, Narcy Studios (most likely), 1950s. Public domain, via Wikimedia Commons.</span></figcaption></figure>
+  <div class="figs"><figure class="fig"><img src="img/w20-celia-cruz-1957.jpg" alt="Portrait of the singer Celia Cruz in 1957" loading="lazy"><figcaption>Celia Cruz (1925 to 2003), the "Queen of Salsa." She carried Cuban popular music into exile and became the defining voice of New York salsa.<span class="cr">Photo: Ibrahim Arce, Narcy Studios (most likely), Havana, 1957. Public domain, via Wikimedia Commons.</span></figcaption></figure>
+  <div class="card"><h3 style="margin-top:0">Tito Puente (1923 to 2000)</h3><p>Born in New York to Puerto Rican parents, he led his band from behind the timbales for five decades. His 1962 tune "Oye Como Va" became one of the most recognizable Latin melodies in the world, especially after the rock band Santana covered it in 1970.</p><p>A New York Puerto Rican tune conquering rock radio was an early sign of where this story is headed.</p></div></div>
+  <div class="act g"><span class="num">3</span><h3>Read the photo and the text</h3>
+    <p>Look closely at the band portrait. How many men are posed around Celia Cruz?</p>
+    <div class="choice" data-q="photo" data-label="Men posed around Celia Cruz" data-ans="Eight" data-ok="Yes: eight, some standing and some seated or crouching in front." data-no="Use the magnifying glass and count the men standing, seated, and crouching. Do not count Celia Cruz."><button>Five</button><button>Six</button><button>Eight</button><button>Eleven</button></div>
+    <p>Which statement about how the group is dressed is true?</p>
+    <div class="choice" data-q="dress" data-label="How the band is dressed" data-ans="The men wear matching light jackets and bow ties" data-ok="Yes. Matching outfits made a band look like one team." data-no="Look at the men's jackets and collars."><button>The men wear matching light jackets and bow ties</button><button>Every man is holding an instrument</button><button>The men wear dark overalls and caps</button><button>Everyone is in casual street clothes</button></div>
+    <p>Where was salsa, as we know it, largely created?</p>
+    <div class="choice" data-q="where" data-label="Where salsa was created" data-ans="In New York City, by Puerto Rican and Cuban musicians of the diaspora" data-ok="Right. Salsa was assembled in the diaspora, not imported finished." data-no="Reread the first paragraph on this tab."><button>In Havana, in the nineteenth century</button><button>In New York City, by Puerto Rican and Cuban musicians of the diaspora</button><button>In Panama City, by Spanish-language reggae DJs</button><button>In Miami, by record labels in the 1980s</button></div>
+  </div>
+  <details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs">
+    <button data-a="Salsa is a name used in New York for a mix of Cuban son and other Caribbean styles. It is a bit like the word jazz: one word for a family of related sounds.">What does the word salsa mean?</button>
+    <button data-a="Montuno means a repeating section where the singer improvises and the chorus answers. Pianists also play repeating riffs called montunos.">What is a montuno?</button>
+    <button data-a="Santana is a rock band led by guitarist Carlos Santana. Their 1970 cover put the tune on rock radio and made it famous in new places.">Who is Santana?</button>
+    <button data-a="No. Name the title and artist and describe what you hear. Never copy lyrics into your work.">Can I quote lyrics in my journal?</button>
+  </div><div class="ans"></div></details>
+  <div class="next"><button class="btn">Continue to The Clave →</button></div>
+</section>
+<section class="tab" data-title="The Clave">
+  <h2>The one rule: the clave</h2>
+  <p>Salsa has one organizing device that cannot be broken: the <b>clave</b>. It is a <b>two-measure</b> rhythm played on two wooden sticks that are also called claves. In the <b>3-2</b> version, three strokes fill the first measure and two land in the second.</p>
+  <div class="stage">
+    <div class="mhead">MEASURE 1: THE "3" SIDE · strokes on beat 1, the "and" of 2, and beat 4</div>
+    <div class="cgrid" aria-label="Measure 1 of the 3-2 clave"><span class="lab">count</span><span class="hd">1</span><span class="hd">&amp;</span><span class="hd">2</span><span class="hd">&amp;</span><span class="hd">3</span><span class="hd">&amp;</span><span class="hd">4</span><span class="hd">&amp;</span><span class="lab">clave</span><button class="cell ro show" tabindex="-1" aria-label="stroke"></button><button class="cell ro" tabindex="-1"></button><button class="cell ro" tabindex="-1"></button><button class="cell ro show" tabindex="-1" aria-label="stroke"></button><button class="cell ro" tabindex="-1"></button><button class="cell ro" tabindex="-1"></button><button class="cell ro show" tabindex="-1" aria-label="stroke"></button><button class="cell ro" tabindex="-1"></button></div>
+    <div class="mhead">MEASURE 2: THE "2" SIDE · strokes on beat 2 and beat 3</div>
+    <div class="cgrid" aria-label="Measure 2 of the 3-2 clave"><span class="lab">count</span><span class="hd">1</span><span class="hd">&amp;</span><span class="hd">2</span><span class="hd">&amp;</span><span class="hd">3</span><span class="hd">&amp;</span><span class="hd">4</span><span class="hd">&amp;</span><span class="lab">clave</span><button class="cell ro" tabindex="-1"></button><button class="cell ro" tabindex="-1"></button><button class="cell ro show" tabindex="-1" aria-label="stroke"></button><button class="cell ro" tabindex="-1"></button><button class="cell ro show" tabindex="-1" aria-label="stroke"></button><button class="cell ro" tabindex="-1"></button><button class="cell ro" tabindex="-1"></button><button class="cell ro" tabindex="-1"></button></div>
+    <p class="credit">Clap the filled boxes while you count "1 and 2 and 3 and 4 and." Reverse the two measures and you have the 2-3 clave.</p>
+  </div>
+  <div class="key"><b class="k">KEY POINT</b>The clave is not a drum part. It is a <b>reference point</b>. Every other instrument has to line up with it: the piano's repeating riffs, the bass that anticipates the beat, the horns, the congas, bongos, and timbales. Musicians put it bluntly: if the clave is wrong, the music breaks. A salsa band can drop instruments in and out freely because everyone is aligned to the same two measures.</div>
+  <p>This works like the gong cycle in Javanese gamelan: a timekeeper every other player listens through.</p>
+  <div class="act g"><span class="num">4</span><h3>Check the clave</h3>
+    <p>In salsa, the clave is best described as...</p>
+    <div class="choice" data-q="clave1" data-label="What the clave is" data-ans="a two-measure pattern that every instrument in the ensemble must align with" data-no="Reread the key point: is it a solo, a riff, or a reference?"><button>the piano riff that opens every salsa song</button><button>a solo improvised on the timbales</button><button>the bass line that anticipates the beat</button><button>a two-measure pattern that every instrument in the ensemble must align with</button></div>
+    <p>Check it again with the wording from Quiz 9, item 6. In salsa, the clave is best described as...</p>
+    <div class="choice" data-q="clave2" data-label="Quiz 9, item 6: the clave" data-ans="a two-measure rhythmic pattern that every instrument in the ensemble must align with" data-no="Think about the key point above."><button>a two-measure rhythmic pattern that every instrument in the ensemble must align with</button><button>the improvised piano solo in the middle of a song</button><button>the lead singer's call in a call-and-response chorus</button><button>the bass line that anticipates the beat</button></div>
+  </div>
+  <div class="next"><button class="btn">Continue to Clave Lab →</button></div>
+</section>
+<section class="tab" data-title="Clave Lab">
+  <h2>Clave Lab: place it, play it, break it</h2>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Three jobs. First you place the five strokes yourself. Then you turn on a whole salsa rhythm section that is built around them. Last you flip the clave and listen to what happens. Press play and keep your hand tapping the beat.</div></div>
+  <div class="act g" data-done="claveDone" data-obl-immersive><span class="num">5</span><h3>Build the 3-2 clave, then a band around it</h3>
+    <div class="stage">
+      <p><b>Job 1.</b> Click the boxes to place the five strokes of the 3-2 clave. Three go in measure 1, two go in measure 2.</p>
+      <div class="mhead">Measure 1</div>
+      <div class="cgrid" id="gm1"><span class="lab">count</span><span class="hd">1</span><span class="hd">&amp;</span><span class="hd">2</span><span class="hd">&amp;</span><span class="hd">3</span><span class="hd">&amp;</span><span class="hd">4</span><span class="hd">&amp;</span><span class="lab">my clave</span></div>
+      <div class="mhead">Measure 2</div>
+      <div class="cgrid" id="gm2"><span class="lab">count</span><span class="hd">1</span><span class="hd">&amp;</span><span class="hd">2</span><span class="hd">&amp;</span><span class="hd">3</span><span class="hd">&amp;</span><span class="hd">4</span><span class="hd">&amp;</span><span class="lab">my clave</span></div>
+      <button class="btn" id="hearMine">▶ Hear my clave</button> <button class="btn ghost" id="clearMine">Clear</button> <button class="btn green" id="checkMine">Check my clave</button>
+      <div class="labmsg" id="msg1" aria-live="polite"></div>
+    </div>
+    <div class="stage" id="job2" style="opacity:.5">
+      <p><b>Job 2.</b> Start the band. Turn the layers on one at a time and listen to how each one leans on the clave. Then have all five playing at once.</p>
+      <div class="layers" id="layers"><button data-l="clave" class="on">Clave</button><button data-l="cowbell">Cowbell</button><button data-l="conga">Conga</button><button data-l="bass">Bass</button><button data-l="piano">Piano</button></div>
+      <button class="btn green" id="bandGo">▶ Start the band</button> <button class="btn ghost" id="bandStop">■ Stop</button>
+      <div class="cgrid" id="live" aria-hidden="true"></div>
+      <div class="labmsg" id="msg2" aria-live="polite"></div>
+    </div>
+    <div class="stage" id="job3" style="opacity:.5">
+      <p><b>Job 3.</b> The band was written to fit the 3-2 clave. With everything playing, press the red button to flip the clave to 2-3 without changing the band.</p>
+      <div class="layers"><button class="flip" id="flipBtn">Flip the clave to 2-3</button></div>
+      <div class="labmsg" id="msg3" aria-live="polite"></div>
+      <p>Which part of the band did you lean on to find beat 1 when the clave flipped? What did the clash sound and feel like?</p>
+      <textarea id="ans-flip" data-save="flip" data-label="Clave Lab: what the clash sounded like and what I leaned on" placeholder="When I flipped the clave, I heard..."></textarea>
+    </div>
+  </div>
+  <details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs">
+    <button data-a="The clave you built is the 3-2 son clave: strokes on beat 1, the and of 2, and beat 4, then beat 2 and beat 3. The 2-3 version just swaps the order of the two measures.">Which clave did I build?</button>
+    <button data-a="The bass anticipates the beat: it plays just before beat 3 and beat 1 so the music feels like it leans forward. That leaning is part of salsa's drive.">What does the bass do?</button>
+    <button data-a="These sounds are made in your browser. They are not recordings of any band, and a real rhythm section plays with much more feel.">Are these real instruments?</button>
+  </div><div class="ans"></div></details>
+  <div class="next"><button class="btn">Continue to Listen →</button></div>
+</section>
+<section class="tab" data-title="Listen">
+  <h2>Listen: find the clave in a real recording</h2>
+  <div class="listen">
+    <h3>Tito Puente, "Oye Como Va" (1962)</h3>
+    <div class="lf"><b>Listen for:</b> the percussion first. Try to feel the clave organizing the piano riff and the horn hits, even if you cannot hear the sticks clearly.</div>
+    <p><a class="btn" href="https://www.youtube.com/results?search_query=Tito+Puente+Oye+Como+Va+official" target="_blank" rel="noopener">▶ Find it on YouTube</a></p>
+    <p class="credit">Choose an official or archival upload from the artist's or label's channel. Give it at least two full minutes. The recording belongs to its creators and is linked here for learning.</p>
+  </div>
+  <div class="act g"><span class="num">6</span><h3>Your listening notes</h3>
+    <p>Pick one moment, give the approximate time, and say which instrument you could tell was lined up with the clave or the beat.</p>
+    <input type="text" id="ans-t1" data-save="t1" data-label="Oye Como Va: time of my moment" placeholder="A time, such as 0:40">
+    <textarea id="ans-o1" data-save="o1" data-label="Oye Como Va: what I heard" placeholder="At this moment I hear..."></textarea>
+  </div>
+  <div class="act"><span class="num">7</span><h3>Before you turn in</h3>
+    <div class="checklist"><label><input type="checkbox"> I placed the clave and heard all five layers together.</label><label><input type="checkbox"> I flipped the clave and wrote what I heard.</label><label><input type="checkbox"> I answered every check.</label></div>
+    <p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p>
+    <button class="btn green" id="pdfBtn">📄 Save my PDF</button>
+  </div>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Next lesson: a different Caribbean loop, one measure long, that carried a whole genre to the top of the world's charts.</div></div>
+</section>
+</main>
+<footer>Music of the World · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="deco.js"></script>
+<script>
+(function(){
+  const P='motw-w20-l1:', TEMPO=104, E=60/TEMPO/2;
+  const CL32=[0,3,6,10,12], CL23=[2,4,8,11,14];
+  const LAY={cowbell:[0,2,4,6,8,10,12,14],conga:[2,3,6,7,10,11,14,15],bass:[3,6,11,14],piano:[0,3,6,7,10,12,15]};
+  const flags=JSON.parse(localStorage.getItem(P+'lab')||'{}'); const save=()=>localStorage.setItem(P+'lab',JSON.stringify(flags));
+  const mine=new Set(JSON.parse(localStorage.getItem(P+'mine')||'[]'));
+  const g1=document.getElementById('gm1'),g2=document.getElementById('gm2'),live=document.getElementById('live');
+  const cellsMine=[];
+  [g1,g2].forEach((g,m)=>{ for(let i=0;i<8;i++){ const b=document.createElement('button'); b.className='cell'; b.setAttribute('aria-label','Measure '+(m+1)+', step '+(i+1)); b.onclick=()=>{ const k=m*8+i; mine.has(k)?mine.delete(k):mine.add(k); localStorage.setItem(P+'mine',JSON.stringify([...mine])); paintMine(); }; g.appendChild(b); cellsMine.push(b); }});
+  function paintMine(){ cellsMine.forEach((b,k)=>b.classList.toggle('on',mine.has(k))); }
+  paintMine();
+  /* sounds */
+  function env(t,d,v,dest){ const c=ac(),g=c.createGain(); g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(v,t+.004); g.gain.exponentialRampToValueAtTime(.001,t+d); g.connect(dest||c.destination); return g; }
+  function claveHit(t,v=.5){ const c=ac(),o=c.createOscillator(); o.type='sine'; o.frequency.value=2300; o.connect(env(t,.09,v)); o.start(t); o.stop(t+.12); const o2=c.createOscillator(); o2.type='triangle'; o2.frequency.value=1150; o2.connect(env(t,.06,v*.4)); o2.start(t); o2.stop(t+.08); }
+  function cowbell(t,v=.16){ const c=ac(); [560,845].forEach(f=>{ const o=c.createOscillator(); o.type='square'; o.frequency.value=f; const bp=c.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=f*1.3; bp.Q.value=2; o.connect(bp); bp.connect(env(t,.16,v)); o.start(t); o.stop(t+.2); }); }
+  function conga(t,open,v=.4){ const c=ac(),o=c.createOscillator(); o.type='sine'; const f=open?190:260; o.frequency.setValueAtTime(f*1.35,t); o.frequency.exponentialRampToValueAtTime(f,t+.05); o.connect(env(t,open?.28:.14,v)); o.start(t); o.stop(t+.32); }
+  function bassN(t,f,v=.5){ const c=ac(),o=c.createOscillator(); o.type='triangle'; o.frequency.value=f; o.connect(env(t,.3,v)); o.start(t); o.stop(t+.35); }
+  function pianoSt(t,ch,v=.07){ const c=ac(); ch.forEach(f=>{ const o=c.createOscillator(); o.type='triangle'; o.frequency.value=f; const lp=c.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=2400; o.connect(lp); lp.connect(env(t,.22,v)); o.start(t); o.stop(t+.26); }); }
+  function tick(t){ const c=ac(),o=c.createOscillator(); o.type='sine'; o.frequency.value=900; o.connect(env(t,.04,.12)); o.start(t); o.stop(t+.06); }
+  const DM=[146.83,174.61,220],A7=[138.59,164.81,196,220];
+  /* generic looper over 16 eighth-steps */
+  function Loop(onStep,len){ let on=false,next=0,n=0,timer=null;
+    function pump(){ const c=ac(); while(next<c.currentTime+.2){ const s=n%len; onStep(next,s,n); const d=(next-c.currentTime)*1000; setTimeout(()=>onVis(s),Math.max(0,d)); next+=E; n++; } }
+    let onVis=()=>{};
+    return { start(v){ if(on) return; on=true; onVis=v||(()=>{}); n=0; next=ac().currentTime+.08; pump(); timer=setInterval(pump,40); }, stop(){ on=false; clearInterval(timer); }, get on(){return on;} }; }
+  /* job 1: hear my clave */
+  const mineLoop=Loop((t,s)=>{ if(mine.has(s)) claveHit(t); else if(s%2===0) tick(t); },16);
+  const msg1=document.getElementById('msg1');
+  document.getElementById('hearMine').onclick=()=>{ if(mineLoop.on){mineLoop.stop();return;} mineLoop.start(s=>{ cellsMine.forEach((b,k)=>b.classList.toggle('now',k===s)); }); setTimeout(()=>{mineLoop.stop(); cellsMine.forEach(b=>b.classList.remove('now'));},E*16*3*1000+300); };
+  document.getElementById('clearMine').onclick=()=>{ mine.clear(); localStorage.setItem(P+'mine','[]'); paintMine(); msg1.textContent=''; };
+  function same(a,b){ return a.size===b.length&&b.every(x=>a.has(x)); }
+  document.getElementById('checkMine').onclick=()=>{
+    if(same(mine,CL32)){ flags.built=1; save(); msg1.textContent='That is the 3-2 clave. Job 2 is unlocked.'; chime(); unlock(); }
+    else if(same(mine,CL23)){ msg1.textContent='That is the 2-3 clave: the same five strokes with the measures swapped. Move to the 3-2: the three-stroke measure comes first.'; }
+    else { const m1=[0,1,2,3,4,5,6,7].filter(i=>mine.has(i)).length, m2=[8,9,10,11,12,13,14,15].filter(i=>mine.has(i)).length; msg1.textContent='Not yet. You have '+m1+' strokes in measure 1 and '+m2+' in measure 2. The 3-2 needs 3 and 2. Strokes: beat 1, the "and" of 2, beat 4, then beat 2 and beat 3.'; } };
+  function unlock(){ if(flags.built){ job2.style.opacity=1; job3.style.opacity=1; } }
+  const job2=document.getElementById('job2'),job3=document.getElementById('job3'); unlock();
+  /* job 2/3: the band */
+  const on={clave:true,cowbell:false,conga:false,bass:false,piano:false}; let flipped=false, anyPlay=false;
+  const rows=['clave','cowbell','conga','bass','piano']; const liveCells={};
+  live.style.gridTemplateColumns='70px repeat(16,1fr)';
+  rows.forEach(r=>{ const l=document.createElement('span'); l.className='lab'; l.textContent=r; live.appendChild(l); liveCells[r]=[]; for(let i=0;i<16;i++){ const b=document.createElement('span'); b.className='cell ro'; b.style.height='20px'; live.appendChild(b); liveCells[r].push(b); } });
+  function paintLive(){ rows.forEach(r=>{ const pat=r==='clave'?(flipped?CL23:CL32):LAY[r]; liveCells[r].forEach((b,i)=>{ b.classList.toggle('show',pat.includes(i)&&on[r]); }); }); }
+  paintLive();
+  const band=Loop((t,s)=>{
+    const cl=flipped?CL23:CL32;
+    if(on.clave&&cl.includes(s)) claveHit(t,.5);
+    if(on.cowbell&&LAY.cowbell.includes(s)) cowbell(t, s%4===0?.2:.12);
+    if(on.conga&&LAY.conga.includes(s)) conga(t,s%4===3);
+    if(on.bass&&LAY.bass.includes(s)) bassN(t,(s<8?73.42:55),.55);
+    if(on.piano&&LAY.piano.includes(s)) pianoSt(t,s<8?DM:A7);
+  },16);
+  const msg2=document.getElementById('msg2'),msg3=document.getElementById('msg3');
+  function counts(){ const n=Object.values(on).filter(Boolean).length; if(n===5&&band.on&&!flags.all){ flags.all=1; save(); msg2.textContent='All five layers are playing together. Every one of them is leaning on the same two measures.'; } }
+  document.querySelectorAll('#layers button').forEach(b=>b.onclick=()=>{ if(!flags.built){ msg2.textContent='Place the clave first (Job 1).'; return; } const l=b.dataset.l; on[l]=!on[l]; b.classList.toggle('on',on[l]); paintLive(); counts(); });
+  document.getElementById('bandGo').onclick=()=>{ if(!flags.built){ msg2.textContent='Place the clave first (Job 1).'; return; } mineLoop.stop(); band.start(s=>{ rows.forEach(r=>liveCells[r].forEach((b,i)=>b.classList.toggle('now',i===s))); }); anyPlay=true; counts(); };
+  document.getElementById('bandStop').onclick=()=>{ band.stop(); rows.forEach(r=>liveCells[r].forEach(b=>b.classList.remove('now'))); };
+  document.getElementById('flipBtn').onclick=e=>{ if(!flags.all){ msg3.textContent='Turn on all five layers and play the band first.'; return; } flipped=!flipped; e.target.classList.toggle('on',flipped); e.target.textContent=flipped?'Flip the clave back to 3-2':'Flip the clave to 2-3'; paintLive(); if(flipped){ flags.flip=1; save(); msg3.textContent='The band is still in 3-2, so the clave now fights the piano, bass and congas. Hear it? The band does not break only because you can flip it back.'; } else msg3.textContent='Back in 3-2: everything lines up again.'; };
+  document.addEventListener('tabshow',()=>{ mineLoop.stop(); band.stop(); });
+  window.claveDone=()=>!!(flags.built&&flags.all&&flags.flip&&document.getElementById('ans-flip').value.trim());
+  window.pdfExtra=()=>'<h3>Clave Lab</h3><p>3-2 clave placed correctly: '+(flags.built?'yes':'no')+'. All five layers played together: '+(flags.all?'yes':'no')+'. Flipped the clave to 2-3: '+(flags.flip?'yes':'no')+'.</p>';
+})();
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300340-w20-l1", "title": "Lesson 1 \u00b7 From Son to Salsa: The Clave", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300340","tagged":"2026-12-11","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"al","state":"AL","label":"Alabama Course of Study"}],"item":[{"fw":"fl","code":"MU.912.O.1.1","role":"practice"},{"fw":"fl","code":"MU.912.S.1.3","role":"practice"},{"fw":"fl","code":"MU.912.H.1.1","role":"teach"},{"fw":"fl","code":"MU.912.H.1.4","role":"teach"},{"fw":"tx","code":"117.314(c)(1)(E)","role":"practice"},{"fw":"tx","code":"117.314(c)(1)(D)","role":"practice"},{"fw":"tx","code":"117.314(c)(5)(C)","role":"teach"},{"fw":"ar","code":"CR.1","role":"practice"},{"fw":"ar","code":"RE.8","role":"teach"},{"fw":"al","code":"15","role":"practice"},{"fw":"al","code":"10","role":"practice"},{"fw":"al","code":"3","role":"practice"},{"fw":"al","code":"20","role":"teach"}],"blocks":{"week-20-music-made-between-two-homes":{"hash":"65ab43759b98","tags":[{"fw":"fl","code":"MU.912.O.1.1","role":"teach"}]},"salsa-was-assembled-in-new-york":{"hash":"8f5957c15e6d","tags":[{"fw":"fl","code":"MU.912.H.1.1","role":"teach"},{"fw":"fl","code":"MU.912.H.1.4","role":"teach"},{"fw":"tx","code":"117.314(c)(5)(C)","role":"teach"},{"fw":"ar","code":"RE.8","role":"teach"},{"fw":"al","code":"20","role":"teach"}]},"ask-dr-cadence":{"hash":"781dd755b601","tags":[{"fw":"fl","code":"MU.912.O.1.1","role":"teach"},{"fw":"tx","code":"117.314(c)(1)(E)","role":"teach"},{"fw":"al","code":"15","role":"teach"}]},"check-the-clave":{"hash":"f7fcb910cf3c","tags":[{"fw":"fl","code":"MU.912.O.1.1","role":"practice"},{"fw":"tx","code":"117.314(c)(1)(D)","role":"practice"},{"fw":"ar","code":"CR.1","role":"practice"},{"fw":"al","code":"10","role":"practice"}]},"clave-lab-place-it-play-it-break-it":{"hash":"7d98f71ff30f","tags":[{"fw":"fl","code":"MU.912.O.1.1","role":"practice"},{"fw":"tx","code":"117.314(c)(1)(E)","role":"practice"},{"fw":"ar","code":"CR.1","role":"practice"},{"fw":"al","code":"15","role":"practice"}]},"build-the-3-2-clave-then-a-band-around-i":{"hash":"d259c96a7a1e","tags":[{"fw":"fl","code":"MU.912.O.1.1","role":"practice"},{"fw":"fl","code":"MU.912.S.1.3","role":"practice"},{"fw":"tx","code":"117.314(c)(1)(E)","role":"practice"},{"fw":"ar","code":"CR.1","role":"practice"},{"fw":"al","code":"3","role":"practice"}]},"your-listening-notes":{"hash":"51642391e64a","tags":[{"fw":"fl","code":"MU.912.O.1.1","role":"practice"},{"fw":"tx","code":"117.314(c)(1)(E)","role":"practice"}]}}}</script>
+</body></html>

@@ -1260,6 +1260,34 @@ _Week 1 and major projects not posted yet_
 
 _Not posted yet_
 
+#### Spring Semester, Weeks 20 to 36 (Dr. Cadence)
+
+**Week Lessons**
+
+- [Semester map (65 lessons)](https://optimaondemand.github.io/optima-pilot-samples/hs-music-of-the-world-s2/index.html)
+- [Week 20: Latin Diaspora and Urban Music](https://optimaondemand.github.io/optima-pilot-samples/hs-music-of-the-world-s2/lesson-w20-l1-son-to-salsa-the-clave.html)
+- [Week 21: Native American Contemporary Music](https://optimaondemand.github.io/optima-pilot-samples/hs-music-of-the-world-s2/lesson-w21-l1-two-toolboxes.html)
+- [Week 22: Music and Social Justice](https://optimaondemand.github.io/optima-pilot-samples/hs-music-of-the-world-s2/lesson-w22-l1-why-movements-sing.html)
+- [Week 23: K-Pop, BTS and the Korean Wave](https://optimaondemand.github.io/optima-pilot-samples/hs-music-of-the-world-s2/lesson-w23-l1-the-machine-behind-the-music.html)
+- [Week 24: Afrobeats and Pan-African Music](https://optimaondemand.github.io/optima-pilot-samples/hs-music-of-the-world-s2/lesson-w24-l1-highlife-and-the-family-tree.html)
+- [Week 25: Film Music and World Soundtracks](https://optimaondemand.github.io/optima-pilot-samples/hs-music-of-the-world-s2/lesson-w25-l1-the-invisible-storyteller.html)
+- [Week 26: Electronic Music and Global Technology](https://optimaondemand.github.io/optima-pilot-samples/hs-music-of-the-world-s2/lesson-w26-l1-music-from-electricity.html)
+- [Week 27: Music and the Natural World](https://optimaondemand.github.io/optima-pilot-samples/hs-music-of-the-world-s2/lesson-w27-l1-three-layers-of-sound.html)
+- [Week 28: Jewish Diaspora Music and Klezmer](https://optimaondemand.github.io/optima-pilot-samples/hs-music-of-the-world-s2/lesson-w28-l1-nusach-and-the-augmented-second.html)
+- [Week 29: Celtic and Irish Traditional Music](https://optimaondemand.github.io/optima-pilot-samples/hs-music-of-the-world-s2/lesson-w29-l1-session-no-conductor.html)
+- [Week 30: Flamenco and Spanish Music](https://optimaondemand.github.io/optima-pilot-samples/hs-music-of-the-world-s2/lesson-w30-l1-three-peoples.html)
+- [Week 31: Music and the Body](https://optimaondemand.github.io/optima-pilot-samples/hs-music-of-the-world-s2/lesson-w31-l1-dance-entrainment.html)
+- [Week 32: Opera Across the World](https://optimaondemand.github.io/optima-pilot-samples/hs-music-of-the-world-s2/lesson-w32-l1-the-total-art-form.html)
+- [Week 33: War, Mourning and Memorial Music](https://optimaondemand.github.io/optima-pilot-samples/hs-music-of-the-world-s2/lesson-w33-l1-when-words-fail.html)
+- [Week 34: World Fusion and Hybrid Genres](https://optimaondemand.github.io/optima-pilot-samples/hs-music-of-the-world-s2/lesson-w34-l1-every-tradition-is-a-blend.html)
+- [Week 35: Music Production and the Creative Future](https://optimaondemand.github.io/optima-pilot-samples/hs-music-of-the-world-s2/lesson-w35-l1-phonograph-to-streaming.html)
+- [Week 36: Finals and Course Synthesis](https://optimaondemand.github.io/optima-pilot-samples/hs-music-of-the-world-s2/lesson-w36-l1-course-synthesis.html)
+
+**Major Project**
+
+- [Q3 Project: Music and Identity](https://optimaondemand.github.io/optima-pilot-samples/hs-music-of-the-world-s2/lesson-w27-l4-q3-project-music-and-identity.html)
+- [Final Research Presentation](https://optimaondemand.github.io/optima-pilot-samples/hs-music-of-the-world-s2/lesson-w36-l3-final-research-presentation.html)
+
 ### Health Opportunities through Physical Education (HOPE) (Grades 9–12 · Physical Education · 3026010)
 
 #### Unit 1 · Week 1 — Welcome to HOPE

@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 1 · The Cantor's Art and the Augmented Second</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}
+.three .c{background:#fff;border:2px solid var(--navy);border-top-width:8px;border-radius:12px;padding:12px}
+.three .c.now{border-color:var(--red)}
+.three .c small{display:block;color:var(--muted);letter-spacing:1px;font-size:12px}
+.three .c h4{margin:2px 0 4px;color:var(--red);font-size:22px}
+.scale{display:flex;gap:6px;margin:14px 0;align-items:flex-end;flex-wrap:wrap}
+.scale button{width:62px;height:96px;border-radius:0 0 10px 10px;border:2px solid var(--navy);background:#f4f0e6;font:700 16px inherit;color:var(--navy);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:8px;touch-action:manipulation}
+.scale button small{font-weight:400;font-size:11px;color:var(--muted)}
+.scale button.dn{background:#e9b9ab}
+.scale .gap{align-self:center;color:var(--red);font-weight:700;font-size:13px;text-align:center;width:70px;line-height:1.2}
+.steps{display:flex;gap:6px;flex-wrap:wrap;font-size:13px;margin:4px 0 10px;color:var(--muted)}
+.steps span{border:1px solid var(--line);border-radius:6px;padding:2px 8px;background:#fff}
+.steps span.aug{background:var(--red);color:#fff;border-color:var(--red);font-weight:700}
+.dronebar{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}
+@media (max-width:760px){.three{grid-template-columns:1fr}.scale button{width:44px}}
+</style></head>
+<body data-lesson="motw-w28-l1" data-hero="img/w28-klezmer-band-1923.jpg" data-hero-credit="Photo: unknown, from the Forverts, 1923. Public domain.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · MUSIC OF THE WORLD</div><h1><a href="index.html" title="Back to the semester map">Lesson 1 · The Cantor's Art and the Augmented Second</a></h1><div class="meta">Week 28 · Jewish Diaspora Music and Klezmer · Lesson 1 of 3 · 10 points · about 50 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Start Here">
+  <h2>Week 28: how does a scattered people keep one sound?</h2>
+  <div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to describe the cantorial tradition and explain how nusach works like the maqam and raga systems.</li><li>I will be able to identify the Ahava Raba mode by its augmented second.</li><li>I will be able to explain why the Jewish and Arab worlds share that dramatic interval.</li></ul></div>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Jewish music spans roughly 3,000 years and every inhabited continent. Wherever Jewish communities lived, they absorbed the music around them and transformed it, while keeping distinctive melodic threads that connect back to ancient roots. This week you meet two of those threads: the cantorial tradition of the synagogue, and klezmer, the celebratory instrumental music of Eastern European Jewish life. This lesson teaches about a living religious tradition, so we listen and analyze with respect.</div></div>
+  <p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p>
+  <div class="act"><span class="num">1</span><h3>Your name</h3><input type="text" data-save="name" placeholder="First and last name"></div>
+  <div class="act g"><span class="num">2</span><h3>First instinct</h3>
+    <p>Imagine a community scattered across a dozen countries for centuries, with no shared government and often no shared spoken language. <b>How could music help them stay one people?</b> Two or three sentences. There is no wrong answer.</p>
+    <textarea id="ans-instinct" data-save="instinct" data-label="My first instinct: how could music help a scattered community stay one people?" placeholder="I think music could help by..."></textarea>
+    <p>How well do you remember the sound of the augmented second in maqam Hijaz?</p>
+    <select data-save="conf1" data-label="How well I remember the augmented second in maqam Hijaz (1 to 5)"><option value="">Choose 1 to 5</option><option>1 · not at all</option><option>2</option><option>3</option><option>4</option><option>5 · very well</option></select>
+  </div>
+  <div class="next"><button class="btn">Continue to The Cantor's Art →</button></div>
+</section>
+<section class="tab" data-title="The Cantor's Art">
+  <h2>Start in the synagogue</h2>
+  <p>The cantor (in Hebrew, <b>hazzan</b>) is the singer who chants the Jewish liturgy, and cantorial singing is one of the world's oldest continuously practiced vocal traditions. It is not free improvisation and not fixed composition. It is organized by <b>nusach</b>: a system of liturgical modes, where each mode belongs to specific prayers, times of day, and moments in the Jewish calendar. The High Holiday nusach of Rosh Hashanah and Yom Kippur moves in half steps and minor-third inflections that create awe and introspection. The Shabbat nusach is warmer and more flowing. A trained listener can tell what day it is, and even which service, from the melody alone.</p>
+  <p>If "a system of modes tied to context" sounds familiar, it should. You have met this idea twice already this year.</p>
+  <div class="three">
+    <div class="c"><small>INDIA</small><h4>Raga</h4>Melodic frameworks tied to times of day and emotional states (rasa).</div>
+    <div class="c"><small>MIDDLE EAST</small><h4>Maqam</h4>A family of modes, each with its own character, ornaments, and expectations.</div>
+    <div class="c now"><small>TODAY · JEWISH LITURGY</small><h4>Nusach</h4>Modes tied to specific prayers, seasons, and moments in the calendar.</div>
+  </div>
+  <p class="credit">Three cultures, one shared idea: a mode is more than a scale. It carries a time, a mood, and a meaning.</p>
+  <p>In the 19th and early 20th centuries, great cantors such as <b>Yossele Rosenblatt</b>, <b>Gershon Sirota</b>, and <b>Moshe Koussevitzky</b> were celebrities on the level of opera stars, with commercially released recordings that sold widely. Their virtuosic, ornamented, emotionally direct style flowed into American popular singing: Al Jolson, Eddie Cantor, Barry Manilow, and Barbra Streisand all come from families with cantorial backgrounds, and you can hear the synagogue's ornamental directness in their voices.</p>
+  <figure class="fig"><img src="img/w28-rosenblatt-1918.jpg" alt="Black and white portrait in profile of a bearded man in round glasses and a dark velvet cap" loading="lazy" style="max-width:420px;margin:auto;display:block"><figcaption>Cantor Yossele Rosenblatt, about 1918.<span class="cr">Photo: Bain News Service, about 1918, Library of Congress. Public domain, via Wikimedia Commons.</span></figcaption></figure>
+  <div class="act g"><span class="num">3</span><h3>Check it</h3>
+    <p>Nusach is best described as...</p>
+    <div class="choice" data-q="nusach" data-label="What nusach is" data-ans="a system of liturgical modes tied to specific prayers and seasons" data-no="Reread the first paragraph. Which phrase describes a system of modes tied to context?"><button>a fast klezmer wedding dance</button><button>the wordless melody of the Hasidic tradition</button><button>a system of liturgical modes tied to specific prayers and seasons</button><button>the low drum pattern under a bulgar</button></div>
+    <p>Which pairing matches the "mode tied to time and mood" idea in each culture?</p>
+    <div class="choice" data-q="trio" data-label="Raga, maqam, nusach" data-ans="India: raga · Middle East: maqam · Jewish liturgy: nusach" data-no="Look at the three cards: which name belongs to which culture?"><button>India: nusach · Middle East: raga · Jewish liturgy: maqam</button><button>India: maqam · Middle East: nusach · Jewish liturgy: raga</button><button>India: raga · Middle East: maqam · Jewish liturgy: nusach</button><button>India: raga · Middle East: nusach · Jewish liturgy: maqam</button></div>
+  </div>
+  <div class="next"><button class="btn">Continue to Ahava Raba →</button></div>
+</section>
+<section class="tab" data-title="Ahava Raba">
+  <h2>The mode behind "the Jewish sound"</h2>
+  <p>One mode above all others creates what many listeners recognize as "the Jewish sound," in both cantorial singing and klezmer: <b>Ahava Raba</b>. Its signature is a single dramatic interval, an <b>augmented second</b>: an extra-wide step between the second and third notes of the scale. Play the scale below, one octave starting on E. Then find where the gap falls.</p>
+  <div class="act" data-done="scaleDone"><span class="num">4</span><h3>Play Ahava Raba</h3>
+    <div class="dronebar"><button class="btn ghost" id="drn">♪ Drone on E</button><button class="btn" id="upDown">▶ Play the scale up</button><button class="btn ghost" id="majBtn">Compare: an ordinary scale on E</button></div>
+    <div class="scale" id="scale"></div>
+    <div class="steps" id="steps"></div>
+    <p class="credit">The step between notes 2 and 3 (F to G sharp) is the augmented second. Every other step is a half step or a whole step.</p>
+    <p>Play the scale, then play the ordinary scale for comparison. In your own words, what is different about the sound at the second and third notes?</p>
+    <textarea id="ans-aug" data-save="aug" data-label="What the augmented second sounds like to me" placeholder="At the second and third notes I hear..."></textarea>
+  </div>
+  <div class="key"><b class="k">THE SAME LEAP IN THE MAQAM WORLD</b>Maqam Hijaz places the same augmented second between its second and third notes. Two neighboring traditions, one shared dramatic leap. That is not a coincidence. Jewish communities lived for centuries inside the Ottoman and Arab worlds, and the two modal systems shaped each other. When you hear a klezmer clarinet leap across that wide gap, you are hearing the same dramatic interval that gives maqam Hijaz its intensity, carried into Eastern Europe and put to new work.</div>
+  <div class="act g"><span class="num">5</span><h3>Check it</h3>
+    <p>The signature sound of the Ahava Raba mode is...</p>
+    <div class="choice" data-q="ahava" data-label="Signature of Ahava Raba" data-ans="an augmented second, an extra-wide step between notes 2 and 3" data-no="Look at the scale you played. Where is the extra-wide step?"><button>quarter tones between every step of the scale</button><button>a steady one-drop rhythm on the offbeat</button><button>two players interlocking alternate notes of one melody</button><button>an augmented second, an extra-wide step between notes 2 and 3</button></div>
+    <p>Why do maqam Hijaz and Ahava Raba share the same augmented second?</p>
+    <div class="choice" data-q="shared" data-label="Why the shared interval" data-ans="Jewish communities lived for centuries inside the Ottoman and Arab worlds, and the modal systems shaped each other" data-no="Reread the box above the check."><button>It is a coincidence with no historical link</button><button>Jewish communities lived for centuries inside the Ottoman and Arab worlds, and the modal systems shaped each other</button><button>Both were invented by one composer in 1950</button><button>Both come from the same drum rhythm</button></div>
+  </div>
+  <details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs">
+    <button data-a="A cantor, in Hebrew a hazzan, is the singer who chants the liturgy in the synagogue. Cantors train for years in nusach and ornament.">What is a cantor?</button>
+    <button data-a="An augmented second is a step that is bigger than a whole step and smaller than a minor third. In Ahava Raba it sits between the second and third notes, so the melody seems to leap across a gap.">What is an augmented second?</button>
+    <button data-a="Maqam is the system of modes used across the Arab world and neighboring regions. Hijaz is one maqam with an augmented second between its second and third notes.">What is maqam Hijaz?</button>
+    <button data-a="This course teaches about the tradition from publicly released recordings. You are asked to listen and describe, not to perform or imitate liturgy.">Do I have to perform anything?</button>
+  </div><div class="ans"></div></details>
+  <div class="next"><button class="btn">Continue to My Notes →</button></div>
+</section>
+<section class="tab" data-title="My Notes">
+  <h2>Pull the pieces together</h2>
+  <div class="act g"><span class="num">6</span><h3>Three cultures, one idea</h3>
+    <p>In your own words, explain how nusach works like raga and maqam. What does a mode carry besides notes?</p>
+    <textarea id="ans-modes" data-save="modes" data-label="How nusach works like raga and maqam" placeholder="A mode carries... In nusach, ..."></textarea>
+    <p>Rosenblatt, Jolson, Streisand: what does the lesson say about how cantorial style reached American popular singing?</p>
+    <textarea id="ans-pop" data-save="pop" data-label="How cantorial style reached American popular singing" placeholder="The cantorial style reached pop singing because..."></textarea>
+  </div>
+  <div class="act"><span class="num">7</span><h3>Before you turn in</h3>
+    <div class="checklist"><label><input type="checkbox"> I played the Ahava Raba scale and the comparison.</label><label><input type="checkbox"> I answered every check.</label><label><input type="checkbox"> I wrote my first instinct.</label></div>
+    <p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p>
+    <button class="btn green" id="pdfBtn">📄 Save my PDF</button>
+  </div>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Next lesson you play a klezmer clarinet, the instrument that learned to cry.</div></div>
+</section>
+</main>
+<footer>Music of the World · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="deco.js"></script>
+<script>
+(function(){
+  const $=id=>document.getElementById(id),K='motw-w28-l1:',fl=JSON.parse(localStorage.getItem(K+'flags')||'{}');
+  function flag(f){if(fl[f])return;fl[f]=1;localStorage.setItem(K+'flags',JSON.stringify(fl));document.dispatchEvent(new Event('input'));}
+  const AR=[164.81,174.61,207.65,220,246.94,261.63,293.66,329.63],AN=['E','F','G♯','A','B','C','D','E'],MJ=[164.81,185,207.65,220,246.94,277.18,311.13,329.63],MN=['E','F♯','G♯','A','B','C♯','D♯','E'];
+  let mode='ar';const sc=$('scale');
+  function note(f,t0,len,type){const c=ac(),t=t0||c.currentTime,o=c.createOscillator(),fi=c.createBiquadFilter(),g=c.createGain();o.type=type||'sawtooth';o.frequency.value=f;fi.type='lowpass';fi.frequency.value=1800;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.2,t+.03);g.gain.setValueAtTime(.2,t+len-.1);g.gain.linearRampToValueAtTime(0,t+len);o.connect(fi);fi.connect(g);g.connect(c.destination);o.start(t);o.stop(t+len+.02);}
+  function render(){sc.innerHTML='';const F=mode==='ar'?AR:MJ,N=mode==='ar'?AN:MN;F.forEach((f,i)=>{const b=document.createElement('button');b.innerHTML=N[i]+'<small>'+(i+1)+'</small>';b.onclick=()=>{note(f,0,.7);b.classList.add('dn');setTimeout(()=>b.classList.remove('dn'),300);flag(mode==='ar'?'ar':'mj');};sc.appendChild(b);if(mode==='ar'&&i===1){const g=document.createElement('div');g.className='gap';g.textContent='augmented second';sc.appendChild(g);}});
+    $('steps').innerHTML=(mode==='ar'?['half','AUGMENTED SECOND','half','whole','half','whole','whole']:['whole','whole','half','whole','whole','whole','half']).map(s=>'<span'+(s.startsWith('AUG')?' class="aug"':'')+'>'+s+'</span>').join('');}
+  render();
+  $('upDown').onclick=()=>{mode='ar';render();const c=ac(),t=c.currentTime+.05;AR.forEach((f,i)=>note(f,t+i*.45,.42));flag('ar');};
+  $('majBtn').onclick=()=>{mode=mode==='ar'?'mj':'ar';$('majBtn').textContent=mode==='ar'?'Compare: an ordinary scale on E':'Back to Ahava Raba';render();if(mode==='mj'){const c=ac(),t=c.currentTime+.05;MJ.forEach((f,i)=>note(f,t+i*.45,.42));flag('mj');}};
+  let dr=null;$('drn').onclick=()=>{if(dr){dr.forEach(x=>x.stop());dr=null;$('drn').textContent='♪ Drone on E';return;}const c=ac();dr=[82.41,164.81].map(f=>{const o=c.createOscillator(),g=c.createGain();o.type='sawtooth';o.frequency.value=f;g.gain.value=.05;const fi=c.createBiquadFilter();fi.frequency.value=700;o.connect(fi);fi.connect(g);g.connect(c.destination);o.start();return o;});$('drn').textContent='■ Stop the drone';};
+  document.addEventListener('tabshow',()=>{if(dr){dr.forEach(x=>x.stop());dr=null;$('drn').textContent='♪ Drone on E';}});
+  window.scaleDone=()=>fl.ar&&fl.mj&&$('ans-aug').value.trim();
+  window.pdfExtra=()=>'<h3>Ahava Raba scale</h3><p>Played the scale and the comparison: '+((fl.ar&&fl.mj)?'yes':'no')+'.</p>';
+})();
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300340-w28-l1", "title": "Lesson 1 \u00b7 The Cantor's Art and the Augmented Second", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300340","tagged":"2026-12-11","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"al","state":"AL","label":"Alabama Course of Study"}],"item":[{"fw":"fl","code":"MU.912.H.1.5","role":"assess"},{"fw":"fl","code":"MU.912.O.3.1","role":"practice"},{"fw":"fl","code":"MU.912.H.1.1","role":"teach"},{"fw":"tx","code":"117.314(c)(5)(C)","role":"teach"},{"fw":"tx","code":"117.314(c)(5)(A)","role":"practice"},{"fw":"ar","code":"CN.11","role":"teach"},{"fw":"al","code":"20","role":"teach"},{"fw":"al","code":"10","role":"practice"}],"blocks":{"week-28-how-does-a-scattered-people-keep":{"hash":"70714ec7876c","tags":[{"fw":"fl","code":"MU.912.H.1.1","role":"teach"},{"fw":"fl","code":"MU.912.H.1.5","role":"teach"},{"fw":"tx","code":"117.314(c)(5)(C)","role":"teach"},{"fw":"ar","code":"CN.11","role":"teach"},{"fw":"al","code":"20","role":"teach"}]},"start-in-the-synagogue":{"hash":"fe4ba6ed1856","tags":[{"fw":"fl","code":"MU.912.H.1.1","role":"teach"},{"fw":"fl","code":"MU.912.H.1.5","role":"teach"},{"fw":"tx","code":"117.314(c)(5)(C)","role":"teach"},{"fw":"ar","code":"CN.11","role":"teach"},{"fw":"al","code":"20","role":"teach"}]},"today-jewish-liturgy":{"hash":"bad59eb16460","tags":[{"fw":"fl","code":"MU.912.H.1.5","role":"teach"},{"fw":"fl","code":"MU.912.O.3.1","role":"teach"},{"fw":"ar","code":"CN.11","role":"teach"}]},"check-it":{"hash":"3839116e159e","tags":[{"fw":"fl","code":"MU.912.H.1.5","role":"practice"},{"fw":"fl","code":"MU.912.O.3.1","role":"practice"}]},"play-ahava-raba":{"hash":"7b640276d97e","tags":[{"fw":"fl","code":"MU.912.H.1.5","role":"practice"},{"fw":"fl","code":"MU.912.O.3.1","role":"practice"},{"fw":"tx","code":"117.314(c)(5)(A)","role":"practice"},{"fw":"al","code":"10","role":"practice"}]},"check-it-2":{"hash":"0411c08edd4a","tags":[{"fw":"fl","code":"MU.912.O.3.1","role":"practice"}]},"pull-the-pieces-together":{"hash":"b4e55570409b","tags":[{"fw":"fl","code":"MU.912.H.1.5","role":"assess"}]}}}</script>
+</body></html>

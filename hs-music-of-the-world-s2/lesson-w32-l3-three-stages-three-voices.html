@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 3 · Listen: Three Stages, Three Voices</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.rec3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:12px 0}
+.rec3 .card{border-top:5px solid var(--navy)}.rec3 .card.j{border-top-color:var(--red)}
+.rec3 .card h4{margin:0 0 4px;color:var(--navy)}
+.lab{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+.lab .row{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}
+.lab .row button{font:600 15px/1.2 inherit;font-family:inherit;padding:12px 16px;border-radius:12px;border:2px solid var(--navy);background:var(--navy-l);color:var(--navy);cursor:pointer}
+.lab .row button:hover,.lab .row button.play{background:var(--navy);color:#fff}
+.lab .row button.heard{border-color:var(--ok)}
+.lab .row button.heard::after{content:" ✓";color:var(--ok)}
+.lab .row button.play.heard::after{color:#9fe0bb}
+.lines{position:relative;height:84px;margin:10px 0;background:linear-gradient(#fbf8f1,#f3ecdc);border-radius:10px;overflow:hidden}
+.lines .vc,.lines .bk{position:absolute;left:3%;right:3%;display:flex;align-items:center;gap:6px;height:24px}
+.lines .vc{top:10px}.lines .bk{top:48px}
+.lines .tag{font-size:12px;letter-spacing:2px;color:var(--muted);width:92px;flex:none}
+.lines i{flex:1;height:14px;border-radius:7px;background:#e7e0cf;transition:background .15s}
+.lines .vc i.on{background:var(--navy)}.lines .bk i.on{background:var(--red)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chips span{font-size:13px;border:1.5px solid var(--line);border-radius:999px;padding:3px 10px;background:#fff}
+.obs{border:1.5px dashed var(--line);border-radius:10px;padding:10px 14px;margin:10px 0;background:#fffdf8}
+.obs .row2{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:center;margin:6px 0}
+@media (max-width:760px){.rec3{grid-template-columns:1fr}.obs .row2{grid-template-columns:1fr}}
+</style></head>
+<body data-lesson="motw-w32-l3" data-hero="img/w32-schinkel-magic-flute.jpg" data-hero-credit="Karl Friedrich Schinkel, stage design for The Magic Flute. The Metropolitan Museum of Art, CC0.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · MUSIC OF THE WORLD</div><h1><a href="index.html" title="Back to the semester map">Lesson 3 · Listen: Three Stages, Three Voices</a></h1><div class="meta">Week 32 · Opera Across the World · Lesson 3 of 4 · 10 points · about 55 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Three Listenings">
+  <h2>Three stages, three voices</h2>
+  <div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to describe the timbre of a trained operatic voice and of a jingju voice in my own words.</li><li>I will be able to point to a moment where the accompaniment reacts to the singer.</li><li>I will be able to write a complete four-part Listening Journal entry on one performance.</li></ul></div>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Time to listen to the real thing. Watch as well as listen: staging is half of what opera is. You do not need to translate the Italian, German, or Chinese. Describe the sound of the voice in your own words, and never copy out any lyrics.</div></div>
+  <p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p>
+  <div class="act"><span class="num">1</span><h3>Your name</h3>
+    <input type="text" data-save="name" placeholder="First and last name">
+  </div>
+  <p>Use the links to find each performance on YouTube. Prefer official artist, label, opera house, or cultural-institution channels in the results.</p>
+  <div class="rec3">
+    <div class="card"><h4>1. Aria: Puccini, "Nessun Dorma" from Turandot</h4>The most famous tenor aria in the world, and a perfect specimen: the plot stops, one man pours out his certainty of victory, and the melody climbs to a climactic held high note. Luciano Pavarotti's performances made it a global anthem, especially after the 1990 World Cup. <b>Listen for</b> how the orchestra swells under the voice at the end.<p><a class="btn" href="https://www.youtube.com/results?search_query=Puccini+Nessun+Dorma+Turandot" target="_blank" rel="noopener">▶ Search YouTube</a></p></div>
+    <div class="card"><h4>2. Aria: Mozart, the Queen of the Night aria from The Magic Flute</h4>The soprano counterpart: a furious mother demands revenge in rapid-fire staccato notes at the very top of the soprano range, some of the highest notes in the standard repertoire. Even at maximum rage, this is an aria: time stops so the emotion can blaze.<p><a class="btn" href="https://www.youtube.com/results?search_query=Mozart+Queen+of+the+Night+aria+Magic+Flute" target="_blank" rel="noopener">▶ Search YouTube</a></p></div>
+    <div class="card j"><h4>3. Jingju: a Beijing Opera excerpt</h4>Choose a staged excerpt with full costume and makeup. <b>Watch for</b> the bright, tense vocal placement, the percussion punctuating each gesture, the painted faces, and any acrobatics. Try to name at least one role type: sheng, dan, jing, or chou.<p><a class="btn" href="https://www.youtube.com/results?search_query=Beijing+Opera+jingju+performance+excerpt" target="_blank" rel="noopener">▶ Search YouTube</a></p></div>
+  </div>
+  <p class="credit">Videos belong to their creators and are shared here for learning.</p>
+  <div class="key"><b class="k">TRACK THE TIMBRE</b>As you move from the arias to the jingju excerpt, track timbre above all. The Western voices are round and resonant. The jingju voice is high, bright, and deliberately tense. Neither is the "right" way to sing. Each is a trained sound that its own audience recognizes as beautiful.</div>
+  <div class="act g"><span class="num">2</span><h3>Listening log</h3>
+    <p>After you watch each one, write one thing you noticed. Short is fine.</p>
+    <input type="text" id="ans-l1" data-save="l1" data-label="Nessun Dorma: one thing I noticed" placeholder="Nessun Dorma: I noticed...">
+    <input type="text" id="ans-l2" data-save="l2" data-label="Queen of the Night: one thing I noticed" placeholder="Queen of the Night: I noticed...">
+    <input type="text" id="ans-l3" data-save="l3" data-label="Jingju excerpt: one thing I noticed" placeholder="Jingju: I noticed...">
+  </div>
+  <div class="act g"><span class="num">3</span><h3>Check what you heard</h3>
+    <p>1. Why is "Nessun Dorma" an aria?</p>
+    <div class="choice" data-q="nd" data-label="Why Nessun Dorma is an aria" data-ans="The plot stops while one character pours out a single feeling in full melody" data-ok="Yes. One man, one feeling, a full melody, and the orchestra behind him." data-no="Think about what the story is doing while he sings."><button>Characters trade news quickly in speech rhythm</button><button>The plot stops while one character pours out a single feeling in full melody</button><button>It is the text of the opera</button><button>It is the lowest male voice type</button></div>
+  </div>
+  <div class="next"><button class="btn">Continue to Timbre Lab →</button></div>
+</section>
+<section class="tab" data-title="Timbre Lab">
+  <h2>Hear the difference</h2>
+  <p><b>Timbre</b> is the color or quality of a sound: what makes a violin sound different from a flute on the same note. Two traditions, two trained sounds. Below are computer stand-ins built in your browser. They are not real singers, but they point at the difference you are listening for.</p>
+  <div class="act g" data-done="toneDone"><span class="num">4</span><h3>Tone A and Tone B</h3>
+    <div class="lab"><div class="row"><button id="tA">▶ Tone A</button><button id="tB">▶ Tone B</button></div></div>
+    <p>1. Which tone is closer to the <b>round, resonant</b> sound of the Western operatic voice?</p>
+    <div class="choice" data-q="tA" data-label="Round, resonant tone" data-ans="Tone A" data-ok="Yes. Tone A is low and rounded. Tone B is high and bright." data-no="Play both again. Which one is warmer and rounder?"><button>Tone A</button><button>Tone B</button></div>
+    <p>2. Which tone is closer to the <b>high, bright, tense</b> jingju placement?</p>
+    <div class="choice" data-q="tB" data-label="High, bright, tense tone" data-ans="Tone B" data-ok="Yes. Bright and penetrating." data-no="Play both again. Which one is higher and thinner?"><button>Tone A</button><button>Tone B</button></div>
+  </div>
+  <h3>How the accompaniment answers the voice</h3>
+  <p>In an aria the orchestra swells under the singer. In jingju the percussion punctuates each gesture. Press each button to hear the same four-note phrase three ways. Watch the two lines: the top line is the voice, the bottom line is the accompaniment.</p>
+  <div class="act" data-done="accDone"><span class="num">5</span><h3>Same phrase, three accompaniments</h3>
+    <div class="lab">
+      <div class="lines" aria-hidden="true"><div class="vc"><span class="tag">VOICE</span><i></i><i></i><i></i><i></i></div><div class="bk"><span class="tag">BAND</span><i></i><i></i><i></i><i></i></div></div>
+      <div class="row"><button id="a0">▶ Voice alone</button><button id="a1">▶ With orchestra swell</button><button id="a2">▶ With percussion</button></div>
+    </div>
+    <div class="tally" id="accTally" aria-live="polite"></div>
+  </div>
+  <div class="act g"><span class="num">6</span><h3>Check the accompaniment</h3>
+    <p>In a jingju performance, which sounds punctuate every entrance and gesture?</p>
+    <div class="choice" data-q="perc" data-label="What punctuates jingju gestures" data-ans="Sharp percussion: gongs, cymbals, and clappers" data-ok="Yes. The percussion sits onstage and answers every move." data-no="Think about what you heard in the third button."><button>A hidden string orchestra in a pit</button><button>Sharp percussion: gongs, cymbals, and clappers</button><button>A pipe organ</button><button>Recorded sound effects</button></div>
+    <p>In a Western aria, what usually happens behind the voice?</p>
+    <div class="choice" data-q="orch" data-label="Behind the voice in an aria" data-ans="The whole orchestra supports and swells under the singer" data-ok="Yes. A full orchestra behind one voice." data-no="Think about the second button."><button>Only a single drum plays</button><button>The whole orchestra supports and swells under the singer</button><button>Nothing: arias are sung alone</button><button>The audience claps along</button></div>
+  </div>
+  <div class="next"><button class="btn">Continue to Journal Entry #27 →</button></div>
+</section>
+<section class="tab" data-title="Journal Entry #27">
+  <h2>Listening Journal Entry #27</h2>
+  <p>Choose <b>one</b> of the three performances and write your entry here. Do not copy out or translate any lyrics. Titles, performers, and links are fine.</p>
+  <div class="act g"><span class="num">7</span><h3>Header</h3>
+    <select data-save="jrec" data-label="Recording"><option value="">Choose a recording</option><option>Puccini, "Nessun Dorma" from Turandot</option><option>Mozart, the Queen of the Night aria from The Magic Flute</option><option>Beijing Opera (jingju) excerpt</option></select>
+    <p class="credit">Module 32</p>
+    <select data-save="jtrad" data-label="Tradition"><option value="">Tradition</option><option>Western opera</option><option>Beijing Opera (jingju)</option></select>
+    <input type="text" id="ans-jperf" data-save="jperf" data-label="Performer (and the channel where I watched)" placeholder="Performer, and the channel where you watched">
+  </div>
+  <div class="act g"><span class="num">8</span><h3>Timestamp observations</h3>
+    <p>Two specific moments, each with an approximate time. Across the two, use at least <b>three of the six elements</b>.</p>
+    <div class="chips"><span>pitch</span><span>rhythm</span><span>dynamics</span><span>timbre</span><span>texture</span><span>form</span></div>
+    <div class="obs"><div class="row2"><b>Observation 1: timbre</b><input type="text" id="ans-t1" data-save="t1" data-label="Observation 1 timestamp" placeholder="Time, such as 1:20"></div>
+      <textarea id="ans-o1" data-save="o1" data-label="Observation 1: the trained sound of the voice, in my own words" placeholder="The voice sounds (round and resonant, or high, bright, and tense)... because..."></textarea></div>
+    <div class="obs"><div class="row2"><b>Observation 2: the accompaniment reacts</b><input type="text" id="ans-t2" data-save="t2" data-label="Observation 2 timestamp" placeholder="Time, such as 2:45"></div>
+      <textarea id="ans-o2" data-save="o2" data-label="Observation 2: a moment the accompaniment reacts to the singer" placeholder="At this moment the orchestra swells... or the percussion punctuates..."></textarea></div>
+    <input type="text" id="ans-els" data-save="els" data-label="The elements I used" placeholder="Elements I used (at least three): timbre, ...">
+  </div>
+  <div class="act g"><span class="num">9</span><h3>Cultural context note</h3>
+    <p>One or two sentences connecting the recording to opera as a total art form, the aria's job of stopping time, or jingju's conventions (role types, face-paint codes, symbolic staging).</p>
+    <textarea id="ans-ctx" data-save="ctx" data-label="Cultural context note" placeholder="This recording connects to..."></textarea>
+  </div>
+  <div class="act g"><span class="num">10</span><h3>Personal reflection</h3>
+    <p>One honest observation: what was unfamiliar, what surprised you, what did you respond to? Describe the sound of the voice in your own words.</p>
+    <textarea id="ans-refl" data-save="refl" data-label="Personal reflection" placeholder="What surprised me was..."></textarea>
+  </div>
+  <details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs">
+    <button data-a="Timbre is the quality or color of a sound. Try words like round, resonant, warm, bright, thin, nasal, tense, or smooth, and say where you hear it, with a time.">How do I describe timbre?</button>
+    <button data-a="No. Name the title and the performer and describe what you hear. Never copy or translate lyrics into your journal.">Do I need to translate the words?</button>
+    <button data-a="In an aria, listen for the orchestra swelling, getting louder under the singer, usually near the climax. In jingju, listen for a gong, cymbal, or clapper hit that lands exactly when an actor moves.">What does the accompaniment reacting sound like?</button>
+    <button data-a="The Listening Journal is the same single Word document you have kept all year. Add Entry #27 to it. This page's PDF is your record for this lesson.">Where does Entry #27 go?</button>
+  </div><div class="ans"></div></details>
+  <div class="next"><button class="btn">Continue to My Pass →</button></div>
+</section>
+<section class="tab" data-title="My Pass">
+  <h2>Before you turn in</h2>
+  <div class="act"><span class="num">11</span><h3>Before you turn in</h3>
+    <div class="checklist"><label><input type="checkbox"> Timbre is one of my elements.</label><label><input type="checkbox"> I caught the accompaniment reacting.</label><label><input type="checkbox"> I used at least three of the six elements.</label><label><input type="checkbox"> I copied and translated no lyrics.</label></div>
+    <p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment. Keep your Entry #27 in your Listening Journal document too.</p>
+    <button class="btn green" id="pdfBtn">📄 Save my PDF</button>
+  </div>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>You have heard the arias and the jingju voice. Next lesson you put the two traditions side by side in a chart and write your answer to the week's big question.</div></div>
+</section>
+</main>
+<footer>Music of the World · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="deco.js"></script>
+<script>
+(function(){
+  const P='motw-w32-l3:'; const store=(k,v)=>localStorage.setItem(P+k,JSON.stringify(v)), load=(k,d)=>JSON.parse(localStorage.getItem(P+k)||JSON.stringify(d));
+  function voxRound(f,dur,at){ const c=ac(),t=c.currentTime+(at||0),o=c.createOscillator(),o2=c.createOscillator(),lfo=c.createOscillator(),lg=c.createGain(),mix=c.createGain(),g=c.createGain();
+    o.type='sawtooth';o2.type='sawtooth';o.frequency.value=f;o2.frequency.value=f*1.004;lfo.frequency.value=5.6;lg.gain.value=f*.012;lfo.connect(lg);lg.connect(o.frequency);lg.connect(o2.frequency);o.connect(mix);o2.connect(mix);
+    [[800,1],[1150,.6],[2800,.3]].forEach(([fr,a])=>{const b=c.createBiquadFilter();b.type='bandpass';b.frequency.value=fr;b.Q.value=5;const ga=c.createGain();ga.gain.value=a*2.2;mix.connect(b);b.connect(ga);ga.connect(g);});
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.42,t+.12);g.gain.setValueAtTime(.42,t+dur-.2);g.gain.linearRampToValueAtTime(0,t+dur);g.connect(c.destination);[o,o2,lfo].forEach(x=>{x.start(t);x.stop(t+dur+.05);}); }
+  function voxBright(f,dur,at){ const c=ac(),t=c.currentTime+(at||0),o=c.createOscillator(),lfo=c.createOscillator(),lg=c.createGain(),b=c.createBiquadFilter(),h=c.createBiquadFilter(),g=c.createGain();
+    o.type='sawtooth';o.frequency.value=f;lfo.frequency.value=6.5;lg.gain.value=f*.006;lfo.connect(lg);lg.connect(o.frequency);b.type='bandpass';b.frequency.value=2300;b.Q.value=2.2;h.type='highpass';h.frequency.value=500;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.3,t+.06);g.gain.setValueAtTime(.3,t+dur-.15);g.gain.linearRampToValueAtTime(0,t+dur);o.connect(h);h.connect(b);b.connect(g);g.connect(c.destination);[o,lfo].forEach(x=>{x.start(t);x.stop(t+dur+.05);}); }
+  const hs=load('tones',{});
+  function tone(id,k,fn){ const b=document.getElementById(id); if(hs[k]) b.classList.add('heard'); b.onclick=()=>{ b.classList.add('play'); fn(); setTimeout(()=>b.classList.remove('play'),1500); hs[k]=1; store('tones',hs); b.classList.add('heard'); }; }
+  tone('tA','A',()=>{ voxRound(330,.7,0); voxRound(392,.7,.75); });
+  tone('tB','B',()=>{ voxBright(880,.5,0); voxBright(1047,.5,.55); });
+  window.toneDone=()=>hs.A&&hs.B;
+  /* accompaniment demo */
+  const NOTES=[392,440,494,587]; const vc=document.querySelectorAll('.lines .vc i'), bk=document.querySelectorAll('.lines .bk i'), ah=load('acc',{}), tally=document.getElementById('accTally');
+  function showTally(){ tally.textContent=Object.keys(ah).length+' of 3 versions heard'; } showTally();
+  function flash(i,which){ const el=(which?bk:vc)[i]; el.classList.add('on'); setTimeout(()=>el.classList.remove('on'),520); }
+  function phrase(mode){ NOTES.forEach((f,i)=>{ voxRound(f,.55,i*.65); setTimeout(()=>flash(i,0),i*650);
+      if(mode===2){ const c=ac(); const t=c.currentTime+i*.65; const n=c.createBufferSource(),fl=c.createBiquadFilter(),g=c.createGain(); n.buffer=noiseBuf(); fl.type='bandpass'; fl.frequency.value=2600; g.gain.setValueAtTime(.7,t); g.gain.exponentialRampToValueAtTime(.001,t+.07); n.connect(fl); fl.connect(g); g.connect(c.destination); n.start(t); n.stop(t+.09);
+        const o=c.createOscillator(),og=c.createGain(); o.frequency.value=190*(i===3?1:1.02); og.gain.setValueAtTime(i===3?.3:.12,t); og.gain.exponentialRampToValueAtTime(.001,t+(i===3?1.4:.3)); o.connect(og); og.connect(c.destination); o.start(t); o.stop(t+1.5); setTimeout(()=>flash(i,1),i*650); } });
+    if(mode===1){ const c=ac(),t=c.currentTime; [196,247,294].forEach(f=>{ const o=c.createOscillator(),fl=c.createBiquadFilter(),g=c.createGain(); o.type='sawtooth'; o.frequency.value=f; fl.type='lowpass'; fl.frequency.value=1300; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.08,t+2.4); g.gain.linearRampToValueAtTime(0,t+3.0); o.connect(fl); fl.connect(g); g.connect(c.destination); o.start(t); o.stop(t+3.1); }); [0,1,2,3].forEach(i=>setTimeout(()=>flash(i,1),i*650)); } }
+  [0,1,2].forEach(m=>{ const b=document.getElementById('a'+m); if(ah[m]) b.classList.add('heard'); b.onclick=()=>{ b.classList.add('play'); phrase(m); setTimeout(()=>b.classList.remove('play'),2800); ah[m]=1; store('acc',ah); b.classList.add('heard'); showTally(); }; });
+  window.accDone=()=>Object.keys(ah).length>=3;
+  window.pdfExtra=()=>'<h3>Lab results</h3><p>Tones heard: '+Object.keys(hs).length+' of 2. Accompaniment versions heard: '+Object.keys(ah).length+' of 3.</p>';
+})();
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300340-w32-l3", "title": "Lesson 3 \u00b7 Listen: Three Stages, Three Voices", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300340","tagged":"2026-12-11","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"al","state":"AL","label":"Alabama Course of Study"}],"item":[{"fw":"fl","code":"MU.912.O.1.1","role":"assess"},{"fw":"fl","code":"MU.912.H.1.5","role":"assess"},{"fw":"fl","code":"MU.912.C.1.1","role":"practice"},{"fw":"tx","code":"117.314(c)(5)(D)","role":"practice"},{"fw":"tx","code":"117.314(c)(3)(B)","role":"assess"},{"fw":"tx","code":"117.314(c)(1)(A)","role":"practice"},{"fw":"ar","code":"CN.10","role":"assess"},{"fw":"ar","code":"RE.7","role":"practice"},{"fw":"al","code":"15","role":"practice"},{"fw":"al","code":"19","role":"assess"}],"blocks":{"2-aria-mozart-the-queen-of-the-night-ari":{"hash":"0584c776299e","tags":[{"fw":"fl","code":"MU.912.O.1.1","role":"teach"}]},"3-jingju-a-beijing-opera-excerpt":{"hash":"8665b955a934","tags":[{"fw":"fl","code":"MU.912.H.1.5","role":"teach"}]},"hear-the-difference":{"hash":"8b759f45f7ce","tags":[{"fw":"fl","code":"MU.912.C.1.1","role":"practice"},{"fw":"tx","code":"117.314(c)(1)(A)","role":"practice"},{"fw":"ar","code":"RE.7","role":"practice"},{"fw":"al","code":"15","role":"practice"}]},"how-the-accompaniment-answers-the-voice":{"hash":"1123e959e1a9","tags":[{"fw":"fl","code":"MU.912.H.1.5","role":"assess"},{"fw":"fl","code":"MU.912.O.1.1","role":"assess"}]},"listening-journal-entry-27":{"hash":"37c6f68376df","tags":[{"fw":"tx","code":"117.314(c)(3)(B)","role":"assess"}]},"timestamp-observations":{"hash":"899f75a3a10f","tags":[{"fw":"al","code":"15","role":"practice"}]},"cultural-context-note":{"hash":"ffb76ea0aa38","tags":[{"fw":"fl","code":"MU.912.H.1.5","role":"practice"},{"fw":"fl","code":"MU.912.O.1.1","role":"practice"},{"fw":"tx","code":"117.314(c)(5)(D)","role":"practice"},{"fw":"al","code":"15","role":"practice"}]},"personal-reflection":{"hash":"31ea494b3bd3","tags":[{"fw":"ar","code":"CN.10","role":"assess"},{"fw":"al","code":"19","role":"assess"}]}}}</script>
+</body></html>

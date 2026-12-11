@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 1 · The Machine Behind the Music</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.pipe{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:12px 0}
+.pipe .co{background:#fff;border:1.5px solid var(--line);border-top:5px solid var(--navy);border-radius:10px;padding:10px;text-align:center;font-size:15px}
+.pipe .co b{display:block;font-size:20px;color:var(--navy)}
+.pipe .co.big{border-top-color:var(--red)}
+.pipe .co.big b{color:var(--red)}
+.order{display:grid;gap:8px;margin:10px 0}
+.order .row{display:grid;grid-template-columns:1fr 130px;gap:10px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px}
+.order .row.ok{border-color:var(--ok);background:var(--ok-l)}
+.order .row.no{border-color:var(--no)}
+.order select{font:inherit;font-size:15px;padding:5px;border-radius:6px;border:1.5px solid var(--line)}
+.comeback{display:grid;grid-template-columns:1fr 150px 1fr;gap:10px;align-items:center;margin:12px 0}
+.comeback .col{display:grid;gap:8px}
+.comeback .hub{background:var(--navy);color:#fff;border:4px solid var(--red);border-radius:50%;aspect-ratio:1;display:grid;place-items:center;text-align:center;font-weight:700;font-size:15px;padding:10px}
+.cb{font:inherit;font-size:15px;text-align:left;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:#fff;cursor:pointer}
+.cb b{display:block;letter-spacing:1px;font-size:13px}
+.cb.inv b{color:var(--navy)}.cb.rev b{color:var(--red)}
+.cb:hover{border-color:var(--navy)}
+.cb.seen{background:var(--navy-l);border-color:var(--navy)}
+.cb.seen::after{content:" ✓";color:var(--ok);font-weight:700}
+.cbcard{min-height:96px}
+.sortrow{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;margin:6px 0}
+.sortrow.ok{border-color:var(--ok);background:var(--ok-l)}
+.sortrow.no{border-color:var(--no);background:var(--red-l)}
+.sortrow button{font:inherit;font-size:14px;padding:6px 10px;border-radius:8px;border:1.5px solid var(--line);background:#fff;cursor:pointer;margin-left:6px}
+.sortrow button:hover{border-color:var(--navy)}
+.stage{position:relative;height:340px;border-radius:14px;overflow:hidden;background:radial-gradient(ellipse at 50% 0,#3a2f63 0,#171a2e 65%);user-select:none}
+.stage .floor{position:absolute;left:0;right:0;bottom:0;height:30%;background:linear-gradient(#20233a,#12142a)}
+.stage .lamp{position:absolute;top:-30px;width:120px;height:260px;background:linear-gradient(rgba(255,255,255,.22),transparent);clip-path:polygon(35% 0,65% 0,100% 100%,0 100%);opacity:.0;transition:opacity .08s}
+.stage .lamp.on{opacity:.9}
+.dn{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:var(--red);border:3px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.5);transition:left .28s ease,top .28s ease}
+.dn:nth-child(odd){background:#e9b9ab}
+.dn.lead{background:#fff;border-color:var(--red)}
+.stage .lbl{position:absolute;left:12px;top:10px;color:#fff;font:700 14px/1.2 inherit;letter-spacing:2px}
+.stage .beat{position:absolute;right:14px;top:10px;display:flex;gap:6px}
+.stage .beat i{width:16px;height:16px;border-radius:50%;background:#4a4f6e}
+.stage .beat i.on{background:#fff}
+.meter{height:14px;border-radius:7px;background:#ebe4d4;overflow:hidden;margin:8px 0}
+.meter i{display:block;height:100%;width:0;background:var(--red);transition:width .2s}
+.tapbig{display:block;width:100%;max-width:340px;margin:10px auto;padding:22px;font:700 22px/1 inherit;font-family:inherit;border-radius:14px;border:3px solid var(--navy);background:var(--navy-l);color:var(--navy);cursor:pointer;touch-action:manipulation}
+.tapbig:active{background:var(--red);color:#fff}
+@media (max-width:760px){.pipe{grid-template-columns:1fr 1fr}.comeback{grid-template-columns:1fr}.comeback .hub{aspect-ratio:auto;border-radius:12px}}
+</style></head>
+<body data-lesson="motw-w23-l1" data-hero="img/w23-seoul-night.jpg" data-hero-credit="Photo: mauveine.kim, 2018. CC0, via Wikimedia Commons.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · MUSIC OF THE WORLD</div><h1><a href="index.html" title="Back to the semester map">Lesson 1 · The Machine Behind the Music</a></h1><div class="meta">Week 23 · K-Pop, BTS and the Korean Wave · Lesson 1 of 4 · 10 points · about 50 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Start Here">
+  <h2>Week 23: who gains when a song goes global?</h2>
+  <div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to name the main K-pop entertainment companies and say what makes HYBE different.</li><li>I will be able to describe what one comeback costs a company and where the money flows back.</li><li>I will be able to explain why K-pop albums and fan platforms earn money in ways a plain streaming song does not.</li></ul></div>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>This week we zoom out from the song to the system around it: the companies, the fans, and the nation behind K-pop. You will study a comeback like an analyst, take a stage and keep seven dancers in sync, write a business briefing, and argue about music and power. Headphones on.</div></div>
+  <p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p>
+  <div class="act"><span class="num">1</span><h3>Your name</h3>
+    <input type="text" data-save="name" placeholder="First and last name">
+  </div>
+  <div class="act g"><span class="num">2</span><h3>First instinct</h3>
+    <p>When a song tops the charts in thirty countries at once, <b>who gains: the artist, the company, or the nation?</b> Write two or three sentences of your first instinct. There is no wrong answer.</p>
+    <textarea id="ans-instinct" data-save="instinct" data-label="My first instinct: who gains when a song tops the charts in thirty countries" placeholder="I think the one who gains most is..."></textarea>
+    <p>Before we start: how much do you think about the business and politics behind the music you stream, from 1 (never, I just press play) to 5 (constantly)?</p>
+    <select data-save="conf1" data-label="How much I think about the business behind my music (1 to 5)"><option value="">Choose 1 to 5</option><option>1 · never, I just press play</option><option>2</option><option>3</option><option>4</option><option>5 · constantly</option></select>
+  </div>
+  <div class="next"><button class="btn">Continue to The Companies →</button></div>
+</section>
+<section class="tab" data-title="The Companies">
+  <h2>Three agencies and a newcomer</h2>
+  <p>An idol moves through a pipeline: audition, years of training, debut, fandom. Zoom out and you find the companies that own the pipeline. Three agencies, founded within three years of each other, built the modern K-pop industry. For two decades they were called the <b>Big Three</b>.</p>
+  <div class="pipe">
+    <div class="co"><b>1995</b>SM Entertainment</div>
+    <div class="co"><b>1996</b>YG Entertainment</div>
+    <div class="co"><b>1997</b>JYP Entertainment</div>
+    <div class="co big"><b>2005</b>Big Hit Entertainment</div>
+    <div class="co big"><b>2013</b>BTS debuts</div>
+  </div>
+  <div class="key"><b class="k">THE NEWCOMER</b>Big Hit debuted a seven-member group called BTS in 2013 with a fraction of the Big Three's resources. By 2021 BTS was the most commercially successful act in South Korean history, and Big Hit had rebranded itself as <b>HYBE</b>: a publicly traded entertainment corporation that owns multiple record labels, runs its own fan-community platform (Weverse), and acquired an American media company that manages some of the biggest names in Western pop.</div>
+  <div class="act" data-done="orderDone"><span class="num">3</span><h3>Put the story in order</h3>
+    <p>Pick the order for each event, from 1 (earliest) to 5 (latest).</p>
+    <div class="order" id="order"></div>
+    <p class="credit" id="orderMsg" aria-live="polite"></p>
+  </div>
+  <div class="act g"><span class="num">4</span><h3>Check the newcomer</h3>
+    <p>Which company debuted BTS in 2013?</p>
+    <div class="choice" data-q="co1" data-label="Who debuted BTS" data-ans="Big Hit Entertainment, later renamed HYBE" data-ok="Right. A smaller company with a fraction of the Big Three's resources." data-no="Reread the box above: who debuted a seven-member group in 2013?"><button>SM Entertainment</button><button>JYP Entertainment</button><button>Big Hit Entertainment, later renamed HYBE</button><button>YG Entertainment</button></div>
+  </div>
+  <details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs">
+    <button data-a="Founded 1995, 1996 and 1997. SM came first, then YG, then JYP. That is three years apart, which is why people grouped them together as the Big Three.">When were the Big Three founded?</button>
+    <button data-a="A comeback is a company's name for a new release campaign: a new song, a music video, a round of performances, and the marketing around them.">What is a comeback?</button>
+    <button data-a="Weverse is the fan-community platform HYBE runs. It hosts artist posts, paid memberships, exclusive video, and a merchandise shop in one place.">What is Weverse?</button>
+    <button data-a="No. The lesson only needs the company names and what each one owns. You will pick one company for your business briefing in the next lesson.">Do I need to memorize all four companies?</button>
+  </div><div class="ans"></div></details>
+  <div class="next"><button class="btn">Continue to Anatomy of a Comeback →</button></div>
+</section>
+<section class="tab" data-title="Anatomy of a Comeback">
+  <h2>What one comeback costs, and what comes back</h2>
+  <p>These companies do not just release songs. They design, fund, and own an entire product cycle. The industry has a word for each new release campaign: a <b>comeback</b>. Tap every box to see what it means.</p>
+  <div class="act" data-done="cbDone"><span class="num">5</span><h3>Open all seven boxes</h3>
+    <div class="comeback">
+      <div class="col" id="invcol"></div>
+      <div class="hub">THE GROUP'S COMEBACK</div>
+      <div class="col" id="revcol"></div>
+    </div>
+    <div class="card cbcard" id="cbcard" aria-live="polite"><b>Left: what the company invests. Right: what flows back.</b> Tap a box.</div>
+    <p class="credit">Revenue funds the next comeback. The song is one product among many; the group itself is the franchise.</p>
+  </div>
+  <div class="act g" data-done="sortDone"><span class="num">6</span><h3>Invest or return?</h3>
+    <p>For each item, choose which side of the diagram it belongs on.</p>
+    <div id="sorter"></div>
+    <p class="credit" id="sortMsg" aria-live="polite"></p>
+  </div>
+  <p>Notice two things about the revenue side. First, physical albums still matter in K-pop long after they faded elsewhere, because albums are designed as collectible objects: multiple cover versions, randomized photocards of the members, posters, and inclusions that reward buying more than one copy. Second, the companies own the relationship with the fan directly. HYBE's Weverse hosts artist posts, paid memberships, exclusive video, and a merchandise shop in one place, so the company earns not only when you buy the music but whenever you engage with the artist at all.</p>
+  <div class="act g"><span class="num">7</span><h3>Three graded checks</h3>
+    <p>1. Which revenue stream does the diagram call the biggest single earner?</p>
+    <div class="choice" data-q="rv1" data-label="Biggest single earner" data-ans="Tours and concerts" data-no="Look at the revenue side of the diagram again."><button>Streaming</button><button>Tours and concerts</button><button>Music video production</button><button>Styling and training</button></div>
+    <p>2. Why do physical albums still matter in K-pop?</p>
+    <div class="choice" data-q="rv2" data-label="Why albums still matter" data-ans="They are designed as collectibles, with several covers and randomized photocards" data-no="Think about what fans can collect in an album."><button>Radio stations only play albums</button><button>They are designed as collectibles, with several covers and randomized photocards</button><button>Streaming services pay more for albums</button><button>Albums are the only way to hear the song</button></div>
+    <p>3. Because the company owns the Weverse platform, it earns money...</p>
+    <div class="choice" data-q="rv3" data-label="What Weverse earns" data-ans="whenever fans engage with the artist, not only when they buy music" data-no="Reread the second thing to notice about the revenue side."><button>only when a song is streamed</button><button>whenever fans engage with the artist, not only when they buy music</button><button>only from concert tickets</button><button>from the music video budget</button></div>
+  </div>
+  <div class="next"><button class="btn">Continue to Sync Stage →</button></div>
+</section>
+<section class="tab" data-title="Sync Stage">
+  <h2>Sync Stage: the choreography investment, up close</h2>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>In the diagram, choreography is "rehearsed to near-perfect sync." Here is what that asks of seven people. The track plays eight bars. Bars 1 to 4 the group dances on its own. In bars 5 to 8, the dance break, you are the beat: tap on every pulse and keep the group together.</div></div>
+  <figure class="fig"><img src="img/w23-ai-dance-practice-room.jpg" alt="Seven young dancers in matching practice clothes rehearse a formation in a mirrored studio in Seoul" loading="lazy"><figcaption>A practice room like the ones where a comeback's choreography is drilled.<span class="cr">AI-generated image. An imagined scene, not a photograph of a real group.</span></figcaption></figure>
+  <div class="act" data-done="syncDone" data-obl-immersive><span class="num">8</span><h3>Keep seven dancers in sync</h3>
+    <div class="stage" id="stage"><div class="floor"></div><span class="lbl" id="stlbl">PRESS PLAY</span><div class="beat" id="beats"><i></i><i></i><i></i><i></i></div></div>
+    <div class="meter" aria-hidden="true"><i id="syncbar"></i></div>
+    <p><button class="btn green" id="stPlay">▶ Play the track (8 bars)</button> <button class="btn ghost" id="stStop">■ Stop</button></p>
+    <button class="tapbig" id="stTap" aria-label="Tap on the beat">TAP ON THE BEAT</button>
+    <p class="credit" id="stMsg" aria-live="polite">Tap with the button or the space bar. You need 12 on-time taps in the dance break to finish this activity. The track repeats until you stop it.</p>
+    <p>Think about what you heard. Which was easier to keep together: the steady kick drum or the bass line that moves around? What would happen to a stage show if just one dancer drifted a half-beat late?</p>
+    <textarea id="ans-sync" data-save="sync" data-label="Sync Stage: what it takes to keep seven dancers together" placeholder="The steady beat made it easier because..."></textarea>
+  </div>
+  <div class="next"><button class="btn">Continue to My Pass →</button></div>
+</section>
+<section class="tab" data-title="My Pass">
+  <h2>Your analyst's pass</h2>
+  <div class="act g"><span class="num">9</span><h3>Which box would you fund first?</h3>
+    <p>You run a label for a day. Pick one box from the investment side of the diagram and one from the revenue side. Say how they connect.</p>
+    <select data-save="warm" data-label="Revenue stream I would invest in most heavily"><option value="">Choose a revenue stream</option><option>Tours and concerts</option><option>Albums and photocards</option><option>Streaming everywhere</option><option>Fan platforms and merch</option></select>
+    <textarea id="ans-fund" data-save="fund" data-label="The investment box I would fund first, the revenue box it feeds, and why" placeholder="I would fund... because it feeds..."></textarea>
+  </div>
+  <div class="act"><span class="num">10</span><h3>Before you turn in</h3>
+    <div class="checklist"><label><input type="checkbox"> I put the company story in order.</label><label><input type="checkbox"> I opened all seven comeback boxes.</label><label><input type="checkbox"> I kept the dancers in sync and wrote what I noticed.</label></div>
+    <p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p>
+    <button class="btn green" id="pdfBtn">📄 Save my PDF</button>
+  </div>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Next lesson we study the people who make those revenue boxes bigger: the fandom. Then you write your own business briefing.</div></div>
+</section>
+</main>
+<footer>Music of the World · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="deco.js"></script>
+<script>
+(function(){
+  const P='motw-w23-l1:';
+  /* order the story */
+  const EVT=[['SM Entertainment is founded',1],['YG Entertainment is founded',2],['JYP Entertainment is founded',3],['Big Hit Entertainment is founded',4],['BTS debuts',5]];
+  const shuffled=[3,0,4,2,1];
+  const od=document.getElementById('order'), saved=JSON.parse(localStorage.getItem(P+'order')||'{}');
+  shuffled.forEach(i=>{ const r=document.createElement('div'); r.className='row'; r.innerHTML='<span>'+EVT[i][0]+'</span><select aria-label="Order for '+EVT[i][0]+'"><option value="">Order</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>';
+    const s=r.querySelector('select'); s.value=saved[i]||''; s.onchange=()=>{ saved[i]=s.value; localStorage.setItem(P+'order',JSON.stringify(saved)); chk(); }; od.appendChild(r); r.dataset.i=i; });
+  function chk(){ let ok=0, filled=0; [...od.children].forEach(r=>{ const v=r.querySelector('select').value, i=+r.dataset.i; r.classList.remove('ok','no'); if(v){ filled++; if(+v===EVT[i][1]){ r.classList.add('ok'); ok++; } else r.classList.add('no'); } });
+    document.getElementById('orderMsg').textContent=ok===5?'In order. The newcomer arrived a decade after the Big Three.':(filled===5?'Not yet. Check the years on the cards above.':''); }
+  window.orderDone=()=>[...od.children].every(r=>+r.querySelector('select').value===EVT[+r.dataset.i][1]);
+  chk();
+  /* comeback boxes */
+  const INV=[['MUSIC VIDEO','A short-film production budget. The video is often the first thing a new fan sees.'],['CHOREOGRAPHY','Rehearsed to near-perfect sync. Seven people moving as one is a product the company pays years to build.'],['STYLING AND TRAINING','Image, languages, and media preparation: the pipeline that turns a trainee into a public face.']];
+  const REV=[['ALBUMS AND PHOTOCARDS','Collectible versions drive sales: several covers, randomized photocards, posters.'],['STREAMING','Tiny payment per play, but massive volume across the world.'],['TOURS AND CONCERTS','Stadiums. The biggest single earner on the diagram.'],['MERCH AND FAN PLATFORMS','Light sticks, brand deals, and Weverse: the company earns whenever fans engage.']];
+  const seen=JSON.parse(localStorage.getItem(P+'cb')||'{}'), card=document.getElementById('cbcard');
+  function mk(col,list,cls,off){ list.forEach((x,j)=>{ const b=document.createElement('button'); b.className='cb '+cls+(seen[off+j]?' seen':''); b.innerHTML='<b>'+x[0]+'</b>'+(cls==='inv'?'the company invests':'revenue flows back'); b.onclick=()=>{ seen[off+j]=1; localStorage.setItem(P+'cb',JSON.stringify(seen)); b.classList.add('seen'); card.innerHTML='<b>'+x[0]+'</b><p>'+x[1]+'</p>'; }; document.getElementById(col).appendChild(b); }); }
+  mk('invcol',INV,'inv',0); mk('revcol',REV,'rev',3);
+  window.cbDone=()=>Object.keys(seen).length>=7;
+  /* sorter */
+  const SI=[['A big music video budget','Invest'],['Stadium tour ticket sales','Return'],['Rehearsing choreography until it is in sync','Invest'],['Weverse memberships and merchandise','Return'],['Language and media training for the members','Invest'],['Albums with randomized photocards','Return']];
+  const sv=JSON.parse(localStorage.getItem(P+'sort')||'{}'), sw=document.getElementById('sorter');
+  SI.forEach((x,i)=>{ const r=document.createElement('div'); r.className='sortrow'; r.innerHTML='<span>'+x[0]+'</span><span><button>The company invests</button><button>Revenue flows back</button></span>';
+    const bs=r.querySelectorAll('button'); function paint(){ r.classList.remove('ok','no'); if(sv[i]){ r.classList.add(sv[i]===x[1]?'ok':'no'); } }
+    bs[0].onclick=()=>{ sv[i]='Invest'; save(); paint(); }; bs[1].onclick=()=>{ sv[i]='Return'; save(); paint(); }; paint(); sw.appendChild(r); });
+  function save(){ localStorage.setItem(P+'sort',JSON.stringify(sv)); const n=SI.filter((x,i)=>sv[i]===x[1]).length; document.getElementById('sortMsg').textContent=n===6?'All six placed correctly.':n+' of 6 correct so far. Red rows need another look.'; }
+  window.sortDone=()=>SI.every((x,i)=>sv[i]===x[1]);
+  /* Sync Stage */
+  const stage=document.getElementById('stage'), N=7;
+  const FORM=[ [[50,70],[35,70],[65,70],[20,70],[80,70],[8,70],[92,70]],
+    [[50,50],[40,65],[60,65],[30,78],[70,78],[20,90],[80,90]],
+    [[30,55],[50,55],[70,55],[40,78],[60,78],[22,78],[78,78]],
+    [[50,38],[38,60],[62,60],[26,82],[74,82],[50,80],[50,60]],
+    [[50,45],[25,65],[75,65],[38,85],[62,85],[12,50],[88,50]],
+    [[15,62],[28,62],[41,62],[54,62],[67,62],[80,62],[93,62]],
+    [[50,40],[50,60],[50,80],[32,50],[68,50],[32,70],[68,70]],
+    [[50,60],[36,48],[64,48],[24,66],[76,66],[50,82],[50,40]] ];
+  const dn=[]; for(let i=0;i<N;i++){ const d=document.createElement('div'); d.className='dn'+(i===0?' lead':''); stage.appendChild(d); dn.push(d); }
+  const lamps=[12,70].map(x=>{ const l=document.createElement('div'); l.className='lamp'; l.style.left=x+'%'; stage.appendChild(l); return l; });
+  const dots=[...document.querySelectorAll('#beats i')], lbl=document.getElementById('stlbl'), bar=document.getElementById('syncbar'), msg=document.getElementById('stMsg');
+  let sync=1; function place(f){ FORM[f].forEach((p,i)=>{ const j=(1-sync)*(i%2?9:-9)*(1+(i%3)); dn[i].style.left=(p[0]+j*.6)+'%'; dn[i].style.top=(p[1]+(i%2?j*.4:-j*.4))+'%'; }); }
+  place(0);
+  const BPM=112, SB=60/BPM;
+  let run=false, timer=null, nextT=0, beatN=0, beats=[], hits=+(localStorage.getItem(P+'hits')||0), tries=0;
+  function kickS(t){ const c=ac(),o=c.createOscillator(),g=c.createGain(); o.frequency.setValueAtTime(150,t); o.frequency.exponentialRampToValueAtTime(45,t+.12); g.gain.setValueAtTime(.8,t); g.gain.exponentialRampToValueAtTime(.001,t+.3); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t+.32); }
+  function clapS(t){ const c=ac(),b=c.createBuffer(1,c.sampleRate*.2,c.sampleRate),d=b.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1; const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain(); s.buffer=b; f.type='bandpass'; f.frequency.value=1800; g.gain.setValueAtTime(.5,t); g.gain.exponentialRampToValueAtTime(.001,t+.15); s.connect(f); f.connect(g); g.connect(c.destination); s.start(t); s.stop(t+.2); }
+  function hatS(t){ tone(t,9000,.04,'square',.02,12000); }
+  const BASSN=[55,55,65.41,49], HOOK=[[0,440],[.5,523.25],[1,659.25],[1.5,523.25],[2,587.33],[3,523.25]];
+  function sched(t,n){ const bar=Math.floor(n/4)%8, b=n%4; kickS(t); if(b===1||b===3) clapS(t); hatS(t+SB/2); tone(t,BASSN[Math.floor(n/4)%4],SB*.9,'sawtooth',.16,500);
+    if(bar<4&&b===0) HOOK.forEach(([o,f])=>tone(t+o*SB,f,SB*.45,'square',.05,2500)); if(bar>=4&&b===0) tone(t,220,SB*3.8,'sawtooth',.04,900); }
+  function tickLoop(){ const c=ac(); while(nextT<c.currentTime+.2){ const n=beatN++, bar=Math.floor(n/4)%8, b=n%4; sched(nextT,n); beats.push({t:nextT,n,bar,b}); const tt=nextT; setTimeout(()=>vis(bar,b),Math.max(0,(tt-ac().currentTime)*1000)); nextT+=SB; } beats=beats.filter(x=>x.t>c.currentTime-1); }
+  function vis(bar,b){ if(!run) return; dots.forEach((d,i)=>d.classList.toggle('on',i===b)); lamps.forEach((l,i)=>{ l.classList.add('on'); setTimeout(()=>l.classList.remove('on'),90); });
+    if(b===0){ place(bar); lbl.textContent=bar<4?'BARS 1 TO 4 · THE GROUP DANCES · LISTEN':'DANCE BREAK · TAP EVERY BEAT'; } }
+  function start(){ stop(); const c=ac(); run=true; beatN=0; nextT=c.currentTime+.15; sync=1; timer=setInterval(tickLoop,50); tickLoop(); }
+  function stop(){ run=false; clearInterval(timer); dots.forEach(d=>d.classList.remove('on')); lbl.textContent='PRESS PLAY'; sync=1; place(0); }
+  document.getElementById('stPlay').onclick=start; document.getElementById('stStop').onclick=stop;
+  function tap(){ if(!run) return; const c=ac(), now=c.currentTime; let best=null; beats.forEach(x=>{ const d=Math.abs(x.t-now); if(!best||d<best.d) best={d,x}; });
+    if(!best||best.x.bar<4){ msg.textContent='Wait for the dance break (bars 5 to 8).'; return; }
+    tries++; const ok=best.d<.13; if(ok){ hits++; localStorage.setItem(P+'hits',hits); chime(); } sync=Math.max(0,Math.min(1,sync+(ok?.25:-.35))); bar.style.width=(sync*100)+'%'; place(best.x.bar); document.dispatchEvent(new Event('input'));
+    msg.textContent=(ok?'On the beat. ':'A little off. ')+hits+' on-time taps so far (12 needed).'; }
+  document.getElementById('stTap').addEventListener('pointerdown',e=>{ e.preventDefault(); tap(); });
+  document.addEventListener('keydown',e=>{ if(e.code==='Space'&&run&&document.querySelector('section.tab.on #stage')){ e.preventDefault(); tap(); } });
+  document.addEventListener('tabshow',()=>stop());
+  window.syncDone=()=>hits>=12&&document.getElementById('ans-sync').value.trim().length>0;
+  window.pdfExtra=()=>'<h3>Companies and comeback</h3><p>Company story in order: '+(window.orderDone()?'yes':'not yet')+'. Comeback boxes opened: '+Object.keys(seen).length+' of 7. Sync Stage on-time taps: '+hits+'.</p>';
+})();
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300340-w23-l1", "title": "Lesson 1 \u00b7 The Machine Behind the Music", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300340","tagged":"2026-12-11","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"al","state":"AL","label":"Alabama Course of Study"}],"item":[{"fw":"fl","code":"MU.912.F.2.2","role":"assess"},{"fw":"tx","code":"117.314(c)(5)(E)","role":"assess"},{"fw":"ar","code":"RE.8","role":"teach"}],"blocks":{"week-23-who-gains-when-a-song-goes-globa":{"hash":"966b45311268","tags":[{"fw":"fl","code":"MU.912.F.2.2","role":"teach"},{"fw":"tx","code":"117.314(c)(5)(E)","role":"teach"}]},"three-agencies-and-a-newcomer":{"hash":"88a3e35daab8","tags":[{"fw":"fl","code":"MU.912.F.2.2","role":"teach"},{"fw":"tx","code":"117.314(c)(5)(E)","role":"teach"},{"fw":"ar","code":"RE.8","role":"teach"}]},"ask-dr-cadence":{"hash":"1f2577bd640e","tags":[{"fw":"fl","code":"MU.912.F.2.2","role":"teach"},{"fw":"tx","code":"117.314(c)(5)(E)","role":"teach"}]},"invest-or-return":{"hash":"4544a3374eea","tags":[{"fw":"fl","code":"MU.912.F.2.2","role":"practice"},{"fw":"tx","code":"117.314(c)(5)(E)","role":"practice"}]},"three-graded-checks":{"hash":"f49183fcd44e","tags":[{"fw":"fl","code":"MU.912.F.2.2","role":"assess"},{"fw":"tx","code":"117.314(c)(5)(E)","role":"assess"}]},"sync-stage-the-choreography-investment-u":{"hash":"5a20dabf0071","tags":[{"fw":"tx","code":"117.314(c)(5)(E)","role":"practice"}]},"your-analyst-s-pass":{"hash":"3a7a8306dc88","tags":[{"fw":"fl","code":"MU.912.F.2.2","role":"assess"},{"fw":"tx","code":"117.314(c)(5)(E)","role":"assess"}]}}}</script>
+</body></html>

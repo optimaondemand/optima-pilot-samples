@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 3 · Journal Entry #23 and Music as Memory</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chips span{font-size:13px;border:1.5px solid var(--line);border-radius:999px;padding:3px 10px;background:#fff}
+.obs{border:1.5px dashed var(--line);border-radius:10px;padding:10px 14px;margin:10px 0;background:#fffdf8}
+.obs .row{display:grid;grid-template-columns:200px 1fr;gap:10px;align-items:center;margin:6px 0}
+.entry{border:2px solid var(--navy);border-radius:14px;padding:12px 16px;margin:14px 0;background:#fff}
+.entry h3{margin-top:0}
+.mech{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+.mech .m{background:#fff;border:2px solid var(--navy);border-radius:12px;padding:10px}
+.mech .m b{display:block;color:var(--red)}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0;align-items:center}
+@media (max-width:760px){.obs .row,.mech,.match{grid-template-columns:1fr}}
+</style></head>
+<body data-lesson="motw-w28-l3" data-hero="img/w28-rosenblatt-1918.jpg" data-hero-credit="Photo: Bain News Service, about 1918, Library of Congress. Public domain.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · MUSIC OF THE WORLD</div><h1><a href="index.html" title="Back to the semester map">Lesson 3 · Journal Entry #23 and Music as Memory</a></h1><div class="meta">Week 28 · Jewish Diaspora Music and Klezmer · Lesson 3 of 3 · 10 points · about 60 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Journal Entry #23">
+  <h2>Listening Journal Entry #23: two entries</h2>
+  <div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to mark a rejoicing moment and a weeping moment in a klezmer recording.</li><li>I will be able to describe one moment of ornamentation in a sacred recording precisely.</li><li>I will be able to explain how diaspora communities used music to keep a shared identity.</li></ul></div>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>This week's entry is really two entries, one for each side of the tradition. Do not copy any lyrics or liturgical texts. Name titles and performers, and describe the sound in your own words. This is a living religious tradition, so describe it factually and respectfully.</div></div>
+  <p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p>
+  <div class="act"><span class="num">1</span><h3>Your name</h3><input type="text" data-save="name" placeholder="First and last name"></div>
+  <p>Write one four-part entry for <b>a klezmer recording</b> (a lively instrumental with a prominent clarinet or violin; The Klezmatics are a good starting search) and one for <b>a sacred recording</b> (a cantorial recording such as Yossele Rosenblatt, or a nigun). Use the search links in Lesson 2 if you need them. Keep every earlier entry in the same Word file; this page is your workspace and prints with your PDF.</p>
+  <div class="chips"><span>pitch</span><span>rhythm</span><span>dynamics</span><span>timbre</span><span>texture</span><span>form</span></div>
+  <div class="entry">
+    <h3>Entry A · Klezmer</h3>
+    <div class="act g"><span class="num">2</span><h3>Header</h3>
+      <input type="text" id="ans-ka" data-save="ka" data-label="Entry A header: recording title and performer" placeholder="Recording title and performer">
+      <p class="credit">Module 28 · Tradition: klezmer, Eastern European Jewish</p>
+      <h3>Timestamp observations</h3>
+      <p>At least two moments, using at least three of the six elements. <b>Mark one REJOICING moment</b> (the dance groove, a leaping melody) <b>and one WEEPING moment</b> (a slide, a bent note, a krekhts catch, the Ahava Raba color).</p>
+      <div class="obs"><div class="row"><b>REJOICING moment</b><input type="text" id="ans-kt1" data-save="kt1" data-label="Entry A rejoicing: timestamp" placeholder="Time, such as 0:30"></div><textarea id="ans-ko1" data-save="ko1" data-label="Entry A rejoicing moment" placeholder="At this moment I hear..."></textarea></div>
+      <div class="obs"><div class="row"><b>WEEPING moment</b><input type="text" id="ans-kt2" data-save="kt2" data-label="Entry A weeping: timestamp" placeholder="Time, such as 1:15"></div><textarea id="ans-ko2" data-save="ko2" data-label="Entry A weeping moment" placeholder="At this moment I hear..."></textarea></div>
+      <h3>Cultural context note</h3>
+      <p>One or two sentences connecting the recording to music as cultural memory across the diaspora.</p>
+      <textarea id="ans-kc" data-save="kc" data-label="Entry A cultural context note" placeholder="This recording connects to..."></textarea>
+      <h3>Personal reflection</h3>
+      <textarea id="ans-kr" data-save="kr" data-label="Entry A personal reflection" placeholder="What was unfamiliar, what surprised me, what I responded to..."></textarea>
+    </div>
+  </div>
+  <div class="entry">
+    <h3>Entry B · The sacred side</h3>
+    <div class="act g"><span class="num">3</span><h3>Header</h3>
+      <select data-save="sk" data-label="Entry B kind of recording"><option value="">Choose a kind</option><option>A cantorial recording</option><option>A nigun</option></select>
+      <input type="text" id="ans-sa" data-save="sa" data-label="Entry B header: recording title and performer" placeholder="Recording title and performer">
+      <p class="credit">Module 28 · Tradition: cantorial and Hasidic, Jewish diaspora</p>
+      <h3>Timestamp observations</h3>
+      <p>At least two moments, using at least three of the six elements. <b>Mark one moment of ornamentation</b> and describe it precisely.</p>
+      <div class="obs"><div class="row"><b>Observation 1</b><input type="text" id="ans-st1" data-save="st1" data-label="Entry B observation 1: timestamp" placeholder="Time, such as 0:20"></div><textarea id="ans-so1" data-save="so1" data-label="Entry B observation 1" placeholder="At this moment I hear..."></textarea></div>
+      <div class="obs"><div class="row"><b>ORNAMENTATION moment</b><input type="text" id="ans-st2" data-save="st2" data-label="Entry B ornamentation: timestamp" placeholder="Time, such as 1:05"></div><textarea id="ans-so2" data-save="so2" data-label="Entry B ornamentation moment, described precisely" placeholder="The ornament goes up/down/slides/turns..."></textarea></div>
+      <h3>Cultural context note</h3>
+      <textarea id="ans-sc" data-save="sc" data-label="Entry B cultural context note" placeholder="This recording connects to music as cultural memory because..."></textarea>
+      <h3>Personal reflection</h3>
+      <textarea id="ans-sr" data-save="sr" data-label="Entry B personal reflection" placeholder="What was unfamiliar, what surprised me, what I responded to..."></textarea>
+    </div>
+  </div>
+  <div class="next"><button class="btn">Continue to Music as Memory →</button></div>
+</section>
+<section class="tab" data-title="Music as Memory">
+  <h2>Music as memory across exile</h2>
+  <p>The Jewish diaspora kept a shared musical identity across many countries and many centuries, without a homeland, while constantly absorbing the music of its neighbors. <b>How did diaspora communities use music to maintain identity across countries and centuries?</b></p>
+  <div class="mech">
+    <div class="m"><b>NUSACH</b>ties melody to the sacred calendar, so any synagogue anywhere sounds like the same tradition</div>
+    <div class="m"><b>AHAVA RABA</b>carries a recognizable sound signature from the maqam world into Eastern Europe</div>
+    <div class="m"><b>NIGUNIM</b>travel without words, so no border or language change could stop them</div>
+    <div class="m"><b>KLEZMER</b>absorbs local dance forms, like the Romanian-influenced bulgar, while keeping its own crying voice</div>
+  </div>
+  <div class="act g"><span class="num">4</span><h3>Your response</h3>
+    <p><b>Part 1.</b> Choose <b>two mechanisms</b> from this module and explain each one.</p>
+    <select data-save="m1" data-label="Mechanism 1"><option value="">Mechanism 1</option><option>Nusach</option><option>Ahava Raba</option><option>Nigunim</option><option>Klezmer absorbing local dance forms</option></select>
+    <textarea id="ans-m1" data-save="m1t" data-label="Mechanism 1 explained" placeholder="This mechanism helped keep identity because..."></textarea>
+    <select data-save="m2" data-label="Mechanism 2"><option value="">Mechanism 2</option><option>Nusach</option><option>Ahava Raba</option><option>Nigunim</option><option>Klezmer absorbing local dance forms</option></select>
+    <textarea id="ans-m2" data-save="m2t" data-label="Mechanism 2 explained" placeholder="This mechanism helped keep identity because..."></textarea>
+    <p><b>Part 2.</b> Name <b>one other community</b>, possibly your own, that uses music the same way, and say what the shared mechanism is. Name titles and performers and describe the sound. Do not write out lyrics.</p>
+    <input type="text" id="ans-oc" data-save="oc" data-label="Another community that uses music the same way" placeholder="Community and example">
+    <textarea id="ans-ocm" data-save="ocm" data-label="The shared mechanism" placeholder="The shared mechanism is..."></textarea>
+    <p>Optional: imagine a classmate chose a different mechanism or community. Name one thing their example and yours have in common.</p>
+    <textarea id="ans-oc2" data-save="oc2" data-label="Optional: something my example shares with another" placeholder="Both examples..."></textarea>
+  </div>
+  <div class="next"><button class="btn">Continue to Look Back →</button></div>
+</section>
+<section class="tab" data-title="Look Back">
+  <h2>Look back at your first instinct</h2>
+  <div class="act g"><span class="num">5</span>
+    <p>At the start of the week you guessed how music could help a scattered community stay one people. Here is what you wrote:</p>
+    <div class="key" id="firstGuess"><b class="k">MY FIRST INSTINCT (LESSON 1)</b><span></span></div>
+    <h3>Answer again now, using at least two of these words accurately: nusach, Ahava Raba, nigun, klezmer.</h3>
+    <textarea id="ans-revisit" data-save="revisit" data-label="My answer now, using at least two key words" placeholder="Now I think music holds a scattered people together because..."></textarea>
+    <h3>Match each term to its definition</h3>
+    <div class="match" id="matchbox"><span><b>klezmer</b></span><select data-save="mt0" data-label="Match: klezmer"><option value="">Choose a definition</option><option>a fast, joyful circle dance, often in a minor mode</option><option>a mode with an augmented second between notes 2 and 3</option><option>a system of liturgical modes tied to prayers and seasons</option><option>a wordless melody that carries a spiritual state</option><option>secular instrumental music of Ashkenazi Jewish communities, mostly for weddings</option><option>the singer who chants the liturgy in the synagogue</option></select><span><b>cantor</b></span><select data-save="mt1" data-label="Match: cantor"><option value="">Choose a definition</option><option>a fast, joyful circle dance, often in a minor mode</option><option>a mode with an augmented second between notes 2 and 3</option><option>a system of liturgical modes tied to prayers and seasons</option><option>a wordless melody that carries a spiritual state</option><option>secular instrumental music of Ashkenazi Jewish communities, mostly for weddings</option><option>the singer who chants the liturgy in the synagogue</option></select><span><b>nusach</b></span><select data-save="mt2" data-label="Match: nusach"><option value="">Choose a definition</option><option>a fast, joyful circle dance, often in a minor mode</option><option>a mode with an augmented second between notes 2 and 3</option><option>a system of liturgical modes tied to prayers and seasons</option><option>a wordless melody that carries a spiritual state</option><option>secular instrumental music of Ashkenazi Jewish communities, mostly for weddings</option><option>the singer who chants the liturgy in the synagogue</option></select><span><b>Ahava Raba</b></span><select data-save="mt3" data-label="Match: Ahava Raba"><option value="">Choose a definition</option><option>a fast, joyful circle dance, often in a minor mode</option><option>a mode with an augmented second between notes 2 and 3</option><option>a system of liturgical modes tied to prayers and seasons</option><option>a wordless melody that carries a spiritual state</option><option>secular instrumental music of Ashkenazi Jewish communities, mostly for weddings</option><option>the singer who chants the liturgy in the synagogue</option></select><span><b>nigun</b></span><select data-save="mt4" data-label="Match: nigun"><option value="">Choose a definition</option><option>a fast, joyful circle dance, often in a minor mode</option><option>a mode with an augmented second between notes 2 and 3</option><option>a system of liturgical modes tied to prayers and seasons</option><option>a wordless melody that carries a spiritual state</option><option>secular instrumental music of Ashkenazi Jewish communities, mostly for weddings</option><option>the singer who chants the liturgy in the synagogue</option></select><span><b>freylekhs</b></span><select data-save="mt5" data-label="Match: freylekhs"><option value="">Choose a definition</option><option>a fast, joyful circle dance, often in a minor mode</option><option>a mode with an augmented second between notes 2 and 3</option><option>a system of liturgical modes tied to prayers and seasons</option><option>a wordless melody that carries a spiritual state</option><option>secular instrumental music of Ashkenazi Jewish communities, mostly for weddings</option><option>the singer who chants the liturgy in the synagogue</option></select></div>
+    <div class="fb" id="matchFb" style="display:block"></div>
+    <h3>Klezmer plays rejoicing and weeping in the same phrase. Describe one moment in your own life when a single event held both feelings at once, and what that tells you about why this music sounds the way it does.</h3>
+    <textarea id="ans-life" data-save="life" data-label="A moment that held joy and sorrow at once, and why klezmer sounds the way it does" placeholder="One time, ... and it made me feel both. That helps me understand klezmer because..."></textarea>
+    <p>How well do you remember the sound of the augmented second now?</p>
+    <select data-save="conf2" data-label="How well I remember the augmented second now (1 to 5)"><option value="">Choose 1 to 5</option><option>1 · not at all</option><option>2</option><option>3</option><option>4</option><option>5 · very well</option></select>
+  </div>
+  <div class="act"><span class="num">6</span><h3>Before you turn in</h3>
+    <div class="checklist"><label><input type="checkbox"> Both entries have all four parts.</label><label><input type="checkbox"> The klezmer entry has a rejoicing moment and a weeping moment.</label><label><input type="checkbox"> I named two mechanisms and another community.</label><label><input type="checkbox"> I copied no lyrics or texts.</label></div>
+    <p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment, and keep both entries in your Listening Journal Word file.</p>
+    <button class="btn green" id="pdfBtn">📄 Save my PDF</button>
+  </div>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Jewish diaspora music is cultural memory you can hear. Nusach ties melody to the sacred calendar, Ahava Raba carries its dramatic augmented second from the maqam world into Eastern Europe, klezmer makes instruments laugh and weep in the same phrase, and nigunim need no words at all. Across 3,000 years of exile and movement, the sound kept changing; the thread of memory inside it never broke.</div></div>
+</section>
+</main>
+<footer>Music of the World · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="deco.js"></script>
+<script>
+(function(){
+  const $=id=>document.getElementById(id),LID='motw-w28-l3:';
+  const DEF=[['klezmer','secular instrumental music of Ashkenazi Jewish communities, mostly for weddings'],['cantor','the singer who chants the liturgy in the synagogue'],['nusach','a system of liturgical modes tied to prayers and seasons'],['Ahava Raba','a mode with an augmented second between notes 2 and 3'],['nigun','a wordless melody that carries a spiritual state'],['freylekhs','a fast, joyful circle dance, often in a minor mode']];
+  function chk(){const got=DEF.filter((d,i)=>localStorage.getItem(LID+'mt'+i)===d[1]).length,any=DEF.filter((d,i)=>localStorage.getItem(LID+'mt'+i)).length;$('matchFb').textContent=any===6?(got===6?'All six match.':'You matched '+got+' of 6. Check the ones that look off.'):'';}
+  document.addEventListener('input',()=>setTimeout(chk,60));document.addEventListener('change',()=>setTimeout(chk,60));setTimeout(chk,300);
+  const fg=localStorage.getItem('motw-w28-l1:instinct');$('firstGuess').querySelector('span').textContent=fg&&fg.trim()?fg:'(You have not written it yet. It is in Lesson 1, Start Here.)';
+  window.pdfExtra=()=>{const E=x=>(x||'').replace(/</g,'&lt;');return '<h3>My first instinct (Lesson 1)</h3><p>'+E(fg)+'</p>';};
+})();
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300340-w28-l3", "title": "Lesson 3 \u00b7 Journal Entry #23 and Music as Memory", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300340","tagged":"2026-12-11","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"al","state":"AL","label":"Alabama Course of Study"}],"item":[{"fw":"fl","code":"MU.912.H.1.1","role":"assess"},{"fw":"fl","code":"MU.912.O.3.1","role":"assess"},{"fw":"fl","code":"MU.912.H.1.5","role":"assess"},{"fw":"tx","code":"117.314(c)(5)(C)","role":"assess"},{"fw":"tx","code":"117.314(c)(3)(B)","role":"assess"},{"fw":"ar","code":"CN.10","role":"practice"},{"fw":"al","code":"20","role":"assess"},{"fw":"al","code":"10","role":"practice"}],"blocks":{"listening-journal-entry-23-two-entries":{"hash":"c441efdba73a","tags":[{"fw":"tx","code":"117.314(c)(3)(B)","role":"assess"}]},"entry-a-klezmer":{"hash":"0305a593eedf","tags":[{"fw":"fl","code":"MU.912.O.3.1","role":"assess"}]},"cultural-context-note":{"hash":"8a918ebfc6f7","tags":[{"fw":"fl","code":"MU.912.H.1.1","role":"practice"},{"fw":"tx","code":"117.314(c)(5)(C)","role":"practice"},{"fw":"al","code":"20","role":"practice"}]},"cultural-context-note-2":{"hash":"8bd5be8cf342","tags":[{"fw":"fl","code":"MU.912.H.1.1","role":"practice"},{"fw":"tx","code":"117.314(c)(5)(C)","role":"practice"},{"fw":"al","code":"20","role":"practice"}]},"your-response":{"hash":"e37d65627851","tags":[{"fw":"fl","code":"MU.912.H.1.1","role":"assess"},{"fw":"tx","code":"117.314(c)(5)(C)","role":"assess"},{"fw":"al","code":"20","role":"assess"}]},"look-back-at-your-first-instinct":{"hash":"9235773bf02e","tags":[{"fw":"fl","code":"MU.912.H.1.1","role":"practice"},{"fw":"tx","code":"117.314(c)(5)(C)","role":"practice"},{"fw":"ar","code":"CN.10","role":"practice"},{"fw":"al","code":"20","role":"practice"}]},"my-first-instinct-lesson":{"hash":"b209d6e18e0b","tags":[{"fw":"fl","code":"MU.912.H.1.5","role":"assess"}]},"klezmer-plays-rejoicing-and-weeping-in-t":{"hash":"2cece088f513","tags":[{"fw":"fl","code":"MU.912.H.1.5","role":"practice"},{"fw":"fl","code":"MU.912.O.3.1","role":"practice"},{"fw":"al","code":"10","role":"practice"}]}}}</script>
+</body></html>

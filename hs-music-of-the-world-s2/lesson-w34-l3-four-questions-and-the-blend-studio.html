@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 3 · Four Questions and the Blend Studio</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.fq{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+.fq .card{border-top:5px solid var(--red)}
+.fq .card b{display:block;color:var(--navy);letter-spacing:1px}
+.fq .card small{color:var(--muted);font-size:13px;display:block;margin-top:4px}
+.rate{display:grid;grid-template-columns:200px 1fr;gap:8px 12px;align-items:center;margin:8px 0}
+.rate select{font:inherit;font-size:15px;padding:8px;border-radius:8px;border:1.5px solid var(--line);width:100%}
+.lm{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:12px 0}
+.lm .card h4{margin:0;color:var(--navy);letter-spacing:1px}
+.lm .card .yr{color:var(--red);font-weight:700;font-size:13px;letter-spacing:1px}
+.lm .card .note{font-size:14px;color:var(--muted);margin-top:6px}
+.ws{display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:center}
+.ws .w{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px}
+.ws .w.ok{border-color:var(--ok);background:var(--ok-l)}
+.ws button{font:inherit;font-size:14px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);background:#fff;cursor:pointer;margin-right:4px}
+.ws button:hover{border-color:var(--navy);background:var(--navy-l)}
+.studio{background:#1d2030;color:#eee;border-radius:14px;padding:14px;margin:10px 0}
+.studio h4{margin:0 0 4px;letter-spacing:3px;font-size:13px;color:#e9b9ab}
+.lyr{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;background:rgba(255,255,255,.06);border:2px solid transparent;border-radius:12px;padding:10px 12px;margin:8px 0;cursor:pointer;text-align:left;width:100%;font:inherit;color:#eee}
+.lyr .sw{width:34px;height:20px;border-radius:10px;background:#555;position:relative;transition:background .2s}
+.lyr .sw::after{content:"";position:absolute;left:3px;top:3px;width:14px;height:14px;border-radius:50%;background:#fff;transition:left .2s}
+.lyr.on{border-color:#e9b9ab;background:rgba(233,185,171,.14)}
+.lyr.on .sw{background:var(--red)}.lyr.on .sw::after{left:17px}
+.lyr b{display:block;font-size:16px}.lyr small{color:#c9c6bd;font-size:13px}
+.lyr .grp{font-size:11px;letter-spacing:2px;border:1px solid #777;border-radius:999px;padding:2px 8px;white-space:nowrap;color:#d8d5cc}
+.lyr.beat{box-shadow:0 0 0 3px rgba(233,185,171,.35)}
+.studio .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.studio input[type=text]{width:auto;flex:1;min-width:200px}
+.blends{margin:10px 0;padding:0;list-style:none}
+.blends li{background:#fff;border:1.5px solid var(--ok);border-radius:10px;padding:8px 12px;margin:6px 0;color:var(--ink)}
+.msg{min-height:22px;font-size:14px;color:#e9b9ab}
+.rec3{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:12px 0}
+.rec3 .card{border-top:5px solid var(--navy)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chips span{font-size:13px;border:1.5px solid var(--line);border-radius:999px;padding:3px 10px;background:#fff}
+.obs{border:1.5px dashed var(--line);border-radius:10px;padding:10px 14px;margin:10px 0;background:#fffdf8}
+.obs .row2{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:center;margin:6px 0}
+@media (max-width:760px){.fq,.lm,.rec3{grid-template-columns:1fr}.rate{grid-template-columns:1fr}.lyr{grid-template-columns:34px 1fr}.lyr .grp{display:none}.obs .row2{grid-template-columns:1fr}}
+</style></head>
+<body data-lesson="motw-w34-l3" data-hero="img/w34-ladysmith-black-mambazo.jpg" data-hero-credit="Photo: Svickova, 2008. Public domain, via Wikimedia Commons.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · MUSIC OF THE WORLD</div><h1><a href="index.html" title="Back to the semester map">Lesson 3 · Four Questions and the Blend Studio</a></h1><div class="meta">Week 34 · World Fusion and Hybrid Genres · Lesson 3 of 4 · 10 points · about 60 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Four Questions">
+  <h2>A tool for weighing any fusion</h2>
+  <div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to apply four questions (credit, compensation, consent and collaboration, mutual respect) to a real fusion project.</li><li>I will be able to name what four landmark fusion projects blend and notice who initiated each one.</li><li>I will be able to build and compare blends of my own and say which tradition sits at the center of each.</li></ul></div>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Almost no real project sits neatly under exchange or under appropriation. So informed listeners do not reach for a verdict. They ask four questions. The questions organize your thinking. They do not think for you.</div></div>
+  <p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p>
+  <div class="act"><span class="num">1</span><h3>Your name</h3>
+    <input type="text" data-save="name" placeholder="First and last name">
+  </div>
+  <div class="fq">
+    <div class="card"><b>1. CREDIT?</b>Are the source musicians named, as artists and as songwriters?</div>
+    <div class="card"><b>2. COMPENSATION?</b>Are they paid fairly, and do they share in the ongoing profits?</div>
+    <div class="card"><b>3. CONSENT AND COLLABORATION?</b>Did they choose to take part, and did they shape the music as partners?</div>
+    <div class="card"><b>4. MUTUAL RESPECT?</b>Is the tradition engaged deeply, or used as surface decoration?</div>
+  </div>
+  <p>Try the four questions on Graceland and you will see why the debate persists: it scores strongly on some (musicians named, paid, and collaborating) while the boycott question sits outside the checklist entirely. <b>Who had the right to grant an exception to a boycott called by the oppressed community itself?</b> Different thoughtful people weigh the four questions differently, and that is exactly the situation your Quarter 4 Project drops you into.</p>
+  <div class="act g"><span class="num">2</span><h3>Apply the four questions to Graceland</h3>
+    <p>For each question, choose how Graceland scores, using the facts from Lesson 2.</p>
+    <div class="rate"><b>1. Credit</b><select data-save="r1" data-label="Graceland: credit"><option value="">Choose</option><option>strong</option><option>mixed</option><option>weak</option><option>the boycott question sits outside this one</option></select>
+      <b>2. Compensation</b><select data-save="r2" data-label="Graceland: compensation"><option value="">Choose</option><option>strong</option><option>mixed</option><option>weak</option><option>the boycott question sits outside this one</option></select>
+      <b>3. Consent and collaboration</b><select data-save="r3" data-label="Graceland: consent and collaboration"><option value="">Choose</option><option>strong</option><option>mixed</option><option>weak</option><option>the boycott question sits outside this one</option></select>
+      <b>4. Mutual respect</b><select data-save="r4" data-label="Graceland: mutual respect"><option value="">Choose</option><option>strong</option><option>mixed</option><option>weak</option><option>the boycott question sits outside this one</option></select></div>
+    <textarea id="ans-gq" data-save="gq" data-label="Where the boycott fits among the four questions, and which question I weigh most for Graceland" placeholder="The boycott does not fit neatly because... The question I weigh most is..."></textarea>
+  </div>
+  <div class="act g"><span class="num">3</span><h3>Check the tool</h3>
+    <p>The four questions this lesson uses to weigh exchange against appropriation are...</p>
+    <div class="choice" data-q="four" data-label="The four questions" data-ans="credit, compensation, consent, and mutual respect" data-ok="Yes. Credit, compensation, consent, mutual respect." data-no="Look at the four cards above."><button>melody, rhythm, texture, and form</button><button>sales, streams, awards, and airplay</button><button>credit, compensation, consent, and mutual respect</button><button>age, genre, language, and tempo</button></div>
+    <p>Which question asks whether the source musicians chose to take part and shaped the music as partners?</p>
+    <div class="choice" data-q="consent" data-label="Which question is about choosing and partnering" data-ans="consent and collaboration" data-ok="Yes. Did they choose it, and did they shape it?" data-no="Reread the four cards above."><button>credit</button><button>compensation</button><button>consent and collaboration</button><button>mutual respect</button></div>
+  </div>
+  <div class="next"><button class="btn">Continue to Four Landmarks →</button></div>
+</section>
+<section class="tab" data-title="Four Landmarks">
+  <h2>A map of celebrated fusions</h2>
+  <p>The decades since Graceland have produced fusion projects that are widely celebrated on both sides of the debate, each solving the four questions in its own way. Notice who initiated each blend, and whose name went on the cover.</p>
+  <div class="lm">
+    <div class="card"><div class="yr">1986</div><h4>GRACELAND</h4>American pop songwriting plus South African isicathamiya and township jive.<div class="note">the landmark, and the controversy</div></div>
+    <div class="card"><div class="yr">1997</div><h4>BUENA VISTA SOCIAL CLUB</h4>Veteran Cuban son masters plus American production (Ry Cooder).<div class="note">among the best-selling world music albums ever</div></div>
+    <div class="card"><div class="yr">2000</div><h4>SILK ROAD ENSEMBLE</h4>Yo-Yo Ma's classical cello plus masters from across the old Silk Road.<div class="note">built as a partnership of equals from the start</div></div>
+    <div class="card"><div class="yr">TINARIWEN</div><h4>TINARIWEN</h4>Tuareg desert melodies (Mali, Sahara) plus electric rock guitar.<div class="note">a tradition fusing itself, on its own terms</div></div>
+  </div>
+  <div class="act g" data-done="mapDone"><span class="num">4</span><h3>Match the project to its blend</h3>
+    <div class="ws" id="mapws"></div>
+  </div>
+  <p>One detail worth chewing on: in Tinariwen's case, the "outside" element (rock guitar) was adopted by the tradition's own musicians, Tuareg artists from the Sahara. When a community fuses its own music with something borrowed, most listeners call it evolution, not appropriation. That asymmetry, who is doing the borrowing, sits near the center of the whole debate.</p>
+  <figure class="fig" style="max-width:420px"><img src="img/w34-tinariwen.jpg" alt="A musician in a white turban and a gold robe plays a hand drum in the foreground while another musician at the left plays an electric guitar" loading="lazy" data-zoom="2.2"><figcaption>A Tinariwen performance, 2009. Move the magnifying glass over the picture and find the instruments.<span class="cr">Photo: Steve Terrell, CC BY 2.0, via Wikimedia Commons.</span></figcaption></figure>
+  <div class="act g"><span class="num">5</span><h3>Check the asymmetry</h3>
+    <p>Look closely at the photo. Which two kinds of instruments can you find?</p>
+    <div class="choice" data-q="tinimg" data-label="Instruments in the Tinariwen photo" data-ans="A hand drum and an electric guitar" data-ok="Yes. A hand drum in front, and an electric guitar at the left." data-no="Use the magnifying glass on the left edge and on the front of the picture."><button>A violin and a piano</button><button>A hand drum and an electric guitar</button><button>A tuba and a trombone</button><button>A harp and a flute</button></div>
+    <p>Why do most listeners call Tinariwen's blend evolution rather than appropriation?</p>
+    <div class="choice" data-q="tin" data-label="Why Tinariwen's blend reads as evolution" data-ans="The tradition's own Tuareg musicians adopted the outside element, rock guitar" data-ok="Yes. Who is doing the borrowing matters." data-no="Reread the paragraph above: who adopted the guitar?"><button>The band never played any traditional melodies</button><button>The tradition's own Tuareg musicians adopted the outside element, rock guitar</button><button>An American producer chose the instruments</button><button>The music was recorded before the 1980s</button></div>
+  </div>
+  <div class="next"><button class="btn">Continue to Blend Studio →</button></div>
+</section>
+<section class="tab" data-title="Blend Studio">
+  <h2>Build your own blends</h2>
+  <p>Six layers, from four different musical worlds. Turn layers on and off while the loop plays. A <b>blend</b> needs layers from at least two different worlds. Build two different blends and lock each one. The layers are simple stand-ins made in your browser, shaped by the sound of each tradition. They are not recordings of any group.</p>
+  <div class="act" data-done="studioDone" data-obl-immersive><span class="num">6</span><h3>The Blend Studio</h3>
+    <div class="studio">
+      <h4>SIX LAYERS · ONE LOOP</h4>
+      <button class="lyr" data-l="choir"><span class="sw"></span><span><b>Four-part vocal harmony</b><small>smooth voices holding chords together, in the spirit of an a cappella choral style</small></span><span class="grp">SOUTH AFRICAN</span></button>
+      <button class="lyr" data-l="jive"><span class="sw"></span><span><b>Bouncing guitar riff</b><small>bright plucked notes that skip along, in the spirit of township jive</small></span><span class="grp">SOUTH AFRICAN</span></button>
+      <button class="lyr" data-l="clave"><span class="sw"></span><span><b>Clave</b><small>two wooden sticks: a five-hit pattern that stretches over two bars</small></span><span class="grp">CUBAN SON</span></button>
+      <button class="lyr" data-l="bass"><span class="sw"></span><span><b>Bouncing bass line</b><small>low notes that lean ahead of the beat</small></span><span class="grp">CUBAN SON</span></button>
+      <button class="lyr" data-l="road"><span class="sw"></span><span><b>Drone and plucked melody</b><small>a held bowed note below and a plucked tune above, in the spirit of Silk Road strings</small></span><span class="grp">SILK ROAD</span></button>
+      <button class="lyr" data-l="kit"><span class="sw"></span><span><b>Pop drum kit</b><small>kick, snare, and hi-hat</small></span><span class="grp">WESTERN POP</span></button>
+      <div class="row"><button class="btn" id="play">▶ Play the loop</button><button class="btn ghost" id="stopB" style="color:#eee">■ Stop</button></div>
+      <div class="row"><input type="text" id="bname" placeholder="Name this blend" aria-label="Name this blend"><button class="btn green" id="lock">Lock this blend</button></div>
+      <div class="msg" id="msg" aria-live="polite"></div>
+    </div>
+    <ul class="blends" id="blends"></ul>
+  </div>
+  <div class="act g"><span class="num">7</span><h3>Who sits at the center?</h3>
+    <p>Pick one of your locked blends. Which tradition is at its center, and which of the four questions would you most need to ask before releasing it? Two or three sentences.</p>
+    <textarea id="ans-center" data-save="center" data-label="One of my blends: which tradition is at the center, and which of the four questions I would most need to ask" placeholder="In my blend, the tradition at the center is... Before releasing it I would ask about..."></textarea>
+  </div>
+  <div class="next"><button class="btn">Continue to Listen and Journal →</button></div>
+</section>
+<section class="tab" data-title="Listen and Journal">
+  <h2>Two more landmarks, and Journal Entry #29</h2>
+  <p>You heard the Graceland track in Lesson 2. Now hear the other two blends. Use the links to find each on YouTube, and prefer the official artist, label, or ensemble channels.</p>
+  <div class="rec3">
+    <div class="card"><h4>Buena Vista Social Club, "Chan Chan"</h4>The opening track of Buena Vista Social Club. These are elderly Cuban son masters, some coaxed out of retirement, recorded in Havana in 1996. Ask the four questions: whose names are on the record, who is playing, and whose tradition is at the center?<p><a class="btn" href="https://www.youtube.com/results?search_query=Buena+Vista+Social+Club+Chan+Chan" target="_blank" rel="noopener">▶ Search YouTube</a></p></div>
+    <div class="card"><h4>A Silk Road Ensemble performance</h4>Listen for instruments you have met all year (you may catch a pipa, a kamancheh, a tabla, a shakuhachi) conversing with Yo-Yo Ma's cello as equal voices. Compare the feel of this blend to Graceland's: same spectrum, different spot?<p><a class="btn" href="https://www.youtube.com/results?search_query=Silk+Road+Ensemble+Yo-Yo+Ma+live+performance" target="_blank" rel="noopener">▶ Search YouTube</a></p></div>
+  </div>
+  <p class="credit">Videos belong to their creators and are shared here for learning. Do not copy any lyrics.</p>
+  <p>Now write Entry #29. Choose <b>one</b> recording: Paul Simon with Ladysmith Black Mambazo, "Diamonds on the Soles of Her Shoes"; Buena Vista Social Club, "Chan Chan"; or a Silk Road Ensemble performance.</p>
+  <div class="act g"><span class="num">8</span><h3>Header</h3>
+    <select data-save="jrec" data-label="Recording"><option value="">Choose a recording</option><option>Paul Simon with Ladysmith Black Mambazo, "Diamonds on the Soles of Her Shoes"</option><option>Buena Vista Social Club, "Chan Chan"</option><option>A Silk Road Ensemble performance</option></select>
+    <p class="credit">Module 34</p>
+    <input type="text" id="ans-jtrad" data-save="jtrad" data-label="The two traditions in the blend" placeholder="Name BOTH traditions in the blend">
+    <input type="text" id="ans-jperf" data-save="jperf" data-label="Performer (and the channel where I listened)" placeholder="Performer, and the channel where you listened">
+  </div>
+  <div class="act g"><span class="num">9</span><h3>Timestamp observations</h3>
+    <p>Two specific moments, each with an approximate time. Across the two, use at least <b>three of the six elements</b>. Try to catch a moment where the two traditions are <b>audibly doing different things at once</b>, or the exact moment the blend changes.</p>
+    <div class="chips"><span>pitch</span><span>rhythm</span><span>dynamics</span><span>timbre</span><span>texture</span><span>form</span></div>
+    <div class="obs"><div class="row2"><b>Observation 1</b><input type="text" id="ans-t1" data-save="t1" data-label="Observation 1 timestamp" placeholder="Time, such as 0:45"></div>
+      <textarea id="ans-o1" data-save="o1" data-label="Observation 1: two traditions doing different things at once, or the blend changing" placeholder="At this moment one tradition... while the other..."></textarea></div>
+    <div class="obs"><div class="row2"><b>Observation 2</b><input type="text" id="ans-t2" data-save="t2" data-label="Observation 2 timestamp" placeholder="Time, such as 2:10"></div>
+      <textarea id="ans-o2" data-save="o2" data-label="Observation 2" placeholder="At this moment I hear..."></textarea></div>
+    <input type="text" id="ans-els" data-save="els" data-label="The elements I used" placeholder="Elements I used (at least three): rhythm, ...">
+  </div>
+  <div class="act g"><span class="num">10</span><h3>Cultural context note</h3>
+    <p>One or two sentences connecting the recording to this module: which of the four questions (credit, compensation, consent, mutual respect) is this project best known for answering well, or for being challenged on?</p>
+    <textarea id="ans-ctx" data-save="ctx" data-label="Cultural context note" placeholder="This project is best known for..."></textarea>
+  </div>
+  <div class="act g"><span class="num">11</span><h3>Personal reflection</h3>
+    <p>One honest observation: what was unfamiliar, what surprised you, what did you respond to? Describe the sound in your own words.</p>
+    <textarea id="ans-refl" data-save="refl" data-label="Personal reflection" placeholder="What surprised me was..."></textarea>
+  </div>
+  <details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs">
+    <button data-a="Look for a moment when one tradition holds a pattern, such as a choir or a rhythm section, while the other does something else on top. For example, where choral harmonies hand off to a pop arrangement. Give a time.">What does two traditions doing different things at once sound like?</button>
+    <button data-a="A pipa is a Chinese plucked lute, a kamancheh is a bowed spike fiddle, a tabla is a pair of hand drums from South Asia, and a shakuhachi is a Japanese bamboo flute. They are among the instruments of the traditions you met this year.">What are a pipa, a kamancheh, a tabla, and a shakuhachi?</button>
+    <button data-a="No. Do not copy any lyrics. Name the title and the performer, and describe what you hear in your own words.">Can I quote the words?</button>
+  </div><div class="ans"></div></details>
+  <div class="act"><span class="num">12</span><h3>Before you turn in</h3>
+    <div class="checklist"><label><input type="checkbox"> I locked two different blends in the studio.</label><label><input type="checkbox"> I used at least three of the six elements.</label><label><input type="checkbox"> I named both traditions in the blend and tied the recording to one of the four questions.</label><label><input type="checkbox"> I copied no lyrics.</label></div>
+    <p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment. Keep your Entry #29 in your Listening Journal document too.</p>
+    <button class="btn green" id="pdfBtn">📄 Save my PDF</button>
+  </div>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Next lesson is the Quarter 4 Project: you choose one real case and argue a position on it.</div></div>
+</section>
+</main>
+<footer>Music of the World · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="deco.js"></script>
+<script>
+(function(){
+  const P='motw-w34-l3:'; const store=(k,v)=>localStorage.setItem(P+k,JSON.stringify(v)), load=(k,d)=>JSON.parse(localStorage.getItem(P+k)||JSON.stringify(d));
+  /* landmark matcher */
+  const MP=[['Graceland (1986)','American pop plus South African styles'],['Buena Vista Social Club (1997)','Cuban son masters plus American production'],['Silk Road Ensemble (2000)','Classical cello plus masters from across the old Silk Road'],['Tinariwen','Tuareg desert melodies plus electric rock guitar']];
+  const mp=document.getElementById('mapws'), md=load('map',{}), opts=MP.map(x=>x[1]);
+  MP.forEach(([q,a],i)=>{ const w=document.createElement('div'); w.className='w'+(md[i]?' ok':''); w.innerHTML='<b>'+q+'</b>'; const s=document.createElement('div'); s.className='w'+(md[i]?' ok':'');
+    opts.forEach(o=>{ const b=document.createElement('button'); b.textContent=o; b.onclick=()=>{ if(o===a){ md[i]=1; store('map',md); w.classList.add('ok'); s.classList.add('ok'); chime(); } else b.style.borderColor='var(--no)'; }; s.appendChild(b); });
+    mp.appendChild(w); mp.appendChild(s); });
+  window.mapDone=()=>Object.keys(md).length>=4;
+  /* the Blend Studio */
+  const BP=96, ST=60/BP/4, BR=ST*16;
+  const CH=[[261.63,329.63,392],[349.23,440,523.25],[261.63,329.63,392],[392,493.88,587.33]], RT=[65.41,87.31,65.41,98];
+  const G={choir:'SOUTH AFRICAN',jive:'SOUTH AFRICAN',clave:'CUBAN SON',bass:'CUBAN SON',road:'SILK ROAD',kit:'WESTERN POP'}, NM={choir:'vocal harmony',jive:'guitar riff',clave:'clave',bass:'bass line',road:'drone and melody',kit:'drum kit'};
+  const on={}; let running=false,nextT=0,n=0,timer=null,mg=null;
+  function oo(f,t,d){ const c=ac(),o=c.createOscillator(),o2=c.createOscillator(),lfo=c.createOscillator(),lg=c.createGain(),fl=c.createBiquadFilter(),g=c.createGain(); o.type='triangle';o2.type='sine';o.frequency.value=f;o2.frequency.value=f*1.003;lfo.frequency.value=5;lg.gain.value=f*.004;lfo.connect(lg);lg.connect(o.frequency);fl.type='lowpass';fl.frequency.value=1100;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.1,t+.25);g.gain.setValueAtTime(.1,t+d-.25);g.gain.linearRampToValueAtTime(0,t+d);o.connect(fl);o2.connect(fl);fl.connect(g);g.connect(mg);[o,o2,lfo].forEach(x=>{x.start(t);x.stop(t+d+.05);}); }
+  function pl(f,t,v){ const c=ac(),o=c.createOscillator(),fl=c.createBiquadFilter(),g=c.createGain(); o.type='triangle';o.frequency.value=f;fl.type='lowpass';fl.frequency.value=2600;g.gain.setValueAtTime(v||.16,t);g.gain.exponentialRampToValueAtTime(.001,t+.32);o.connect(fl);fl.connect(g);g.connect(mg);o.start(t);o.stop(t+.35); }
+  function wood(t,v){ const c=ac(),o=c.createOscillator(),g=c.createGain(); o.type='triangle';o.frequency.value=1700;g.gain.setValueAtTime(v||.3,t);g.gain.exponentialRampToValueAtTime(.001,t+.07);o.connect(g);g.connect(mg);o.start(t);o.stop(t+.09); }
+  function bn(f,t,d,v){ const c=ac(),o=c.createOscillator(),fl=c.createBiquadFilter(),g=c.createGain(); o.type='triangle';o.frequency.value=f;fl.type='lowpass';fl.frequency.value=500;g.gain.setValueAtTime(v||.35,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(fl);fl.connect(g);g.connect(mg);o.start(t);o.stop(t+d+.02); }
+  function bow(f,t,d){ const c=ac(),o=c.createOscillator(),fl=c.createBiquadFilter(),g=c.createGain(); o.type='sawtooth';o.frequency.value=f;fl.type='lowpass';fl.frequency.value=520;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.09,t+.4);g.gain.setValueAtTime(.09,t+d-.3);g.gain.linearRampToValueAtTime(0,t+d);o.connect(fl);fl.connect(g);g.connect(mg);o.start(t);o.stop(t+d+.05); }
+  const MEL=[[0,392],[3,440],[6,523.25],[8,587.33],[11,523.25],[14,440]];
+  function bar(t0,k){ const ch=CH[k%4], rt=RT[k%4];
+    if(on.choir){ ch.forEach(f=>oo(f,t0,BR*.98)); oo(rt*2,t0,BR*.98); bn(rt,t0,BR*.45,.3); bn(rt,t0+8*ST,BR*.45,.25); }
+    if(on.jive){ [0,3,6,8,11,14].forEach((s,i)=>pl(ch[i%3]*2,t0+s*ST,.15)); }
+    if(on.clave){ (k%2?[4,8]:[0,6,12]).forEach(s=>wood(t0+s*ST,.35)); }
+    if(on.bass){ [0,6,8,14].forEach((s,i)=>bn(rt*(i===3?1.5:1)*2,t0+s*ST,ST*3,.4)); }
+    if(on.road){ bow(130.81,t0,BR*.98); bow(196,t0,BR*.98); MEL.forEach(([s,f])=>pl(f,t0+s*ST,.14)); }
+    if(on.kit){ [0,8].forEach(s=>kick(t0+s*ST,.7,mg)); [4,12].forEach(s=>snare(t0+s*ST,.4,mg)); for(let s=0;s<16;s+=2) hat(t0+s*ST,.12,mg); }
+    document.querySelectorAll('.lyr.on').forEach(b=>{ b.classList.add('beat'); setTimeout(()=>b.classList.remove('beat'),260); }); }
+  function tick(){ const c=ac(); while(nextT<c.currentTime+.3){ bar(nextT,n++); nextT+=BR; } }
+  function start(){ if(running) return; const c=ac(); mg=c.createGain(); mg.gain.value=.8; mg.connect(c.destination); running=true; n=0; nextT=c.currentTime+.1; tick(); timer=setInterval(tick,80); document.getElementById('play').textContent='❚❚ Playing'; }
+  function stop(){ if(!running) return; running=false; clearInterval(timer); try{ mg.gain.setTargetAtTime(0,ac().currentTime,.08); }catch(e){} document.getElementById('play').textContent='▶ Play the loop'; }
+  document.getElementById('play').onclick=start; document.getElementById('stopB').onclick=stop; document.addEventListener('tabshow',stop);
+  document.querySelectorAll('.lyr').forEach(b=>b.onclick=()=>{ const l=b.dataset.l; on[l]=!on[l]; b.classList.toggle('on',!!on[l]); heard[l]=1; });
+  const heard={}; const blends=load('blends',[]); const ul=document.getElementById('blends'), msg=document.getElementById('msg');
+  function show(){ ul.innerHTML=''; blends.forEach((b,i)=>{ const li=document.createElement('li'); li.innerHTML='<b>Blend '+(i+1)+': '+b.name.replace(/</g,'&lt;')+'</b><br>'+b.layers.map(l=>NM[l]+' ('+G[l].toLowerCase()+')').join(', '); ul.appendChild(li); }); }
+  show();
+  document.getElementById('lock').onclick=()=>{ const layers=Object.keys(on).filter(k=>on[k]); const grps=[...new Set(layers.map(l=>G[l]))]; const nm=document.getElementById('bname').value.trim();
+    if(!running){ msg.textContent='Press play first and listen to your blend.'; return; }
+    if(grps.length<2){ msg.textContent='A blend needs layers from at least two different worlds. Turn on another layer.'; return; }
+    if(!nm){ msg.textContent='Give your blend a name.'; return; }
+    const key=layers.slice().sort().join(','); if(blends.some(b=>b.layers.slice().sort().join(',')===key)){ msg.textContent='That is the same set of layers as a blend you already locked. Try a different mix.'; return; }
+    blends.push({name:nm,layers}); store('blends',blends); show(); document.getElementById('bname').value=''; msg.textContent='Locked. '+(blends.length<2?'Now build a second, different blend.':'You have locked '+blends.length+' blends.'); chime(); };
+  window.studioDone=()=>blends.length>=2;
+  window.pdfExtra=()=>'<h3>My blends</h3><ol>'+blends.map(b=>'<li><b>'+b.name.replace(/</g,'&lt;')+'</b>: '+b.layers.map(l=>NM[l]+' ('+G[l].toLowerCase()+')').join(', ')+'</li>').join('')+'</ol>';
+})();
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300340-w34-l3", "title": "Lesson 3 \u00b7 Four Questions and the Blend Studio", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300340","tagged":"2026-12-11","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"al","state":"AL","label":"Alabama Course of Study"}],"item":[{"fw":"fl","code":"MU.912.H.1.4","role":"practice"},{"fw":"fl","code":"MU.912.C.1.1","role":"assess"},{"fw":"fl","code":"MU.912.S.1.3","role":"practice"},{"fw":"fl","code":"MU.912.H.1.1","role":"teach"},{"fw":"tx","code":"117.314(c)(5)(E)","role":"practice"},{"fw":"tx","code":"117.314(c)(1)(A)","role":"assess"},{"fw":"tx","code":"117.314(c)(4)(A)","role":"practice"},{"fw":"tx","code":"117.314(c)(5)(C)","role":"teach"},{"fw":"ar","code":"RE.7","role":"assess"},{"fw":"ar","code":"CN.10","role":"assess"},{"fw":"ar","code":"CN.11","role":"teach"},{"fw":"al","code":"19","role":"assess"},{"fw":"al","code":"18","role":"practice"},{"fw":"al","code":"2","role":"practice"},{"fw":"al","code":"20","role":"teach"}],"blocks":{"a-tool-for-weighing-any-fusion":{"hash":"b207d8fb8a14","tags":[{"fw":"tx","code":"117.314(c)(5)(E)","role":"practice"}]},"check-the-tool":{"hash":"c8bc8ad23b94","tags":[{"fw":"tx","code":"117.314(c)(5)(E)","role":"practice"},{"fw":"al","code":"18","role":"practice"}]},"a-map-of-celebrated-fusions":{"hash":"2b36c6560968","tags":[{"fw":"fl","code":"MU.912.H.1.4","role":"teach"}]},"tinariwen":{"hash":"f314fda3789c","tags":[{"fw":"fl","code":"MU.912.H.1.1","role":"teach"},{"fw":"fl","code":"MU.912.H.1.4","role":"teach"},{"fw":"tx","code":"117.314(c)(5)(C)","role":"teach"},{"fw":"ar","code":"CN.11","role":"teach"},{"fw":"al","code":"20","role":"teach"}]},"check-the-asymmetry":{"hash":"742b0009096d","tags":[{"fw":"fl","code":"MU.912.H.1.4","role":"practice"},{"fw":"tx","code":"117.314(c)(5)(E)","role":"practice"}]},"build-your-own-blends":{"hash":"dcc99f2615ba","tags":[{"fw":"fl","code":"MU.912.H.1.4","role":"practice"},{"fw":"fl","code":"MU.912.S.1.3","role":"practice"},{"fw":"tx","code":"117.314(c)(4)(A)","role":"practice"},{"fw":"al","code":"2","role":"practice"}]},"two-more-landmarks-and-journal-entry-29":{"hash":"0313fd61a173","tags":[{"fw":"fl","code":"MU.912.C.1.1","role":"assess"},{"fw":"tx","code":"117.314(c)(1)(A)","role":"assess"},{"fw":"ar","code":"RE.7","role":"assess"}]},"timestamp-observations":{"hash":"e3792fc2fc9c","tags":[{"fw":"fl","code":"MU.912.H.1.4","role":"practice"}]},"cultural-context-note":{"hash":"01e717fa263a","tags":[{"fw":"tx","code":"117.314(c)(5)(E)","role":"practice"}]},"personal-reflection":{"hash":"ee9c70256c92","tags":[{"fw":"ar","code":"CN.10","role":"assess"},{"fw":"al","code":"19","role":"assess"}]}}}</script>
+</body></html>

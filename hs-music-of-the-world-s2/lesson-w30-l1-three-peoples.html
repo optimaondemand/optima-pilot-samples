@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 1 · Three Peoples at the Margins</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+.three .c{background:#fff;border:2px solid var(--navy);border-top:6px solid var(--red);border-radius:12px;padding:12px;font-size:15px}
+.three .c b{display:block;color:var(--navy);letter-spacing:1px}
+.conv{text-align:center;font-size:26px;color:var(--red);margin:4px 0}
+.fl{background:var(--navy);color:#fff;border-radius:12px;padding:12px;text-align:center;font-weight:700;letter-spacing:1px}
+.tri{position:relative;max-width:520px;height:300px;margin:12px auto}
+.tri .n{position:absolute;width:150px;text-align:center;background:#fff;border:2px solid var(--navy);border-radius:12px;padding:8px;font-size:14px}
+.tri .n b{display:block;color:var(--red);font-size:18px;letter-spacing:1px}
+.tri .n1{left:calc(50% - 75px);top:0}.tri .n2{left:0;bottom:0}.tri .n3{right:0;bottom:0}
+.tri .d{position:absolute;left:calc(50% - 55px);top:112px;width:110px;text-align:center;background:var(--red);color:#fff;border-radius:50%;padding:20px 4px;font-weight:700;font-size:14px}
+.tri svg{position:absolute;inset:0;width:100%;height:100%}
+.obs{border:1.5px dashed var(--line);border-radius:10px;padding:10px 14px;margin:10px 0;background:#fffdf8}
+.obs .row{display:grid;grid-template-columns:160px 1fr;gap:10px;align-items:center;margin:6px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chips span{font-size:13px;border:1.5px solid var(--line);border-radius:999px;padding:3px 10px;background:#fff}
+.chips span.got{border-color:var(--red);color:var(--red);font-weight:700}
+.match{display:grid;grid-template-columns:150px 1fr;gap:8px;align-items:center;margin:6px 0}
+.match select{width:100%}
+.tall img{max-width:380px;margin:0 auto}
+@media (max-width:760px){.three{grid-template-columns:1fr}.obs .row,.match{grid-template-columns:1fr}}
+
+</style></head>
+<body data-lesson="motw-w30-l1" data-hero="img/w30-alhambra-evening.jpg" data-hero-credit="Photo: Jebulon, via Wikimedia Commons. Public domain.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · MUSIC OF THE WORLD</div><h1><a href="index.html" title="Back to the semester map">Lesson 1 · Three Peoples at the Margins</a></h1><div class="meta">Week 30 · Flamenco and Spanish Music · Lesson 1 of 4 · 10 points · about 50 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Start Here">
+
+<h2>Week 30: how does an excluded art become a national symbol?</h2>
+<div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to trace flamenco to the Gitanos, the Moors, and the Sephardic Jews of Andalusia.</li><li>I will be able to name and define cante, baile, toque, and duende.</li><li>I will be able to read a painting of a flamenco performance for how the three parts work together.</li></ul></div>
+<div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Flamenco is the art the whole world links with Spain. This week you learn who built it, hear its 12-beat heartbeat, clap it yourself, and finish with Quiz 13, which also covers klezmer and Irish trad. Headphones on.</div></div>
+<p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p>
+<div class="key"><b class="k">QUIZ 13 IS THIS WEEK</b>Lesson 4 holds Quiz 13. It covers klezmer and cantorial music (nusach, Ahava Raba), Irish traditional music (session, jig and reel, uilleann pipes, sean-nós), and flamenco. Budget review time for all three.</div>
+<div class="act"><span class="num">1</span><h3>Your name</h3><input type="text" id="ans-name" data-save="name" data-label="Name" placeholder="First and last name"></div>
+<div class="act g"><span class="num">2</span><h3>First instinct</h3><p>Flamenco, the art the whole world associates with Spain, was created by three peoples that Spain expelled or pushed to the margins. <b>How do you think an art form travels from the excluded edge of a society to becoming that society's national symbol?</b> Two or three sentences of your first instinct. No wrong answer.</p><textarea id="ans-instinct" data-save="instinct" data-label="My first instinct: how an art travels from the margins to a national symbol" placeholder="I think..."></textarea><p>How confident are you that you could keep a 12-beat rhythmic cycle steady in your hands while watching a performance?</p><select data-save="conf1" data-label="Confidence at the start (1 to 5)"><option value="">Choose 1 to 5</option><option>1 · not yet</option><option>2</option><option>3</option><option>4</option><option>5 · very confident</option></select></div>
+<div class="next"><button class="btn">Continue to Three Cultures →</button></div>
+
+</section>
+<section class="tab" data-title="Three Cultures">
+
+<h2>Three marginalized cultures converge in Andalusia</h2>
+<p>Flamenco developed in <b>Andalusia</b>, the southernmost region of Spain, from roughly the 18th century onward, though its roots reach much deeper. Three peoples built it, and all three had been pushed to the margins of Spanish society.</p>
+<div class="three">
+ <div class="c"><b>GITANOS</b>The Spanish Roma. A tradition of intense, private musical expression shaped by a long history of persecution. Credited with flamenco's most essential and powerful forms.</div>
+ <div class="c"><b>MOORISH CULTURE</b>Arabic-speaking Muslims who ruled most of the Iberian Peninsula for nearly 800 years, until the Reconquista expelled them in 1492. Their maqam-influenced modal scales are still audible in flamenco's harmonies.</div>
+ <div class="c"><b>SEPHARDIC JEWS</b>Expelled from Spain in 1492 by the same Reconquista. They contributed liturgical modal traditions that filtered into Andalusian folk music.</div>
+</div>
+<div class="conv" aria-hidden="true">↓ marginalized together on the southern edges of Spanish society ↓</div>
+<div class="fl">FLAMENCO: an art of suffering, pride, and transcendence</div>
+<figure class="fig"><img src="img/w30-alhambra-evening.jpg" alt="The red-walled Alhambra fortress and palaces on a hill in evening light, with mountains behind" loading="lazy"><figcaption>The Alhambra in Granada, in Andalusia: a monument from the centuries of Moorish rule in Iberia.<span class="cr">Photo: Jebulon, 2010, via Wikimedia Commons. Public domain. <a href="https://commons.wikimedia.org/wiki/File:Alhambra_in_the_evening.jpg" target="_blank" rel="noopener">Source</a></span></figcaption></figure>
+<div class="act g"><span class="num">3</span><h3>Check it: origins</h3>
+ <p>1. Flamenco emerged in Andalusia from the convergence of which three cultures?</p>
+ <div class="choice" data-q="or1" data-label="Three cultures behind flamenco" data-ans="Gitanos (Spanish Roma), Moorish Muslims, Sephardic Jews" data-ok="Yes. Three peoples, all pushed to the margins." data-no="Reread the three boxes above."><button>Castilian nobles, French troubadours, Italian opera singers</button><button>Basque, Catalan, and Galician folk musicians</button><button>Portuguese fado singers, Berber drummers, Celtic harpers</button><button>Gitanos (Spanish Roma), Moorish Muslims, Sephardic Jews</button></div>
+ <p>2. What do the Moors and the Sephardic Jews have in common in this story?</p>
+ <div class="choice" data-q="or2" data-label="Moors and Sephardic Jews" data-ans="Both were expelled from Spain in 1492 by the Reconquista" data-ok="Yes. The same year, the same Reconquista." data-no="Look at the year in both boxes."><button>Both ruled Spain for 800 years</button><button>Both were expelled from Spain in 1492 by the Reconquista</button><button>Both invented the guitar</button><button>Both arrived in the 20th century</button></div>
+ <p>3. Which musical trace of Moorish culture can still be heard in flamenco?</p>
+ <div class="choice" data-q="or3" data-label="Moorish trace in flamenco" data-ans="Maqam-influenced modal scales in the harmonies" data-ok="Yes. You will hear that scale sound in Lesson 2." data-no="Check the Moorish box."><button>Maqam-influenced modal scales in the harmonies</button><button>The bodhrán frame drum</button><button>Klezmer clarinet slides</button><button>The jig rhythm</button></div>
+ <p>In your own words: why might an art made by three excluded peoples sound different from music made by those in power?</p>
+ <textarea id="ans-whyedge" data-save="whyedge" data-label="Why an art made at the margins might sound different" placeholder="It might sound different because..."></textarea>
+</div>
+<details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="The Gitanos are the Spanish Roma. In this lesson they are credited with flamenco&#x27;s most essential and powerful forms.">Who are the Gitanos?</button><button data-a="The Reconquista was the Catholic monarchies&#x27; campaign that ended Moorish rule. In 1492 it expelled the Moors and Spain expelled the Sephardic Jews.">What is the Reconquista?</button><button data-a="A maqam is an Arabic modal system, a family of scales and melodic habits. Flamenco harmonies still carry its sound.">What is a maqam?</button></div><div class="ans"></div></details>
+<div class="next"><button class="btn">Continue to Painting the Triangle →</button></div>
+
+</section>
+<section class="tab" data-title="Painting the Triangle">
+
+<h2>One art, three parts: cante, baile, toque</h2>
+<p>Flamenco is not a guitar style with singing attached, and not a dance with background music. It is one expressive system with three inseparable parts: <b>cante</b>, the song; <b>baile</b>, the dance; and <b>toque</b>, the guitar. In performance the three are in constant conversation. The guitarist answers the singer, the dancer's heelwork becomes percussion the guitarist must follow, and the singer rides the rhythm both of them make. No one merely accompanies.</p>
+<div class="tri"><svg viewBox="0 0 520 300" aria-hidden="true"><path d="M260 40 L75 250 M260 40 L445 250 M75 260 L445 260" stroke="#14284b" stroke-width="3" stroke-dasharray="6 6" fill="none"/></svg>
+ <div class="n n1"><b>CANTE</b>the song, the voice</div><div class="n n2"><b>BAILE</b>the dance, heels as percussion</div><div class="n n3"><b>TOQUE</b>the guitar</div><div class="d">DUENDE</div></div>
+<figure class="fig"><img src="img/w30-el-jaleo.jpg" alt="A painting of a flamenco scene: a dancer in a white dress with arm raised at right, three seated men with guitars behind her, other figures clapping, two guitars hanging on the wall" loading="lazy" data-zoom="2.4"><figcaption>El Jaleo, painted by John Singer Sargent in 1882. Move the magnifying glass over the figures.<span class="cr">Painting: John Singer Sargent, 1882. Public domain, via Wikimedia Commons. <a href="https://commons.wikimedia.org/wiki/File:John_Singer_Sargent_-_El_Jaleo.jpg" target="_blank" rel="noopener">Source</a></span></figcaption></figure>
+<div class="act g"><span class="num">4</span><h3>Read the painting</h3>
+ <p>1. How many guitars hang on the wall?</p>
+ <div class="choice" data-q="jl1" data-label="Guitars on the wall" data-ans="Two" data-ok="Yes. Two guitars hang on the wall at the upper left." data-no="Look at the wall behind the seated men."><button>One</button><button>Two</button><button>Four</button><button>None</button></div>
+ <p>2. What are the seated men in the middle doing?</p>
+ <div class="choice" data-q="jl2" data-label="The seated men" data-ans="Playing guitars" data-ok="Yes. That is the toque." data-no="Look at their hands and the instruments across their laps."><button>Playing guitars</button><button>Dancing</button><button>Reading a score</button><button>Playing drums</button></div>
+ <p>3. Several figures at the edges have their hands raised. What are they doing?</p>
+ <div class="choice" data-q="jl3" data-label="The figures at the edges" data-ans="Clapping (palmas)" data-ok="Yes. Handclaps are palmas, part of the rhythm." data-no="Look at the hands at the far left and the far right."><button>Waving to the crowd</button><button>Clapping (palmas)</button><button>Painting the wall</button><button>Tuning guitars</button></div>
+ <p>Which of the three parts (cante, baile, toque) can you see here? Is there anyone you think is singing? Explain from what you see.</p>
+ <textarea id="ans-jaleo" data-save="jaleo" data-label="Which of cante, baile, and toque I can see in the painting" placeholder="I can see... I think someone is singing because..."></textarea>
+</div>
+<h3>Duende</h3>
+<p><b>Duende</b> is the Spanish word for a goblin or spirit. In flamenco it names something specific: the state of intense, almost supernatural emotional possession that the greatest performances reach. The poet Federico García Lorca, Andalusia's most famous writer, defined duende as <b>"a force, not a work; a struggle, not a thought."</b> A performance with duende is not a technically perfect one. It is one in which the performer is taken over by the music, so that emotion stops being displayed and becomes experience.</p>
+<div class="key"><b class="k">KEY POINT</b>Duende is not the same thing as skill. A flawless performance can have no duende, and a raw, cracked, imperfect one can be full of it.</div>
+<div class="act g"><span class="num">5</span><h3>Check it: the parts and duende</h3>
+ <p>1. In flamenco, duende means...</p>
+ <div class="choice" data-q="du1" data-label="Duende" data-ans="a state of intense emotional possession in a great performance" data-ok="Yes. It is not the same as skill." data-no="Reread the key point."><button>a flawless, technically perfect performance</button><button>a state of intense emotional possession in a great performance</button><button>the fastest palo, playful and improvised</button><button>the written score a flamenco ensemble reads from</button></div>
+ <p>2. Cante, baile, and toque are...</p>
+ <div class="choice" data-q="du2" data-label="Cante, baile, toque" data-ans="song, dance, and guitar" data-ok="Yes. One art in three parts." data-no="Which parts did the triangle show?"><button>three regions of Andalusia</button><button>three speeds of the 12-beat cycle</button><button>song, dance, and guitar</button><button>the singer's three registers</button></div>
+ <p>Warm up, no wrong answer: García Lorca called duende "a force, not a work; a struggle, not a thought." Where have you come closest to seeing a performer taken over like that?</p>
+ <select data-save="duwarm" data-label="Where I have come closest to seeing duende"><option value="">Choose one</option><option>At a live concert or show</option><option>In sports, an athlete in the zone</option><option>At a religious service or family gathering</option><option>I am not sure I have seen it yet</option></select>
+</div>
+<details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="Palmas are handclaps. In flamenco they are part of the rhythm, not just applause.">What is a palmas?</button><button data-a="Yes. Flamenco values the moment the performer stops performing and starts experiencing, so a raw, cracked performance can have more duende than a flawless one.">Can a performance have duende and mistakes?</button><button data-a="Rawness is prized, not accidental. The greatest singers often sound closer to weeping than to singing.">Why do the singers sound like weeping?</button></div><div class="ans"></div></details>
+<div class="next"><button class="btn">Continue to My Pass →</button></div>
+
+</section>
+<section class="tab" data-title="My Pass">
+
+<h2>Before you turn in</h2>
+<div class="act"><span class="num">6</span><h3>Check your work</h3><div class="checklist"><label><input type="checkbox"> I wrote my first instinct.</label><label><input type="checkbox"> I answered every graded check.</label><label><input type="checkbox"> I looked closely at the painting and wrote what I saw.</label></div><p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p><button class="btn green" id="pdfBtn">📄 Save my PDF</button></div>
+<div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Next lesson the cycle gets into your hands: twelve beats, five accents, and a guitar that rolls like a waterfall.</div></div>
+
+</section>
+</main>
+<footer>Music of the World · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="deco.js"></script>
+<script>
+(function(){window.pdfExtra=()=>'';})();
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300340-w30-l1", "title": "Lesson 1 \u00b7 Three Peoples at the Margins", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300340","tagged":"2026-12-11","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"al","state":"AL","label":"Alabama Course of Study"}],"item":[{"fw":"fl","code":"MU.912.H.1.5","role":"practice"},{"fw":"fl","code":"MU.912.H.1.1","role":"practice"},{"fw":"fl","code":"MU.912.C.1.3","role":"teach"},{"fw":"tx","code":"117.314(c)(5)(C)","role":"practice"},{"fw":"tx","code":"117.314(c)(1)(E)","role":"teach"},{"fw":"ar","code":"CN.11","role":"teach"},{"fw":"ar","code":"RE.8","role":"teach"},{"fw":"al","code":"20","role":"practice"},{"fw":"al","code":"15","role":"teach"}],"blocks":{"week-30-how-does-an-excluded-art-become-":{"hash":"dc89db9ea5a1","tags":[{"fw":"fl","code":"MU.912.H.1.1","role":"teach"},{"fw":"fl","code":"MU.912.H.1.5","role":"teach"},{"fw":"tx","code":"117.314(c)(5)(C)","role":"teach"},{"fw":"ar","code":"CN.11","role":"teach"},{"fw":"al","code":"20","role":"teach"}]},"three-marginalized-cultures-converge-in-":{"hash":"d688f6caefb5","tags":[{"fw":"fl","code":"MU.912.H.1.1","role":"teach"},{"fw":"tx","code":"117.314(c)(5)(C)","role":"teach"},{"fw":"ar","code":"RE.8","role":"teach"},{"fw":"al","code":"20","role":"teach"}]},"check-it-origins":{"hash":"db4f8cf43f78","tags":[{"fw":"fl","code":"MU.912.H.1.1","role":"practice"},{"fw":"tx","code":"117.314(c)(5)(C)","role":"practice"},{"fw":"al","code":"20","role":"practice"}]},"ask-dr-cadence":{"hash":"0d51cf415257","tags":[{"fw":"fl","code":"MU.912.H.1.5","role":"teach"},{"fw":"fl","code":"MU.912.C.1.3","role":"teach"},{"fw":"tx","code":"117.314(c)(1)(E)","role":"teach"},{"fw":"ar","code":"CN.11","role":"teach"},{"fw":"al","code":"15","role":"teach"}]},"read-the-painting":{"hash":"209ca563e303","tags":[{"fw":"fl","code":"MU.912.H.1.5","role":"practice"}]},"duende-2":{"hash":"6c848e1762a7","tags":[{"fw":"fl","code":"MU.912.H.1.5","role":"teach"}]},"check-it-the-parts-and-duende":{"hash":"19087e316873","tags":[{"fw":"fl","code":"MU.912.H.1.5","role":"practice"}]}}}</script>
+</body></html>

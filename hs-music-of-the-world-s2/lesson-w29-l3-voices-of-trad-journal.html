@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 3 · Voices of Trad and Journal Entry 24</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+
+.fam{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}
+.fam .inst{background:#fff;border:2px solid var(--navy);border-top:6px solid var(--red);border-radius:12px;padding:12px;font-size:15px}
+.fam .inst b{display:block;color:var(--navy);letter-spacing:1px;margin-bottom:4px}
+.fam .inst button{margin-top:8px;font-size:14px;padding:4px 12px}
+.lines{margin:12px 0;padding:12px;border-radius:12px;background:#fff;border:1.5px solid var(--line)}
+.lines .ln{height:30px;display:flex;align-items:center;gap:4px;margin:6px 0}
+.lines .ln i{flex:0 0 auto;height:18px;border-radius:9px;background:var(--navy)}
+.lines .ln.free i{background:var(--red)}
+.lines small{color:var(--muted)}
+.obs{border:1.5px dashed var(--line);border-radius:10px;padding:10px 14px;margin:10px 0;background:#fffdf8}
+.obs .row{display:grid;grid-template-columns:160px 1fr;gap:10px;align-items:center;margin:6px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chips span{font-size:13px;border:1.5px solid var(--line);border-radius:999px;padding:3px 10px;background:#fff}
+.lg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:10px 0}
+.match{display:grid;grid-template-columns:150px 1fr;gap:8px;align-items:center;margin:6px 0}
+.match select{width:100%}
+.match .mk{font-size:20px}
+@media (max-width:760px){.fam,.lg{grid-template-columns:1fr 1fr}.obs .row,.match{grid-template-columns:1fr}}
+
+</style></head>
+<body data-lesson="motw-w29-l3" data-hero="img/w29-tin-whistle-space.jpg" data-hero-credit="Photo: NASA TV, 2011. Public domain.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · MUSIC OF THE WORLD</div><h1><a href="index.html" title="Back to the semester map">Lesson 3 · Voices of Trad and Journal Entry 24</a></h1><div class="meta">Week 29 · Celtic and Irish Traditional Music · Lesson 3 of 3 · 10 points · about 60 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="The Instruments">
+
+<h2>The voices of trad</h2>
+<div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to recognize the uilleann pipes, fiddle, tin whistle, and bodhrán.</li><li>I will be able to describe sean-nós singing and how it differs from a metered tune.</li><li>I will be able to write a four-part Listening Journal entry on an Irish recording.</li></ul></div>
+<div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Every session instrument has its own timbre, and together they make the sound of Irish trad. First the instruments you can touch. Then the one voice that needs no instrument at all.</div></div>
+<p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p>
+<p>The most distinctive instrument is the <b>uilleann pipes</b> (ILL-un): the Irish bagpipe, powered not by the mouth but by a <b>bellows squeezed under the elbow</b>, and played seated. It is quieter, sweeter, and far more chromatically flexible than the big outdoor Scottish Highland pipes: an indoor instrument built for the session, not the battlefield.</p>
+<div class="fam">
+  <div class="inst"><b>UILLEANN PIPES</b>bag, elbow bellows, chanter, and drones. Played seated, indoor voice.<br><button class="btn ghost" data-v="pipes">▶ Stand-in sound</button></div>
+  <div class="inst"><b>FIDDLE</b>the same box as a violin, a different accent: driving bow and ornaments (cuts, rolls, triplets).<br><button class="btn ghost" data-v="fiddle">▶ Stand-in sound</button></div>
+  <div class="inst"><b>TIN WHISTLE</b>six holes, pocket-sized, often a player's first instrument. Its big sibling is the wooden flute.<br><button class="btn ghost" data-v="whistle">▶ Stand-in sound</button></div>
+  <div class="inst"><b>BODHRÁN</b>(BOW-rawn) a frame drum played with a double-ended tipper.<br><button class="btn ghost" data-v="bodhran">▶ Stand-in sound</button></div>
+</div>
+<p class="credit">The stand-in sounds are synthesized in your browser. They are sketches of each voice's job, not the real instruments.</p>
+<p>Trad absorbs new instruments, such as the concertina, the tenor banjo, and the bouzouki, a Greek instrument the tradition adopted in the 1960s. What it protects is the repertoire and the style.</p>
+<figure class="fig"><img src="img/w29-uilleann-pipes.jpg" alt="A practice set of uilleann pipes lying on a wooden floor: a leather bag with a red velvet cover and, at the lower right, a long black wooden pipe with finger holes and brass keys" loading="lazy" data-zoom="2.4"><figcaption>A practice set of uilleann pipes laid out on a floor. Move the magnifying glass over the long black pipe at the lower right.<span class="cr">Photo: Pmcd90, English Wikipedia. Public domain, via Wikimedia Commons. <a href="https://commons.wikimedia.org/wiki/File:Uilleann_pipes-practice_set.jpg" target="_blank" rel="noopener">Source</a></span></figcaption></figure>
+<div class="act g"><span class="num">1</span><h3>Look closely, then check</h3>
+  <p>1. The long black wooden pipe with finger holes and brass keys, where the melody is played, is called the...</p>
+  <div class="choice" data-q="ins1" data-label="The pipe with the finger holes" data-ans="chanter" data-ok="Yes. The chanter plays the melody." data-no="Look at the right side of the picture. Which part has holes you could cover with your fingers?"><button>tipper</button><button>chanter</button><button>bellows</button><button>tin whistle</button></div>
+  <p>2. Compared with the Scottish Highland bagpipe, the uilleann pipes are...</p>
+  <div class="choice" data-q="ins2" data-label="Uilleann pipes vs Highland pipes" data-ans="bellows-blown, played seated, quieter and more chromatically flexible" data-ok="Yes. An indoor instrument, built for the session." data-no="Reread the paragraph at the top of this step."><button>mouth-blown and built to carry across a battlefield</button><button>bellows-blown, played seated, quieter and more chromatically flexible</button><button>struck with a double-ended stick called a tipper</button><button>a simple six-hole flute pitched high</button></div>
+  <p>3. Which instrument is a frame drum played with a double-ended tipper?</p>
+  <div class="choice" data-q="ins3" data-label="The frame drum" data-ans="Bodhrán" data-ok="Yes. Say it BOW-rawn." data-no="Look at the four cards: which one names the tipper?"><button>Concertina</button><button>Bodhrán</button><button>Tin whistle</button><button>Fiddle</button></div>
+  <p>4. A trad fiddler decorates the melody with quick ornaments the tradition names precisely. They are...</p>
+  <div class="choice" data-q="ins4" data-label="Fiddle ornaments" data-ans="cuts, rolls, and triplets" data-ok="Yes. The same box as a violin, a different accent." data-no="Look at the fiddle card."><button>cuts, rolls, and triplets</button><button>drones, chanters, and bellows</button><button>tippers, frames, and skins</button><button>jigs, reels, and hornpipes</button></div>
+</div>
+<details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="It is the Irish name of the pipes, pronounced ILL-un. The word is Irish, so players simply use it.">Why is it called uilleann?</button><button data-a="The instrument is physically identical. What changes is the playing: a driving, rhythmic bow and quick ornaments.">Is a fiddle really a violin?</button><button data-a="The tradition adopted it in the 1960s. Trad welcomes new instruments while protecting the repertoire and the style.">Why did the bouzouki join trad?</button></div><div class="ans"></div></details>
+<div class="next"><button class="btn">Continue to Sean-nós →</button></div>
+
+</section>
+<section class="tab" data-title="Sean-nós">
+
+<h2>One voice, no instrument</h2>
+<p>The tradition's oldest and deepest layer has no instruments at all. <b>Sean-nós</b> (shan-NOHS, "old style") is solo, unaccompanied singing in the Irish language: highly ornamented, metrically free, with regional styles learned by growing up inside a community of singers rather than from notation. One voice, no drum, no drone, holding a room silent. Many of the slow airs the pipes and fiddle play began as sean-nós songs.</p>
+<div class="lines">
+  <b>The same five notes, two ways</b>
+  <div class="ln" aria-hidden="true"><i style="width:60px"></i><i style="width:60px"></i><i style="width:60px"></i><i style="width:60px"></i><i style="width:60px"></i><small>in time: every note the same length</small></div>
+  <div class="ln free" aria-hidden="true"><i style="width:40px"></i><i style="width:110px"></i><i style="width:55px"></i><i style="width:30px"></i><i style="width:130px"></i><small>sean-nós style: the rhythm follows the breath</small></div>
+  <p><button class="btn" id="hearMeter">▶ Hear it in time</button> <button class="btn" id="hearFree">▶ Hear it stretched and breathing</button></p>
+  <p class="credit">A synthesized voice sketch. Real sean-nós has ornaments curling around single notes that this cannot show.</p>
+</div>
+<div class="act g"><span class="num">2</span><h3>Describe the difference</h3>
+  <p>Listen to both. Which one could you tap a steady foot to? Where does the stretched version slow down or breathe?</p>
+  <textarea id="ans-freefeel" data-save="freefeel" data-label="How the in-time and stretched versions differ" placeholder="I could tap a steady foot to... The stretched one..."></textarea>
+  <p>Sean-nós is best described as...</p>
+  <div class="choice" data-q="sn1" data-label="Sean-nós" data-ans="unaccompanied, ornamented, metrically free solo singing in Irish" data-ok="Yes. One voice, no drum, no pulse to tap." data-no="Reread the first paragraph."><button>a fast dance tune in 4/4 played by the whole session</button><button>the classical theme-and-variations music of the bagpipe</button><button>unaccompanied, ornamented, metrically free solo singing in Irish</button><button>a frame drum technique using the bare hand</button></div>
+  <p>How do sean-nós singers learn their regional styles?</p>
+  <div class="choice" data-q="sn2" data-label="How sean-nós is learned" data-ans="By growing up inside a community of singers, not from notation" data-ok="Yes. Immersion, not notation." data-no="Look for the word notation in the first paragraph."><button>From written scores</button><button>By growing up inside a community of singers, not from notation</button><button>From a conductor</button><button>Only from recordings</button></div>
+</div>
+<div class="card"><div class="word">Go further</div>Ireland is one branch of a Celtic family. Search for the Scottish Highland bagpipe and its classical form piobaireachd (say "PIB-rock"), or the Celtic musics of Brittany in France and Galicia in Spain. What do they share with Irish trad, and what makes each one its own?</div>
+<div class="next"><button class="btn">Continue to Listen →</button></div>
+
+</section>
+<section class="tab" data-title="Listen">
+
+<h2>Listen on your own</h2>
+<p>For each search below, pick a result, listen for at least two minutes, and take notes in the table. Your Entry #24 will come from one of these three. The videos belong to their creators; choose official or archival uploads when you can, and never a lyric video.</p>
+<div class="listen"><h3>Listen 1 · The full ensemble</h3><div class="lf"><b>Listen for:</b> the layered texture: pipes, fiddle, flute, and bodhrán all decorating one shared melody.</div><p><a class="btn" href="https://www.youtube.com/results?search_query=The+Chieftains+live+traditional+Irish+music" target="_blank" rel="noopener">▶ Search: The Chieftains live</a></p></div>
+<div class="listen"><h3>Listen 2 · The uilleann pipes alone</h3><div class="lf"><b>Listen for:</b> the continuous drone under the melody. Watch the player's elbow work the bellows. A slow air is ideal.</div><p><a class="btn" href="https://www.youtube.com/results?search_query=uilleann+pipes+solo+slow+air" target="_blank" rel="noopener">▶ Search: uilleann pipes solo slow air</a></p></div>
+<div class="listen"><h3>Listen 3 · One voice, no accompaniment</h3><div class="lf"><b>Listen for:</b> no drum and no pulse you can tap to. The rhythm follows the words and the singer's breath. You do not need to understand Irish to hear what the singing carries.</div><p><a class="btn" href="https://www.youtube.com/results?search_query=sean+nos+singing+traditional+Irish" target="_blank" rel="noopener">▶ Search: sean-nós singing</a></p></div>
+<div class="act g"><span class="num">3</span><h3>Listening notes</h3>
+  <p>For each listen, note what you heard. Use the course tools: texture, timbre, and meter. Is the tune galloping in threes or driving in twos?</p>
+  <div class="lg"><div><b>Listen 1</b><textarea id="ans-n1" data-save="n1" data-label="Listening notes: the full ensemble" placeholder="Texture, timbres I can name, jig or reel..."></textarea></div><div><b>Listen 2</b><textarea id="ans-n2" data-save="n2" data-label="Listening notes: uilleann pipes alone" placeholder="The drone, the breathing, the pulse..."></textarea></div><div><b>Listen 3</b><textarea id="ans-n3" data-save="n3" data-label="Listening notes: sean-nós" placeholder="What the rhythm followed, the ornaments..."></textarea></div></div>
+</div>
+<div class="next"><button class="btn">Continue to Journal Entry 24 →</button></div>
+
+</section>
+<section class="tab" data-title="Journal Entry 24">
+
+<h2>Listening Journal Entry #24</h2>
+<p>Choose <b>one</b> recording you found in the three searches. Do not copy any lyrics, sean-nós texts included. Titles, performers, and links are fine.</p>
+<div class="act g"><span class="num">4</span><h3>Header</h3>
+  <select data-save="jrec" data-label="Recording type"><option value="">Which recording did you choose?</option><option>A Chieftains track</option><option>A solo uilleann pipes performance</option><option>A sean-nós singer</option></select>
+  <div style="height:8px"></div>
+  <input type="text" id="ans-jtitle" data-save="jtitle" data-label="Recording title and performer" placeholder="Title and performer">
+  <input type="text" id="ans-jwhere" data-save="jwhere" data-label="Where I found it" placeholder="Where I found it (search, link, channel)">
+  <p class="credit">Module 29 · Tradition: Irish traditional music</p>
+  <h3>Timestamp observations</h3>
+  <p>Two specific moments. Use at least three of the six elements across your two observations. <b>One must be about rhythm:</b> either identify the meter by counting (jig in 6/8, reel in 4/4, or another tune type) and say what you counted, or, for a slow air or sean-nós, describe where the free rhythm stretches and where it breathes.</p>
+  <div class="chips"><span>pitch</span><span>rhythm</span><span>dynamics</span><span>timbre</span><span>texture</span><span>form</span></div>
+  <div class="obs"><div class="row"><b>Observation 1</b><input type="text" id="ans-t1" data-save="t1" data-label="Observation 1 timestamp" placeholder="Time, such as 0:45"></div>
+    <textarea id="ans-o1" data-save="o1" data-label="Observation 1" placeholder="At this moment I hear..."></textarea></div>
+  <div class="obs"><div class="row"><b>Observation 2 (rhythm)</b><input type="text" id="ans-t2" data-save="t2" data-label="Observation 2 timestamp" placeholder="Time, such as 1:30"></div>
+    <textarea id="ans-o2" data-save="o2" data-label="Observation 2: rhythm" placeholder="I counted... / the free rhythm stretches when..."></textarea></div>
+  <h3>Cultural context note</h3>
+  <p>One or two sentences connecting the sound to the session tradition, to sean-nós, or to the music's suppression and revival.</p>
+  <textarea id="ans-ctx" data-save="ctx" data-label="Cultural context note" placeholder="This sound connects to..."></textarea>
+  <h3>Personal reflection</h3>
+  <p>If a music with no conductor and no scores sounds "loose" or "tight" to you, say so and try to explain why.</p>
+  <textarea id="ans-refl" data-save="refl" data-label="Personal reflection: loose or tight, and why" placeholder="To me this sounds... because..."></textarea>
+</div>
+<div class="next"><button class="btn">Continue to Look Back →</button></div>
+
+</section>
+<section class="tab" data-title="Look Back">
+
+<h2>Look back at your first instinct</h2>
+<div class="act g"><span class="num">5</span>
+  <p>At the start of the week you guessed what lets a music survive suppression. Here is what you wrote:</p>
+  <div class="key" id="firstGuess"><b class="k">MY FIRST INSTINCT (LESSON 1)</b><span></span></div>
+  <h3>Now that you know how the tradition lives, how would you answer differently?</h3>
+  <p>Think about thousands of tunes in shared memory, sessions as both concert and classroom, and sean-nós passed on by immersion.</p>
+  <textarea id="ans-revisit" data-save="revisit" data-label="My answer now: what lets a music survive suppression" placeholder="Now I think..."></textarea>
+</div>
+<div class="act g"><span class="num">6</span><h3>Match the terms</h3>
+  <p>Match each term to its one-line definition, then press <b>Check my matches</b>. This is a self-check.</p>
+  <div class="match"><b>Irish trad</b><div><select data-save="m0" data-label="Match for Irish trad" data-k="0"><option value="">Choose the definition</option><option value="3">a lively dance tune in 6/8 whose big beats split into threes</option><option value="0">a shared repertoire of thousands of tunes carried in memory and played by ear</option><option value="5">the Irish bagpipe, powered by a bellows under the elbow and played seated</option><option value="1">an informal gathering where musicians play tunes together with no conductor, written music, or set list</option><option value="6">a frame drum played with a double-ended tipper</option><option value="2">a fast tune in 4/4 whose big beats split into twos</option><option value="4">old-style, unaccompanied, ornamented, metrically free solo singing in Irish</option></select> <span class="mk" data-m="0"></span></div></div><div class="match"><b>session</b><div><select data-save="m1" data-label="Match for session" data-k="1"><option value="">Choose the definition</option><option value="3">a lively dance tune in 6/8 whose big beats split into threes</option><option value="0">a shared repertoire of thousands of tunes carried in memory and played by ear</option><option value="5">the Irish bagpipe, powered by a bellows under the elbow and played seated</option><option value="1">an informal gathering where musicians play tunes together with no conductor, written music, or set list</option><option value="6">a frame drum played with a double-ended tipper</option><option value="2">a fast tune in 4/4 whose big beats split into twos</option><option value="4">old-style, unaccompanied, ornamented, metrically free solo singing in Irish</option></select> <span class="mk" data-m="1"></span></div></div><div class="match"><b>reel</b><div><select data-save="m2" data-label="Match for reel" data-k="2"><option value="">Choose the definition</option><option value="3">a lively dance tune in 6/8 whose big beats split into threes</option><option value="0">a shared repertoire of thousands of tunes carried in memory and played by ear</option><option value="5">the Irish bagpipe, powered by a bellows under the elbow and played seated</option><option value="1">an informal gathering where musicians play tunes together with no conductor, written music, or set list</option><option value="6">a frame drum played with a double-ended tipper</option><option value="2">a fast tune in 4/4 whose big beats split into twos</option><option value="4">old-style, unaccompanied, ornamented, metrically free solo singing in Irish</option></select> <span class="mk" data-m="2"></span></div></div><div class="match"><b>jig</b><div><select data-save="m3" data-label="Match for jig" data-k="3"><option value="">Choose the definition</option><option value="3">a lively dance tune in 6/8 whose big beats split into threes</option><option value="0">a shared repertoire of thousands of tunes carried in memory and played by ear</option><option value="5">the Irish bagpipe, powered by a bellows under the elbow and played seated</option><option value="1">an informal gathering where musicians play tunes together with no conductor, written music, or set list</option><option value="6">a frame drum played with a double-ended tipper</option><option value="2">a fast tune in 4/4 whose big beats split into twos</option><option value="4">old-style, unaccompanied, ornamented, metrically free solo singing in Irish</option></select> <span class="mk" data-m="3"></span></div></div><div class="match"><b>sean-nós</b><div><select data-save="m4" data-label="Match for sean-nós" data-k="4"><option value="">Choose the definition</option><option value="3">a lively dance tune in 6/8 whose big beats split into threes</option><option value="0">a shared repertoire of thousands of tunes carried in memory and played by ear</option><option value="5">the Irish bagpipe, powered by a bellows under the elbow and played seated</option><option value="1">an informal gathering where musicians play tunes together with no conductor, written music, or set list</option><option value="6">a frame drum played with a double-ended tipper</option><option value="2">a fast tune in 4/4 whose big beats split into twos</option><option value="4">old-style, unaccompanied, ornamented, metrically free solo singing in Irish</option></select> <span class="mk" data-m="4"></span></div></div><div class="match"><b>uilleann pipes</b><div><select data-save="m5" data-label="Match for uilleann pipes" data-k="5"><option value="">Choose the definition</option><option value="3">a lively dance tune in 6/8 whose big beats split into threes</option><option value="0">a shared repertoire of thousands of tunes carried in memory and played by ear</option><option value="5">the Irish bagpipe, powered by a bellows under the elbow and played seated</option><option value="1">an informal gathering where musicians play tunes together with no conductor, written music, or set list</option><option value="6">a frame drum played with a double-ended tipper</option><option value="2">a fast tune in 4/4 whose big beats split into twos</option><option value="4">old-style, unaccompanied, ornamented, metrically free solo singing in Irish</option></select> <span class="mk" data-m="5"></span></div></div><div class="match"><b>bodhrán</b><div><select data-save="m6" data-label="Match for bodhrán" data-k="6"><option value="">Choose the definition</option><option value="3">a lively dance tune in 6/8 whose big beats split into threes</option><option value="0">a shared repertoire of thousands of tunes carried in memory and played by ear</option><option value="5">the Irish bagpipe, powered by a bellows under the elbow and played seated</option><option value="1">an informal gathering where musicians play tunes together with no conductor, written music, or set list</option><option value="6">a frame drum played with a double-ended tipper</option><option value="2">a fast tune in 4/4 whose big beats split into twos</option><option value="4">old-style, unaccompanied, ornamented, metrically free solo singing in Irish</option></select> <span class="mk" data-m="6"></span></div></div>
+  <p><button class="btn" id="chkMatch">Check my matches</button> <span id="matchRes" class="credit" aria-live="polite"></span></p>
+</div>
+<div class="act g"><span class="num">7</span><h3>The counting test</h3>
+  <p>In your own words, how do you tell a jig from a reel by ear? Describe the actual counting test, not just the time signatures.</p>
+  <textarea id="ans-count" data-save="count" data-label="How I tell a jig from a reel by ear" placeholder="I tap the big beat, then..."></textarea>
+  <h3>Which of this week's words is still fuzzy?</h3>
+  <p>Name it and write your best current definition.</p>
+  <input type="text" id="ans-fuzzy" data-save="fuzzy" data-label="A word that is still fuzzy, with my best definition" placeholder="Word: my best definition">
+  <p>How confident are you now that you could tell what meter a piece of music is in just by tapping along?</p>
+  <select data-save="conf2" data-label="Confidence at the end (1 to 5)"><option value="">Choose 1 to 5</option><option>1 · not yet</option><option>2</option><option>3</option><option>4</option><option>5 · very confident</option></select>
+</div>
+<div class="act"><span class="num">8</span><h3>Before you turn in</h3>
+<div class="checklist"><label><input type="checkbox"> I wrote a four-part journal entry and one observation commits to a meter or describes free rhythm.</label><label><input type="checkbox"> I copied no lyrics.</label><label><input type="checkbox"> I matched the terms, answered the counting question, and revisited my first instinct.</label></div><p>Tap <b>Save my PDF</b>. Your journal entry prints with it. Then upload the PDF to this lesson's assignment.</p><button class="btn green" id="pdfBtn">📄 Save my PDF</button>
+</div>
+<div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>A music with no conductor and no scores, carried by the people who play it. Next week the tunes change, but ask the same question: what carries a tradition when everything else can be taken away?</div></div>
+
+</section>
+</main>
+<footer>Music of the World · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="deco.js"></script>
+<script>
+
+(function(){
+  const N={D4:293.66,E4:329.63,Fs4:369.99,A4:440,B4:493.88,D5:587.33,E5:659.25};
+  function env(g,t,a,d,v){ g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+a); g.gain.setValueAtTime(v,t+Math.max(a,d-.05)); g.gain.linearRampToValueAtTime(0,t+d); }
+  let nb=null; function noise(){ if(nb) return nb; const c=ac(),b=c.createBuffer(1,c.sampleRate,c.sampleRate),d=b.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1; return nb=b; }
+  function osc(type,f,t,d,v,cut,f2){ const c=ac(),o=c.createOscillator(),fl=c.createBiquadFilter(),g=c.createGain(); o.type=type; o.frequency.value=f; fl.type='lowpass'; fl.frequency.value=cut; env(g,t,.015,d,v); o.connect(fl); fl.connect(g); g.connect(c.destination); o.start(t); o.stop(t+d+.03); return o; }
+  const PH=[N.D4,N.Fs4,N.A4,N.B4,N.A4,N.Fs4,N.E4,N.D4];
+  function demo(v){ const c=ac(),t=c.currentTime+.05;
+    if(v==='bodhran'){ for(let i=0;i<8;i++){ const tt=t+i*.3,o=c.createOscillator(),g=c.createGain(); o.frequency.setValueAtTime(150,tt); o.frequency.exponentialRampToValueAtTime(70,tt+.12); g.gain.setValueAtTime(i%2?.25:.5,tt); g.gain.exponentialRampToValueAtTime(.001,tt+.22); o.connect(g); g.connect(c.destination); o.start(tt); o.stop(tt+.25); } return; }
+    PH.forEach((f,i)=>{ const tt=t+i*.26;
+      if(v==='fiddle'){ osc('sawtooth',f,tt,.24,.07,2600); osc('sawtooth',f*1.004,tt,.24,.05,2600); }
+      if(v==='whistle'){ if(i%4===0) osc('sine',f*2*1.1225,tt-.05,.035,.06,6000); osc('sine',f*2,tt,.22,.09,7000); }
+      if(v==='pipes'){ osc('square',f,tt,.25,.04,1500); osc('sawtooth',f,tt,.25,.04,1500); } });
+    if(v==='pipes'){ osc('sawtooth',73.42,t,2.2,.05,420); osc('sawtooth',146.83,t,2.2,.05,420); } }
+  document.querySelectorAll('.inst button[data-v]').forEach(b=>b.onclick=()=>demo(b.dataset.v));
+  function voice(f,t,d,v){ const c=ac(),o=c.createOscillator(),l=c.createOscillator(),lg=c.createGain(),fl=c.createBiquadFilter(),g=c.createGain(); o.type='sawtooth'; o.frequency.value=f; l.frequency.value=5; lg.gain.value=5; l.connect(lg); lg.connect(o.frequency); fl.type='bandpass'; fl.frequency.value=900; fl.Q.value=2; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.2,t+.06); g.gain.setValueAtTime(.2,t+d*.85); g.gain.linearRampToValueAtTime(0,t+d); o.connect(fl); fl.connect(g); g.connect(c.destination); [o,l].forEach(x=>{x.start(t);x.stop(t+d+.03);}); }
+  document.getElementById('hearMeter').onclick=()=>{ const c=ac(),t=c.currentTime+.05; [N.A4,N.B4,N.D5,N.B4,N.A4].forEach((f,i)=>voice(f,t+i*.5,.45)); };
+  document.getElementById('hearFree').onclick=()=>{ const c=ac(); let t=c.currentTime+.05; [[N.A4,.35],[N.B4,.9],[N.D5,.5],[N.B4,.25],[N.A4,1.2]].forEach(([f,d])=>{ voice(f,t,d); t+=d+.04; }); };
+  const fg=localStorage.getItem('motw-w29-l1:instinct');
+  document.querySelector('#firstGuess span').textContent=fg&&fg.trim()?fg:'(You have not written it yet. It is in Lesson 1, Start Here.)';
+  const DEFS=document.querySelectorAll('.match select');
+  document.getElementById('chkMatch').onclick=()=>{ let ok=0,n=0; DEFS.forEach(s=>{ const m=s.parentNode.querySelector('.mk'); if(!s.value){ m.textContent=''; return; } n++; const r=s.value===s.dataset.k; if(r) ok++; m.textContent=r?'✓':'✗ try again'; m.style.color=r?'var(--ok)':'var(--no)'; });
+    document.getElementById('matchRes').textContent=n<DEFS.length?'Choose a definition for every term first. ('+n+' of '+DEFS.length+' chosen)':ok+' of '+DEFS.length+' matched.'; };
+  document.addEventListener('tabshow',()=>speechSynthesis&&0);
+  window.pdfExtra=()=>'<h3>My first instinct (Lesson 1)</h3><p>'+((fg||'').replace(/</g,'&lt;')||'<i>(not written)</i>')+'</p>';
+})();
+
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300340-w29-l3", "title": "Lesson 3 \u00b7 Voices of Trad and Journal Entry 24", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300340","tagged":"2026-12-11","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"al","state":"AL","label":"Alabama Course of Study"}],"item":[{"fw":"fl","code":"MU.912.C.1.3","role":"practice"},{"fw":"fl","code":"MU.912.H.1.5","role":"practice"},{"fw":"fl","code":"MU.912.H.1.1","role":"practice"},{"fw":"fl","code":"MU.912.O.1.1","role":"practice"},{"fw":"fl","code":"MU.912.C.1.1","role":"practice"},{"fw":"tx","code":"117.314(c)(5)(C)","role":"practice"},{"fw":"tx","code":"117.314(c)(5)(A)","role":"practice"},{"fw":"tx","code":"117.314(c)(1)(A)","role":"practice"},{"fw":"ar","code":"CN.10","role":"assess"},{"fw":"ar","code":"CN.11","role":"teach"},{"fw":"ar","code":"RE.7","role":"practice"},{"fw":"al","code":"15","role":"practice"},{"fw":"al","code":"19","role":"assess"},{"fw":"al","code":"20","role":"practice"}],"blocks":{"the-voices-of-trad":{"hash":"10262294a471","tags":[{"fw":"fl","code":"MU.912.H.1.5","role":"teach"},{"fw":"fl","code":"MU.912.C.1.3","role":"teach"},{"fw":"ar","code":"CN.11","role":"teach"}]},"look-closely-then-check":{"hash":"1be56d2e86e1","tags":[{"fw":"fl","code":"MU.912.C.1.3","role":"practice"},{"fw":"tx","code":"117.314(c)(5)(A)","role":"practice"},{"fw":"al","code":"15","role":"practice"}]},"ask-dr-cadence":{"hash":"addedcf1def4","tags":[{"fw":"fl","code":"MU.912.H.1.1","role":"teach"},{"fw":"fl","code":"MU.912.C.1.3","role":"teach"},{"fw":"tx","code":"117.314(c)(5)(C)","role":"teach"},{"fw":"ar","code":"CN.11","role":"teach"},{"fw":"al","code":"20","role":"teach"}]},"describe-the-difference":{"hash":"0286cb9f446c","tags":[{"fw":"fl","code":"MU.912.O.1.1","role":"teach"},{"fw":"al","code":"15","role":"teach"}]},"listening-notes":{"hash":"773e91b77df4","tags":[{"fw":"fl","code":"MU.912.O.1.1","role":"practice"},{"fw":"fl","code":"MU.912.C.1.1","role":"practice"},{"fw":"tx","code":"117.314(c)(1)(A)","role":"practice"},{"fw":"ar","code":"RE.7","role":"practice"},{"fw":"al","code":"15","role":"practice"}]},"cultural-context-note":{"hash":"fc8cc1e79b37","tags":[{"fw":"fl","code":"MU.912.H.1.1","role":"practice"},{"fw":"fl","code":"MU.912.H.1.5","role":"practice"},{"fw":"tx","code":"117.314(c)(5)(C)","role":"practice"},{"fw":"al","code":"20","role":"practice"}]},"look-back-at-your-first-instinct":{"hash":"f5730e32251c","tags":[{"fw":"ar","code":"CN.10","role":"practice"},{"fw":"al","code":"19","role":"practice"}]},"my-first-instinct-lesson":{"hash":"b657552b338e","tags":[{"fw":"ar","code":"CN.10","role":"assess"},{"fw":"al","code":"19","role":"assess"}]}}}</script>
+</body></html>

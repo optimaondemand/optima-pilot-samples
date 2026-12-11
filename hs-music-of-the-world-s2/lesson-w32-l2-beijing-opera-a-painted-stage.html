@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 2 · Beijing Opera: A Painted Stage</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.faces{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:12px 0}
+.faces .fc{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px;text-align:center;font-size:15px}
+.face{width:96px;height:118px;border-radius:50% 50% 46% 46%;margin:0 auto 8px;position:relative;background:var(--fc,#e8c3a0);border:3px solid #2a2a2a;transition:background .3s}
+.face::before,.face::after{content:"";position:absolute;top:32%;width:28px;height:13px;border-radius:50%;background:#fff;border:2.5px solid #111}
+.face::before{left:12px;transform:rotate(-14deg)}.face::after{right:12px;transform:rotate(14deg)}
+.face i{position:absolute;left:50%;top:50%;width:12px;height:26px;margin-left:-6px;border-left:2.5px solid rgba(0,0,0,.55);border-right:2.5px solid rgba(0,0,0,.55);border-radius:0 0 8px 8px}
+.face em{position:absolute;left:50%;bottom:16%;width:34px;height:10px;margin-left:-17px;border-bottom:3px solid #111;border-radius:0 0 22px 22px}
+.face.black{--fc:#222}.face.black::before,.face.black::after{border-color:#eee}.face.black i{border-color:rgba(255,255,255,.7)}.face.black em{border-color:#eee}
+.face.red{--fc:#b3261e}.face.white{--fc:#f4f1e8}
+.face.chou{--fc:#e8c3a0}.face.chou i{width:36px;height:30px;margin-left:-18px;border:2.5px solid #111;border-radius:50%;background:#fff;top:46%}
+.face.none{--fc:#e8c3a0}
+.fc b{display:block;color:var(--navy);letter-spacing:1px}
+.fc .zh{display:block;font-size:13px;color:var(--muted)}
+.paint .pc{display:grid;grid-template-columns:130px 1fr;gap:14px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px;margin:10px 0}
+.paint .pc.ok{border-color:var(--ok);background:var(--ok-l)}
+.swatches{display:flex;gap:8px;margin:8px 0}
+.swatches button{width:46px;height:46px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--line);cursor:pointer}
+.swatches button:hover,.swatches button:focus-visible{box-shadow:0 0 0 3px var(--navy)}
+.swatches .sr{background:#b3261e}.swatches .sb{background:#222}.swatches .sw{background:#f4f1e8}
+.stagebar{display:flex;gap:8px;margin:6px 0}
+.stagebar button{font:600 15px/1 inherit;font-family:inherit;padding:10px 16px;border-radius:999px;border:2px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer}
+.stagebar button.on{background:var(--navy);color:#fff}
+.stage{position:relative;height:340px;border-radius:14px;overflow:hidden;user-select:none}
+.stage.opera{background:linear-gradient(#2a0f14 0 14%,#4a1a22 14% 18%,#1d1417 18%)}
+.stage.opera::before{content:"";position:absolute;left:0;right:0;top:0;height:22%;background:repeating-linear-gradient(90deg,#7a1f2b 0 34px,#651722 34px 68px);border-bottom:6px solid #c9a24a}
+.stage.opera .pit{position:absolute;left:0;right:0;bottom:0;height:62px;background:#0f0b0d;border-top:4px solid #3a2a2e;color:#c9a24a;font-size:12px;letter-spacing:3px;text-align:center;padding-top:20px}
+.stage.opera .floor{position:absolute;left:0;right:0;top:22%;bottom:62px;background:linear-gradient(#2c2022,#3b2b2d)}
+.stage.jing{background:#d9cbb0}
+.stage.jing .floor{position:absolute;left:0;right:0;top:30%;bottom:0;background:repeating-linear-gradient(90deg,#b8553c 0 80px,#a84c35 80px 160px)}
+.stage.jing .back{position:absolute;left:12%;right:12%;top:0;height:30%;background:#8c2f24;border-bottom:6px solid #c9a24a;color:#f3e3b6;text-align:center;font-size:12px;letter-spacing:3px;padding-top:10px}
+.stage.jing .band{position:absolute;right:8px;bottom:8px;font-size:13px;background:rgba(255,255,255,.78);border-radius:8px;padding:6px 10px;color:#3b2a1f}
+.hs{position:absolute;z-index:2;width:150px;text-align:center;cursor:pointer;border:2px solid transparent;border-radius:12px;padding:8px;font:inherit;background:rgba(255,255,255,.9);color:var(--ink)}
+.hs:hover,.hs:focus-visible,.hs.play{border-color:var(--red);background:#fff}
+.hs .ic{display:block;font-size:40px;line-height:1.1}.hs b{display:block;font-size:14px;letter-spacing:.5px}
+.hs.seen::after{content:"✓ visited";display:block;font-size:12px;color:var(--ok)}
+.o1{left:4%;top:34%}.o2{left:28%;top:26%}.o3{left:52%;top:36%}.o4{left:76%;top:30%}
+.j1{left:4%;top:42%}.j2{left:28%;top:34%}.j3{left:52%;top:44%}.j4{left:76%;top:38%}
+.scard{min-height:120px}
+.pass2{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.pass2 span{border:1.5px dashed var(--line);border-radius:8px;padding:5px 10px;font-size:14px;color:var(--muted)}
+.pass2 span.got{border-style:solid;border-color:var(--red);color:var(--red);font-weight:700}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}
+.three .card h4{margin:0 0 6px;color:var(--navy);letter-spacing:1px}
+.mom{display:grid;gap:10px;margin:10px 0}
+.mom .m{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:10px 14px}
+.mom .m p{margin:0 0 6px}
+.mom .m button{font:inherit;font-size:15px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;cursor:pointer;margin:2px 6px 2px 0}
+.mom .m button:hover{border-color:var(--navy);background:var(--navy-l)}
+.mom .m.ok{border-color:var(--ok);background:var(--ok-l)}
+.mom .m .fbk{font-size:14px;margin-top:6px;min-height:18px}
+@media (max-width:760px){.faces,.three{grid-template-columns:repeat(2,1fr)}.paint .pc{grid-template-columns:1fr}.hs{position:static;display:inline-block;margin:4px;width:46%}.stage{height:auto;padding:10px}.stage.opera::before{display:none}.stage .pit,.stage .band,.stage .back{display:none}}
+</style></head>
+<body data-lesson="motw-w32-l2" data-hero="img/w32-mei-lanfang-troupe.jpg" data-hero-credit="Mei Lanfang and troupe, Liangyou magazine, 1928. Public domain.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · MUSIC OF THE WORLD</div><h1><a href="index.html" title="Back to the semester map">Lesson 2 · Beijing Opera: A Painted Stage</a></h1><div class="meta">Week 32 · Opera Across the World · Lesson 2 of 4 · 10 points · about 55 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Jingju">
+  <h2>Beijing Opera: a different total theater</h2>
+  <div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to describe Beijing Opera (jingju): its mix of song, speech, mime, dance, and acrobatics, and its high, bright, tense vocal style.</li><li>I will be able to read the four role types and the face-paint colors of the painted-face roles.</li><li>I will be able to explain how a nearly bare stage tells a story through symbols.</li></ul></div>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Last lesson, an Italian opera house built realistic sets and let the voice carry the feeling. Today we visit a theater that took the opposite road. The stage is almost empty, and the meaning lives in conventions every audience member knows.</div></div>
+  <p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p>
+  <p>China built its own total theater. Beijing Opera, called <b>jingju</b> ("capital drama") in Chinese, took shape in Beijing in the late 1700s and 1800s and became China's most celebrated theatrical form. UNESCO recognized it as Intangible Cultural Heritage in 2010. Like Western opera it fuses many arts into one, but the mix is different: song, stylized speech, mime, dance, martial-arts acrobatics, and elaborate costume and makeup.</p>
+  <p>The music comes from an onstage ensemble. Bowed strings lead it, especially the <b>jinghu</b>, a small, high-pitched two-string fiddle. Sharp percussion, gongs, cymbals, and clappers, punctuates every entrance and gesture.</p>
+  <figure class="fig" style="max-width:420px"><img src="img/w32-mei-lanfang-yang-guifei.jpg" alt="Black and white photograph of a performer in a long, flowing white robe with very long sleeves and a tall jeweled headdress, bending gracefully forward" loading="lazy" data-zoom="2.4"><figcaption>Mei Lanfang (1894 to 1961) as Yang Guifei, 1928. In earlier generations male performers played the female dan roles, and Mei Lanfang became the most famous of them. Move the magnifying glass over the headdress and the sleeves.<span class="cr">Liangyou magazine, 30 April 1928. Public domain, via Wikimedia Commons.</span></figcaption></figure>
+  <h3>The four role types</h3>
+  <p>Characters belong to fixed <b>role types</b>, each with its own movement vocabulary and vocal color.</p>
+  <div class="faces">
+    <div class="fc"><div class="face none"><i></i><em></em></div><b>SHENG</b>male roles</div>
+    <div class="fc"><div class="face none"><i></i><em></em></div><b>DAN</b>female roles</div>
+    <div class="fc"><div class="face red"><i></i><em></em></div><b>JING</b>painted-face roles: powerful or larger-than-life figures</div>
+    <div class="fc"><div class="face chou"><i></i><em></em></div><b>CHOU</b>the clown, marked by a white patch around the nose</div>
+  </div>
+  <p class="credit">Face drawings on this page are simple diagrams made for this lesson, not photographs.</p>
+  <div class="key"><b class="k">KEY POINT</b>The singing sits high and bright, with a deliberately tense, penetrating placement, worlds away from the rounded Western operatic tone. Some male character types traditionally sing in falsetto.</div>
+  <div class="act g"><span class="num">1</span><h3>Check the role types</h3>
+    <p>Look closely at the photo of Mei Lanfang. Which description matches the costume?</p>
+    <div class="choice" data-q="costume" data-label="The dan costume in the photo" data-ans="A long flowing robe with very long sleeves and a tall jeweled headdress" data-ok="Yes. A flowing robe, long sleeves, and an ornate headdress." data-no="Use the magnifying glass on the head and on the arms."><button>A modern suit and tie</button><button>A long flowing robe with very long sleeves and a tall jeweled headdress</button><button>A soldier's uniform with a bugle</button><button>Bare arms and red and black face paint</button></div>
+    <p>1. Which role type is the clown, marked by a white patch around the nose?</p>
+    <div class="choice" data-q="chou" data-label="The clown role type" data-ans="chou" data-ok="Yes. The white patch on the nose is the clown's mark." data-no="Look at the fourth face above."><button>sheng</button><button>dan</button><button>jing</button><button>chou</button></div>
+    <p>2. In earlier generations, who most famously played the female dan roles?</p>
+    <div class="choice" data-q="dan" data-label="Who played dan roles" data-ans="male performers, most famously Mei Lanfang" data-ok="Right. Mei Lanfang is the best-known example." data-no="Reread the photo caption above."><button>only children</button><button>male performers, most famously Mei Lanfang</button><button>puppets</button><button>women singers from Italy</button></div>
+  </div>
+  <div class="next"><button class="btn">Continue to Painted Faces →</button></div>
+</section>
+<section class="tab" data-title="Painted Faces">
+  <h2>A code written on the face</h2>
+  <p>The painted faces of the jing roles are a code the audience reads instantly. The colors are not decoration. They are character information, published on the actor's face before a single line is sung. Here are three of the best-known colors.</p>
+  <div class="faces">
+    <div class="fc"><div class="face red"><i></i><em></em></div><b>RED</b>loyalty, bravery</div>
+    <div class="fc"><div class="face black"><i></i><em></em></div><b>BLACK</b>integrity, fairness</div>
+    <div class="fc"><div class="face white"><i></i><em></em></div><b>WHITE</b>treachery, cunning</div>
+    <div class="fc"><div class="face none"><i></i><em></em></div><b>NO PAINT</b>sheng and dan roles are not painted in this way</div>
+  </div>
+  <div class="act g" data-done="paintDone"><span class="num">2</span><h3>Paint the character</h3>
+    <p>Each character below is imaginary, invented for this exercise. Pick the face-paint color that tells the audience who they are before they sing.</p>
+    <div class="paint" id="paint"></div>
+  </div>
+  <div class="act g"><span class="num">3</span><h3>Check the code</h3>
+    <p>In Beijing Opera's face-paint code, a mostly WHITE painted face tells the audience the character is...</p>
+    <div class="choice" data-q="white" data-label="Meaning of a white face" data-ans="treacherous and cunning" data-ok="Yes. A white face is a warning." data-no="Look at the three colors above. Which one means treachery?"><button>loyal and brave</button><button>the comic relief</button><button>treacherous and cunning</button><button>a ghost or spirit</button></div>
+  </div>
+  <div class="act g"><span class="num">4</span><h3>Why paint the face?</h3>
+    <p>Western opera tells you about a character through voice type, costume, and the music the composer writes. Jingju adds a code painted on the face. In two or three sentences, say what an audience gains when the character's nature is known before a line is sung.</p>
+    <textarea id="ans-code" data-save="code" data-label="What an audience gains when a face announces the character" placeholder="When the audience already knows..."></textarea>
+  </div>
+  <details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs">
+    <button data-a="This lesson shows three of its best-known colors: red for loyalty and bravery, black for integrity and fairness, and white for treachery and cunning. There are many more patterns, but these three are enough to read the code.">Are there only three face-paint colors?</button>
+    <button data-a="Face paint belongs to the jing roles, the powerful or larger-than-life painted-face characters. The clown, chou, wears a white patch around the nose instead.">Does every character wear face paint?</button>
+    <button data-a="In jingju the voice sits high, bright, and deliberately tense, and some male character types traditionally sing in falsetto. It is a trained sound its own audience recognizes as beautiful.">Why does jingju singing sound so high?</button>
+    <button data-a="A performer holding a riding whip is on horseback. Walking in a wide circle means a long journey has passed. The audience knows the convention and lets it carry the story.">What does the whip mean?</button>
+  </div><div class="ans"></div></details>
+  <div class="next"><button class="btn">Continue to Two Stages →</button></div>
+</section>
+<section class="tab" data-title="Two Stages">
+  <h2>Stand on both stages</h2>
+  <p>Visit all eight spots, four on each stage. Notice what the music is doing at each one.</p>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>The sounds here are built in your browser to point at what each tradition does. They are stand-ins, not recordings of real singers or players. In Lesson 3 you will find real performances.</div></div>
+  <div class="act" data-done="stagesDone" data-obl-immersive><span class="num">5</span><h3>Visit all eight spots</h3>
+    <div class="stagebar" role="tablist"><button class="on" id="bOp">The opera house</button><button id="bJi">The Beijing stage</button></div>
+    <div class="stage opera" id="stOp">
+      <div class="floor"></div>
+      <button class="hs o1" data-e="o1"><span class="ic">🎶</span><b>The heroine's aria</b></button>
+      <button class="hs o2" data-e="o2"><span class="ic">🎤</span><b>The hero's aria</b></button>
+      <button class="hs o3" data-e="o3"><span class="ic">👑</span><b>The king</b></button>
+      <button class="hs o4" data-e="o4"><span class="ic">💬</span><b>News arrives</b></button>
+      <div class="pit">ORCHESTRA PIT</div>
+    </div>
+    <div class="stage jing" id="stJi" hidden>
+      <div class="back">NEARLY BARE STAGE</div><div class="floor"></div>
+      <button class="hs j1" data-e="j1"><span class="ic">🐎</span><b>The whip</b></button>
+      <button class="hs j2" data-e="j2"><span class="ic">🔄</span><b>The circle walk</b></button>
+      <button class="hs j3" data-e="j3"><span class="ic">🎭</span><b>A painted-face entrance</b></button>
+      <button class="hs j4" data-e="j4"><span class="ic">🃏</span><b>The clown</b></button>
+      <div class="band">Onstage: jinghu fiddle and percussion</div>
+    </div>
+    <div class="card scard" id="scard" aria-live="polite"><b>Choose a spot on the stage.</b></div>
+    <div class="pass2" id="spass"><span data-e="o1">heroine aria</span><span data-e="o2">hero aria</span><span data-e="o3">king</span><span data-e="o4">recitative</span><span data-e="j1">whip</span><span data-e="j2">circle walk</span><span data-e="j3">painted face</span><span data-e="j4">clown</span></div>
+  </div>
+  <div class="act g"><span class="num">6</span><h3>What did you notice?</h3>
+    <p>Pick one spot from each stage. For each one, write what the music did and what the audience had to imagine or accept.</p>
+    <textarea id="ans-op" data-save="op" data-label="One opera house spot: what the music did, what the audience accepted" placeholder="At the opera house I chose... The music..."></textarea>
+    <textarea id="ans-ji" data-save="ji" data-label="One Beijing stage spot: what the music did, what the audience imagined" placeholder="On the Beijing stage I chose... The percussion..."></textarea>
+  </div>
+  <div class="next"><button class="btn">Continue to Noh →</button></div>
+</section>
+<section class="tab" data-title="Noh and My Pass">
+  <h2>A third answer: Noh</h2>
+  <p>Japan's <b>Noh</b> theater is a third answer, and one of the oldest: a masked dance-drama tradition shaped in the 1300s and still performed today. Where jingju dazzles with speed and color, Noh moves with extreme slowness and restraint. A masked principal actor glides across a bare wooden stage. A small chorus chants the story. An ensemble of flute and drums, with the drummers' sharp calls, marks time that seems suspended rather than counted. Noh aims at stillness, suggestion, and the feeling that something ancient is present.</p>
+  <div class="three">
+    <div class="card"><h4>WESTERN OPERA</h4>built sets, orchestra in a pit, arias that stop time</div>
+    <div class="card"><h4>JINGJU</h4>nearly bare stage, painted faces, percussion on every gesture</div>
+    <div class="card"><h4>NOH</h4>masks, a chorus that chants the story, very slow movement</div>
+  </div>
+  <div class="act g" data-done="threeDone"><span class="num">7</span><h3>Which theater is it?</h3>
+    <div class="mom" id="three"></div>
+  </div>
+  <div class="act g"><span class="num">8</span><h3>Three cultures, three theaters</h3>
+    <p>All three are total theaters. Which one would you most like to see, and which one convention would you want explained first? Write two or three sentences.</p>
+    <textarea id="ans-pick" data-save="pick" data-label="Which theater I would most like to see, and the convention I would want explained first" placeholder="I would most like to see... because..."></textarea>
+  </div>
+  <div class="act"><span class="num">9</span><h3>Before you turn in</h3>
+    <div class="checklist"><label><input type="checkbox"> I painted all three characters.</label><label><input type="checkbox"> I visited all eight spots on the two stages.</label><label><input type="checkbox"> I answered every graded check.</label></div>
+    <p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p>
+    <button class="btn green" id="pdfBtn">📄 Save my PDF</button>
+  </div>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Next lesson you listen to three real performances and write Listening Journal Entry #27. Watch for the voice, and for how the band answers it.</div></div>
+</section>
+</main>
+<footer>Music of the World · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="deco.js"></script>
+<script>
+(function(){
+  const P='motw-w32-l2:'; const store=(k,v)=>localStorage.setItem(P+k,JSON.stringify(v)), load=(k,d)=>JSON.parse(localStorage.getItem(P+k)||JSON.stringify(d));
+  /* paint the character */
+  const CH=[['A general who never breaks his word and charges into every battle.','red'],['A judge who treats rich and poor exactly alike.','black'],['A minister who smiles at the emperor while plotting against him.','white']];
+  const NAMES={red:'Red: loyalty and bravery',black:'Black: integrity and fairness',white:'White: treachery and cunning'};
+  const paint=document.getElementById('paint'), pdone=load('paint',{});
+  CH.forEach(([d,c],i)=>{ const x=document.createElement('div'); x.className='pc'+(pdone[i]?' ok':'');
+    x.innerHTML='<div class="face '+(pdone[i]?c:'none')+'"><i></i><em></em></div><div><p style="margin:0">'+d+'</p><div class="swatches"><button class="sr" aria-label="Paint it red"></button><button class="sb" aria-label="Paint it black"></button><button class="sw" aria-label="Paint it white"></button></div><div class="fbk" style="font-size:14px;min-height:20px">'+(pdone[i]?NAMES[c]+'. Correct.':'')+'</div></div>';
+    const face=x.querySelector('.face'), f=x.querySelector('.fbk');
+    [['sr','red'],['sb','black'],['sw','white']].forEach(([cl,col])=>x.querySelector('.'+cl).onclick=()=>{ face.className='face '+col; if(col===c){ pdone[i]=1; store('paint',pdone); x.classList.add('ok'); f.textContent=NAMES[col]+'. Correct.'; chime(); } else { f.textContent='That color means something else. Which color matches this character?'; } });
+    paint.appendChild(x); });
+  window.paintDone=()=>Object.keys(pdone).length>=3;
+  /* sounds (all built in the browser) */
+  function vox(f,dur,at,v){ const c=ac(),t=c.currentTime+(at||0),o=c.createOscillator(),o2=c.createOscillator(),lfo=c.createOscillator(),lg=c.createGain(),mix=c.createGain(),g=c.createGain();
+    o.type='sawtooth';o2.type='sawtooth';o.frequency.value=f;o2.frequency.value=f*1.004;lfo.frequency.value=5.6;lg.gain.value=f*.011;lfo.connect(lg);lg.connect(o.frequency);lg.connect(o2.frequency);o.connect(mix);o2.connect(mix);
+    [[800,1],[1150,.6],[2800,.3]].forEach(([fr,a])=>{const b=c.createBiquadFilter();b.type='bandpass';b.frequency.value=fr;b.Q.value=5;const ga=c.createGain();ga.gain.value=a*2.2;mix.connect(b);b.connect(ga);ga.connect(g);});
+    const vv=v||.4; g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vv,t+.12);g.gain.setValueAtTime(vv,t+dur-.25);g.gain.linearRampToValueAtTime(0,t+dur);g.connect(c.destination);[o,o2,lfo].forEach(x=>{x.start(t);x.stop(t+dur+.05);}); }
+  function swell(fs,dur,at){ const c=ac(),t=c.currentTime+(at||0); fs.forEach(f=>{ const o=c.createOscillator(),fl=c.createBiquadFilter(),g=c.createGain(); o.type='sawtooth'; o.frequency.value=f; fl.type='lowpass'; fl.frequency.value=1400; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.07,t+dur*.8); g.gain.linearRampToValueAtTime(0,t+dur); o.connect(fl); fl.connect(g); g.connect(c.destination); o.start(t); o.stop(t+dur+.05); }); }
+  function gong(at,base,v){ const c=ac(),t=c.currentTime+at; [1,1.52,2.13,2.9].forEach((m,i)=>{ const o=c.createOscillator(),g=c.createGain(); o.type='sine'; o.frequency.setValueAtTime(base*m*1.03,t); o.frequency.exponentialRampToValueAtTime(base*m,t+.25); g.gain.setValueAtTime((v||.3)/(i+1),t); g.gain.exponentialRampToValueAtTime(.001,t+1.8/(i+1)); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t+2); }); }
+  function ban(at,v){ const c=ac(),t=c.currentTime+at,n=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain(); n.buffer=noiseBuf(); f.type='bandpass'; f.frequency.value=2600; f.Q.value=1.4; g.gain.setValueAtTime(v||.6,t); g.gain.exponentialRampToValueAtTime(.001,t+.07); n.connect(f); f.connect(g); g.connect(c.destination); n.start(t); n.stop(t+.09); const o=c.createOscillator(),og=c.createGain(); o.type='triangle'; o.frequency.value=900; og.gain.setValueAtTime((v||.6)*.4,t); og.gain.exponentialRampToValueAtTime(.001,t+.06); o.connect(og); og.connect(c.destination); o.start(t); o.stop(t+.08); }
+  function cym(at,v,len){ const c=ac(),t=c.currentTime+at,n=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain(); n.buffer=noiseBuf(); f.type='highpass'; f.frequency.value=5200; g.gain.setValueAtTime(v||.25,t); g.gain.exponentialRampToValueAtTime(.001,t+(len||.7)); n.connect(f); f.connect(g); g.connect(c.destination); n.start(t,Math.random()*.4); n.stop(t+(len||.7)+.05); }
+  function jh(f,dur,at,v){ const c=ac(),t=c.currentTime+(at||0),o=c.createOscillator(),lfo=c.createOscillator(),lg=c.createGain(),b=c.createBiquadFilter(),g=c.createGain(); o.type='sawtooth'; o.frequency.value=f; lfo.frequency.value=6.5; lg.gain.value=f*.008; lfo.connect(lg); lg.connect(o.frequency); b.type='bandpass'; b.frequency.value=2000; b.Q.value=1.6; const vv=v||.22; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vv,t+.05); g.gain.setValueAtTime(vv,t+dur-.08); g.gain.linearRampToValueAtTime(0,t+dur); o.connect(b); b.connect(g); g.connect(c.destination); [o,lfo].forEach(x=>{x.start(t);x.stop(t+dur+.05);}); }
+  const SND={
+    o1(){ swell([220,277.18,329.63],3.2,0); vox(659.25,.9,.1); vox(783.99,.9,1.0); vox(880,1.4,1.9,.45); },
+    o2(){ swell([196,246.94,293.66],3.0,0); [330,392,440,523.25].forEach((f,i)=>vox(f,.55,.1+i*.5)); vox(587.33,1.2,2.2,.45); },
+    o3(){ swell([98,123.47,146.83],3.2,0); vox(98,1.2,.1,.5); vox(110,1.6,1.4,.5); },
+    o4(){ for(let i=0;i<9;i++) vox([262,262,294,262,247,262,294,330,262][i],.11,i*.15,.3); [0,.6,1.2].forEach(s=>{ pluck(196,.25); setTimeout(()=>pluck(247,.2),s*1000+80); }); },
+    j1(){ [0,.15,.3,.6,.75,.9,1.2,1.35,1.5].forEach((s,i)=>ban(s,i%3===2?.7:.45)); gong(1.7,200); jh(880,.5,.2,.2); jh(988,.5,.8,.2); jh(1175,.7,1.4,.2); },
+    j2(){ [0,.7,1.4,2.1,2.8].forEach(s=>{ ban(s,.55); cym(s+.35,.1,.3); }); gong(0,190,.25); gong(2.8,190,.25); [660,784,660,587,660].forEach((f,i)=>jh(f,.55,i*.7,.18)); },
+    j3(){ cym(0,.35,1.2); gong(0,170,.4); [.2,.35,.5].forEach(s=>ban(s,.7)); gong(.7,170,.35); jh(587,.25,.8,.25); jh(784,.7,1.05,.25); },
+    j4(){ for(let i=0;i<12;i++) ban(i*.11,i%4===0?.6:.3); [1175,1318,1175,1568,1318].forEach((f,i)=>jh(f,.12,i*.22,.15)); cym(1.35,.15,.3); }
+  };
+  const INFO={o1:['🎶 The heroine\'s aria','ARIA. The soprano holds one feeling in full melody while the orchestra swells under her. The story has stopped.'],
+    o2:['🎤 The hero\'s aria','ARIA. The tenor climbs step by step to one long high note, the orchestra rising with him. Again, time stops for one feeling.'],
+    o3:['👑 The king','The bass, the lowest voice, sings kings, priests, and elders. The sound is dark and slow, and the orchestra stays underneath.'],
+    o4:['💬 News arrives','RECITATIVE. Fast, speech-like notes carry information, with only a few light chords underneath. The plot is moving.'],
+    j1:['🐎 The whip','The actor holds a riding whip and no horse is onstage. Listen: the clapper gallops, then a gong and the high jinghu mark the arrival. The audience accepts the convention: whip means horse.'],
+    j2:['🔄 The circle walk','A wide circle across a bare stage means a long journey has passed. The percussion marks the steps, the gong frames the start and the end, and the jinghu sings over the top.'],
+    j3:['🎭 A painted-face entrance','Cymbals and gong crash as a jing role enters. In jingju the percussion punctuates every entrance and gesture, and the painted face tells you who has arrived.'],
+    j4:['🃏 The clown','The chou is the clown, marked by a white patch around the nose. The percussion skitters and the jinghu chirps at the very top of its range.']};
+  const seen=load('seen',{}), card=document.getElementById('scard'), spass=document.getElementById('spass');
+  function mark(){ document.querySelectorAll('.hs').forEach(s=>s.classList.toggle('seen',!!seen[s.dataset.e])); spass.querySelectorAll('span').forEach(s=>s.classList.toggle('got',!!seen[s.dataset.e])); }
+  document.querySelectorAll('.hs').forEach(s=>s.onclick=()=>{ const e=s.dataset.e,[h,b]=INFO[e]; card.innerHTML='<b>'+h+'</b><p>'+b+'</p>'; seen[e]=1; store('seen',seen); mark(); document.querySelectorAll('.hs').forEach(x=>x.classList.remove('play')); s.classList.add('play'); try{SND[e]();}catch(x){} setTimeout(()=>s.classList.remove('play'),2500); });
+  mark();
+  const op=document.getElementById('stOp'), ji=document.getElementById('stJi');
+  document.getElementById('bOp').onclick=e=>{ op.hidden=false; ji.hidden=true; e.target.classList.add('on'); document.getElementById('bJi').classList.remove('on'); };
+  document.getElementById('bJi').onclick=e=>{ ji.hidden=false; op.hidden=true; e.target.classList.add('on'); document.getElementById('bOp').classList.remove('on'); };
+  window.stagesDone=()=>Object.keys(seen).length>=8;
+  /* which theater */
+  const TH=[['A masked principal actor glides very slowly while a small chorus chants the story.','Noh'],['An actor with a painted red face enters, and cymbals crash.','Jingju'],['A soprano pours out one feeling in a full melody with the orchestra swelling beneath her.','Western opera'],['A performer walks in a wide circle on a nearly bare stage, and the audience understands a long journey has passed.','Jingju']];
+  const th=document.getElementById('three'), td=load('three',{});
+  TH.forEach(([t,a],i)=>{ const d=document.createElement('div'); d.className='m'+(td[i]?' ok':''); d.innerHTML='<p>'+(i+1)+'. '+t+'</p><button>Western opera</button><button>Jingju</button><button>Noh</button><div class="fbk">'+(td[i]?'Correct: '+a+'.':'')+'</div>';
+    d.querySelectorAll('button').forEach(b=>b.onclick=()=>{ const f=d.querySelector('.fbk'); if(b.textContent===a){ td[i]=1; store('three',td); d.classList.add('ok'); f.textContent='Correct: '+a+'.'; chime(); } else f.textContent='Not quite. Look again at the three cards above.'; });
+    th.appendChild(d); });
+  window.threeDone=()=>Object.keys(td).length>=TH.length;
+  window.pdfExtra=()=>'<h3>Practice results</h3><p>Characters painted correctly: '+Object.keys(pdone).length+' of 3. Stage spots visited: '+Object.keys(seen).length+' of 8.</p>';
+})();
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300340-w32-l2", "title": "Lesson 2 \u00b7 Beijing Opera: A Painted Stage", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300340","tagged":"2026-12-11","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"al","state":"AL","label":"Alabama Course of Study"}],"item":[{"fw":"fl","code":"MU.912.H.1.5","role":"assess"},{"fw":"fl","code":"MU.912.C.1.3","role":"assess"},{"fw":"fl","code":"MU.912.O.1.1","role":"teach"},{"fw":"tx","code":"117.314(c)(5)(D)","role":"assess"},{"fw":"ar","code":"RE.8","role":"teach"},{"fw":"ar","code":"CN.11","role":"teach"},{"fw":"al","code":"15","role":"teach"}],"blocks":{"beijing-opera-a-different-total-theater":{"hash":"3b75d7edac74","tags":[{"fw":"fl","code":"MU.912.H.1.5","role":"teach"},{"fw":"fl","code":"MU.912.O.1.1","role":"teach"},{"fw":"tx","code":"117.314(c)(5)(D)","role":"teach"},{"fw":"ar","code":"RE.8","role":"teach"},{"fw":"al","code":"15","role":"teach"}]},"the-four-role-types":{"hash":"60877302d276","tags":[{"fw":"fl","code":"MU.912.H.1.5","role":"teach"},{"fw":"ar","code":"CN.11","role":"teach"}]},"check-the-role-types":{"hash":"41971b2ba857","tags":[{"fw":"fl","code":"MU.912.H.1.5","role":"practice"}]},"check-the-code":{"hash":"93c568addb80","tags":[{"fw":"fl","code":"MU.912.H.1.5","role":"practice"},{"fw":"tx","code":"117.314(c)(5)(D)","role":"practice"}]},"ask-dr-cadence":{"hash":"0e4e3fda9c17","tags":[{"fw":"tx","code":"117.314(c)(5)(D)","role":"teach"}]},"a-third-answer-noh":{"hash":"a1b5ffc59a70","tags":[{"fw":"fl","code":"MU.912.H.1.5","role":"assess"},{"fw":"fl","code":"MU.912.C.1.3","role":"assess"},{"fw":"tx","code":"117.314(c)(5)(D)","role":"assess"}]}}}</script>
+</body></html>
