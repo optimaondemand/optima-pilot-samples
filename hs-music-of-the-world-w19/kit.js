@@ -126,7 +126,7 @@ document.getElementById('fs-btn').onclick = () => document.fullscreenElement ? d
   box.innerHTML = '<div class="mm-head"><span class="mm-face big" aria-hidden="true"></span><div><b>Dr. Cadence <span class="ai-badge">AI tutor</span></b><span>Pick a question.</span></div>' +
     '<button type="button" class="mm-x" aria-label="Close">&times;</button></div>' +
     '<div class="mm-thread" aria-live="polite"><div class="mm-msg her"><span class="mm-face sm" aria-hidden="true"></span><p>What are you wondering about?</p></div></div>' +
-    '<div class="mm-ainote">Dr. Cadence is an AI tutor. The answers were written ahead of time for this lesson.</div>' +
+    '<div class="mm-ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers were written ahead of time for this lesson.</div>' +
     '<div class="mm-notes"><div class="mm-lab">Your question notes</div>' + QS.map((x, i) => '<button type="button" class="mm-note" data-i="' + i + '" style="--r:' + ((i % 3) - 1) * 2 + 'deg">' + esc(x.q) + '</button>').join('') + '</div>';
   document.body.append(tab, box);
   const thread = box.querySelector('.mm-thread');
@@ -193,7 +193,7 @@ const pdfB = document.getElementById('pdfBtn'); if (pdfB) pdfB.onclick = () => {
 
 
 /* AI tutor badge beside the tutor's name in every bubble */
-document.querySelectorAll('.bubble b.name').forEach(n=>{ if(n.querySelector('.ai-badge'))return; const s=document.createElement('span'); s.className='ai-badge'; s.textContent='AI tutor'; s.title="Dr. Cadence is an AI tutor. The answers were written ahead of time for this lesson."; n.appendChild(s); });
+document.querySelectorAll('.bubble b.name').forEach(n=>{ if(n.querySelector('.ai-badge'))return; const s=document.createElement('span'); s.className='ai-badge'; s.textContent='AI tutor'; s.title="Dr. Cadence is an AI tutor. His picture was made with AI, and the answers were written ahead of time for this lesson."; n.appendChild(s); });
 
 /* Magnifying glass for look-closely images: <img data-zoom> (optional data-zoom="3") */
 document.querySelectorAll('img[data-zoom]').forEach(img=>{
@@ -211,3 +211,4 @@ document.querySelectorAll('img[data-zoom]').forEach(img=>{
   img.addEventListener('pointerleave',()=>lens.style.display='none');
   img.style.touchAction='none';
 });
+
