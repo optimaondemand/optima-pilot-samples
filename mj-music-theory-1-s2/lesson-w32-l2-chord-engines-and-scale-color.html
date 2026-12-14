@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 2 · Chord Engines and Scale Color</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.btn{font-size:16px}
+.ctl select,select,input[type=text],textarea{font-size:16px}
+.eng{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+.eng .e{background:#fff;border:2px solid var(--navy);border-radius:12px;padding:12px 8px;text-align:center}
+.eng .e b{display:block;font-size:30px;color:var(--navy)}
+.eng .e span{display:block;font-size:20px;color:var(--red);font-weight:700;margin:2px 0 8px}
+.eng .e p{margin:8px 0 0;font-size:16px;min-height:0}
+.eng .e.now{background:var(--navy)}.eng .e.now b,.eng .e.now p{color:#fff}.eng .e.now span{color:#ffd9a8}
+.ab{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.plansel{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0}
+.plansel label{display:block;font-size:16px;font-weight:700;color:var(--navy)}
+.plansel select{width:100%;font:inherit;font-size:18px;padding:8px;border:2px solid var(--navy);border-radius:10px;background:#fff;margin-top:4px}
+.plansel .q{border-left:6px solid var(--navy);padding-left:8px}.plansel .a{border-left:6px solid var(--red);padding-left:8px}
+.labmsg{min-height:26px;font-size:16px;margin:6px 0;color:var(--navy);font-weight:600}
+.log{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;min-height:38px}
+.log span{border:1.5px solid var(--navy);border-radius:8px;padding:4px 10px;font-weight:700;color:var(--navy);background:#fff;font-size:18px}
+@media (max-width:760px){.eng,.plansel{grid-template-columns:repeat(2,1fr)}}
+</style></head>
+<body data-lesson="mt1-w32-l2" data-hero="img/w32-hero2.jpg" data-hero-credit="Photo: Ann Rosener, Office of War Information, 1942, Library of Congress. Public domain.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · M/J MUSIC THEORY 1</div><h1><a href="index.html" title="Back to the semester map">Lesson 2 · Chord Engines and Scale Color</a></h1><div class="meta">Week 32 · Songwriting Fundamentals · Lesson 2 of 3 · 10 points · about 40 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Chord Engines">
+  <h2>Chord engines</h2>
+  <div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to describe what each chord of the I-V-vi-IV loop feels like.</li><li>I will be able to spell the chord plan for my own 8-bar tune.</li><li>I will be able to hear how a changed scale gives a different mood.</li></ul></div>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>A four-chord loop is a songwriting engine. You can play it over and over while you invent a melody on top. The chords give your melody a home. The melody gives the chords a personality. Meet the four chords of the I-V-vi-IV loop in C major.</div></div>
+  <p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p>
+  <p>Tap <b>Hear it</b> on each chord, then tap the card to see how it feels.</p>
+  <div class="eng" id="eng"><div class="e" data-i="0"><b>C</b><span>I</span><button class="btn ghost" data-f="0">▶ Hear it</button><p class="fe" hidden>Home. Stable and at rest.</p></div><div class="e" data-i="1"><b>G</b><span>V</span><button class="btn ghost" data-f="1">▶ Hear it</button><p class="fe" hidden>Tension. It wants to move forward, back to home.</p></div><div class="e" data-i="2"><b>Am</b><span>vi</span><button class="btn ghost" data-f="2">▶ Hear it</button><p class="fe" hidden>Slightly sad or longing.</p></div><div class="e" data-i="3"><b>F</b><span>IV</span><button class="btn ghost" data-f="3">▶ Hear it</button><p class="fe" hidden>Warm and open. It feels like it is reaching for something.</p></div></div>
+  <div class="ab"><button class="btn green" id="engLoop">▶ Hear the whole loop</button><button class="btn ghost" id="engStop">■ Stop</button></div>
+  <div class="key"><b class="k">KEY POINT</b>I = home (C). V = tension (G). vi = a little sad (Am). IV = warm and open (F). The loop C-G-Am-F cycles forever, which is why it can sit under an entire verse or chorus.</div>
+  <div class="act g"><span class="num">1</span><h3>Check the engine</h3>
+    <p>1. In the I-V-vi-IV schema, which chord creates the most tension and wants to move forward?</p>
+    <div class="choice" data-q="en1" data-label="The tension chord" data-ans="V" data-ok="Yes. V, the dominant, wants to move back to I." data-no="Which chord card said tension?"><button>I</button><button>vi</button><button>V</button><button>IV</button></div>
+    <p>2. Which chord in the loop gives a slightly sad or longing feeling?</p>
+    <div class="choice" data-q="en2" data-label="The longing chord" data-ans="vi" data-ok="Right. vi is the relative minor chord, Am in C major." data-no="Look for the minor chord. Its numeral is lower case."><button>vi</button><button>I</button><button>IV</button><button>V</button></div>
+    <p>3. In C major, the I-V-vi-IV loop uses which four chords?</p>
+    <div class="choice" data-q="en3" data-label="The loop in C" data-ans="C-G-Am-F" data-ok="Yes: I = C, V = G, vi = Am, IV = F." data-no="Spell it by numeral: I is C, V is G, vi is A minor, IV is F."><button>C-Am-F-G</button><button>G-Am-F-C</button><button>Am-F-G-C</button><button>C-G-Am-F</button></div>
+  </div>
+  <details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs">
+    <button data-a="You can start it, let it keep going, and put any melody on top. The harmony does the steady work.">What does it mean to call the loop an engine?</button>
+    <button data-a="V contains the leading tone, B in C major, which is a half step below C. That note feels like it wants to step up to the tonic.">Why does V want to go back to I?</button>
+    <button data-a="No. It is a starting point. Your own tune will use a different plan, which you build next.">Do I have to use this loop?</button>
+  </div><div class="ans"></div></details>
+  <div class="next"><button class="btn">Continue to Your Chord Plan →</button></div>
+</section>
+<section class="tab" data-title="Your Chord Plan">
+  <h2>The chord plan for your tune</h2>
+  <p>Your 8-bar melody will use two chord plans, one for each phrase. The question (bars 1 to 4) goes <b>I-vi-IV-V</b>, and the answer (bars 5 to 8) goes <b>I-vi-V-I</b>. In C major, I is C, vi is Am, IV is F, and V is G.</p>
+  <div class="act g" data-done="planDone"><span class="num">2</span><h3>Fill in the chord plan</h3>
+    <p>Choose the chord for each bar. Then press Check.</p>
+    <div class="plansel"><div class="q"><label>Bar 1<select data-bar="0"><option value="">choose</option><option>C</option><option>Am</option><option>F</option><option>G</option><option>Dm</option><option>Em</option></select></label></div><div class="q"><label>Bar 2<select data-bar="1"><option value="">choose</option><option>C</option><option>Am</option><option>F</option><option>G</option><option>Dm</option><option>Em</option></select></label></div><div class="q"><label>Bar 3<select data-bar="2"><option value="">choose</option><option>C</option><option>Am</option><option>F</option><option>G</option><option>Dm</option><option>Em</option></select></label></div><div class="q"><label>Bar 4<select data-bar="3"><option value="">choose</option><option>C</option><option>Am</option><option>F</option><option>G</option><option>Dm</option><option>Em</option></select></label></div><div class="a"><label>Bar 5<select data-bar="4"><option value="">choose</option><option>C</option><option>Am</option><option>F</option><option>G</option><option>Dm</option><option>Em</option></select></label></div><div class="a"><label>Bar 6<select data-bar="5"><option value="">choose</option><option>C</option><option>Am</option><option>F</option><option>G</option><option>Dm</option><option>Em</option></select></label></div><div class="a"><label>Bar 7<select data-bar="6"><option value="">choose</option><option>C</option><option>Am</option><option>F</option><option>G</option><option>Dm</option><option>Em</option></select></label></div><div class="a"><label>Bar 8<select data-bar="7"><option value="">choose</option><option>C</option><option>Am</option><option>F</option><option>G</option><option>Dm</option><option>Em</option></select></label></div></div>
+    <p><button class="btn" id="planCheck">Check my plan</button> <button class="btn green" id="planPlay">▶ Hear my plan</button> <button class="btn ghost" id="planStop">■ Stop</button></p>
+    <div class="labmsg" id="planmsg" aria-live="polite"></div>
+    <p>Bar 4 ends the question on V. Bar 8 ends the answer on I. In one sentence, why do the two phrases end on different chords?</p>
+    <textarea id="ans-whyend" data-save="whyend" data-label="Why the two phrases end on different chords" placeholder="The question ends on V because... The answer ends on I because..."></textarea>
+  </div>
+  <div class="next"><button class="btn">Continue to Scale Color →</button></div>
+</section>
+<section class="tab" data-title="Scale Color">
+  <h2>Scale color: changing the mood</h2>
+  <p>Changing one note of a scale changes the mood of a tune. You do not need to memorize the names. Just hear how a small change colors the music.</p>
+  <h3>C major</h3><div id="sMaj"></div>
+  <h3>C with a lowered seventh (Mixolydian)</h3><div id="sMix"></div>
+  <h3>A natural minor (Aeolian)</h3><div id="sAeo"></div>
+  <div class="ab"><button class="btn" data-sc="maj">▶ C major</button><button class="btn" data-sc="mix">▶ C Mixolydian</button><button class="btn" data-sc="aeo">▶ A Aeolian</button><button class="btn ghost" id="scStop">■ Stop</button></div>
+  <div class="card"><ul><li><b>Mixolydian</b> is a major scale with a lowered seventh. It gives a bluesy or rock feel. C Mixolydian is C D E F G A B-flat C.</li><li><b>Aeolian</b> is the natural minor scale. It gives a darker, more emotional color, often heard in pop ballads. A Aeolian uses the same notes as C major, starting on A: A B C D E F G A.</li></ul></div>
+  <div class="act g"><span class="num">3</span><h3>Check the colors</h3>
+    <p>1. The Aeolian mode is another name for the...</p>
+    <div class="choice" data-q="sc1" data-label="Aeolian" data-ans="Natural minor scale" data-ok="Yes. Aeolian is the natural minor scale." data-no="Look at the A scale above. It sounds dark, like minor."><button>Major scale</button><button>Mixolydian scale</button><button>Pentatonic scale</button><button>Natural minor scale</button></div>
+    <p>2. Compared with C major, which note changes in C Mixolydian?</p>
+    <div class="choice" data-q="sc2" data-label="Applied: the Mixolydian change" data-ans="B becomes B-flat" data-ok="Right. The lowered seventh degree is what gives Mixolydian its bluesy sound." data-no="Compare the two staves. Which note has a flat sign?"><button>F becomes F-sharp</button><button>B becomes B-flat</button><button>E becomes E-flat</button><button>A becomes A-flat</button></div>
+  </div>
+  <div class="next"><button class="btn">Continue to Steps, Leaps, and a Jam →</button></div>
+</section>
+<section class="tab" data-title="Steps, Leaps, and a Jam">
+  <h2>Steps, leaps, and a jam</h2>
+  <p>Melodies move by <b>step</b> (to the next note of the scale, like C to D) or by <b>leap</b> (skipping notes, like C to E or C to G). Mostly steps with a few leaps is the sound of many memorable tunes.</p>
+  <h3>All steps</h3><div id="stS"></div>
+  <h3>Steps and a leap</h3><div id="stL"></div>
+  <div class="ab"><button class="btn" id="hS">▶ Hear the steps</button><button class="btn" id="hL">▶ Hear the steps and the leap</button><button class="btn ghost" id="hStop">■ Stop</button></div>
+  <div class="act g"><span class="num">4</span><h3>Check the motion</h3>
+    <p>1. Step-wise motion in a melody means...</p>
+    <div class="choice" data-q="st1" data-label="Step-wise motion" data-ans="Moving by seconds, such as C to D or D to E" data-ok="Yes. A step is a second." data-no="A step goes to the next note of the scale."><button>Jumping by a fifth</button><button>Repeating the same note</button><button>Moving by thirds</button><button>Moving by seconds, such as C to D or D to E</button></div>
+    <p>2. In the second melody, the move from E up to A is a...</p>
+    <div class="choice" data-q="st2" data-label="Applied: step or leap" data-ans="Leap" data-ok="Right. E to A skips F and G." data-no="Count the scale notes you skip going from E to A."><button>Step</button><button>Leap</button><button>Repeated note</button><button>Rest</button></div>
+  </div>
+  <div class="act g" data-done="jamDone"><span class="num">5</span><h3>Jam over the plan</h3>
+    <p>Press play to start the backing band: the chord plan loops with bass. Then play the keys along with it. The notes you play show up below. Play at least ten notes.</p>
+    <p><button class="btn green" id="jamGo">▶ Start the band</button> <button class="btn ghost" id="jamStop">■ Stop</button></p>
+    <div id="kbJ"></div>
+    <div class="log" id="jlog" aria-live="polite"></div>
+    <p>Describe what you played. Did you use mostly steps or leaps? Which note felt best at the end of bar 4? Which note felt best at the end of bar 8?</p>
+    <textarea id="ans-jam" data-save="jam" data-label="Jam: steps or leaps, and the notes that felt best at the end of bar 4 and bar 8" placeholder="I mostly used... The best note at the end of bar 4 was... At the end of bar 8..."></textarea>
+  </div>
+  <div class="act"><span class="num">6</span><h3>Before you turn in</h3>
+    <div class="checklist"><label><input type="checkbox"> I filled in the chord plan correctly.</label><label><input type="checkbox"> I tried the three scale colors.</label><label><input type="checkbox"> I jammed over the band and wrote about it.</label><label><input type="checkbox"> I answered every check.</label></div>
+    <p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p>
+    <p><label><b>Your name</b> <input type="text" data-save="name" placeholder="First and last name"></label></p>
+    <button class="btn green" id="pdfBtn">📄 Save my PDF</button>
+  </div>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>You have a chord plan, a way to start a motive, and a feel for scale color. Next you put it all together in your own 8-bar tune.</div></div>
+</section>
+</main>
+<footer>M/J Music Theory 1 · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="theory.js"></script>
+<script src="deco.js"></script>
+<script>
+(function(){
+  const P='mt1-w32-l2:';
+  /* backing band + melody player: 4/4, one chord per bar, C major */
+  const CH={C:['C4','E4','G4'],Am:['A3','C4','E4'],F:['A3','C4','F4'],G:['B3','D4','G4'],Dm:['A3','D4','F4'],Em:['G3','B3','E4']};
+  const RT={C:'C3',Am:'A2',F:'F2',G:'G2',Dm:'D3',Em:'E3'};
+  const SC={cur:null,
+    stop(){ const h=this.cur; if(!h) return; this.cur=null; h.timers.forEach(clearTimeout); try{ h.m.gain.cancelScheduledValues(ac().currentTime); h.m.gain.setValueAtTime(0,ac().currentTime); }catch(e){} h.done&&h.done(); },
+    play(o){ this.stop(); T.play([],{}); const c=ac(), beat=60/(o.bpm||88), m=c.createGain(); m.gain.value=.9; m.connect(c.destination); const timers=[], h={m,timers,done:o.onend}; this.cur=h;
+      let t=c.currentTime+.15; const t0=t; if(o.count) for(let k=0;k<4;k++){ T.click(t,k===0,m); const kk=k; timers.push(setTimeout(()=>o.oncount&&o.oncount(kk),(t-c.currentTime)*1000)); t+=beat; }
+      const from=o.from||0, to=o.to==null?o.chords.length:o.to; let gi=0; for(let b=0;b<from;b++) gi+=(o.mel[b]||[]).length;
+      for(let b=from;b<to;b++){ const ch=o.chords[b]; const bt=t; timers.push(setTimeout(()=>o.onbar&&o.onbar(b),(bt-c.currentTime)*1000));
+        if(o.back!==false){ [0,2].forEach(k=>{ T.chord(CH[ch],bt+k*beat,beat*1.8,.13,m); T.note(RT[ch],bt+k*beat,beat*1.8,.3,m); }); if(o.click) for(let k=0;k<4;k++) T.click(bt+k*beat,k===0,m); }
+        let bb=0; (o.mel[b]||[]).forEach(([n,d])=>{ const w=bt+bb*beat, idx=gi++; if(n) T.note(n,w,d*beat*.95,.24,m); timers.push(setTimeout(()=>o.onitem&&o.onitem(b,idx,bb),Math.max(0,(w-c.currentTime)*1000))); bb+=d; });
+        t+=4*beat; }
+      timers.push(setTimeout(()=>{ if(this.cur===h){ this.cur=null; o.onend&&o.onend(); } },(t-c.currentTime)*1000+250)); return h; } };
+
+  const CHORDS=['C','Am','F','G','C','Am','G','C'];
+  const flags=JSON.parse(localStorage.getItem(P+'f')||'{}'), sv=()=>localStorage.setItem(P+'f',JSON.stringify(flags));
+  /* engine cards */
+  const cards=[...document.querySelectorAll('#eng .e')], ORDER=['C','G','Am','F'];
+  document.querySelectorAll('#eng [data-f]').forEach(b=>b.onclick=()=>{ const i=+b.dataset.f; T.chord(CH[ORDER[i]],0,1.4); const c=cards[i]; c.querySelector('.fe').hidden=false; });
+  document.getElementById('engLoop').onclick=()=>T.play(ORDER.concat(ORDER).map(n=>[CH[n],2]),{bpm:84,onnote:i=>cards.forEach((c,j)=>c.classList.toggle('now',j===i%4)),onend:()=>cards.forEach(c=>c.classList.remove('now'))});
+  document.getElementById('engStop').onclick=()=>{ T.play([],{}); cards.forEach(c=>c.classList.remove('now')); };
+  /* plan */
+  const sels=[...document.querySelectorAll('.plansel select')]; const saved=JSON.parse(localStorage.getItem(P+'plan')||'[]'); sels.forEach((s,i)=>{ if(saved[i]) s.value=saved[i]; s.onchange=()=>localStorage.setItem(P+'plan',JSON.stringify(sels.map(x=>x.value))); });
+  const pm=document.getElementById('planmsg');
+  document.getElementById('planCheck').onclick=()=>{ if(sels.some(s=>!s.value)){ pm.textContent='Choose a chord for every bar first.'; return; }
+    const bad=sels.map((s,i)=>s.value===CHORDS[i]?-1:i).filter(i=>i>=0);
+    if(!bad.length){ flags.plan=1; sv(); pm.textContent='That is the plan: C Am F G, then C Am G C. Bar 4 stops on V, and bar 8 comes home to I.'; chime(); }
+    else pm.textContent='Check bar'+(bad.length>1?'s ':' ')+bad.map(i=>i+1).join(', ')+'. The question is I-vi-IV-V and the answer is I-vi-V-I. In C major: I is C, vi is Am, IV is F, V is G.'; };
+  document.getElementById('planPlay').onclick=()=>{ const ch=sels.map(s=>s.value||'C'); if(sels.some(s=>!s.value)){ pm.textContent='Choose a chord for every bar first.'; return; } SC.play({bpm:88,chords:ch,mel:[],count:true}); };
+  document.getElementById('planStop').onclick=()=>SC.stop();
+  window.planDone=()=>!!flags.plan;
+  /* scales */
+  const SCALES={maj:['C4','D4','E4','F4','G4','A4','B4','C5'],mix:['C4','D4','E4','F4','G4','A4','Bb4','C5'],aeo:['A3','B3','C4','D4','E4','F4','G4','A4']};
+  const stg={maj:T.staff('#sMaj',SCALES.maj,{labels:['C','D','E','F','G','A','B','C']}),mix:T.staff('#sMix',SCALES.mix,{labels:['C','D','E','F','G','A','B♭','C']}),aeo:T.staff('#sAeo',SCALES.aeo,{labels:['A','B','C','D','E','F','G','A']})};
+  document.querySelectorAll('[data-sc]').forEach(b=>b.onclick=()=>stg[b.dataset.sc].play({bpm:120}));
+  document.getElementById('scStop').onclick=()=>{ T.play([],{}); Object.values(stg).forEach(s=>s.clear()); };
+  /* steps and leaps */
+  const stS=T.staff('#stS',['C4','D4','E4','F4','E4','D4','C4'],{labels:['C','D','E','F','E','D','C']});
+  const stL=T.staff('#stL',['C4','D4','E4','A4','G4','F4','E4'],{labels:['C','D','E','A','G','F','E']});
+  document.getElementById('hS').onclick=()=>stS.play({bpm:104});
+  document.getElementById('hL').onclick=()=>stL.play({bpm:104});
+  document.getElementById('hStop').onclick=()=>{ T.play([],{}); stS.clear(); stL.clear(); };
+  /* jam */
+  let looping=false; const log=document.getElementById('jlog'); let n=+(localStorage.getItem(P+'jn')||0);
+  function band(){ if(!looping) return; SC.play({bpm:88,chords:CHORDS,mel:[],onend:()=>{ if(looping) band(); }}); }
+  document.getElementById('jamGo').onclick=()=>{ looping=true; band(); };
+  document.getElementById('jamStop').onclick=()=>{ looping=false; SC.stop(); };
+  const SCALE=['C4','D4','E4','F4','G4','A4','B4','C5','D5','E5','F5','G5','A5','B5','C6']; let recent=[];
+  T.keyboard('#kbJ',{from:'C4',to:'C6',onkey:name=>{ n++; localStorage.setItem(P+'jn',n); recent.push(name.replace(/\d$/,'')); recent=recent.slice(-12); log.innerHTML=recent.map(x=>'<span>'+x+'</span>').join(''); }});
+  window.jamDone=()=>n>=10&&document.getElementById('ans-jam').value.trim().length>0;
+  document.addEventListener('tabshow',()=>{ looping=false; SC.stop(); T.play([],{}); });
+  window.pdfExtra=()=>'<h3>Chord plan</h3><p>'+(flags.plan?'C Am F G | C Am G C (checked)':'not checked')+'</p><h3>Jam</h3><p>Notes played: '+n+'</p>';
+})();
+</script>
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300000-w32-l2", "title": "Lesson 2 \u00b7 Chord Engines and Scale Color", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false, "selector": "textarea[data-save]"}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300000","tagged":"2026-12-14","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"},{"id":"mo2","state":"MO","label":"Missouri Learning Standards"},{"id":"mo3","state":"MO","label":"Missouri Learning Standards"}],"item":[{"fw":"fl","code":"MU.68.F.3.3","role":"practice"},{"fw":"al","code":"2","role":"practice"},{"fw":"ar","code":"CR.2","role":"practice"},{"fw":"mo","code":"MU:Cr2A.6a","role":"practice"},{"fw":"mo2","code":"MU:Cr2A.7a","role":"practice"},{"fw":"mo3","code":"MU:Cr2A.8a","role":"practice"},{"fw":"tx","code":"117.208(c)(1)(B)","role":"teach"}],"blocks":{"fiv":{"hash":"6adbab0d871b","tags":[{"fw":"tx","code":"117.208(c)(1)(B)","role":"teach"},{"fw":"fl","code":"MU.68.O.3.1","role":"teach"},{"fw":"al","code":"17","role":"teach"},{"fw":"ar","code":"RE.8","role":"teach"},{"fw":"mo","code":"MU:Re8A.6a","role":"teach"},{"fw":"mo2","code":"MU:Re8A.7a","role":"teach"},{"fw":"mo3","code":"MU:Re8A.8a","role":"teach"}]},"fill-in-the-chord-plan":{"hash":"61b26732619d","tags":[{"fw":"fl","code":"MU.68.F.3.3","role":"practice"},{"fw":"al","code":"2","role":"practice"},{"fw":"ar","code":"CR.2","role":"practice"},{"fw":"mo","code":"MU:Cr2A.6a","role":"practice"},{"fw":"mo2","code":"MU:Cr2A.7a","role":"practice"},{"fw":"mo3","code":"MU:Cr2A.8a","role":"practice"}]},"scale-color-changing-the-mood":{"hash":"6c7f3ce1ffb1","tags":[{"fw":"fl","code":"MU.68.O.3.1","role":"teach"},{"fw":"al","code":"17","role":"teach"},{"fw":"ar","code":"RE.8","role":"teach"},{"fw":"mo","code":"MU:Re8A.6a","role":"teach"},{"fw":"mo2","code":"MU:Re8A.7a","role":"teach"},{"fw":"mo3","code":"MU:Re8A.8a","role":"teach"},{"fw":"tx","code":"117.208(c)(1)(B)","role":"teach"}]},"jam-over-the-plan":{"hash":"b6563182962b","tags":[{"fw":"fl","code":"MU.68.S.1.1","role":"practice"},{"fw":"al","code":"1","role":"practice"},{"fw":"ar","code":"CR.1","role":"practice"},{"fw":"mo","code":"MU:Cr1A.6a","role":"practice"},{"fw":"mo2","code":"MU:Cr1A.7a","role":"practice"},{"fw":"mo3","code":"MU:Cr1A.8a","role":"practice"}]}}}</script>
+</body></html>

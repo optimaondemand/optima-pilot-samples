@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 3 · Read the Chord, the Check, and Look Back</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.stfbar{margin:2px 0 8px}
+.stf{margin:10px 0}
+.hearrow{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.pill{display:inline-block;border:2px solid var(--navy);border-radius:999px;padding:6px 14px;font-weight:700;color:var(--navy);background:#fff}
+.panel{background:linear-gradient(135deg,#fff,#f1f3fb);border-radius:14px;padding:14px 16px;margin:10px 0}
+.msg{min-height:26px;font-size:16px;margin:6px 0;color:var(--navy);font-weight:600}
+.tbl{border-collapse:collapse;width:100%;margin:10px 0;background:#fff}
+.tbl th,.tbl td{border:1.5px solid var(--line);padding:8px 10px;text-align:left;font-size:16px}
+.tbl th{background:var(--navy-l,#e8edf7);color:var(--navy)}
+.opt{border:2px dashed var(--navy);border-radius:14px;padding:12px 16px;margin:16px 0;background:#fbfaf6}
+.opt>summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:17px}
+select{font:inherit;font-size:16px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);max-width:100%}
+input.nn{font:inherit;font-size:16px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;width:200px;max-width:100%}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:760px){.row2{grid-template-columns:1fr}}
+
+.stk{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:12px 0}
+.stk .c{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:8px 10px}
+.stk .c b{display:block;color:var(--navy);font-size:19px}
+.stk .c .t-staffwrap{margin:4px 0;padding:4px}
+.qrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+.slots .sl{background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.25);border-radius:12px;padding:10px;text-align:center;color:#fff}
+.slots .sl.now{background:#e9b9ab;color:#1b1d23}
+.slots .sl select{width:100%}
+.mach{background:linear-gradient(#1b1d23,#2a2d38);border-radius:16px;padding:16px;color:#fff;margin:10px 0}
+.mach .btn.ghost{color:#fff;border-color:#e9b9ab}
+.home{border-radius:12px;padding:10px 14px;font-weight:700;font-size:18px;margin:8px 0;background:rgba(255,255,255,.12)}
+.home.land{background:#2f8f5b}.home.hang{background:#c27a1a}
+.dchip{display:inline-block;margin:4px;padding:6px 12px;border:2px solid var(--navy);border-radius:10px;color:var(--navy);background:#fff;cursor:pointer;font:inherit;font-weight:700}
+@media (max-width:760px){.slots{grid-template-columns:repeat(2,1fr)}}
+</style></head>
+<body data-lesson="mt1-w21-l3" data-hero="img/w21-virginal-player.jpg" data-hero-credit="Jan Miense Molenaer, The Virginal Player, about 1637, Rijksmuseum. CC0, via Wikimedia Commons.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · M/J MUSIC THEORY 1</div><h1><a href="index.html" title="Back to the semester map">Lesson 3 · Read the Chord, the Check, and Look Back</a></h1><div class="meta">Week 21 · Seventh Chords · Lesson 3 of 3 · 10 points · about 45 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Start Here">
+
+  <h2>Week 21: read the chord, then show what you know</h2>
+  <div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to read a seventh chord on the staff and name its quality.</li><li>I will be able to spell and recognize the five qualities in a ten-question check.</li><li>I will be able to explain in my own words what a dominant seventh does.</li></ul></div>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Today you work in the other direction: I show you the notes, and you name the chord. Then a ten-question check, and a short piece of writing about the sound that pulls music home.</div></div>
+<p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p>
+  <div class="act"><span class="num">1</span><h3>Your name</h3>
+<input type="text" data-save="name" placeholder="First and last name">
+</div>
+
+<div class="next"><button class="btn">Continue to Read the Chord →</button></div>
+</section>
+<section class="tab" data-title="Read the Chord">
+
+  <h2>Name the chord on the staff</h2>
+  <div class="act g" data-done="rcDone"><span class="num">2</span><h3>Read six chords</h3>
+<p>Each round shows a chord on the staff. The root is the lowest note. Choose its symbol. Click the staff to hear it.</p>
+    <div style="background:#f4f6fb;border-radius:12px;padding:12px"><b id="rcn">Round 1 of 6</b>
+    <div id="rcStaff"></div><p id="rcAsk"></p><div class="hearrow" id="rcOpts"></div><div class="msg" id="rcMsg" aria-live="polite"></div></div>
+</div>
+  <details class="opt"><summary>Go further (optional): the seven seventh chords in C major</summary>
+    <p>Build a seventh chord on every note of the C major scale and you get a pattern that is the same in every major key: <b>Imaj7, ii7, iii7, IVmaj7, V7, vi7, viiø7</b>. In C major that is Cmaj7, Dm7, Em7, Fmaj7, G7, Am7, and Bm7♭5. Press each one to hear it. This box is not graded.</p>
+    <div id="diat"></div>
+  </details>
+
+<div class="next"><button class="btn">Continue to Check →</button></div>
+</section>
+<section class="tab" data-title="Check">
+
+  <h2>Ten-question check</h2>
+  <div class="act g"><span class="num">3</span><h3>Seventh chords check</h3>
+<p class="q"><b>1. A seventh chord is built by stacking a third on top of a</b></p>
+<div class="choice" data-q="s1" data-label="1. A seventh chord is built by stacking a third on top of a" data-ans="triad" data-ok="Yes." data-no="Think about the three-note chord it grows from."><button>scale</button><button>interval</button><button>melody</button><button>triad</button></div><p class="q"><b>2. How many notes does a seventh chord contain?</b></p>
+<div class="choice" data-q="s2" data-label="2. How many notes does a seventh chord contain?" data-ans="4" data-ok="Yes." data-no="A triad has three, and a seventh chord adds one."><button>3</button><button>4</button><button>5</button><button>6</button></div><p class="q"><b>3. The dominant seventh chord combines</b></p>
+<div class="choice" data-q="s3" data-label="3. The dominant seventh chord combines" data-ans="a major triad and a minor seventh" data-ok="Yes." data-no="C7 is C E G B-flat."><button>a major triad and a minor seventh</button><button>a minor triad and a major seventh</button><button>a diminished triad and a minor seventh</button><button>a major triad and a major seventh</button></div><p class="q"><b>4. The dominant seventh, V7, is built on which scale degree?</b></p>
+<div class="choice" data-q="s4" data-label="4. The dominant seventh, V7, is built on which scale degree?" data-ans="5" data-ok="Right." data-no="V is the Roman numeral for 5."><button>1</button><button>4</button><button>5</button><button>7</button></div><p>Press play to hear Cmaj7.</p><button class="btn ghost hear" data-play="C4+E4+G4+B4:3" data-bpm="60" data-voice="organ">🔊 Hear Cmaj7</button><p class="q"><b>5. Which description best fits the sound of the chord you just heard?</b></p>
+<div class="choice" data-q="s5" data-label="5. Which description best fits the sound of the chord you just heard?" data-ans="bright and rich" data-ok="Yes: a major seventh sounds bright and rich." data-no="Compare it with the dominant seventh, which wants to move."><button>dark and smooth</button><button>tense and dramatic</button><button>uneasy and unstable</button><button>bright and rich</button></div><p class="q"><b>6. A fully diminished seventh chord stacks only</b></p>
+<div class="choice" data-q="s6" data-label="6. A fully diminished seventh chord stacks only" data-ans="minor thirds" data-ok="Right: three minor thirds." data-no="C, E-flat, G-flat, B double-flat: each step is three half steps."><button>major thirds</button><button>minor thirds</button><button>perfect fourths</button><button>major seconds</button></div><p>Here is a chord in C major. Press play.</p><div class="stf" data-notes="G3+B3+D4+F4:4" data-clef="treble" data-bpm="60" data-voice="organ" ></div><p class="q"><b>7. Which letter names spell this G7 chord?</b></p>
+<div class="choice" data-q="s7" data-label="7. Which letter names spell this G7 chord?" data-ans="G B D F" data-ok="Yes: a major triad plus a minor seventh." data-no="The seventh of G7 is F, not F-sharp."><button>G B D F</button><button>G B D F-sharp</button><button>G B-flat D F</button><button>G B D-flat F</button></div><p class="q"><b>8. The tritone in G7 is between</b></p>
+<div class="choice" data-q="s8" data-label="8. The tritone in G7 is between" data-ans="B and F" data-ok="Yes: it is the unstable interval that resolves." data-no="It is three whole steps wide."><button>G and D</button><button>D and F</button><button>B and F</button><button>G and B</button></div><p>This chord is B, D, F, A. Press play.</p><div class="stf" data-notes="B3+D4+F4+A4:4" data-clef="treble" data-bpm="60" data-voice="organ" ></div><p class="q"><b>9. What is the quality of the chord B D F A?</b></p>
+<div class="choice" data-q="s9" data-label="9. What is the quality of the chord B D F A?" data-ans="half-diminished 7 (m7♭5)" data-ok="Yes: B D F is a diminished triad, with a minor seventh on top." data-no="B to D and D to F are minor thirds. A is a minor seventh above B."><button>major 7</button><button>dominant 7</button><button>minor 7</button><button>half-diminished 7 (m7♭5)</button></div><p class="q"><b>10. Moving from V7 to I is an example of which cadence?</b></p>
+<div class="choice" data-q="s10" data-label="10. Moving from V7 to I is an example of which cadence?" data-ans="authentic" data-ok="Right: V to I is an authentic cadence." data-no="The cadence that ends V to I has a name that sounds like the real thing."><button>deceptive</button><button>authentic</button><button>plagal</button><button>half</button></div>
+</div>
+
+<div class="next"><button class="btn">Continue to Write and Look Back →</button></div>
+</section>
+<section class="tab" data-title="Write and Look Back">
+
+  <h2>Write about the pull</h2>
+  <div class="act g"><span class="num">4</span><h3>Name a song and explain</h3>
+<p>Think of a song you know that ends with a moment where the music <b>has to</b> resolve to the final chord. You do not need the lyrics. Give the title and artist.</p>
+    <input type="text" data-save="song" data-label="A song with a pull toward the final chord" placeholder="Title and artist">
+    <p>Describe the last few seconds before the ending. Does it feel tense, pulled, or suspended?</p>
+    <textarea id="ans-end" data-save="ending" data-label="What the last seconds before the ending felt like" placeholder="Just before the end, I feel..."></textarea>
+    <p>In your own words, explain what a dominant seventh chord does to create that feeling. Use the words tritone and resolve.</p>
+    <textarea id="ans-dom" data-save="dominant" data-label="What a dominant seventh does" placeholder="A dominant seventh chord..."></textarea>
+    <p>Now suppose a classmate said the pull comes from a minor seventh chord. What would you tell them to listen for?</p>
+    <textarea id="ans-tell" data-save="classmate" data-label="What I would tell a classmate to listen for" placeholder="I would tell them..."></textarea>
+</div>
+  <div class="act g"><span class="num">5</span><h3>Then and now</h3>
+<p>At the start of the week you wrote what you thought makes the dominant seventh so powerful. Here is what you wrote:</p>
+    <div class="key" id="firstGuess"><b class="k">MY FIRST INSTINCT</b><span></span></div>
+<textarea id="ans-firstmem" data-save="firstmem" data-label="My first answer, written from memory" placeholder="At the start I thought..." style="display:none"></textarea>
+    <h3>How would you answer now?</h3>
+    <textarea id="ans-revisit" data-save="revisit" data-label="My answer now: what makes the dominant seventh powerful" placeholder="Now I think..."></textarea>
+    <h3>Which seventh chord quality is hardest to remember?</h3>
+    <input type="text" data-save="hardest" data-label="The quality that is hardest to remember" placeholder="Name it and say what trips you up">
+    <p>How confident are you building seventh chords now?</p>
+    <select data-save="conf2" data-label="Confidence building seventh chords (1 to 5)"><option value="">Choose 1 to 5</option><option>1 · not yet</option><option>2</option><option>3</option><option>4</option><option>5 · very confident</option></select>
+</div>
+  <div class="act g"><span class="num">6</span><h3>Tension and motion</h3>
+<p>Seventh chords create tension that drives the music toward a resolution. Where else in your life does a pull toward something keep you moving forward? Describe one specific example, and say what it takes to stay with it when it is hard.</p>
+    <textarea id="ans-pull" data-save="pull" data-label="Where a pull toward something keeps me moving forward" placeholder="One example is..."></textarea>
+</div>
+  <div class="act"><span class="num">7</span><h3>Before you turn in</h3>
+<div class="checklist"><label><input type="checkbox"> I read six chords on the staff.</label><label><input type="checkbox"> I answered all ten checks.</label><label><input type="checkbox"> I wrote about a song, my first instinct, and my example.</label></div>
+<p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p>
+<button class="btn green" id="pdfBtn">📄 Save my PDF</button>
+</div>
+  <details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="Check the fifth. In a minor 7 chord the fifth is perfect, like C E-flat G B-flat. In a half-diminished chord the fifth is lowered, like C E-flat G-flat B-flat.">How do I tell half-diminished from minor 7?</button><button data-a="Cadence is the name for the way a phrase ends. V to I is the strongest ending in tonal music, so it has the name authentic.">Why is V to I called an authentic cadence?</button><button data-a="You can still describe the feeling of the last seconds and explain what a dominant seventh would do there. Name a song and describe what you hear.">What if my song example has no seventh chord I can name?</button></div><div class="ans"></div></details>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Five qualities, one chord that pulls home. Whenever you hear a song lean toward its last chord, you may be hearing a dominant seventh at work.</div></div>
+
+</section>
+</main>
+<footer>M/J Music Theory 1 · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="theory.js"></script>
+<script src="deco.js"></script>
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RED='#c8462b';
+function parseSeq(str){const items=[],seq=[],bars=[];str.trim().split(/\s+/).forEach(tok=>{if(tok==='|'){bars.push(items.length-1);return;}
+  const p=tok.split(':'),b=p[1]?+p[1]:1,n=p[0]==='r'?null:(p[0].includes('+')?p[0].split('+'):p[0]);seq.push([n,b]);if(n!==null)items.push({n,beats:b,open:b>=2&&b<4,whole:b>=4});else items.push(null);});
+  return{items,seq,bars};}
+function plainPlay(str,o){const s=parseSeq(str);return T.play(s.seq,o||{});}
+function barsOf(str){const bars=[];let k=-1;str.trim().split(/\s+/).forEach(t=>{if(t==='|')bars.push(k);else if(t.split(':')[0]!=='r')k++;});return bars;}
+function initStaves(root){(root||document).querySelectorAll('.stf:not(.done)').forEach(el=>{el.classList.add('done');
+  const s=parseSeq(el.dataset.notes);const items=[],map=[];const labs=el.dataset.labels?el.dataset.labels.split(/\s+/):null;const hl=el.dataset.color?el.dataset.color.split(',').map(Number):[];
+  let li=0;
+  s.seq.forEach(([n,b],i)=>{if(n===null)return;const it={n,beats:b,open:b>=2&&b<4,whole:b>=4};if(labs){const l=labs[li];it.label=(l==null||l==='_')?'':l.replace(/\./g,' ');}if(hl.includes(li))it.color=RED;items.push(it);map.push(i);li++;});
+  const bars=barsOf(el.dataset.notes);
+  el.api=T.staff(el,items,{clef:el.dataset.clef||'treble',bars});
+  const row=document.createElement('div');row.className='stfbar';
+  const b=document.createElement('button');b.className='btn ghost';b.type='button';b.textContent='▶ Hear it';
+  b.onclick=()=>{const o={bpm:+el.dataset.bpm||80,count:+el.dataset.count||0};if(el.dataset.voice)o.voice=el.dataset.voice;
+    el.api.clear();T.play(s.seq,Object.assign(o,{onnote:i=>{el.api.clear();const j=map.indexOf(i);if(j>=0)el.api.hi(j);},onend:()=>el.api.clear()}));};
+  row.appendChild(b);el.appendChild(row);});}
+function initHear(root){(root||document).querySelectorAll('button.hear:not(.hdone)').forEach(b=>{b.classList.add('hdone');b.onclick=()=>{const o={bpm:+b.dataset.bpm||80,count:+b.dataset.count||0};if(b.dataset.voice)o.voice=b.dataset.voice;plainPlay(b.dataset.play,o);};});}
+function stopAll(){try{T.play([],{})}catch(e){}}
+document.addEventListener('tabshow',stopAll);
+
+const P=LID+':';
+const LET='CDEFGAB',NAT={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+const QUAL={maj7:{iv:[0,4,7,11],sym:'maj7',name:'major 7'},dom7:{iv:[0,4,7,10],sym:'7',name:'dominant 7'},m7:{iv:[0,3,7,10],sym:'m7',name:'minor 7'},m7b5:{iv:[0,3,6,10],sym:'m7♭5',name:'half-diminished 7'},dim7:{iv:[0,3,6,9],sym:'dim7',name:'fully diminished 7'}};
+function spell(root,q,oct){oct=oct||4;const L=root[0],acc=root.slice(1),a=acc==='b'?-1:acc==='#'?1:0,li=LET.indexOf(L),rm=12*(oct+1)+NAT[L]+a;
+  return QUAL[q].iv.map((s,k)=>{const idx=li+2*k,letter=LET[idx%7],o=oct+Math.floor(idx/7),target=rm+s,nat=12*(o+1)+NAT[letter],d=target-nat;
+    const ac=d===-2?'bb':d===-1?'b':d===0?'':d===1?'#':'##';return letter+ac+o;});}
+const plain=n=>n.replace(/\d/g,'');
+function toks(s){const t=(s||'').replace(/♭/g,'b').replace(/♯/g,'#').match(/[A-Ga-g](?:##|bb|#|b)?/g)||[];return t.map(x=>x[0].toUpperCase()+x.slice(1).toLowerCase());}
+
+const SYM={maj7:'maj7',dom7:'7',m7:'m7',m7b5:'m7♭5',dim7:'dim7'};const RT=['C','F','G','D','A','Bb','Eb'];let rn=0,rcur;
+function newRC(){const root=RT[Math.floor(Math.random()*RT.length)],q=Object.keys(SYM)[Math.floor(Math.random()*5)];rcur={root,q};const n=spell(root,q,4);
+  $('#rcn').textContent='Round '+(rn+1)+' of 6';$('#rcAsk').innerHTML='The root is <b>'+root.replace('b','♭')+'</b>. Which chord is this?';$('#rcMsg').textContent='';
+  T.staff('#rcStaff',[{n:n}],{});const o=$('#rcOpts');o.innerHTML='';Object.keys(SYM).forEach(k=>{const b=document.createElement('button');b.className='btn ghost';b.textContent=root.replace('b','♭')+SYM[k];b.onclick=()=>{
+    if(k===rcur.q){rn++;$('#rcMsg').textContent='✓ '+b.textContent;T.chord(n,0,1.6,.25,null,'organ');if(rn<6)setTimeout(newRC,1200);else{$('#rcn').textContent='All six rounds done.';o.innerHTML='';}}
+    else $('#rcMsg').textContent='Not yet. Check the size of each third, and the top note.';};o.appendChild(b);});}
+newRC();window.rcDone=()=>rn>=6;
+const DI=[['Cmaj7',['C4','E4','G4','B4']],['Dm7',['D4','F4','A4','C5']],['Em7',['E4','G4','B4','D5']],['Fmaj7',['F4','A4','C5','E5']],['G7',['G3','B3','D4','F4']],['Am7',['A3','C4','E4','G4']],['Bm7♭5',['B3','D4','F4','A4']]];
+DI.forEach(([n,c])=>{const b=document.createElement('button');b.className='dchip';b.textContent=n;b.onclick=()=>T.chord(c,0,1.6,.25,null,'organ');$('#diat').appendChild(b);});
+const fg=localStorage.getItem('mt1-w21-l1:instinct');$('#firstGuess span').textContent=fg&&fg.trim()?fg:'(Nothing saved on this device. Write your first answer from memory in the box below.)';{const fm=document.getElementById('ans-firstmem');if(fm){if(fg&&fg.trim())fm.remove();else fm.style.display='';}}
+window.pdfExtra=()=>{const e=x=>(x||'').replace(/</g,'&lt;');return '<h3>Read the chord rounds</h3><p>'+rn+' of 6</p><h3>My first instinct (Lesson 1)</h3><p>'+e(fg||'')+'</p>';};
+
+initStaves();initHear();})();
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300000-w21-l3", "title": "Lesson 3 \u00b7 Read the Chord, the Check, and Look Back", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false, "selector": "textarea[data-save]"}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300000","tagged":"2026-12-14","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"},{"id":"mo2","state":"MO","label":"Missouri Learning Standards"},{"id":"mo3","state":"MO","label":"Missouri Learning Standards"}],"item":[{"fw":"tx","code":"117.208(c)(1)(B)","role":"assess"}],"blocks":{"go-further-optional-the-seven-seventh-ch":{"hash":"1570013d744e","tags":[{"fw":"tx","code":"117.208(c)(1)(B)","role":"teach"}]},"ten-question-check":{"hash":"7a0344b4e86b","tags":[{"fw":"tx","code":"117.208(c)(1)(B)","role":"assess"}]}}}</script>
+</body></html>

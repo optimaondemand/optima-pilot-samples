@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 1 · The 12-Bar Blues</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.btn{font-size:16px}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+.msg{min-height:28px;font-weight:600;color:var(--navy);margin:8px 0}.msg.bad{color:var(--no)}
+.grid12{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.grid12 .bar{border:2px solid var(--navy);border-radius:10px;padding:8px 4px;text-align:center;background:#fff}
+.grid12 .bar small{display:block;font-size:16px;color:var(--muted)}
+.grid12 .bar b{display:block;font-size:24px;color:var(--navy)}
+.grid12 .bar.IV{background:var(--red-l);border-color:var(--red)}
+.grid12 .bar.IV b{color:var(--red)}
+.grid12 .bar.V{background:var(--red);border-color:var(--red)}.grid12 .bar.V b,.grid12 .bar.V small{color:#fff}
+.grid12 .bar.I{background:var(--navy-l)}
+.grid12 .bar.now{outline:4px solid #f0a43a;outline-offset:2px}
+.chart{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.chart label{display:block;font-size:16px;color:var(--muted)}
+.chart select{width:100%;font:inherit;font-size:18px;padding:6px;border-radius:8px;border:2px solid var(--line)}
+.chart select.bad{border-color:var(--no)}.chart select.good{border-color:var(--ok)}
+@media(max-width:600px){.grid12,.chart{grid-template-columns:repeat(2,1fr)}}
+</style></head>
+<body data-lesson="mt1-w29-l1" data-hero="img/w29-jukejoint-hero.jpg" data-hero-credit="Photo: Marion Post Wolcott, 1939, Farm Security Administration, Library of Congress. Public domain, via Wikimedia Commons.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · M/J MUSIC THEORY 1</div><h1><a href="index.html" title="Back to the semester map">Lesson 1 · The 12-Bar Blues</a></h1><div class="meta">Week 29 · The Blues · Lesson 1 of 3 · 10 points · about 45 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Start Here">
+<h2>Week 29: twelve bars that built American music</h2><div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to explain the 12-bar blues form and label which chord plays in each bar.</li><li>I will be able to spell the dominant seventh chords the blues is built on.</li><li>I will be able to write a 12-bar blues chart in a key I choose and hear it played.</li></ul></div><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>The blues is not only a mood. It is a system: twelve bars, three chords, one famous rhythmic feel. Once you know the system you will hear it in hundreds of songs. Today you learn the bars and the chords, and you build your own chart.</div></div><p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p><div class="act"><span class="num">1</span><h3>Your name</h3><input type="text" data-save="name" placeholder="First and last name"></div><div class="act g"><span class="num">2</span><h3>First instinct</h3><p>One repeating pattern of twelve bars has held up blues, rock and roll, soul and rock for more than a century. <b>How can one repeating pattern hold up so much music?</b> Two or three sentences. There is no wrong answer.</p><textarea id="ans-instinct" data-save="instinct" data-label="My first instinct: how one repeating 12-bar pattern holds up so much music" placeholder="I think..."></textarea><p>How familiar are you with the 12-bar blues right now?</p><select data-save="conf1" data-label="Confidence at the start: the 12-bar blues (1 to 5)"><option value="">Choose 1 to 5</option><option>1 · not yet</option><option>2</option><option>3</option><option>4</option><option>5 · very confident</option></select></div><div class="next"><button class="btn">Continue to Where It Began →</button></div>
+</section>
+<section class="tab" data-title="Where It Began">
+<h2>From the Mississippi Delta to everywhere</h2><p>The blues grew out of African American communities in the Mississippi Delta in the late 1800s and early 1900s. It grew from work songs, spirituals and field hollers, the songs people used to communicate and to process what they lived through.</p><p>Delta artists such as Charley Patton and Robert Johnson carried the tradition. As part of the Great Migration it moved north. In Chicago in the 1940s and 1950s it became electric, led by artists such as Muddy Waters and Howlin' Wolf. From there it fed into rock and roll (Chuck Berry, Elvis Presley) and British rock (The Rolling Stones, Led Zeppelin).</p><figure class="fig"><img src="img/w29-jukejoint.jpg" alt="A crowded room with paper streamers on the ceiling and walls, where couples in coats and hats dance together, holding hands" loading="lazy" data-zoom="2.4"><figcaption>People dancing in a juke joint outside Clarksdale, in the Mississippi Delta, November 1939. A juke joint was a small place for music and dancing. Move the magnifying glass over the ceiling and the dancers.<span class="cr">Photo: Marion Post Wolcott, Farm Security Administration, Library of Congress, 1939. Public domain, via Wikimedia Commons. <a href="https://commons.wikimedia.org/wiki/File:Jitterbugging_in_juke_joint,_Clarksdale,_Mississippi_Delta_8c11034v.jpg" target="_blank" rel="noopener">Source</a></span></figcaption></figure><div class="act g"><span class="num">3</span><h3>Look closely</h3><p>What is hanging from the ceiling and the upper walls of the room?</p><div class="choice" data-q="p1" data-label="Juke joint photo: decorations" data-ans="Paper streamers" data-ok="Yes, paper streamers decorate the room." data-no="Look at the top of the photo and use the magnifying glass."><button>Fishing nets</button><button>Paper streamers</button><button>Lanterns on chains</button><button>Musical instruments</button></div><p>How are most of the people in the front of the picture dancing?</p><div class="choice" data-q="p2" data-label="Juke joint photo: dancing" data-ans="In pairs, holding hands" data-ok="Yes, in pairs, holding hands and turning." data-no="Look at the hands of the woman in the light coat and the man on the right."><button>Alone, each facing a wall</button><button>In one long line</button><button>In pairs, holding hands</button><button>Sitting in chairs</button></div><p>The blues developed primarily from the musical traditions of...</p><div class="choice" data-q="q6" data-label="Where the blues developed" data-ans="African Americans in the American South" data-ok="Right: African American communities in the South, especially the Mississippi Delta." data-no="Reread the first paragraph on this tab."><button>Vienna's Classical orchestras</button><button>Scottish dance halls</button><button>Caribbean carnival bands</button><button>African Americans in the American South</button></div></div><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="A field holler is a call sung out loud by one worker to another across a field. Its bends and slides are part of what the blues grew from.">What is a field holler?</button><button data-a="It was the movement of millions of African Americans from the rural South to cities in the North, Midwest and West, mostly between about 1916 and 1970. Musicians carried the blues with them.">What was the Great Migration?</button><button data-a="Their recordings belong to their creators, so this lesson does not copy them. Ask a teacher or librarian for an official recording of any artist named here.">Can I hear these artists?</button></div><div class="ans"></div></details><div class="next"><button class="btn">Continue to The 12 Bars →</button></div>
+</section>
+<section class="tab" data-title="The 12 Bars">
+<h2>One pattern, twelve bars</h2><p>A <b>bar</b> (also called a measure) is one group of four beats. The 12-bar blues repeats a cycle of 12 bars. Only three chords are used: <b>I</b> (the home chord), <b>IV</b> and <b>V</b>. The Roman numbers tell you which note of the scale the chord is built on.</p><div class="btnrow"><label for="keyS"><b>Key:</b></label><select id="keyS"><option value="C">C</option><option value="G">G</option><option value="A">A</option></select><label for="turnS"><b>Bar 12:</b></label><select id="turnS"><option value="I">I7 (stay home)</option><option value="V">V7 (turn around)</option></select></div><div class="grid12" id="grid" aria-label="The twelve bars"></div><div class="btnrow"><button class="btn green" id="goBand">▶ Play the 12 bars</button><button class="btn ghost" id="stopBand">■ Stop</button></div><div class="key"><b class="k">THE SHUFFLE FEEL</b>The band plays a <b>shuffle</b>. Each beat is split into a long note and a short note, like the first and last notes of an eighth-note triplet. It makes the music roll forward instead of marching. Listen for it when you press play.</div><div class="key"><b class="k">BAR 12: THE TURNAROUND</b>Bar 12 can stay on I7, or many players put V7 there to turn the form around into the next time through. Both are correct. Use the Bar 12 menu and listen to the difference.</div><div class="act g"><span class="num">4</span><h3>Check the form</h3><p>The standard blues form is how many bars long?</p><div class="choice" data-q="q1" data-label="Length of the blues form" data-ans="12" data-ok="Yes: 12 bars." data-no="Count the cells in the grid."><button>8</button><button>12</button><button>16</button><button>24</button></div><p>A 12-bar blues is built almost entirely from which three chords?</p><div class="choice" data-q="q2" data-label="Chords of the blues" data-ans="I, IV and V" data-ok="Yes: I, IV and V." data-no="Look at the labels on the grid."><button>I, ii and iii</button><button>ii, V and I</button><button>I, vi and IV</button><button>I, IV and V</button></div><p>In a 12-bar blues in G, which chord plays in bars 5 and 6?</p><div class="choice" data-q="q9" data-label="Bars 5 and 6 in G" data-ans="C7" data-ok="Yes. IV in G is C, so bars 5 and 6 are C7. Pick G in the Key menu to see it." data-no="Count up from G: G is I, A is II, B is III, C is IV."><button>G7</button><button>D7</button><button>Em7</button><button>C7</button></div><p>In a 12-bar blues in C, which chord plays in bar 9?</p><div class="choice" data-q="q9b" data-label="Bar 9 in C" data-ans="G7" data-ok="Yes. V in C is G, so bar 9 is G7, the highest-tension moment of the form." data-no="Bar 9 is the V chord. Pick C in the Key menu and look at the grid."><button>C7</button><button>F7</button><button>G7</button><button>Dm7</button></div></div><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="The repeating cycle gives players and listeners a map. Everyone knows where the chord changes are coming, so a singer or soloist can improvise on top.">Why does the form repeat?</button><button data-a="The 12-bar form is the standard one. Some blues are 8 bars or 16 bars, but 12 is the one this lesson uses.">Is every blues exactly 12 bars?</button><button data-a="No. The band is synthesized in your browser.">Is the band real?</button></div><div class="ans"></div></details><div class="next"><button class="btn">Continue to Seventh Chords →</button></div>
+</section>
+<section class="tab" data-title="Seventh Chords">
+<h2>Seventh chords on every bar</h2><p>In most music a dominant seventh chord (like G7) shows up on the V chord and pulls toward home. In the blues you put a dominant seventh on <b>all three</b> chords: I7, IV7 and V7.</p><p>A <b>dominant seventh</b> chord is a major triad plus a flat 7. For G7: G, B, D and F. The flat 7 is F natural, not F&sharp;. For C7: C, E, G and B&flat;.</p><div id="stC7"></div><div class="btnrow"><button class="btn" id="hTri">▶ C major triad</button><button class="btn green" id="h7">▶ C7</button></div><div class="key"><b class="k">KEY IDEA</b>Seventh chords on all three degrees give the blues a tense, unfinished sound, even on the home chord. Nothing settles all the way.</div><div class="act g"><span class="num">5</span><h3>Check the chord</h3><p>Which notes make a G7 chord?</p><div class="choice" data-q="q3" data-label="Notes of G7" data-ans="G, B, D, F" data-ok="Right: G, B, D, F. The flat 7 is F natural." data-no="A dominant seventh is a major triad (G, B, D) plus a flat 7. What is a whole step below G?"><button>G, B, D, F♯</button><button>G, B♭, D, F</button><button>G, B, D, F</button><button>G, B, D, E</button></div><p>A dominant seventh chord is...</p><div class="choice" data-q="q3b" data-label="Chord quality" data-ans="a major triad plus a flat 7" data-ok="Yes: major triad plus a flat 7." data-no="Think of C7: C, E, G and B♭."><button>a major triad plus a flat 7</button><button>a minor triad plus a flat 7</button><button>a major triad plus a major 7</button><button>a diminished triad plus a flat 7</button></div></div><div class="next"><button class="btn">Continue to Build Your Chart →</button></div>
+</section>
+<section class="tab" data-title="Build Your Chart">
+<h2>Write your own 12-bar blues</h2><p>Choose a key. Then set each bar to I7, IV7 or V7. Check your chart, then press play to hear it with the shuffle band.</p><div class="act g" data-done="chartDone"><span class="num">6</span><h3>Your chart</h3><div class="btnrow"><label for="ckey"><b>My key:</b></label><select id="ckey"><option value="C">C blues</option><option value="G">G blues</option><option value="A">A blues</option></select><button class="btn ghost" id="cclr">Clear</button></div><div class="chart" id="chart"></div><div class="btnrow"><button class="btn green" id="cchk">Check my chart</button><button class="btn" id="cplay">▶ Hear my chart</button><button class="btn ghost" id="cstop">■ Stop</button></div><div class="msg" id="cmsg" aria-live="polite"></div><p>Which key did you choose, and why?</p><textarea id="ans-why" data-save="why" data-label="Which key I chose and why" placeholder="I chose... because..."></textarea></div><div class="act"><span class="num">7</span><h3>Before you turn in</h3><div class="checklist"><label><input type="checkbox"> I read about where the blues came from.</label><label><input type="checkbox"> I answered every check.</label><label><input type="checkbox"> My chart is correct for all 12 bars and I heard it.</label><label><input type="checkbox"> I wrote which key I chose and why.</label></div><p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p><button class="btn green" id="pdfBtn">📄 Save my PDF</button></div><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>You now know the map every blues player carries in their head. Keep this map in your head. Every blues player carries it.</div></div>
+</section>
+</main>
+<footer>M/J Music Theory 1 · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="theory.js"></script>
+<script src="deco.js"></script>
+<script>
+(function(){
+  const P='mt1-w29-l1:';
+
+  const lsj=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(P+k));return v==null?d:v}catch(e){return d}};
+  const sav=(k,v)=>localStorage.setItem(P+k,JSON.stringify(v));
+  const pc=n=>n.replace(/-?\d$/,'');
+  /* ---------- shared 12-bar shuffle band (synthesized) ---------- */
+  const KEYS={
+    C:{name:'C',I:['C3','E3','G3','Bb3'],IV:['F3','A3','C4','Eb4'],V:['G3','B3','D4','F4'],sym:{I:'C7',IV:'F7',V:'G7'},root:{I:48,IV:53,V:55},scale:['C4','Eb4','F4','Gb4','G4','Bb4','C5','Eb5','F5','Gb5','G5','Bb5','C6'],blue:['Eb','Gb','Bb']},
+    G:{name:'G',I:['G3','B3','D4','F4'],IV:['C4','E4','G4','Bb4'],V:['D4','F#4','A4','C5'],sym:{I:'G7',IV:'C7',V:'D7'},root:{I:43,IV:48,V:50},scale:['G4','Bb4','C5','Db5','D5','F5','G5'],blue:['Bb','Db','F']},
+    A:{name:'A',I:['A3','C#4','E4','G4'],IV:['D4','F#4','A4','C5'],V:['E3','G#3','B3','D4'],sym:{I:'A7',IV:'D7',V:'E7'},root:{I:45,IV:50,V:52},scale:['A4','C5','D5','Eb5','E5','G5','A5'],blue:['C','Eb','G']}
+  };
+  const FORM=['I','I','I','I','IV','IV','I','I','V','IV','I','I'];
+  const BOOGIE=[0,4,7,9,10,9,7,4];
+  function Band(o){ let on=false,timer=null,next=0,n=0; const bpm=o.bpm||96,B=60/bpm; const key=()=>KEYS[o.key()]; const turn=()=>o.turn?o.turn():'I';
+    function pump(){ const c=ac(); while(next<c.currentTime+.3){ const total=n, beat=total%4, bar=Math.floor(total/4)%12, chorus=Math.floor(total/48); const F=o.form?o.form():FORM; let deg=F[bar]||'I'; if(!o.form&&bar===11&&turn()==='V') deg='V'; const K=key(), t=next, sw=t+B*2/3;
+        const r=K.root[deg]; T.note(r+BOOGIE[beat*2]-0,t,B*.55,.2,undefined,'piano'); T.note(r+BOOGIE[beat*2+1],sw,B*.3,.17,undefined,'piano');
+        if(beat===1||beat===3){ T.chord(K[deg],t,B*.4,.12); T.clap(t,.28); } T.click(t,beat===0); T.click(sw,false);
+        const d=Math.max(0,(t-c.currentTime)*1000); setTimeout(()=>{ if(on&&o.onBeat) o.onBeat(bar,beat,chorus,deg); },d);
+        next+=B; n++; } }
+    return { start(){ if(on) return; on=true; n=0; next=ac().currentTime+.1; pump(); timer=setInterval(pump,40); }, stop(){ if(!on) return; on=false; clearInterval(timer); if(o.onStop) o.onStop(); }, get on(){return on;} }; }
+  function straightVsShuffle(swung){ const c=ac(),t0=c.currentTime+.1,B=.6; for(let b=0;b<8;b++){ const t=t0+b*B; T.note('C3',t,B*.4,.25); T.note('G3',t+(swung?B*2/3:B/2),B*.25,.2); T.click(t,b%4===0); } }
+  const pcList=(K)=>{ const rootPc=T.midi(K.scale[0])%12; return {all:[...new Set(K.scale.map(n=>T.midi(n)%12))], blue:[3,6,10].map(i=>(rootPc+i)%12)}; };
+  function hiScale(kb,K,lo,hi){ const p=pcList(K),a=[],b=[]; for(let m=lo;m<=hi;m++){ const pc=m%12; if(p.blue.includes(pc)) b.push(T.name(m)); else if(p.all.includes(pc)) a.push(T.name(m)); } kb.clear(); kb.hi(a,'a'); kb.hi(b,'b'); }
+
+  /* tab 3 grid */
+  const grid=document.getElementById('grid'),keyS=document.getElementById('keyS'),turnS=document.getElementById('turnS');
+  const cells=[]; for(let i=0;i<12;i++){ const d=document.createElement('div'); d.className='bar'; grid.appendChild(d); cells.push(d); }
+  function formNow(){ const f=FORM.slice(); if(turnS.value==='V') f[11]='V'; return f; }
+  function paintGrid(cur){ const K=KEYS[keyS.value],f=formNow(); cells.forEach((d,i)=>{ const dg=f[i]; d.className='bar '+dg+(i===cur?' now':''); d.innerHTML='<small>Bar '+(i+1)+'</small><b>'+K.sym[dg]+'</b><small>'+dg+'7</small>'; }); }
+  paintGrid(-1);
+  const band=Band({key:()=>keyS.value,turn:()=>turnS.value,onBeat:(bar,beat)=>{ if(beat===0||true) paintGrid(bar); },onStop:()=>paintGrid(-1)});
+  keyS.onchange=turnS.onchange=()=>paintGrid(band.on?-1:-1);
+  document.getElementById('goBand').onclick=()=>{ chartBand.stop(); band.start(); };
+  document.getElementById('stopBand').onclick=()=>band.stop();
+  /* tab 4 */
+  const s7=T.staff('#stC7',[['C4','E4','G4'],['C4','E4','G4','Bb4']],{labels:['C major triad','C7']});
+  document.getElementById('hTri').onclick=()=>{ T.chord(['C3','E3','G3'],0,1.6,.2); T.chord(['C4','E4','G4'],0,1.6,.2); };
+  document.getElementById('h7').onclick=()=>{ T.chord(['C3','E3','G3','Bb3'],0,1.8,.2); T.chord(['C4','E4','G4','Bb4'],0,1.8,.2); };
+  /* tab 5 chart */
+  const chartEl=document.getElementById('chart'),ckey=document.getElementById('ckey'),cmsg=document.getElementById('cmsg');
+  let chart=lsj('chart',Array(12).fill('')), okFlag=lsj('chartok',false); ckey.value=lsj('ckey','C');
+  const sels=[];
+  function fillOpts(){ const K=KEYS[ckey.value]; sels.forEach((s,i)=>{ s.innerHTML='<option value="">(choose)</option>'+['I','IV','V'].map(d=>'<option value="'+d+'">'+K.sym[d]+' ('+d+'7)</option>').join(''); s.value=chart[i]||''; s.className=''; }); }
+  for(let i=0;i<12;i++){ const l=document.createElement('label'); l.innerHTML='Bar '+(i+1)+'<br>'; const s=document.createElement('select'); s.setAttribute('aria-label','Chord for bar '+(i+1)); s.onchange=()=>{ chart[i]=s.value; sav('chart',chart); okFlag=false; sav('chartok',false); s.className=''; cmsg.textContent=''; }; l.appendChild(s); chartEl.appendChild(l); sels.push(s); }
+  fillOpts();
+  ckey.onchange=()=>{ sav('ckey',ckey.value); fillOpts(); okFlag=false; sav('chartok',false); cmsg.textContent=''; };
+  document.getElementById('cclr').onclick=()=>{ chart=Array(12).fill(''); sav('chart',chart); fillOpts(); okFlag=false; sav('chartok',false); cmsg.textContent=''; };
+  document.getElementById('cchk').onclick=()=>{ let wrong=[]; sels.forEach((s,i)=>{ const want=FORM[i], ok=chart[i]===want||(i===11&&chart[i]==='V'); s.className=ok?'good':'bad'; if(!ok) wrong.push(i+1); });
+    if(!wrong.length){ okFlag=true; sav('chartok',true); cmsg.className='msg'; cmsg.textContent='That is a correct 12-bar blues in '+ckey.value+'. Bar 12 can be I7 or V7.'; chime(); }
+    else { cmsg.className='msg bad'; cmsg.textContent='Check bar'+(wrong.length>1?'s ':' ')+wrong.join(', ')+'. Remember: bars 1 to 4 are I, 5 and 6 are IV, 7 and 8 are I, bar 9 is V, bar 10 is IV, bars 11 and 12 are I (bar 12 may be V).'; } };
+  const chartBand=Band({key:()=>ckey.value,form:()=>chart.map(x=>x||'I'),onBeat:(bar)=>{ sels.forEach((s,i)=>s.parentNode.style.fontWeight=i===bar?'700':''); },onStop:()=>sels.forEach(s=>s.parentNode.style.fontWeight='')});
+  let heard=lsj('heard',false);
+  document.getElementById('cplay').onclick=()=>{ band.stop(); chartBand.start(); heard=true; sav('heard',true); };
+  document.getElementById('cstop').onclick=()=>chartBand.stop();
+  document.addEventListener('tabshow',()=>{ band.stop(); chartBand.stop(); });
+  window.chartDone=()=>okFlag&&heard&&document.getElementById('ans-why').value.trim().length>0;
+  window.pdfExtra=()=>'<h3>My 12-bar chart in '+ckey.value+'</h3><p>'+chart.map((d,i)=>(i+1)+': '+(d?KEYS[ckey.value].sym[d]:'-')).join(' &nbsp; ')+'</p>';
+})();
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300000-w29-l1", "title": "Lesson 1 \u00b7 The 12-Bar Blues", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false, "selector": "textarea[data-save]"}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300000","tagged":"2026-12-14","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"},{"id":"mo2","state":"MO","label":"Missouri Learning Standards"},{"id":"mo3","state":"MO","label":"Missouri Learning Standards"}],"item":[{"fw":"fl","code":"MU.68.H.2.3","role":"teach"},{"fw":"tx","code":"117.208(c)(4)(B)","role":"teach"},{"fw":"al","code":"16","role":"teach"},{"fw":"mo","code":"MU:Re7B.6b","role":"teach"},{"fw":"mo2","code":"MU:Re7B.7b","role":"teach"},{"fw":"mo3","code":"MU:Re7B.8b","role":"teach"},{"fw":"ar","code":"RE.7","role":"teach"},{"fw":"tx","code":"117.208(c)(1)(D)","role":"teach"},{"fw":"al","code":"15","role":"teach"},{"fw":"mo","code":"MU:Re7B.6a","role":"teach"},{"fw":"mo2","code":"MU:Re7B.7a","role":"teach"},{"fw":"mo3","code":"MU:Re7B.8a","role":"teach"}],"blocks":{"from-the-mississippi-delta-to-everywhere":{"hash":"8178e2c54e7e","tags":[{"fw":"fl","code":"MU.68.H.2.3","role":"teach"},{"fw":"tx","code":"117.208(c)(4)(B)","role":"teach"},{"fw":"al","code":"16","role":"teach"},{"fw":"mo","code":"MU:Re7B.6b","role":"teach"},{"fw":"mo2","code":"MU:Re7B.7b","role":"teach"},{"fw":"mo3","code":"MU:Re7B.8b","role":"teach"},{"fw":"ar","code":"RE.7","role":"teach"}]},"check-the-form":{"hash":"c5c7405cc291","tags":[{"fw":"tx","code":"117.208(c)(1)(D)","role":"practice"},{"fw":"al","code":"15","role":"practice"},{"fw":"ar","code":"RE.7","role":"practice"},{"fw":"mo","code":"MU:Re7B.6a","role":"practice"},{"fw":"mo2","code":"MU:Re7B.7a","role":"practice"},{"fw":"mo3","code":"MU:Re7B.8a","role":"practice"}]},"ask-dr-cadence-2":{"hash":"68364d64999b","tags":[{"fw":"tx","code":"117.208(c)(1)(B)","role":"teach"},{"fw":"tx","code":"117.208(c)(1)(D)","role":"teach"},{"fw":"al","code":"15","role":"teach"},{"fw":"ar","code":"RE.7","role":"teach"},{"fw":"mo","code":"MU:Re7B.6a","role":"teach"},{"fw":"mo2","code":"MU:Re7B.7a","role":"teach"},{"fw":"mo3","code":"MU:Re7B.8a","role":"teach"}]},"check-the-chord":{"hash":"d710c70a998f","tags":[{"fw":"tx","code":"117.208(c)(1)(B)","role":"practice"},{"fw":"fl","code":"MU.68.F.3.3","role":"practice"},{"fw":"al","code":"2","role":"practice"},{"fw":"ar","code":"CR.2","role":"practice"},{"fw":"mo","code":"MU:Cr2A.6a","role":"practice"},{"fw":"mo2","code":"MU:Cr2A.7a","role":"practice"},{"fw":"mo3","code":"MU:Cr2A.8a","role":"practice"},{"fw":"tx","code":"117.208(c)(1)(D)","role":"practice"},{"fw":"al","code":"15","role":"practice"},{"fw":"ar","code":"RE.7","role":"practice"},{"fw":"mo","code":"MU:Re7B.6a","role":"practice"},{"fw":"mo2","code":"MU:Re7B.7a","role":"practice"},{"fw":"mo3","code":"MU:Re7B.8a","role":"practice"}]}}}</script>
+</body></html>

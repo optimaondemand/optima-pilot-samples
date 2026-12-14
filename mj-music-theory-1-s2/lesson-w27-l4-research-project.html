@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 4 · World Music Research Project</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.parts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+.parts .c{background:#fff;border:2px solid var(--line);border-top:6px solid var(--navy);border-radius:12px;padding:10px 12px;font-size:16px}
+.parts .c b{display:block;font-size:19px;color:var(--navy)}
+.parts .c span{color:var(--red);font-weight:700}
+@media (max-width:900px){.parts{grid-template-columns:repeat(2,1fr)}}
+.rub{width:100%;border-collapse:collapse;background:#fff;margin:12px 0;font-size:16px}
+.rub th{background:var(--navy);color:#fff;text-align:left;padding:10px}
+.rub td{padding:10px;border-top:1px solid var(--line);vertical-align:top}
+.rub td:first-child{font-weight:700;color:var(--navy);width:24%}
+.rub tfoot td{background:var(--navy-l);font-weight:700;font-size:17px}
+@media (max-width:760px){.rub{font-size:16px}.rub th,.rub td{padding:6px}}
+.cnt{font-size:16px;font-weight:700;margin:2px 0 10px;color:var(--muted)}
+.cnt.ok{color:var(--ok)}
+.hint{background:var(--navy-l);border-radius:10px;padding:10px 14px;margin:8px 0;font-size:16px}
+.hint ul{margin:4px 0 4px 18px;padding:0}
+.asm{background:#fff;border:2px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0}
+.asm h4{margin:10px 0 2px;color:var(--navy);font-size:18px}
+.asm p{margin:2px 0 8px;white-space:pre-wrap}
+.asm .em{color:var(--muted);font-style:italic}
+textarea.long{min-height:150px}
+@media(max-width:520px){table.rub{display:block;max-width:100%;overflow-x:auto}}
+</style></head>
+<body data-lesson="mt1-w27-l4" data-hero="img/w27-hero-world.jpg" data-hero-credit="Pongsapak Kiatpreecha, Djembe dunun, 2017. CC BY-SA 4.0, via Wikimedia Commons.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · M/J MUSIC THEORY 1</div><h1><a href="index.html" title="Back to the semester map">Lesson 4 · World Music Research Project</a></h1><div class="meta">Week 27 · World Music: Maqam, Raga, and Polyrhythm · Lesson 4 of 4 · 10 points · about 60 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="The Project">
+<h2>Research a tradition you have not studied yet</h2>
+<div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to research one world music tradition and describe its instruments, pitch, rhythm, and social setting.</li><li>I will be able to compare one feature of that tradition with something from Music Theory 1.</li><li>I will be able to name an honest limit of my own understanding.</li></ul></div><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>You have met maqam, raga and tala, and African polyrhythm. Now you pick a tradition nobody handed you and find out how it works. The paper has four parts. Every part has a box on this page, so you can finish it here.</div></div><p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p><div class="act"><span class="num">1</span><h3>Your name</h3>
+<input type="text" data-save="name" placeholder="First and last name">
+</div><h3>What to write: four parts</h3>
+<div class="parts"><div class="c"><b>1. Research</b><span>4 to 6 sentences</span><br>Instruments, pitch, rhythm, and the social setting.</div><div class="c"><b>2. Listen</b><span>5 to 7 sentences</span><br>Lesson examples, heard twice. What stood out.</div><div class="c"><b>3. Compare</b><span>3 to 5 sentences</span><br>One feature set beside a Music Theory 1 idea.</div><div class="c"><b>4. Reflect</b><span>2 to 3 sentences</span><br>One thing you do not fully understand yet.</div></div>
+<h3>The rubric</h3>
+<p>This page is worth 10 points for finishing its steps. Your teacher grades the written project itself out of <b>12 points</b> with the rubric below.</p>
+<table class="rub"><thead><tr><th>Criterion</th><th>Full credit (3)</th><th>Partial credit (2)</th><th>No credit (0)</th></tr></thead><tbody><tr><td>Understanding of the material</td><td>All four aspects described accurately: instruments, pitch, rhythm, and social context. No significant factual errors.</td><td>Most aspects described. One or two details missing or vague. A minor inaccuracy is acceptable.</td><td>Little accurate description. Major gaps or significant errors.</td></tr><tr><td>Quality of reasoning</td><td>The comparison is specific and accurate, and shows understanding of both the world tradition and the Music Theory 1 idea.</td><td>The comparison is there but vague, or shows partial understanding of one side.</td><td>The comparison is missing or shows no understanding of the ideas compared.</td></tr><tr><td>Clarity and precision</td><td>Writing is specific throughout. Musical terms are used correctly. A reader new to the tradition could follow.</td><td>Mostly clear. One or two vague passages. Terms mostly correct.</td><td>Too vague to judge the musical content. Terms missing or misused.</td></tr><tr><td>Intellectual honesty</td><td>The reflection names a specific, genuine uncertainty and what would be needed to resolve it.</td><td>The reflection is present but generic ("I could learn more").</td><td>The reflection is missing, or claims full understanding.</td></tr></tbody><tfoot><tr><td colspan="4">Each criterion: Full = 3 points, Partial = 2 points, No credit = 0. Total: 12 points.</td></tr></tfoot></table>
+<div class="act g"><span class="num">2</span><h3>Read the rubric</h3>
+<p>Which of your four parts will show your <b>intellectual honesty</b>? Write the part number and one sentence on what a strong version would say.</p><textarea id="ans-honest" data-save="honest" data-label="Which part shows intellectual honesty and what a strong version says" placeholder="Part ... A strong version would say..."></textarea>
+</div>
+<div class="next"><button class="btn">Continue to Choose →</button></div>
+</section>
+<section class="tab" data-title="Choose">
+<h2>Choose your tradition</h2>
+<p>Choose <b>one tradition that was not covered in the lessons</b>. Pick the one you are most curious about.</p>
+<div class="act g"><span class="num">3</span><h3>Pick one</h3>
+<select data-save="tradition" data-label="The tradition I chose"><option value="">Choose a tradition</option><option>Gamelan (Indonesia)</option><option>Mariachi (Mexico)</option><option>Flamenco (Spain)</option><option>Mbira (Zimbabwe)</option><option>Tuvan throat singing (Russia and Central Asia)</option><option>Inuit throat singing (Canada)</option><option>Celtic traditional music (Ireland and Scotland)</option><option>Andean music (Bolivia and Peru)</option><option>Gnawa (Morocco)</option><option>My own choice, approved by my teacher</option></select><p>If you chose your own, type its name here. Otherwise leave this blank.</p><input type="text" id="ans-own" data-save="own" data-label="My own tradition, if I chose one" placeholder="Name of the tradition"><p>What do you already know, or guess, about this tradition? What do you most want to find out? Two or three sentences.</p><textarea id="ans-plan" data-save="plan" data-label="What I already know about my tradition and what I want to find out" placeholder="I already know... I want to find out..."></textarea>
+</div>
+<div class="next"><button class="btn">Continue to Research →</button></div>
+</section>
+<section class="tab" data-title="Research">
+<h2>Part 1: Research</h2>
+<div class="hint"><b>Answer these in your paragraph:</b><ul><li>What instruments are used?</li><li>How is pitch organized (scales, modes, tuning)?</li><li>How is rhythm organized?</li><li>What is the social context: who performs it, when, and why?</li></ul></div>
+<div class="act g"><span class="num">4</span><h3>Write your research paragraph</h3>
+<p>Write <b>4 to 6 sentences</b>. Use what you found out from your own research. Be specific: name instruments and describe how pitch and rhythm work.</p><textarea class="long" data-range="4,6" id="ans-research" data-save="research" data-label="Part 1, Research paragraph" placeholder="In this tradition, ..."></textarea>
+</div>
+<div class="next"><button class="btn">Continue to Listen →</button></div>
+</section>
+<section class="tab" data-title="Listen">
+<h2>Part 2: Listen</h2>
+<p>Listen to the examples on this week's lesson pages <b>at least twice</b>. If you like, and with your teacher's or a parent's OK, listen to one more recording of your tradition and note its title and performer. The first time, just listen. The second time, listen for instruments, texture, rhythm, and feeling.</p>
+<div class="act g"><span class="num">5</span><h3>Write your listening journal</h3>
+<p>What did you listen to? Write the title and who played or sang it.</p><input type="text" id="ans-heard" data-save="heard" data-label="What I listened to" placeholder="Title and performer"><p>If you used an outside recording and want to keep its web address, paste it here (optional).</p><input type="text" id="ans-url" data-save="url" data-label="The video I listened to (web address)" placeholder="Paste the video address here"><p id="urlmsg" class="cnt"></p><p>Write <b>5 to 7 sentences</b>. Describe what you hear: the instruments, the texture, the rhythm, and the feeling. Be specific. Name one <b>moment that stood out</b> and describe what is happening musically at that moment.</p><textarea class="long" data-range="5,7" id="ans-listen" data-save="listen" data-label="Part 2, Listening journal" placeholder="The first time I listened I noticed... At about ... the music ..."></textarea>
+</div>
+<div class="next"><button class="btn">Continue to Compare →</button></div>
+</section>
+<section class="tab" data-title="Compare">
+<h2>Part 3: Compare</h2>
+<p>Choose <b>one feature</b> of your tradition and compare it with something you learned in Music Theory 1. Show that you understand <b>both sides</b>.</p>
+<div class="hint"><b>Examples of how a comparison can start:</b><ul><li>"Gamelan music often uses a five-note tuning called slendro. Like a raga, it has its own set of pitches..."</li><li>"The cyclic rhythm structure of this tradition is similar to a tala, but..."</li></ul></div>
+<div class="act g"><span class="num">6</span><h3>Pick a Music Theory 1 idea and compare</h3>
+<p>Which idea are you comparing with?</p><select data-save="concept" data-label="The Music Theory 1 idea I compared with"><option value="">Choose one</option><option>Major or minor scales</option><option>Maqam or microtones</option><option>Raga or drone</option><option>A tala or a time signature</option><option>Polyrhythm or hemiola</option><option>Call-and-response</option><option>Chord progressions or cadences</option><option>Form (such as sonata form or strophic form)</option><option>Dynamics or texture</option><option>Another idea (I name it in my paragraph)</option></select><p>Write <b>3 to 5 sentences</b>.</p><textarea class="long" data-range="3,5" id="ans-compare" data-save="compare" data-label="Part 3, Comparison" placeholder="One feature of this tradition is ... In Music Theory 1 we learned ... They are alike because ... They differ because ..."></textarea>
+</div>
+<div class="next"><button class="btn">Continue to Reflect and Review →</button></div>
+</section>
+<section class="tab" data-title="Reflect and Review">
+<h2>Part 4: Reflect, then review your whole paper</h2>
+<div class="act g"><span class="num">7</span><h3>An honest reflection</h3>
+<p>Name <b>one thing</b> about this tradition that you do not fully understand, or that you found confusing. It is fine, and it is valued, to name the limits of what you know. What would you need to learn to understand it better? Write <b>2 to 3 sentences</b>.</p><textarea data-range="2,3" id="ans-reflect" data-save="reflect" data-label="Part 4, Honest reflection" placeholder="I do not fully understand... To understand it better I would need to learn..."></textarea>
+</div><h3>Your whole paper</h3>
+<div class="asm" id="asm"></div>
+<div class="act g" data-done="checkedPaper"><span class="num">8</span><h3>Check your paper against the rubric</h3>
+<div class="checklist"><label><input type="checkbox"> All four parts are written.</label><label><input type="checkbox"> My research names instruments, pitch, rhythm, and social context.</label><label><input type="checkbox"> I wrote what I listened to and I listened twice.</label><label><input type="checkbox"> My comparison shows I understand both sides.</label><label><input type="checkbox"> My reflection names a real uncertainty, not just "I could learn more."</label></div><p>When you have checked each box, press the button.</p><button class="btn" id="rdone">I checked my paper</button>
+</div>
+<div class="next"><button class="btn">Continue to Share and Look Back →</button></div>
+</section>
+<section class="tab" data-title="Share and Look Back">
+<h2>Share and look back</h2>
+<div class="act g"><span class="num">9</span><h3>What surprised you?</h3>
+<p>When you started researching, what did you <b>expect</b>, and what was <b>different</b>? Name your tradition and one specific surprise.</p><textarea id="ans-expected" data-save="expected" data-label="What I expected about my tradition" placeholder="I expected..."></textarea><textarea id="ans-different" data-save="different" data-label="What was different" placeholder="What was different was..."></textarea>
+</div><div class="act g"><span class="num">10</span><h3>Look back at your first instinct</h3><div class="key" id="firstGuess"><b class="k">MY FIRST INSTINCT</b><span></span></div><h3>After maqam, raga and tala, polyrhythm, and your own research, how would you answer now: is there universal music, or is all music culturally specific?</h3><textarea id="ans-revisit" data-save="revisit" data-label="My answer now: universal music or culturally specific" placeholder="Now I think..."></textarea><p>How confident are you now that you can describe a non-Western tradition in musical terms (pitch, rhythm, texture)?</p><select data-save="conf2" data-label="Confidence at the end (1 to 5)"><option value="">Choose 1 to 5</option><option>1 · not yet</option><option>2</option><option>3</option><option>4</option><option>5 · very confident</option></select><h3>Which of the three traditions from the lessons (maqam, raga and tala, African polyrhythm) did you find most interesting, and why?</h3><textarea id="ans-fav" data-save="fav" data-label="The lesson tradition I found most interesting and why" placeholder="I found ... most interesting because..."></textarea><h3>Open-mindedness</h3><p>Open-mindedness means listening to unfamiliar music without judging it first. What is one thing a serious musician gains from studying world music traditions?</p><textarea id="ans-open" data-save="open" data-label="What a serious musician gains from studying world music" placeholder="A serious musician gains..."></textarea></div>
+<div class="act"><span class="num">11</span><h3>Before you turn in</h3>
+<div class="checklist"><label><input type="checkbox"> All four parts of my paper are written and I checked them against the rubric.</label><label><input type="checkbox"> I wrote what I listened to.</label><label><input type="checkbox"> I answered the surprise question and revisited my first instinct.</label></div>
+<p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p>
+<button class="btn green" id="pdfBtn">📄 Save my PDF</button>
+</div>
+</section>
+</main>
+<footer>M/J Music Theory 1 · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="theory.js"></script>
+<script src="deco.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+function hear(id,seq,o){ const b=$(id); if(b) b.onclick=()=>T.play(seq,o||{}); }
+function stf(id,items,o){ o=o||{}; const el=$(id); const s=T.staff(el,items,o); const b=$(id+'p'); if(b) b.onclick=()=>s.play({bpm:o.bpm||80,count:o.count||0,voice:o.voice}); return s; }
+function kbd(id,o){ return T.keyboard($(id),o); }
+/* play events with their own volume: ev=[{t:beats,n:'C4' or [..],d:beats,v:0.2}] */
+function playEv(ev,bpm,voice,onnote,onend){ const c=ac(), b=60/bpm, t0=c.currentTime+.08, ts=[]; let end=0;
+  ev.forEach((e,i)=>{ const t=t0+e.t*b, d=e.d*b*.95; end=Math.max(end,e.t+e.d);
+    if(Array.isArray(e.n)) T.chord(e.n,t,d,e.v||.2,undefined,e.voice||voice); else if(e.n!=null) T.note(e.n,t,d,e.v||.2,undefined,e.voice||voice);
+    if(onnote) ts.push(setTimeout(()=>onnote(i,e),(t-c.currentTime)*1000)); });
+  if(onend) ts.push(setTimeout(onend,end*b*1000+80));
+  return {stop(){ ts.forEach(clearTimeout); }}; }
+
+(function(){
+  const LID='mt1-w27-l4:';
+  /* sentence counters */
+  function sents(s){ return (s.match(/[^.!?]+[.!?]+(\s|$)|[^.!?]+$/g)||[]).filter(x=>x.trim().length>1).length; }
+  document.querySelectorAll('textarea[data-range]').forEach(ta=>{ const [lo,hi]=ta.dataset.range.split(',').map(Number); const c=document.createElement('div'); c.className='cnt'; ta.parentNode.insertBefore(c,ta.nextSibling.nextSibling||null);
+    const up=()=>{ const n=sents(ta.value); c.textContent='Sentences: '+n+' (aim for '+lo+' to '+hi+')'; c.classList.toggle('ok',n>=lo&&n<=hi); }; ta.addEventListener('input',up); up(); });
+  /* url hint */
+  const u=$('ans-url'), um=$('urlmsg'); const upu=()=>{ const v=u.value.trim(); um.textContent=!v?'':/^(https?:\/\/)?[\w.-]+\.[a-z]{2,}(\/\S*)?$/i.test(v)?'Looks like a web address.':'That does not look like a web address yet.'; um.classList.toggle('ok',/^(https?:\/\/)?[\w.-]+\.[a-z]{2,}(\/\S*)?$/i.test(v)); }; u.addEventListener('input',upu); setTimeout(upu,50);
+  /* the whole paper, read back */
+  const FIELDS=[['tradition','Tradition'],['own','My own tradition'],['research','Part 1: Research'],['heard','What I listened to'],['url','Video link (optional)'],['listen','Part 2: Listen'],['concept','Compared with'],['compare','Part 3: Compare'],['reflect','Part 4: Reflect']];
+  const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+  function asm(){ $('asm').innerHTML=FIELDS.map(([k,l])=>{ const v=(localStorage.getItem(LID+k)||'').trim(); if(k==='own'&&!v) return ''; return '<h4>'+l+'</h4><p'+(v?'':' class="em"')+'>'+(v?esc(v):'(nothing written yet)')+'</p>'; }).join(''); }
+  document.addEventListener('tabshow',e=>{ if(e.detail===5) asm(); }); asm();
+  let chk=localStorage.getItem(LID+'checked')==='1'; $('rdone').onclick=()=>{ chk=true; localStorage.setItem(LID+'checked','1'); $('rdone').textContent='Checked'; };
+  if(chk) $('rdone').textContent='Checked';
+  window.checkedPaper=()=>chk;
+  const fg=localStorage.getItem('mt1-w27-l1:instinct'); document.querySelector('#firstGuess span').textContent=fg&&fg.trim()?fg:'(Nothing saved on this device. Write your first answer from memory in the box below.)';
+})();
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300000-w27-l4", "title": "Lesson 4 \u00b7 World Music Research Project", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false, "selector": "textarea[data-save]"}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300000","tagged":"2026-12-14","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"},{"id":"mo2","state":"MO","label":"Missouri Learning Standards"},{"id":"mo3","state":"MO","label":"Missouri Learning Standards"}],"item":[{"fw":"fl","code":"MU.68.H.2.3","role":"assess"},{"fw":"tx","code":"117.208(c)(4)(B)","role":"assess"},{"fw":"al","code":"16","role":"assess"},{"fw":"mo","code":"MU:Re7B.6b","role":"assess"},{"fw":"mo2","code":"MU:Re7B.7b","role":"assess"},{"fw":"mo3","code":"MU:Re7B.8b","role":"assess"},{"fw":"ar","code":"RE.7","role":"assess"},{"fw":"fl","code":"MU.68.C.1.1","role":"assess"},{"fw":"tx","code":"117.208(c)(1)(A)","role":"assess"}],"blocks":{"the-rubric":{"hash":"56e78d308d96","tags":[{"fw":"fl","code":"MU.68.H.2.3","role":"assess"},{"fw":"tx","code":"117.208(c)(4)(B)","role":"assess"},{"fw":"al","code":"16","role":"assess"},{"fw":"mo","code":"MU:Re7B.6b","role":"assess"},{"fw":"mo2","code":"MU:Re7B.7b","role":"assess"},{"fw":"mo3","code":"MU:Re7B.8b","role":"assess"},{"fw":"ar","code":"RE.7","role":"assess"}]},"write-your-research-paragraph":{"hash":"6a7eaad193d2","tags":[{"fw":"fl","code":"MU.68.H.2.3","role":"assess"},{"fw":"tx","code":"117.208(c)(4)(B)","role":"assess"},{"fw":"al","code":"16","role":"assess"},{"fw":"mo","code":"MU:Re7B.6b","role":"assess"},{"fw":"mo2","code":"MU:Re7B.7b","role":"assess"},{"fw":"mo3","code":"MU:Re7B.8b","role":"assess"},{"fw":"ar","code":"RE.7","role":"assess"}]},"write-your-listening-journal":{"hash":"90877ade8da4","tags":[{"fw":"fl","code":"MU.68.C.1.1","role":"assess"},{"fw":"tx","code":"117.208(c)(1)(A)","role":"assess"},{"fw":"fl","code":"MU.68.O.3.1","role":"assess"},{"fw":"al","code":"17","role":"assess"},{"fw":"ar","code":"RE.8","role":"assess"},{"fw":"mo","code":"MU:Re8A.6a","role":"assess"},{"fw":"mo2","code":"MU:Re8A.7a","role":"assess"},{"fw":"mo3","code":"MU:Re8A.8a","role":"assess"}]},"part-3-compare":{"hash":"4446c35837ca","tags":[{"fw":"fl","code":"MU.68.H.2.3","role":"assess"},{"fw":"tx","code":"117.208(c)(4)(B)","role":"assess"},{"fw":"al","code":"16","role":"assess"},{"fw":"mo","code":"MU:Re7B.6b","role":"assess"},{"fw":"mo2","code":"MU:Re7B.7b","role":"assess"},{"fw":"mo3","code":"MU:Re7B.8b","role":"assess"},{"fw":"ar","code":"RE.7","role":"assess"}]}}}</script>
+</body></html>

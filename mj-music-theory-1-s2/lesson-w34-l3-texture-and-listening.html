@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 3 · Texture and Listening</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.srow{display:grid;grid-template-columns:150px 1fr;align-items:center;gap:6px;border-bottom:1px solid var(--line)}
+.srow .sl{padding:6px}.srow .sl b{display:block;color:var(--navy);font-size:17px}.srow .sl small{color:var(--muted);font-size:16px}
+.srow .t-staffwrap{margin:4px 0;box-shadow:none}
+.desk{background:linear-gradient(135deg,#fff,#f1f3fb);border-radius:14px;padding:14px 16px;margin:10px 0}
+.deskrow{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.deskrow button{font:600 17px/1 inherit;font-family:inherit;padding:10px 14px;border-radius:999px;border:2px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer}
+.deskrow button.on{background:var(--navy);color:#fff}
+.deskrow button.go{border-color:var(--red);color:var(--red)}
+.deskrow button.go.on{background:var(--red);color:#fff}
+.msg{min-height:28px;font-size:17px;font-weight:600;color:var(--navy);margin:6px 0}
+@media(max-width:760px){.srow{grid-template-columns:1fr}}
+
+.tx{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+.tx .card b{color:var(--red);letter-spacing:1px;display:block}
+.tx .card button{margin-top:8px}
+.myst{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.sk{background:linear-gradient(135deg,#fff,#f1f3fb);border:2px dashed var(--navy);border-radius:14px;padding:14px 16px;margin:14px 0}
+.sk label{font-weight:600;margin-right:8px}
+.sk select,.sk input{font:inherit;font-size:17px;padding:6px 8px}
+@media(max-width:760px){.tx{grid-template-columns:1fr}}
+.srow>*{min-width:0}@media(max-width:760px){.srow{grid-template-columns:minmax(0,1fr)}}
+</style></head>
+<body data-lesson="mt1-w34-l3" data-hero="img/w34-beethoven-5-autograph.jpg" data-hero-credit="Ludwig van Beethoven, handwritten score of Symphony No. 5. Public domain, via Wikimedia Commons.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · M/J MUSIC THEORY 1</div><h1><a href="index.html" title="Back to the semester map">Lesson 3 · Texture and Listening</a></h1><div class="meta">Week 34 · Score Reading · Lesson 3 of 3 · 10 points · about 40 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Three Textures">
+  <h2>How many lines, and how do they fit?</h2>
+  <div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to tell monophony, homophony and polyphony apart by ear and by eye.</li><li>I will be able to name the texture of a passage and give one reason from the staves.</li><li>I will be able to describe in my own words what I notice when I listen closely.</li></ul></div>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Texture describes how many melodic lines are playing and how they relate to each other. On a score you can often see it before you hear it: is one staff busy, or are all of them moving? Press each button and listen.</div></div>
+  <p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p>
+  <div class="tx">
+    <div class="card"><b>MONOPHONY</b>One melody line, with nothing else. A solo voice chanting is a classic example.<br><button class="btn" data-t="mono">▶ Hear it</button></div>
+    <div class="card"><b>HOMOPHONY</b>One main melody with chords or a steady accompaniment under it. Most songs and hymns work this way.<br><button class="btn" data-t="homo">▶ Hear it</button></div>
+    <div class="card"><b>POLYPHONY</b>Two or more independent melodic lines at once, each with its own rhythm and shape.<br><button class="btn" data-t="poly">▶ Hear it</button></div>
+  </div>
+  <div class="key"><b class="k">ON THE PAGE</b>Monophony: one staff is active. Homophony: one staff carries the tune while the others support it. Polyphony: several staves move with different rhythms at the same time. A word you may meet: <b>heterophony</b>, when players perform slightly different versions of the same melody together.</div>
+  <p>A piece can change texture as it goes. A choir might start in unison, move to a hymn-like passage with chords, and then break into lines that overlap.</p>
+  <div class="act g" data-done="texTried"><span class="num">1</span><h3>Hear all three</h3>
+    <p>Play each example above at least once. Then say what you noticed that was different about polyphony.</p>
+    <textarea id="ans-poly" data-save="poly" data-label="What I noticed that was different about polyphony" placeholder="In the polyphony example I noticed..."></textarea>
+  </div>
+  <details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="Yes. If everyone plays the same line in unison or octaves, there is one melodic line, so the texture is monophony.">Is a unison melody played by a whole orchestra monophony?</button><button data-a="Yes. The accompaniment can change chords as often as the music needs.">Can homophony have more than one chord?</button><button data-a="No. They are sounds made in your browser, written for this lesson.">Are these real instruments?</button></div><div class="ans"></div></details>
+  <div class="next"><button class="btn">Continue to The Excerpt →</button></div>
+</section>
+<section class="tab" data-title="The Excerpt">
+  <h2>Texture in the score</h2>
+  <p>Here is the three-measure excerpt again, with the parts shown at concert pitch. Press play and watch which staff carries the tune.</p>
+  <div class="score" id="score3"></div>
+  <p><button class="btn green" id="exPlay">▶ Play it</button> <button class="btn ghost" id="exStop">■ Stop</button></p>
+  <p class="credit">Excerpt written for this lesson, shown at concert pitch.</p>
+  <div class="act g"><span class="num">2</span><h3>Name the texture</h3>
+    <p>What is the texture of this excerpt?</p>
+    <div class="choice" data-q="ex" data-label="Texture of the excerpt" data-ans="Homophony" data-ok="Yes. The flute carries the tune and the other parts support it." data-no="Which staff moves, and what do the others do?"><button>Monophony</button><button>Polyphony</button><button>Heterophony</button><button>Homophony</button></div>
+    <p>Give one reason from what you see on the staves.</p>
+    <textarea id="ans-exwhy" data-save="exwhy" data-label="Excerpt texture: my reason from the staves" placeholder="I can tell because..."></textarea>
+  </div>
+  <div class="next"><button class="btn">Continue to Mystery Textures →</button></div>
+</section>
+<section class="tab" data-title="Mystery Textures">
+  <h2>Name that texture</h2>
+  <div class="act g" data-obl-immersive="a listening quiz: three mystery examples you hear and name by texture"><span class="num">3</span><h3>Listen, then choose</h3>
+    <p>Each button plays a short example written for this lesson. Listen as often as you like.</p>
+    <div class="myst"><button class="btn" data-m="poly">▶ Mystery 1</button></div>
+    <div class="choice" data-q="m1" data-label="Mystery 1" data-ans="Polyphony" data-ok="Yes. Two lines, each doing its own thing." data-no="Count the lines. Do they move together or separately?"><button>Monophony</button><button>Homophony</button><button>Polyphony</button><button>Heterophony</button></div>
+    <div class="myst"><button class="btn" data-m="mono">▶ Mystery 2</button></div>
+    <div class="choice" data-q="m2" data-label="Mystery 2" data-ans="Monophony" data-ok="Yes. One line and nothing else." data-no="Is anything playing besides the melody?"><button>Homophony</button><button>Polyphony</button><button>Heterophony</button><button>Monophony</button></div>
+    <div class="myst"><button class="btn" data-m="homo">▶ Mystery 3</button></div>
+    <div class="choice" data-q="m3" data-label="Mystery 3" data-ans="Homophony" data-ok="Yes. A tune with chords under it." data-no="Is there a main tune with something supporting it?"><button>Monophony</button><button>Homophony</button><button>Polyphony</button><button>Heterophony</button></div>
+  </div>
+  <div class="act g"><span class="num">4</span><h3>Word check</h3>
+    <p>The term for texture with ONE unaccompanied melodic line is...</p>
+    <div class="choice" data-q="w1" data-label="Term for one unaccompanied line" data-ans="Monophony" data-ok="Yes." data-no="Mono means one."><button>Polyphony</button><button>Homophony</button><button>Monophony</button><button>Heterophony</button></div>
+    <p>A singer sings the melody while a pianist plays chords. This texture is best called...</p>
+    <div class="choice" data-q="w2" data-label="Singer with piano chords" data-ans="Homophony" data-ok="Yes. One tune plus chordal support." data-no="One main melody, with chords under it."><button>Monophony</button><button>Homophony</button><button>Polyphony</button><button>Atonality</button></div>
+    <p>A Bach fugue has two or more completely independent melodic lines. That texture is...</p>
+    <div class="choice" data-q="w3" data-label="Bach fugue texture" data-ans="Polyphony" data-ok="Yes. Many lines, each independent." data-no="Poly means many."><button>Monophony</button><button>Homophony</button><button>Heterophony</button><button>Polyphony</button></div>
+    <p>Which statement about texture is true?</p>
+    <div class="choice" data-q="w4" data-label="Texture can change" data-ans="A single piece can move from one texture to another" data-ok="Yes. Score readers watch for those shifts." data-no="Think of the choir that starts in unison and ends with overlapping lines."><button>A piece must keep one texture from start to finish</button><button>Texture depends only on how many instruments play</button><button>A single piece can move from one texture to another</button><button>Polyphony can never follow homophony</button></div>
+  </div>
+  <div class="next"><button class="btn">Continue to Hearing the Score →</button></div>
+</section>
+<section class="tab" data-title="Hearing the Score">
+  <h2>Hearing the score</h2>
+  <p>A score is a plan for sound. Go back and listen to the excerpt as a conductor would. You can use the buttons on the earlier step, and the three examples.</p>
+  <div class="act g"><span class="num">5</span><h3>Your response</h3>
+    <p>1. Describe the texture of the excerpt as you hear it, and give a specific musical reason.</p>
+    <textarea id="ans-hear1" data-save="hear1" data-label="Hearing the score: texture and my reason" placeholder="I hear... because..."></textarea>
+    <p>2. Name one instrument you could follow by ear and describe the moment when you first noticed it clearly.</p>
+    <textarea id="ans-hear2" data-save="hear2" data-label="Hearing the score: one instrument I followed and when" placeholder="I could follow the... at the moment when..."></textarea>
+    <p>3. Check your own answer. Is your reason about something you actually heard or saw? Rewrite one sentence to be more specific if you can.</p>
+    <textarea id="ans-hear3" data-save="hear3" data-label="Hearing the score: my self-check" placeholder="I made my answer more specific by..."></textarea>
+  </div>
+  <div class="next"><button class="btn">Continue to Look Back →</button></div>
+</section>
+<section class="tab" data-title="Look Back">
+  <h2>Look back at your first instinct</h2>
+  <div class="act g"><span class="num">6</span><h3>Then and now</h3>
+    <p>At the start of the week you wrote what a conductor has to translate. Here is what you wrote:</p>
+    <div class="key" id="firstGuess"><b class="k">MY FIRST INSTINCT</b><span></span></div>
+    <h3>Now that you have read a score and heard transposition, how would you answer?</h3>
+    <textarea id="ans-revisit" data-save="revisit" data-label="My answer now: what a conductor translates" placeholder="Now I think..."></textarea>
+    <p>How confident are you now that you can identify instrument families in a score and name the texture of a passage?</p>
+    <select data-save="conf2" data-label="Confidence at the end (1 to 5)"><option value="">Choose 1 to 5</option><option>1 · not yet</option><option>2</option><option>3</option><option>4</option><option>5 · very confident</option></select>
+    <h3>Attention</h3>
+    <p>Careful reading means noticing details others miss. Name one detail in the score or the recordings that you would have missed before this week.</p>
+    <input type="text" id="ans-detail" data-save="detail" data-label="One detail I would have missed before" placeholder="A detail I would have missed...">
+  </div>
+  <div class="sk">
+    <h3 style="margin-top:0">Composer's sketchbook (optional, not graded)</h3>
+    <p>Want to try inventing? Pick a style and a key, then play a short idea on the keyboard, up to sixteen notes (four bars of four beats). Press Play to hear it back. Your sketch is saved on this page.</p>
+    <p><label for="skStyle">Style</label><select id="skStyle" data-save="sk_style" data-label="Sketchbook: style"><option value="">Choose</option><option>Blues</option><option>Pop</option><option>Jazz</option><option>Classical</option></select>
+    <label for="skKey" style="margin-left:12px">Key</label><select id="skKey" data-save="sk_key" data-label="Sketchbook: key"><option value="">Choose</option><option>C major</option><option>G major</option><option>F major</option></select></p>
+    <div id="skKb"></div>
+    <div id="skStaff"></div>
+    <p><button class="btn" id="skPlay">▶ Play my sketch</button> <button class="btn ghost" id="skUndo">Undo</button> <button class="btn ghost" id="skClear">Clear</button></p>
+    <p>My sketch: <input type="text" id="skText" data-save="sk_notes" data-label="Sketchbook: my notes" readonly style="width:100%"></p>
+  </div>
+  <div class="act"><span class="num">7</span><h3>Before you turn in</h3><div class="checklist"><label><input type="checkbox"> I named the texture of the excerpt and gave a reason from the staves.</label><label><input type="checkbox"> I answered every graded check.</label><label><input type="checkbox"> I looked back at my first instinct.</label></div><p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p><p><label><b>Your name</b> <input type="text" data-save="name" placeholder="First and last name"></label></p>
+    <button class="btn green" id="pdfBtn">📄 Save my PDF</button></div>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Score readers see sound before they hear it. Keep noticing.</div></div>
+</section>
+</main>
+<footer>M/J Music Theory 1 · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="theory.js"></script>
+<script src="deco.js"></script>
+<script>
+(function(){
+
+  const BPM=80, BARS=[3,7], BEATS=[1,1,1,1,1,1,1,1,4];
+  const PARTS=[
+    {id:'fl',name:'Flute',fam:'Woodwinds',clef:'treble',voice:'organ',vol:.13,
+     writ:['E5','G5','E5','C5','D5','E5','D5','B4','C5'],conc:['E5','G5','E5','C5','D5','E5','D5','B4','C5']},
+    {id:'cl',name:'Clarinet in B♭',fam:'Woodwinds',clef:'treble',voice:'organ',vol:.11,
+     writ:['F#4','F#4','F#4','F#4','A4','A4','A4','A4','A4'],conc:['E4','E4','E4','E4','G4','G4','G4','G4','G4']},
+    {id:'hn',name:'Horn in F',fam:'Brass',clef:'treble',voice:'organ',vol:.11,
+     writ:['G4','G4','G4','G4','A4','A4','A4','A4','G4'],conc:['C4','C4','C4','C4','D4','D4','D4','D4','C4']},
+    {id:'vc',name:'Cello',fam:'Strings',clef:'bass',voice:'piano',vol:.2,
+     writ:['C3','C3','C3','C3','G2','G2','G2','G2','C3'],conc:['C3','C3','C3','C3','G2','G2','G2','G2','C3']}];
+  const items=a=>a.map((n,i)=>i===8?{n:n,whole:true,open:true,beats:4}:{n:n});
+  function drawScore(host,view){ const api={}; PARTS.forEach(p=>{ const row=document.createElement('div'); row.className='srow';
+      row.innerHTML='<div class="sl"><b>'+p.name+'</b><small>'+p.fam+'</small></div><div class="sc"></div>'; host.appendChild(row);
+      api[p.id]=T.staff(row.querySelector('.sc'),items(p[view]),{clef:p.clef,bars:BARS,click:false,alt:p.name+' staff'}); }); return api; }
+  let CUR=null;
+  function stopScore(){ if(CUR){ CUR(); CUR=null; } }
+  function playScore(mode,mute,onCol,onEnd){ stopScore(); const c=ac(), m=c.createGain(); m.connect(c.destination); const sec=60/BPM, t0=c.currentTime+.15, timers=[];
+    PARTS.forEach(p=>{ if(mute&&mute[p.id]) return; p[mode].forEach((n,i)=>{ T.note(n,t0+i*sec,(i<8?1:4)*sec*.92,p.vol,m,p.voice); }); });
+    for(let i=0;i<9;i++) timers.push(setTimeout(()=>onCol&&onCol(i),(.15+i*sec)*1000));
+    timers.push(setTimeout(()=>{ onEnd&&onEnd(); },(.15+12*sec)*1000+80));
+    CUR=()=>{ try{ m.gain.setValueAtTime(0,c.currentTime); }catch(e){} timers.forEach(clearTimeout); onEnd&&onEnd(); }; }
+
+  const api=drawScore(document.getElementById('score3'),'conc');
+  const fl=JSON.parse(localStorage.getItem('mt1-w34-l3:tex')||'{}'); const sv=()=>localStorage.setItem('mt1-w34-l3:tex',JSON.stringify(fl));
+  /* texture examples */
+  const EX={
+    mono:[{v:'organ',vol:.2,n:[['C4',1],['D4',1],['E4',1],['G4',1],['E4',1],['D4',1],['C4',2]]}],
+    homo:[{v:'organ',vol:.18,n:[['E4',1],['G4',1],['E4',1],['D4',1],['B3',1],['D4',1],['C4',2]]},
+          {v:'piano',vol:.13,n:[[['C3','E3','G3'],4],[['G2','B2','D3'],2],[['C3','E3','G3'],2]]}],
+    poly:[{v:'organ',vol:.17,n:[['C4',1],['D4',1],['E4',1],['C4',1],['E4',1],['F4',1],['G4',2]]},
+          {v:'piano',vol:.19,d:2,n:[['C5',1],['D5',1],['E5',1],['C5',1],['E5',1],['F5',1],['G5',2]]}]};
+  let stopEx=null;
+  function playEx(k){ if(stopEx) stopEx(); const c=ac(), m=c.createGain(); m.connect(c.destination); const sec=60/84, t0=c.currentTime+.15;
+    EX[k].forEach(l=>{ let t=t0+(l.d||0)*sec; l.n.forEach(([w,b])=>{ if(Array.isArray(w)) T.chord(w,t,b*sec*.95,l.vol*2.2,m,l.v); else T.note(w,t,b*sec*.95,l.vol,m,l.v); t+=b*sec; }); });
+    stopEx=()=>{ try{m.gain.setValueAtTime(0,c.currentTime);}catch(e){} }; }
+  document.querySelectorAll('.tx button').forEach(b=>b.onclick=()=>{ playEx(b.dataset.t); fl[b.dataset.t]=1; sv(); });
+  document.querySelectorAll('.myst button').forEach(b=>b.onclick=()=>playEx(b.dataset.m));
+  window.texTried=()=>!!(fl.mono&&fl.homo&&fl.poly&&document.getElementById('ans-poly').value.trim());
+  const col=i=>PARTS.forEach(p=>{ api[p.id].clear(); api[p.id].hi(i); }), end=()=>PARTS.forEach(p=>api[p.id].clear());
+  document.getElementById('exPlay').onclick=()=>playScore('conc',null,col,end);
+  document.getElementById('exStop').onclick=()=>stopScore();
+  document.addEventListener('tabshow',()=>{ stopScore(); if(stopEx) stopEx(); });
+  /* look back */
+  const fg=localStorage.getItem('mt1-w34-l1:instinct'); { const sp=document.querySelector('#firstGuess span'); if(fg&&fg.trim()) sp.textContent=fg; else { sp.textContent='(Nothing saved on this device. Write your first answer from memory in the box below.)'; const ta=document.createElement('textarea'), key=document.body.dataset.lesson+':fi', note=document.createElement('div'); ta.id='ans-fi'; ta.dataset.save='fi'; ta.dataset.label='My first instinct, written from memory'; ta.placeholder='At the start I thought...'; ta.value=localStorage.getItem(key)||''; note.className='saved'; ta.addEventListener('input',()=>{ localStorage.setItem(key,ta.value); note.textContent='● saved'; }); sp.parentNode.after(ta,note); } }
+  /* sketchbook */
+  const skText=document.getElementById('skText'), skStyle=document.getElementById('skStyle'), skKey=document.getElementById('skKey');
+  let notes=(skText.value||'').split(' ').filter(Boolean), kb=null, staff=null;
+  function commit(){ skText.value=notes.join(' '); skText.dispatchEvent(new Event('input',{bubbles:true})); draw(); }
+  function draw(){ const host=document.getElementById('skStaff'); if(!notes.length){ host.innerHTML='<p class="credit">Your notes will appear here.</p>'; staff=null; return; }
+    staff=T.staff(host,notes.map(n=>({n:n})),{bars:[3,7,11],click:false}); }
+  function build(){ const flats=skKey.value==='F major'; kb=T.keyboard(document.getElementById('skKb'),{from:'C4',to:'C5',flats:flats,onkey:n=>{ if(notes.length>=16) return; notes.push(n); commit(); }}); }
+  skKey.addEventListener('change',build); build(); draw();
+  document.getElementById('skPlay').onclick=()=>{ if(staff) staff.play({bpm:90,count:2}); };
+  document.getElementById('skUndo').onclick=()=>{ notes.pop(); commit(); };
+  document.getElementById('skClear').onclick=()=>{ notes=[]; commit(); };
+  window.pdfExtra=()=>'<h3>Composer\'s sketchbook (optional)</h3><p>'+(skText.value||'(not used)')+'</p>';
+})();
+</script>
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300000-w34-l3", "title": "Lesson 3 \u00b7 Texture and Listening", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false, "selector": "textarea[data-save]"}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300000","tagged":"2026-12-14","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"},{"id":"mo2","state":"MO","label":"Missouri Learning Standards"},{"id":"mo3","state":"MO","label":"Missouri Learning Standards"}],"item":[{"fw":"al","code":"8","role":"assess"},{"fw":"mo","code":"MU:Pr4B.6a","role":"assess"},{"fw":"mo2","code":"MU:Pr4B.7a","role":"assess"},{"fw":"mo3","code":"MU:Pr4B.8a","role":"assess"},{"fw":"tx","code":"117.208(c)(1)(B)","role":"assess"}],"blocks":{"how-many-lines-and-how-do-they-fit":{"hash":"7218a448b13b","tags":[{"fw":"al","code":"15","role":"teach"},{"fw":"ar","code":"RE.7","role":"teach"},{"fw":"mo","code":"MU:Re7B.6a","role":"teach"},{"fw":"mo2","code":"MU:Re7B.7a","role":"teach"},{"fw":"mo3","code":"MU:Re7B.8a","role":"teach"}]},"name-the-texture":{"hash":"8b96dfa9b6ac","tags":[{"fw":"al","code":"8","role":"practice"},{"fw":"mo","code":"MU:Pr4B.6a","role":"practice"},{"fw":"mo2","code":"MU:Pr4B.7a","role":"practice"},{"fw":"mo3","code":"MU:Pr4B.8a","role":"practice"},{"fw":"tx","code":"117.208(c)(1)(B)","role":"practice"}]},"word-check":{"hash":"a94ab164b155","tags":[{"fw":"al","code":"15","role":"practice"},{"fw":"ar","code":"RE.7","role":"practice"},{"fw":"mo","code":"MU:Re7B.6a","role":"practice"},{"fw":"mo2","code":"MU:Re7B.7a","role":"practice"},{"fw":"mo3","code":"MU:Re7B.8a","role":"practice"}]},"your-response":{"hash":"0723a252c73b","tags":[{"fw":"al","code":"8","role":"assess"},{"fw":"mo","code":"MU:Pr4B.6a","role":"assess"},{"fw":"mo2","code":"MU:Pr4B.7a","role":"assess"},{"fw":"mo3","code":"MU:Pr4B.8a","role":"assess"},{"fw":"tx","code":"117.208(c)(1)(B)","role":"assess"},{"fw":"fl","code":"MU.68.C.1.1","role":"assess"},{"fw":"tx","code":"117.208(c)(1)(A)","role":"assess"}]}}}</script>
+</body></html>

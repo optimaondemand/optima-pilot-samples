@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 1 · Plan Your Piece</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.road{display:grid;gap:8px;margin:14px 0}
+.road .st{display:grid;grid-template-columns:48px 1fr;gap:12px;align-items:start;background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 14px}
+.road .st .n{width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:700;font-size:20px}
+.road .st b{color:var(--navy);display:block}
+.road .st.paper{border-color:var(--navy)}
+.sty{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+.sty .card b.k2{display:block;color:var(--red);letter-spacing:1px;font-size:17px}
+.sty .bars{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}
+.sty .bars span{border:2px solid var(--navy);border-radius:6px;padding:4px 8px;font-weight:600;color:var(--navy);min-width:44px;text-align:center;font-size:16px;background:#fff}
+.sty .bars span.now{background:var(--red);border-color:var(--red);color:#fff}
+.sty .bars span.dim{opacity:.55}
+.arcbox{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px;margin:12px 0}
+.arcbox text{font-size:16px;fill:#14284b;font-family:inherit}
+.rowb{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.plan label{display:block;font-weight:600;margin:12px 0 4px}
+.plan select,.plan input[type=text]{font:inherit;font-size:17px;padding:6px 8px}
+.roadnote{font-weight:600;color:var(--navy)}
+@media(max-width:760px){.sty{grid-template-columns:1fr}}
+</style></head>
+<body data-lesson="mt1-w35-l1" data-hero="img/w35-beethoven-hero.jpg" data-hero-credit="Joseph Karl Stieler, Beethoven with the manuscript of the Missa solemnis, 1820 (detail). Public domain, via Wikimedia Commons.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · M/J MUSIC THEORY 1</div><h1><a href="index.html" title="Back to the semester map">Lesson 1 · Plan Your Piece</a></h1><div class="meta">Week 35 · Composition Workshop · Lesson 1 of 4 · 10 points · about 40 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Start Here">
+  <h2>Week 35: from a blank page to a finished piece</h2>
+  <div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to name and explain the seven steps of the compositional process.</li><li>I will be able to describe what makes a melody arc and plan one.</li><li>I will be able to choose a style, a key and a form and plan the harmony for my own 16-measure piece.</li></ul></div>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>This week you write a piece of your own. It is 16 measures long, and it comes with a chord chart, a program note, an analysis of a Beethoven minuet and a revision log. That is a lot, so we start with a plan. Composers do not wait for inspiration. They follow a process.</div></div>
+  <p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p>
+  <div class="act"><span class="num">1</span><h3>Your name</h3>
+    <input type="text" data-save="name" placeholder="First and last name">
+  </div>
+  <div class="act g"><span class="num">2</span><h3>First instinct</h3>
+    <p>What does it mean to compose a piece of music? Is it inventing notes at random, or something more structured? <b>Write two or three sentences.</b> There is no wrong answer.</p>
+    <textarea id="ans-instinct" data-save="instinct" data-label="My first instinct: what it means to compose" placeholder="I think composing is..."></textarea>
+    <p>How confident are you that you could write an original melody right now?</p>
+    <select data-save="conf1" data-label="Confidence writing an original melody at the start (1 to 5)"><option value="">Choose 1 to 5</option><option>1 · not yet</option><option>2</option><option>3</option><option>4</option><option>5 · very confident</option></select>
+  </div>
+  <div class="key"><b class="k">THE PROJECT AT A GLANCE</b>You will finish a Composition and Analysis Project with five parts: (1) an original 16-measure piece, (2) a chord chart for it, (3) a program note, (4) an analysis of Beethoven's Minuet in G, and (5) a revision log. The project is worth 40 points in its own rubric, which you will see in full.</div>
+  <div class="next"><button class="btn">Continue to Seven Steps →</button></div>
+</section>
+<section class="tab" data-title="Seven Steps">
+  <h2>The seven-step process</h2>
+  <p>Composers do not produce a finished piece in one pass. They move through stages, and knowing the stages keeps you from getting stuck. Steps 1 to 4 are planning, so you can do them in your head or on the page before you enter a single note.</p>
+  <div class="road">
+    <div class="st paper"><span class="n">1</span><div><b>Generate a motive</b>A motive is a short musical idea with a distinctive rhythm or contour. It is the seed of the piece.</div></div>
+    <div class="st paper"><span class="n">2</span><div><b>Choose a form</b>Pick a structure for your 16 measures, such as four phrases of four bars.</div></div>
+    <div class="st paper"><span class="n">3</span><div><b>Plan the harmony</b>Pick a key and a chord for each bar, using a progression from the year.</div></div>
+    <div class="st paper"><span class="n">4</span><div><b>Write a melody</b>Use chord tones on strong beats, add passing notes between them, and aim for an arc.</div></div>
+    <div class="st"><span class="n">5</span><div><b>Draft it</b>Enter the melody and chords on the composing grid. Get the pitches and rhythm down. It is a draft.</div></div>
+    <div class="st"><span class="n">6</span><div><b>Revise</b>Play it back. Does the melody have a shape? Do the chords support it? Change what does not work.</div></div>
+    <div class="st"><span class="n">7</span><div><b>Finish and check</b>Play it through, check the chords against the melody, and tidy what is left.</div></div>
+  </div>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Hear what a motive can do. Press the first button, then press the second, where the same idea is repeated one step higher.</div></div>
+  <div class="act g" data-done="motiveDone"><span class="num">3</span><h3>One motive, two ways</h3>
+    <div class="rowb"><button class="btn" data-h="motive">▶ The motive</button><button class="btn" data-h="seq">▶ The motive, then one step higher</button></div>
+    <p>Describe what changed and what stayed the same between the two.</p>
+    <textarea id="ans-motive" data-save="motive_demo" data-label="Motive demo: what changed and what stayed the same" placeholder="The rhythm stayed... The pitches..."></textarea>
+  </div>
+  <div class="act g"><span class="num">4</span><h3>Graded checks</h3>
+    <p>Which step comes BEFORE you enter notes on the composing grid?</p>
+    <div class="choice" data-q="p1" data-label="Step before entering notes" data-ans="Planning the harmony and sketching the melody" data-ok="Yes. Steps 1 to 4 are planning." data-no="Entering notes is step 5. What comes before it?"><button>Revising the draft</button><button>Finishing and checking the piece</button><button>Planning the harmony and sketching the melody</button><button>Playing it for an audience</button></div>
+    <p>A motive is best described as...</p>
+    <div class="choice" data-q="p2" data-label="A motive" data-ans="a short musical idea with a distinctive rhythm or contour" data-ok="Yes. It is the seed of the whole piece." data-no="Think of the two-way demo you just heard."><button>a full 16-measure melody</button><button>a short musical idea with a distinctive rhythm or contour</button><button>a list of chords</button><button>the name of the form</button></div>
+    <p>Step 3, Plan the Harmony, comes...</p>
+    <div class="choice" data-q="p3" data-label="When harmony is planned" data-ans="after choosing a form but before writing the melody" data-ok="Yes. The chords give the melody something to stand on." data-no="Check the numbered list above."><button>before choosing a form</button><button>at the very end</button><button>after choosing a form but before writing the melody</button><button>after the piece is finished</button></div>
+  </div>
+  <div class="next"><button class="btn">Continue to Melody Arc →</button></div>
+</section>
+<section class="tab" data-title="Melody Arc">
+  <h2>A melody has a shape</h2>
+  <p>A good melody does not just wander. The most satisfying shape is an <b>arc</b>: it starts at a middle pitch, rises toward a high point called the <b>climax</b>, and then falls to land on a stable note, usually the tonic. Tension builds, then releases.</p>
+  <div class="arcbox"><svg viewBox="0 0 640 200" width="100%" role="img" aria-label="A melody arc over 16 measures: start in the middle, rise to a climax around measures 10 to 11, then fall to rest on the tonic in measure 16">
+    <line x1="30" y1="170" x2="620" y2="170" stroke="#ddd5c4" stroke-width="2"/><line x1="30" y1="100" x2="620" y2="100" stroke="#ddd5c4" stroke-dasharray="4 4"/><line x1="30" y1="30" x2="620" y2="30" stroke="#ddd5c4" stroke-dasharray="4 4"/>
+    <path d="M40 110 C150 110 220 90 300 60 C370 30 410 30 450 50 C510 80 560 140 600 150" fill="none" stroke="#c8462b" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="40" cy="110" r="7" fill="#14284b"/><circle cx="395" cy="33" r="8" fill="#c8462b"/><circle cx="600" cy="150" r="7" fill="#14284b"/>
+    <text x="36" y="136">start</text><text x="355" y="20">climax</text><text x="540" y="172">rest on tonic</text>
+    <text x="30" y="192">measure 1</text><text x="560" y="192">measure 16</text><text x="8" y="104">mid</text></svg></div>
+  <p>The arc can dip and jump and still hold its overall shape. What you avoid is a melody that starts high and stays high, or one that goes nowhere. Listen to two four-bar melodies.</p>
+  <div class="act g" data-done="arcDone"><span class="num">5</span><h3>Which one has a shape?</h3>
+    <div class="rowb"><button class="btn" data-h="arc">▶ Melody A</button><button class="btn" data-h="flat">▶ Melody B</button></div>
+    <p>Which melody has a clear high point and a sense of arriving?</p>
+    <div class="choice" data-q="arc1" data-label="Which melody has an arc" data-ans="Melody A" data-ok="Yes. Melody A climbs to a peak and comes back down to C." data-no="Melody B stays near one note. Listen to both again."><button>Melody B</button><button>Melody A</button><button>Both equally</button><button>Neither</button></div>
+    <p>A good melody arc starts in the middle, rises to a climax, and then...</p>
+    <div class="choice" data-q="arc2" data-label="How an arc ends" data-ans="descends to land on a stable note such as the tonic" data-ok="Yes. The landing is the release." data-no="After the peak, where does the tension go?"><button>leaps to the highest note of the piece</button><button>repeats the opening motive without change</button><button>stays on the climax note until the end</button><button>descends to land on a stable note such as the tonic</button></div>
+  </div>
+  <div class="card"><h3 style="margin-top:0">Melody checklist</h3><ul><li>Does it start on a chord tone (tonic, third or fifth)?</li><li>Does it have a clear high point?</li><li>Does it end on a stable note?</li><li>Does it mostly move by step, with leaps for emphasis?</li><li>Does it fit the rhythm of the style you chose?</li></ul></div>
+  <div class="next"><button class="btn">Continue to Choose a Style →</button></div>
+</section>
+<section class="tab" data-title="Choose a Style">
+  <h2>Four styles, four sets of chords</h2>
+  <p>You may write in any style from this year. Each one has a typical chord pattern. Press play on each pattern to hear it, in the key of C, then decide where you feel at home.</p>
+  <div class="sty">
+    <div class="card"><b class="k2">BLUES</b>12 bars built on I7, IV7 and V7. For the melody use the blues scale. The <b>blue notes</b> are the flat 3, flat 5 and flat 7 (in C: E♭, G♭ and B♭). Shuffle rhythm is optional.
+      <div class="bars" id="b-blues"></div><p class="credit">Bar 12 is shown as I7. Many players put V7 in bar 12 to turn the form around. Both are correct. You may add a four-bar ending of your own to reach 16 measures.</p><button class="btn" data-p="blues">▶ Hear the 12 bars</button></div>
+    <div class="card"><b class="k2">POP</b>Common progressions are I V vi IV or I IV V I, in clear phrases of 4 or 8 bars, with a diatonic melody.
+      <div class="bars" id="b-pop"></div><button class="btn" data-p="pop">▶ Hear I V vi IV</button></div>
+    <div class="card"><b class="k2">JAZZ</b>ii7 V7 Imaj7 with seventh chords. Swung or straight rhythm, and the melody may use passing notes between the scale tones. An AABA form made of four-bar phrases fills exactly 16 bars.
+      <div class="bars" id="b-jazz"></div><button class="btn" data-p="jazz">▶ Hear ii7 V7 Imaj7</button></div>
+    <div class="card"><b class="k2">TONAL (CLASSICAL STYLE)</b>I IV V I with clear cadences, a melody that stays mostly in the scale, and a balanced form such as two eight-bar halves.
+      <div class="bars" id="b-tonal"></div><button class="btn" data-p="tonal">▶ Hear I IV V I</button></div>
+  </div>
+  <div class="act g"><span class="num">6</span><h3>Graded checks</h3>
+    <p>Which chord progression is typical of jazz?</p>
+    <div class="choice" data-q="j1" data-label="Jazz progression" data-ans="ii7 V7 Imaj7" data-ok="Yes. In C that is Dm7, G7, Cmaj7." data-no="Which choice starts on ii and ends on Imaj7?"><button>I IV V I</button><button>I V vi IV</button><button>ii7 V7 Imaj7</button><button>I7 IV7 V7</button></div>
+    <p>An AABA form with four-bar phrases has how many measures?</p>
+    <div class="choice" data-q="j2" data-label="AABA with four-bar phrases" data-ans="16" data-ok="Yes. Four phrases of four bars make 16." data-no="Count four phrases, four bars each."><button>8</button><button>12</button><button>32</button><button>16</button></div>
+    <p>Which notes are the blue notes of the blues scale?</p>
+    <div class="choice" data-q="j3" data-label="Blue notes" data-ans="The flat 3, flat 5 and flat 7" data-ok="Yes. All three bend the major scale toward the blues sound." data-no="Blue notes are lowered versions of three scale degrees."><button>The flat 3, flat 5 and flat 7</button><button>Only the flat 7</button><button>The raised 4 and raised 7</button><button>The tonic and the dominant</button></div>
+  </div>
+  <div class="next"><button class="btn">Continue to My Plan →</button></div>
+</section>
+<section class="tab" data-title="My Plan">
+  <h2>Plan steps 1 to 4</h2>
+  <div class="act g plan"><span class="num">7</span><h3>My plan</h3>
+    <label for="pl-style">Style</label><select id="pl-style" data-save="style" data-label="My style"><option value="">Choose</option><option>Blues</option><option>Pop</option><option>Jazz</option><option>Tonal (classical style)</option></select>
+    <label for="pl-key">Key (tonic)</label><select id="pl-key" data-save="key" data-label="My key"><option value="">Choose</option><option>C</option><option>G</option><option>D</option><option>A</option></select>
+    <label for="pl-form">Form for 16 measures</label><select id="pl-form" data-save="form" data-label="My form"><option value="">Choose</option><option>Four phrases of four bars (A A B A)</option><option>Two eight-bar halves (A then B)</option><option>12-bar blues plus a four-bar ending</option><option>Four phrases of four bars (A B A C)</option></select>
+    <label for="ans-pmotive">My motive: describe its rhythm and its shape (rising, falling, leaping)</label>
+    <textarea id="ans-pmotive" data-save="pmotive" data-label="My motive (rhythm and contour)" placeholder="My motive has..."></textarea>
+    <label for="ans-pharm">My harmony: which chords will I use, phrase by phrase?</label>
+    <textarea id="ans-pharm" data-save="pharm" data-label="My harmony plan, phrase by phrase" placeholder="Bars 1 to 4: ..."></textarea>
+    <label for="pl-climax">Where will my climax fall?</label><select id="pl-climax" data-save="climax" data-label="My climax measure"><option value="">Choose a measure</option></select>
+  </div>
+  <div class="act"><span class="num">8</span><h3>Before you turn in</h3><div class="checklist"><label><input type="checkbox"> I named a style, key and form.</label><label><input type="checkbox"> I described a motive and a harmony plan.</label><label><input type="checkbox"> I answered every graded check.</label></div><p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p><button class="btn green" id="pdfBtn">📄 Save my PDF</button></div>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>A plan is not a cage. It is what lets you spend your attention on the melody.</div></div>
+</section>
+</main>
+<footer>M/J Music Theory 1 · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="theory.js"></script>
+<script src="deco.js"></script>
+<script>
+(function(){
+  const N=n=>n; const fl=JSON.parse(localStorage.getItem('mt1-w35-l1:f')||'{}'), sv=()=>localStorage.setItem('mt1-w35-l1:f',JSON.stringify(fl));
+  const M={motive:[['E4',1],['E4',1],['G4',1],['E4',1]],seq:[['E4',1],['E4',1],['G4',1],['E4',1],['F4',1],['F4',1],['A4',1],['F4',1]],
+    arc:[['C4',1],['D4',1],['E4',1],['G4',1],['A4',1],['G4',1],['A4',1],['C5',1],['B4',1],['A4',1],['G4',1],['E4',1],['D4',1],['E4',1],['D4',1],['C4',1]],
+    flat:[['G4',1],['G4',1],['G4',1],['G4',1],['G4',1],['A4',1],['G4',1],['G4',1],['G4',1],['G4',1],['G4',1],['G4',1],['G4',1],['A4',1],['G4',1],['G4',1]]};
+  document.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{ T.play(M[b.dataset.h],{bpm:100,count:1,voice:'organ'}); fl[b.dataset.h]=1; sv(); });
+  window.motiveDone=()=>!!(fl.motive&&fl.seq&&document.getElementById('ans-motive').value.trim());
+  window.arcDone=()=>!!(fl.arc&&fl.flat);
+  const C7=['C3','E3','G3','Bb3'],F7=['F3','A3','C4','Eb4'],G7=['G2','B2','D3','F3'],Dm7=['D3','F3','A3','C4'],Cmaj7=['C3','E3','G3','B3'],Cc=['C3','E3','G3'],Gc=['G2','B2','D3'],Am=['A2','C3','E3'],Fc=['F2','A2','C3'];
+  const P={blues:{rom:['I7','I7','I7','I7','IV7','IV7','I7','I7','V7','IV7','I7','I7'],ch:[C7,C7,C7,C7,F7,F7,C7,C7,G7,F7,C7,C7],bpm:112},
+    pop:{rom:['I','V','vi','IV'],ch:[Cc,Gc,Am,Fc],bpm:96},jazz:{rom:['ii7','V7','Imaj7','Imaj7'],ch:[Dm7,G7,Cmaj7,Cmaj7],bpm:96},tonal:{rom:['I','IV','V','I'],ch:[Cc,Fc,Gc,Cc],bpm:96}};
+  Object.keys(P).forEach(k=>{ const h=document.getElementById('b-'+k); P[k].rom.forEach((r,i)=>{ const s=document.createElement('span'); s.textContent=r; h.appendChild(s); }); });
+  document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{ const k=b.dataset.p, p=P[k], spans=document.querySelectorAll('#b-'+k+' span');
+    T.play(p.ch.map(c=>[c,4]),{bpm:p.bpm,count:1,voice:'organ',vol:.22,onnote:i=>spans.forEach((s,j)=>s.classList.toggle('now',j===i)),onend:()=>spans.forEach(s=>s.classList.remove('now'))}); });
+  const cs=document.getElementById('pl-climax'); for(let i=1;i<=16;i++){ const o=document.createElement('option'); o.textContent='Measure '+i; cs.appendChild(o); }
+  const saved=localStorage.getItem('mt1-w35-l1:climax'); if(saved) cs.value=saved;
+  document.addEventListener('tabshow',()=>T.play([],{}));
+  window.pdfExtra=()=>'<h3>Hearing the examples</h3><p>Motive and melody examples played: '+Object.keys(fl).length+' of 4.</p>';
+})();
+</script>
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300000-w35-l1", "title": "Lesson 1 \u00b7 Plan Your Piece", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false, "selector": "textarea[data-save]"}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300000","tagged":"2026-12-14","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"},{"id":"mo2","state":"MO","label":"Missouri Learning Standards"},{"id":"mo3","state":"MO","label":"Missouri Learning Standards"}],"item":[{"fw":"fl","code":"MU.68.F.3.3","role":"teach"},{"fw":"al","code":"2","role":"teach"},{"fw":"ar","code":"CR.2","role":"teach"},{"fw":"mo","code":"MU:Cr2A.6a","role":"teach"},{"fw":"mo2","code":"MU:Cr2A.7a","role":"teach"},{"fw":"mo3","code":"MU:Cr2A.8a","role":"teach"},{"fw":"fl","code":"MU.68.S.1.6","role":"teach"},{"fw":"tx","code":"117.208(c)(2)(C)","role":"teach"},{"fw":"al","code":"1","role":"teach"},{"fw":"ar","code":"CR.1","role":"teach"},{"fw":"mo","code":"MU:Cr1A.6a","role":"teach"},{"fw":"mo2","code":"MU:Cr1A.7a","role":"teach"},{"fw":"mo3","code":"MU:Cr1A.8a","role":"teach"}],"blocks":{"the-seven-step-process":{"hash":"c0a17f85a6f4","tags":[{"fw":"fl","code":"MU.68.F.3.3","role":"teach"},{"fw":"al","code":"2","role":"teach"},{"fw":"ar","code":"CR.2","role":"teach"},{"fw":"mo","code":"MU:Cr2A.6a","role":"teach"},{"fw":"mo2","code":"MU:Cr2A.7a","role":"teach"},{"fw":"mo3","code":"MU:Cr2A.8a","role":"teach"}]},"a-melody-has-a-shape":{"hash":"e49090fcb2d3","tags":[{"fw":"fl","code":"MU.68.S.1.6","role":"teach"},{"fw":"tx","code":"117.208(c)(2)(C)","role":"teach"},{"fw":"al","code":"1","role":"teach"},{"fw":"ar","code":"CR.1","role":"teach"},{"fw":"mo","code":"MU:Cr1A.6a","role":"teach"},{"fw":"mo2","code":"MU:Cr1A.7a","role":"teach"},{"fw":"mo3","code":"MU:Cr1A.8a","role":"teach"}]},"melody-checklist":{"hash":"99cf012ebcbe","tags":[{"fw":"fl","code":"MU.68.C.2.3","role":"practice"},{"fw":"al","code":"4","role":"practice"},{"fw":"ar","code":"CR.3","role":"practice"},{"fw":"mo","code":"MU:Cr3A.6a","role":"practice"},{"fw":"mo2","code":"MU:Cr3A.7a","role":"practice"},{"fw":"mo3","code":"MU:Cr3A.8a","role":"practice"},{"fw":"fl","code":"MU.68.S.1.6","role":"practice"},{"fw":"tx","code":"117.208(c)(2)(C)","role":"practice"},{"fw":"al","code":"1","role":"practice"},{"fw":"ar","code":"CR.1","role":"practice"},{"fw":"mo","code":"MU:Cr1A.6a","role":"practice"},{"fw":"mo2","code":"MU:Cr1A.7a","role":"practice"},{"fw":"mo3","code":"MU:Cr1A.8a","role":"practice"}]},"four-styles-four-sets-of-chords":{"hash":"b08d069b53a5","tags":[{"fw":"fl","code":"MU.68.F.3.3","role":"teach"},{"fw":"al","code":"2","role":"teach"},{"fw":"ar","code":"CR.2","role":"teach"},{"fw":"mo","code":"MU:Cr2A.6a","role":"teach"},{"fw":"mo2","code":"MU:Cr2A.7a","role":"teach"},{"fw":"mo3","code":"MU:Cr2A.8a","role":"teach"}]},"plan-steps-1-to-4":{"hash":"eba37f82bec7","tags":[{"fw":"fl","code":"MU.68.F.3.3","role":"assess"},{"fw":"al","code":"2","role":"assess"},{"fw":"ar","code":"CR.2","role":"assess"},{"fw":"mo","code":"MU:Cr2A.6a","role":"assess"},{"fw":"mo2","code":"MU:Cr2A.7a","role":"assess"},{"fw":"mo3","code":"MU:Cr2A.8a","role":"assess"}]}}}</script>
+</body></html>

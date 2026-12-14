@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 3 · Whose Music Is It?</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.stage{background:linear-gradient(135deg,#fff,#f1f3fb);border-radius:14px;padding:14px 16px;margin:10px 0}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:12px 0}
+.four .card{border-top:5px solid var(--navy)}
+.four .card b{display:block;color:var(--navy);font-size:18px;margin-bottom:4px}
+.sorter{margin:8px 0}
+.sorter .it{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0}
+.sorter .it p{margin:0 0 6px}
+.sorter .it .bt{display:flex;gap:8px;flex-wrap:wrap}
+.sorter .it button{font:inherit;font-size:16px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;cursor:pointer}
+.sorter .it button:hover{border-color:var(--navy);background:var(--navy-l)}
+.sorter .it button.right{border-color:var(--ok);background:var(--ok-l)}
+.sorter .it button.wrong{border-color:var(--no);background:var(--red-l)}
+.sorter .it .fbk{font-size:16px;color:var(--navy);min-height:22px;margin-top:4px}
+.ctab{width:100%;border-collapse:collapse;margin:10px 0;font-size:17px}
+.ctab th,.ctab td{border:1.5px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+.ctab th{background:var(--navy);color:#fff}
+.ctab td.f{background:var(--ok-l);font-weight:700;color:var(--ok)}
+.ctab td.p{background:var(--red-l);font-weight:700;color:var(--no)}
+.labmsg{min-height:26px;font-size:16px;margin:6px 0;color:var(--navy);font-weight:600}
+.ctl{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.ctl select,.sel{font:inherit;font-size:16px;padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;background:#fff}
+.aibox{border:2px solid var(--navy);border-radius:12px;background:var(--navy-l);padding:12px 16px;margin:14px 0}
+.aibox b.h{display:block;color:var(--navy);letter-spacing:1px;font-size:16px;margin-bottom:4px}
+@media(max-width:760px){.four{grid-template-columns:1fr 1fr}}
+</style></head>
+<body data-lesson="mt1-w36-l3" data-hero="img/w36-studio.jpg" data-hero-credit="Photo: Rodrigo César, 2008. Public domain, via Wikimedia Commons.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · M/J MUSIC THEORY 1</div><h1><a href="index.html" title="Back to the semester map">Lesson 3 · Whose Music Is It?</a></h1><div class="meta">Week 36 · Music Technology · Lesson 3 of 3 · 10 points · about 45 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="What Changed">
+  <h2>Four ways technology changed music</h2>
+  <div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to describe how technology changed making, performing, sharing, and hearing music, including one benefit and one trade-off.</li><li>I will be able to say what copyright protects and what it does not.</li><li>I will be able to describe honest use of recordings, samples, and AI tools.</li></ul></div>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Technology did not just make music easier. It changed who can make it, where it is heard, and who gets paid. Today we look at the gains and the costs, and then at a question every music maker faces: whose music is it?</div></div>
+  <p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p>
+  <div class="four">
+    <div class="card"><b>Creation</b>You no longer need a full band or a studio. One person with a laptop can produce a complete track.</div>
+    <div class="card"><b>Performance</b>Many live shows use backing tracks, looped samples, and electronic instruments alongside acoustic ones.</div>
+    <div class="card"><b>Distribution</b>In 1980 you had to buy a physical record. Today a song can reach listeners around the world as soon as it is finished.</div>
+    <div class="card"><b>Experience</b>Streaming gives listeners more music than any library ever held. It also means artists earn much less per play than they once did from album sales.</div>
+  </div>
+  <p>Every change has a benefit and a trade-off. Sort these six examples into the four categories.</p>
+  <div class="act g" data-done="sortDone"><span class="num">1</span><h3>Sort the examples</h3>
+    <div class="sorter" id="sorter"></div>
+    <div class="labmsg" id="sortMsg" aria-live="polite"></div>
+  </div>
+  <details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs">
+    <button data-a="It depends on the artist and the service. Streaming lets listeners find far more music, but each play pays an artist a small amount, so many artists earn less from recordings than they did from album sales.">Do artists really earn less from streaming?</button>
+    <button data-a="Backing tracks are recordings that play along with live performers, such as extra instruments or harmonies. Many live shows use them next to the musicians on stage.">What is a backing track?</button>
+  </div><div class="ans"></div></details>
+  <div class="next"><button class="btn">Continue to Copyright →</button></div>
+</section>
+<section class="tab" data-title="Copyright">
+  <h2>What belongs to whom</h2>
+  <table class="ctab"><thead><tr><th>What you want to use</th><th>Status</th></tr></thead><tbody>
+    <tr><td>A common chord progression, like I-V-vi-IV</td><td class="f">Free to use</td></tr>
+    <tr><td>A melody or lyrics</td><td class="p">Protected: you need a license</td></tr>
+    <tr><td>A recording, or a clip of one (a sample)</td><td class="p">Protected: you need permission</td></tr>
+    <tr><td>Something you composed or recorded yourself</td><td class="f">Yours</td></tr>
+  </tbody></table>
+  <p>Hear the first row. These are the four chords C, G, A minor, and F. Thousands of songs are built on this pattern, and it belongs to no one. Click a chord, or play them all.</p>
+  <div id="cstaff"></div>
+  <p><button class="btn" id="cPlay">▶ Play the four chords</button></p>
+  <p>Now the same four chords with two different melodies on top. Different melodies make different songs.</p>
+  <div class="stage">
+    <button class="btn" id="melA">▶ Melody A</button> <button class="btn green" id="melB">▶ Melody B</button> <button class="btn ghost" id="melS">■ Stop</button>
+    <div class="labmsg" id="melMsg" aria-live="polite"></div>
+  </div>
+  <div class="key"><b class="k">THE SIMPLE SAMPLING RULE</b>A <b>sample</b> is a clip taken from someone else's recording. The simple rule: <b>ask permission, or use your own sounds.</b> A short clip, a changed tempo, or a new pitch does not turn it into yours. Royalty-free libraries are one way to find sounds that are cleared for use, but each has its own license: some ask for credit, some allow commercial use, and some do not.</div>
+  <div class="act g" data-done="wasDone"><span class="num">2</span><h3>Free, or need permission?</h3>
+    <p>For each one, choose what a careful music maker does.</p>
+    <div class="sorter" id="sorter2"></div>
+    <div class="labmsg" id="s2Msg" aria-live="polite"></div>
+  </div>
+  <div class="next"><button class="btn">Continue to AI and Honesty →</button></div>
+</section>
+<section class="tab" data-title="AI and Honesty">
+  <h2>AI tools in music</h2>
+  <div class="aibox"><b class="h">AI AND MUSIC TOOLS: THE FACTS</b>Some music apps include AI features that can suggest drum patterns, chord voicings, or a melody. These tools work by finding patterns in a very large collection of existing music. They do not hear music the way a person does. The legal status of AI-generated music is still being decided by courts and lawmakers, so the same care about copyright applies. Using AI is optional, and this course never requires it.</div>
+  <p>Whatever tools you use, the honest approach is simple: <b>say what you made and what you used.</b> If a loop came from a library, a melody was suggested by an app, or a friend played a part, say so. Then you are claiming only what is yours.</p>
+  <div class="act g"><span class="num">3</span><h3>Describe your work honestly</h3>
+    <p>Imagine you made the two-part idea from Lesson 2 and finished it in any tool. Write the one sentence you would put under it. It should say what you made and which parts you made yourself or got from elsewhere.</p>
+    <textarea id="ans-honest" data-save="honest" data-label="One honest sentence describing my own creative work and my tools" placeholder="I made... I used..."></textarea>
+  </div>
+  <div class="next"><button class="btn">Continue to Check →</button></div>
+</section>
+<section class="tab" data-title="Check">
+  <h2>Check your understanding</h2>
+  <div class="act g"><span class="num">4</span><h3>Graded checks</h3>
+    <p>Play the chords, then answer.</p>
+    <p><button class="btn ghost" id="qPlay">▶ Play the four chords</button></p>
+    <p>Which of these can you freely use in your own song?</p>
+    <div class="choice" data-q="free" data-label="What can be freely used" data-ans="The chord pattern C, G, A minor, F" data-ok="Yes. A common chord progression belongs to no one." data-no="One of these is a pattern used in thousands of songs. Which is it?"><button>The melody of a current hit</button><button>A famous guitar riff from a recording</button><button>The chord pattern C, G, A minor, F</button><button>The lyrics of any song</button></div>
+    <p>Two songs use the same four chords but have different melodies and lyrics. Is that a copyright problem?</p>
+    <div class="choice" data-q="same" data-label="Same chords, different songs" data-ans="No. The chords are free to use, and the melodies and lyrics are different" data-ok="Right. What is protected is the melody, lyrics, and recording." data-no="Which parts are protected, and which are free?"><button>Yes, because the chords match</button><button>Yes, because they have the same tempo</button><button>Only if both songs were recorded in the same year</button><button>No. The chords are free to use, and the melodies and lyrics are different</button></div>
+    <p>To use a sample from a commercial recording legally, you generally need...</p>
+    <div class="choice" data-q="lic" data-label="Using a sample legally" data-ans="a license or permission from the rights holder" data-ok="Yes. Permission comes from whoever holds the rights." data-no="Does changing the pitch or naming the artist replace permission?"><button>to change the pitch of the clip</button><button>to name the artist in your credits</button><button>a license or permission from the rights holder</button><button>to keep the clip under five seconds</button></div>
+    <p>A friend says, "It is only three seconds, so I do not need to ask." What is the simple rule?</p>
+    <div class="choice" data-q="short" data-label="A short sample" data-ans="Ask permission or use your own sounds, however short the clip is" data-ok="Right. A short length does not replace permission." data-no="Is there a length below which asking is never needed?"><button>Under five seconds is always allowed</button><button>Ask permission or use your own sounds, however short the clip is</button><button>Slowing the clip down makes it yours</button><button>Crediting the artist is enough</button></div>
+    <p>Technology changed the distribution of music by...</p>
+    <div class="choice" data-q="dist" data-label="How distribution changed" data-ans="letting a finished track reach listeners around the world as soon as it is released" data-ok="Yes. A song no longer has to be pressed and shipped first." data-no="Think about 1980 compared with today."><button>requiring every artist to print physical records</button><button>letting a finished track reach listeners around the world as soon as it is released</button><button>making music more expensive to share</button><button>ending the need for any recording</button></div>
+  </div>
+  <div class="next"><button class="btn">Continue to Your Response →</button></div>
+</section>
+<section class="tab" data-title="Your Response">
+  <h2>Your written response</h2>
+  <div class="act g"><span class="num">5</span><h3>What did technology gain music, and what did it cost?</h3>
+    <p>Pick the one change you want to write about.</p>
+    <select class="sel" data-save="dcat" data-label="The change I chose"><option value="">Choose one</option><option>How music is created</option><option>How music is performed</option><option>How music is distributed</option><option>How music is experienced</option></select>
+    <p>Describe the change in 2 or 3 sentences. Name one benefit and one trade-off.</p>
+    <textarea id="ans-post" data-save="dpost" data-label="Technology and music: the change, one benefit, and one trade-off" placeholder="One change technology made is... A benefit is... A trade-off is..."></textarea>
+    <p>Imagine a classmate who sees your trade-off differently. What might they say, and do you agree? Explain.</p>
+    <textarea id="ans-other" data-save="dother" data-label="A different view of my trade-off, and whether I agree" placeholder="Someone might say... I agree or disagree because..."></textarea>
+  </div>
+  <div class="next"><button class="btn">Continue to Look Back →</button></div>
+</section>
+<section class="tab" data-title="Look Back">
+  <h2>Look back at your first instinct</h2>
+  <div class="act g"><span class="num">6</span>
+    <p>At the start of the week you wrote how you thought a song you heard was made. Here is what you wrote:</p>
+    <div class="key" id="firstGuess"><b class="k">MY FIRST INSTINCT</b><span></span></div>
+    <h3>Now that you know what a DAW holds, how MIDI and audio differ, and whose music is whose, how would you answer?</h3>
+    <textarea id="ans-revisit" data-save="revisit" data-label="My answer now: how technology changed what it means to make music" placeholder="Now I think..."></textarea>
+    <h3>Which part of this week connected most to music you actually listen to?</h3>
+    <input type="text" id="ans-connect" data-save="connect" data-label="The part of the week that connected to music I listen to" placeholder="Name something specific">
+    <h3>What does honest look like when you describe your own creative work?</h3>
+    <textarea id="ans-honestlook" data-save="honestlook" data-label="What honesty looks like when I describe my own creative work" placeholder="Honest means..."></textarea>
+    <p>How confident are you now that you could explain the difference between MIDI and audio?</p>
+    <select class="sel" data-save="conf2" data-label="Confidence at the end: MIDI versus audio (1 to 5)"><option value="">Choose 1 to 5</option><option>1 · not yet</option><option>2</option><option>3</option><option>4</option><option>5 · very confident</option></select>
+  </div>
+  <div class="act"><span class="num">7</span><h3>Before you turn in</h3>
+    <div class="checklist"><label><input type="checkbox"> I sorted the examples and the copyright cases.</label><label><input type="checkbox"> I answered every graded check.</label><label><input type="checkbox"> I wrote my response and revisited my first instinct.</label></div>
+    <p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p>
+    <p><label><b>Your name</b> <input type="text" data-save="name" placeholder="First and last name"></label></p>
+    <button class="btn green" id="pdfBtn">📄 Save my PDF</button>
+  </div>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>A DAW is a studio on a laptop. MIDI stores instructions, and audio stores sound. Chord patterns are free, while melodies, lyrics, and recordings belong to their makers. Know the difference and you can create with confidence and honesty.</div></div>
+</section>
+</main>
+<footer>M/J Music Theory 1 · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="theory.js"></script>
+<script src="deco.js"></script>
+<script>
+(function(){
+  const P='mt1-w36-l3:';
+  function sorter(id,items,cats,key,msgId,okMsg){ const box=document.getElementById(id), msg=document.getElementById(msgId); const got=JSON.parse(localStorage.getItem(P+key)||'{}');
+    items.forEach(([text,ans,why],i)=>{ const d=document.createElement('div'); d.className='it'; d.innerHTML='<p>'+text+'</p><div class="bt"></div><div class="fbk" aria-live="polite"></div>'; const bt=d.querySelector('.bt'), fb=d.querySelector('.fbk');
+      cats.forEach(c=>{ const b=document.createElement('button'); b.textContent=c; b.onclick=()=>{ const r=[].concat(ans).includes(c); bt.querySelectorAll('button').forEach(x=>x.classList.remove('right','wrong')); b.classList.add(r?'right':'wrong'); fb.textContent=r?why:'Not that one. Try another.'; if(r){ got[i]=1; localStorage.setItem(P+key,JSON.stringify(got)); chime(); upd(); } }; bt.appendChild(b); });
+      if(got[i]){ const rb=[...bt.children].find(x=>[].concat(ans).includes(x.textContent)); rb.classList.add('right'); fb.textContent=why; }
+      box.appendChild(d); });
+    function upd(){ const n=Object.keys(got).length; msg.textContent=n+' of '+items.length+' sorted'+(n===items.length?'. '+okMsg:''); } upd();
+    return ()=>Object.keys(got).length===items.length; }
+  window.sortDone=sorter('sorter',[
+    ['One person produces a complete track on a laptop.','Creation','Creation: no band or studio needed.'],
+    ['A live show uses backing tracks and looped samples next to the musicians.','Performance','Performance: recorded and electronic parts join the live ones.'],
+    ['A finished song reaches listeners around the world as soon as it is released.','Distribution','Distribution: how music gets from the maker to the listener.'],
+    ['A listener carries millions of songs on a phone.','Experience','Experience: how people hear and find music.'],
+    ['A band records at home instead of booking a studio.','Creation','Creation: the tools to make a recording are now cheap.'],
+    ['Artists earn much less per play than they once earned from album sales.',['Experience','Distribution'],'Experience or Distribution: streaming changes how music reaches listeners and how artists are paid.']
+  ],['Creation','Performance','Distribution','Experience'],'sort','sortMsg','Every example is in the right place.');
+  window.wasDone=sorter('sorter2',[
+    ['Using the chord pattern C, G, A minor, F in a song you write.','Fine to use','A common chord pattern belongs to no one.'],
+    ['Putting a clip from a famous recording into your track.','Need permission','A recording is protected, even a short clip.'],
+    ['Singing your own new melody over a free chord pattern.','Fine to use','It is your own melody, so it is yours.'],
+    ['Copying the melody of a current pop song and changing the chords.','Need permission','The melody is protected, whatever chords sit under it.'],
+    ['Using a loop from a library, after checking its license allows your use.','Fine to use','Only after you check the license: that is what makes it cleared.']
+  ],['Fine to use','Need permission'],'was','s2Msg','All five decided.');
+  /* chords */
+  const CH=[['C4','E4','G4'],['G3','B3','D4'],['A3','C4','E4'],['F3','A3','C4']], LB=['C','G','Am','F'];
+  const cs=T.staff(document.getElementById('cstaff'),CH.map((n,i)=>({n,label:LB[i],beats:2})),{bars:[]});
+  const hear=()=>cs.play({bpm:80,count:0});
+  document.getElementById('cPlay').onclick=hear; document.getElementById('qPlay').onclick=hear;
+  const MA=[['G4','E4','G4','C5'],['B4','G4','D4','G4'],['A4','E4','A4','C5'],['A4','F4','C4','F4']];
+  const MB=[['E5','D5','C5','E5'],['D5','B4','D5','G4'],['C5','A4','C5','E5'],['C5','A4','F4','F4']];
+  let timers=[], mg=null;
+  function silence(){ T.play([],{}); timers.forEach(clearTimeout); timers=[]; if(mg){ try{ mg.gain.setValueAtTime(0,ac().currentTime); }catch(e){} mg=null; } }
+  function song(mel,msgTxt){ silence(); const c=ac(), b=60/84, t0=c.currentTime+.12; mg=c.createGain(); mg.connect(c.destination);
+    CH.forEach((ch,i)=>{ T.chord(ch,t0+i*4*b,4*b*.95,.2,mg,'organ'); mel[i].forEach((nm,k)=>T.note(nm,t0+(i*4+k)*b,b*.9,.22,mg,'piano')); });
+    document.getElementById('melMsg').textContent=msgTxt; timers.push(setTimeout(()=>document.getElementById('melMsg').textContent='',16*b*1000+400)); }
+  document.getElementById('melA').onclick=()=>song(MA,'Melody A over the chords C, G, A minor, F.');
+  document.getElementById('melB').onclick=()=>song(MB,'Melody B over the same chords. Same chords, a different song.');
+  document.getElementById('melS').onclick=()=>{ silence(); document.getElementById('melMsg').textContent=''; };
+  /* look back */
+  const g=localStorage.getItem('mt1-w36-l1:instinct'); { const sp=document.querySelector('#firstGuess span'); if(g&&g.trim()) sp.textContent=g; else { sp.textContent='(Nothing saved on this device. Write your first answer from memory in the box below.)'; const ta=document.createElement('textarea'), key=document.body.dataset.lesson+':fi', note=document.createElement('div'); ta.id='ans-fi'; ta.dataset.save='fi'; ta.dataset.label='My first instinct, written from memory'; ta.placeholder='At the start I thought...'; ta.value=localStorage.getItem(key)||''; note.className='saved'; ta.addEventListener('input',()=>{ localStorage.setItem(key,ta.value); note.textContent='● saved'; }); sp.parentNode.after(ta,note); } }
+})();
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300000-w36-l3", "title": "Lesson 3 \u00b7 Whose Music Is It?", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false, "selector": "textarea[data-save]"}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300000","tagged":"2026-12-14","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"},{"id":"mo2","state":"MO","label":"Missouri Learning Standards"},{"id":"mo3","state":"MO","label":"Missouri Learning Standards"}],"item":[{"fw":"fl","code":"MU.68.H.2.2","role":"teach"},{"fw":"fl","code":"MU.68.F.3.2","role":"practice"}],"blocks":{"four-ways-technology-changed-music":{"hash":"6666ca20cfa8","tags":[{"fw":"fl","code":"MU.68.H.2.2","role":"teach"},{"fw":"fl","code":"MU.68.F.2.1","role":"teach"}]},"sort-the-examples":{"hash":"95bdc49fc1f0","tags":[{"fw":"fl","code":"MU.68.F.3.2","role":"teach"}]},"free-or-need-permission":{"hash":"50f90c7e78e9","tags":[{"fw":"fl","code":"MU.68.F.3.2","role":"practice"}]},"your-written-response":{"hash":"5539805d3674","tags":[{"fw":"fl","code":"MU.68.H.2.2","role":"assess"}]}}}</script>
+</body></html>

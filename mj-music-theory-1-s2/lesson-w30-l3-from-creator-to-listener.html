@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 3 · From Creator to Listener</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.btn{font-size:16px}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+.msg{min-height:28px;font-weight:600;color:var(--navy);margin:8px 0}.msg.bad{color:var(--no)}
+.stops{display:grid;gap:10px;margin:12px 0}
+.stops .s{display:grid;grid-template-columns:60px 1fr;gap:10px;background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 12px}
+.stops .s .n{width:46px;height:46px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:700;font-size:20px}
+.stops .s.opt .n{background:#8b93a6}
+.stops select,.stops textarea{width:100%;font:inherit;font-size:16px;padding:6px 8px;border-radius:8px;border:1.5px solid var(--line)}
+.stops textarea{min-height:56px;margin-top:6px}
+.routeview{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px;margin:14px 0}
+.routeview .st{background:#fff;border:2px solid var(--navy);border-radius:12px;padding:8px 10px;min-width:150px;max-width:220px;text-align:center}
+.routeview .st b{display:block;color:var(--red);font-size:16px}
+.routeview .ar{align-self:center;font-size:26px;color:var(--red)}
+.ex{background:var(--navy-l);border-radius:12px;padding:10px 14px;margin:10px 0}
+.figs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.figs{grid-template-columns:1fr}}
+</style></head>
+<body data-lesson="mt1-w30-l3" data-hero="img/w30-hero.jpg" data-hero-credit="Photo: William P. Gottlieb (restored by Adam Cuerden), about 1947, Library of Congress. Public domain, via Wikimedia Commons.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · M/J MUSIC THEORY 1</div><h1><a href="index.html" title="Back to the semester map">Lesson 3 · From Creator to Listener</a></h1><div class="meta">Week 30 · Jazz: ii-V-I · Lesson 3 of 3 · 10 points · about 40 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="People Behind the Music">
+<h2>Who stands between a composer and you?</h2><div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to name the roles that carry a piece of music from its creator to a listener.</li><li>I will be able to trace the route of one real song with at least four named stops.</li><li>I will be able to describe one moment of swing I hear in a groove.</li></ul></div><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>When you hear a jazz recording, you hear one moment of a long journey. A jazz musician brings a chart to life in real time, adding improvisation on top of the written chords. But before you ever press play, many other people did their jobs. Every one of those steps is a career in music.</div></div><p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p><p>The path from a composer's idea to a listener's ears runs through many roles. The composer writes the chart. Publishers and copyists prepare and distribute it. Musicians learn the changes. A bandleader hires the players. A venue or a record label produces the performance. Engineers, producers, radio stations and streaming services help carry it the rest of the way.</p><div class="figs"><figure class="fig"><img src="img/w30-gillespie.jpg" alt="A smiling man in round dark glasses and a pinstriped jacket holds a trumpet against his chest; his tie is covered in musical notes" loading="lazy" data-zoom="2.4"><figcaption>Dizzy Gillespie, trumpeter and bandleader, in New York in 1946. Move the magnifying glass over his tie and his hands.<span class="cr">Photo: William P. Gottlieb, about June 1946, Library of Congress. Public domain, via Wikimedia Commons. <a href="https://commons.wikimedia.org/wiki/File:Portrait_of_Dizzy_Gillespie,_Famous_Door,_New_York,_N.Y.,_ca._June_1946.jpg" target="_blank" rel="noopener">Source</a></span></figcaption></figure><figure class="fig"><img src="img/w30-monk.jpg" alt="A man in a beret and thick-framed glasses sits at a piano with both hands on the keys and looks toward the camera" loading="lazy" data-zoom="2"><figcaption>Thelonious Monk, pianist and composer, at Minton's Playhouse in New York, about 1947.<span class="cr">Photo: William P. Gottlieb, about 1947 (restored by Adam Cuerden), Library of Congress. Public domain, via Wikimedia Commons. <a href="https://commons.wikimedia.org/wiki/File:Thelonious_Monk,_Minton%27s_Playhouse,_New_York,_N.Y.,_ca._Sept._1947_(William_P._Gottlieb_06191).jpg" target="_blank" rel="noopener">Source</a></span></figcaption></figure></div><div class="act g"><span class="num">1</span><h3>Look closely</h3><p>What pattern covers the tie in the first photo?</p><div class="choice" data-q="p1" data-label="Gillespie photo: the tie" data-ans="Musical notes" data-ok="Yes, musical notes." data-no="Use the magnifying glass on the tie."><button>Stripes</button><button>Musical notes</button><button>Flowers</button><button>Piano keys</button></div><p>Which instrument is the man in the first photo holding?</p><div class="choice" data-q="p2" data-label="Gillespie photo: the instrument" data-ans="A trumpet" data-ok="Yes, a trumpet with three valves." data-no="Look at the valves under his fingers."><button>A saxophone</button><button>A clarinet</button><button>A trumpet</button><button>A trombone</button></div><p>What is the man in the second photo wearing on his head?</p><div class="choice" data-q="p3" data-label="Monk photo: headwear" data-ans="A beret" data-ok="Yes, a beret." data-no="Look at the top of the picture."><button>A top hat</button><button>A beret</button><button>A baseball cap</button><button>A turban</button></div></div><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="A copyist writes out the individual parts for each player from a composer&#x27;s score or chart. Before computers, this was done by hand.">What is a copyist?</button><button data-a="A producer helps shape a recording: choosing takes, advising the players, and guiding the sound of the finished piece.">What does a producer do?</button><button data-a="Both were composers as well as players. Their tunes are played by jazz groups today.">Did Gillespie and Monk write charts?</button></div><div class="ans"></div></details><div class="next"><button class="btn">Continue to Map the Route →</button></div>
+</section>
+<section class="tab" data-title="Map the Route">
+<h2>Trace one song from creator to listener</h2><p>Pick one real song or jazz recording you know. Trace the route it took from the moment someone had the idea to the moment it reached your ears. Name at least <b>four stops</b> and say what kind of work happens at each.</p><div class="ex"><b>One possible route:</b> a composer writes it, then it is notated or recorded in a studio, then a publisher or label distributes it, then a streaming service or radio station delivers it, then you press play. Different songs take different paths. A song a musician posts online skips the label. A film score adds a director and a music editor.</div><div class="act g" data-done="routeDone"><span class="num">2</span><h3>Your route</h3><p><b>The song or recording:</b></p><input type="text" id="ans-rsong" data-save="rsong" data-label="Route: the song or recording" placeholder="Title and artist"><div class="stops"><div class="s"><div class="n">1</div><div><select data-save="rrole0" data-label="Route stop 1: kind of work" aria-label="Kind of work at stop 1"><option value="">(choose the kind of work)</option><option>Composer or songwriter</option><option>Arranger</option><option>Copyist or music publisher</option><option>Bandleader or musician</option><option>Recording engineer and studio</option><option>Producer</option><option>Record label or distributor</option><option>Radio, streaming service or venue</option><option>Listener</option></select><textarea id="ans-rtext0" data-save="rtext0" data-label="Route stop 1: what happens here" aria-label="What happens at stop 1" placeholder="What happens at this stop?"></textarea></div></div><div class="s"><div class="n">2</div><div><select data-save="rrole1" data-label="Route stop 2: kind of work" aria-label="Kind of work at stop 2"><option value="">(choose the kind of work)</option><option>Composer or songwriter</option><option>Arranger</option><option>Copyist or music publisher</option><option>Bandleader or musician</option><option>Recording engineer and studio</option><option>Producer</option><option>Record label or distributor</option><option>Radio, streaming service or venue</option><option>Listener</option></select><textarea id="ans-rtext1" data-save="rtext1" data-label="Route stop 2: what happens here" aria-label="What happens at stop 2" placeholder="What happens at this stop?"></textarea></div></div><div class="s"><div class="n">3</div><div><select data-save="rrole2" data-label="Route stop 3: kind of work" aria-label="Kind of work at stop 3"><option value="">(choose the kind of work)</option><option>Composer or songwriter</option><option>Arranger</option><option>Copyist or music publisher</option><option>Bandleader or musician</option><option>Recording engineer and studio</option><option>Producer</option><option>Record label or distributor</option><option>Radio, streaming service or venue</option><option>Listener</option></select><textarea id="ans-rtext2" data-save="rtext2" data-label="Route stop 3: what happens here" aria-label="What happens at stop 3" placeholder="What happens at this stop?"></textarea></div></div><div class="s"><div class="n">4</div><div><select data-save="rrole3" data-label="Route stop 4: kind of work" aria-label="Kind of work at stop 4"><option value="">(choose the kind of work)</option><option>Composer or songwriter</option><option>Arranger</option><option>Copyist or music publisher</option><option>Bandleader or musician</option><option>Recording engineer and studio</option><option>Producer</option><option>Record label or distributor</option><option>Radio, streaming service or venue</option><option>Listener</option></select><textarea id="ans-rtext3" data-save="rtext3" data-label="Route stop 4: what happens here" aria-label="What happens at stop 4" placeholder="What happens at this stop?"></textarea></div></div><div class="s opt"><div class="n">5</div><div><select data-save="rrole4" data-label="Route stop 5: kind of work" aria-label="Kind of work at stop 5"><option value="">(choose the kind of work, optional)</option><option>Composer or songwriter</option><option>Arranger</option><option>Copyist or music publisher</option><option>Bandleader or musician</option><option>Recording engineer and studio</option><option>Producer</option><option>Record label or distributor</option><option>Radio, streaming service or venue</option><option>Listener</option></select><textarea id="ans-rtext4" data-save="rtext4" data-label="Route stop 5: what happens here" aria-label="What happens at stop 5" placeholder="What happens at this stop?"></textarea></div></div><div class="s opt"><div class="n">6</div><div><select data-save="rrole5" data-label="Route stop 6: kind of work" aria-label="Kind of work at stop 6"><option value="">(choose the kind of work, optional)</option><option>Composer or songwriter</option><option>Arranger</option><option>Copyist or music publisher</option><option>Bandleader or musician</option><option>Recording engineer and studio</option><option>Producer</option><option>Record label or distributor</option><option>Radio, streaming service or venue</option><option>Listener</option></select><textarea id="ans-rtext5" data-save="rtext5" data-label="Route stop 6: what happens here" aria-label="What happens at stop 6" placeholder="What happens at this stop?"></textarea></div></div></div><h3>Your route at a glance</h3><div class="routeview" id="rview" aria-live="polite"></div><p>Which stop surprised you, or which one do you think most people never think about? One or two sentences.</p><textarea id="ans-rsurp" data-save="rsurp" data-label="Route: the stop that surprised me" placeholder="The stop that surprised me was..."></textarea><div class="msg" id="rmsg" aria-live="polite"></div></div><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="No. There is no single correct route. Any reasonable route with at least four named stops is fine.">Do I need the exact route?</button><button data-a="Yes. Name the kind of work done there. For example, a recording studio, a label, or a radio station.">Can a stop be a person, a company, or a place?</button><button data-a="Think about what you did to hear the song, then work backward: who made the file, who recorded it, who wrote it.">I am not sure about a stop.</button></div><div class="ans"></div></details><div class="next"><button class="btn">Continue to Jazz Listening →</button></div>
+</section>
+<section class="tab" data-title="Jazz Listening">
+<h2>Listen for swing</h2><p>Press play to hear a swing groove: a ride cymbal, a walking bass and piano chords. Listen to the cymbal on the "and" of beats 2 and 4. If you also have a jazz recording you can listen to, use that too.</p><div class="btnrow"><button class="btn green" id="lGo">▶ Hear a swing groove</button><button class="btn ghost" id="lStop">■ Stop</button></div><div class="act g"><span class="num">3</span><h3>Describe a moment of swing</h3><p>If you used a recording, name it (title and artist). If not, write "the groove on this page."</p><input type="text" id="ans-lrec" data-save="lrec" data-label="What I listened to" placeholder="Title and artist, or the groove on this page"><p>Describe one moment where you heard the swing feel clearly. Which beat was it, and which instrument carried it most?</p><textarea id="ans-lmom" data-save="lmom" data-label="A moment where I heard swing: the beat and the instrument" placeholder="I heard swing when..."></textarea><p>What is one other thing you noticed about what you heard?</p><textarea id="ans-lother" data-save="lother" data-label="One other thing I noticed" placeholder="I also noticed..."></textarea></div><div class="next"><button class="btn">Continue to Look Back →</button></div>
+</section>
+<section class="tab" data-title="Look Back">
+<h2>Look back at your first instinct</h2><div class="act g"><span class="num">4</span><p>At the start you guessed why jazz musicians keep returning to the same three-chord pattern. Here is what you wrote:</p><div class="key" id="firstGuess"><b class="k">MY FIRST INSTINCT</b><span></span></div><h3>Now that you have spelled it and played it, how would you answer?</h3><textarea id="ans-revisit" data-save="revisit" data-label="My answer now: why jazz musicians return to ii-V-I" placeholder="Now I think..."></textarea><h3>Which chord symbol was hardest to remember, and why?</h3><textarea id="ans-hard" data-save="hard" data-label="The hardest chord symbol and why" placeholder="The hardest one was..."></textarea><h3>Which role on the path from creator to listener sounds most interesting to you, and why?</h3><textarea id="ans-role" data-save="role" data-label="The most interesting role and why" placeholder="The role that interests me is..."></textarea><p>How confident are you now that you could spell a ii-V-I in a new key?</p><select data-save="conf2" data-label="Confidence at the end (1 to 5)"><option value="">Choose 1 to 5</option><option>1 · not yet</option><option>2</option><option>3</option><option>4</option><option>5 · very confident</option></select></div><div class="act"><span class="num">5</span><h3>Before you turn in</h3><div class="checklist"><label><input type="checkbox"> I looked closely at both photos.</label><label><input type="checkbox"> My route has at least four named stops.</label><label><input type="checkbox"> I described a moment of swing.</label><label><input type="checkbox"> I answered every check and wrote my reflections.</label></div><p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p><p><label><b>Your name</b> <input type="text" data-save="name" placeholder="First and last name"></label></p>
+    <button class="btn green" id="pdfBtn">📄 Save my PDF</button></div><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>From a composer's idea to your ears, every step is somebody's work. And in between, the ii-V-I keeps the music moving.</div></div>
+</section>
+</main>
+<footer>M/J Music Theory 1 · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="theory.js"></script>
+<script src="deco.js"></script>
+<script>
+(function(){
+  const P='mt1-w30-l3:';
+
+  const lsj=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(P+k));return v==null?d:v}catch(e){return d}};
+  const sav=(k,v)=>localStorage.setItem(P+k,JSON.stringify(v));
+  const pc=n=>n.replace(/-?\d$/,'');
+  /* ---------- shared swing band for ii-V-I (synthesized) ---------- */
+  const JK={
+    C:{ii:{sym:'Dm7',n:['D3','F3','A3','C4']},V:{sym:'G7',n:['G3','B3','D4','F4']},I:{sym:'Cmaj7',n:['C4','E4','G4','B4']}},
+    F:{ii:{sym:'Gm7',n:['G3','Bb3','D4','F4']},V:{sym:'C7',n:['C4','E4','G4','Bb4']},I:{sym:'Fmaj7',n:['F3','A3','C4','E4']}},
+    G:{ii:{sym:'Am7',n:['A3','C4','E4','G4']},V:{sym:'D7',n:['D4','F#4','A4','C5']},I:{sym:'Gmaj7',n:['G3','B3','D4','F#4']}}};
+  let NZB; function ride(t,v){ const c=ac(); if(!NZB){ NZB=c.createBuffer(1,c.sampleRate*.5,c.sampleRate); const d=NZB.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1; }
+    const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain(); s.buffer=NZB; f.type='highpass'; f.frequency.value=6500; g.gain.setValueAtTime(v||.07,t); g.gain.exponentialRampToValueAtTime(.001,t+.28); s.connect(f); f.connect(g); g.connect(c.destination); s.start(t); s.stop(t+.3); }
+  const down12=n=>T.midi(n)-12;
+  function JBand(o){ let on=false,timer=null,next=0,n=0; const bpm=o.bpm||116,B=60/bpm;
+    function pump(){ const c=ac(); while(next<c.currentTime+.3){ const beat=n%4,bar=Math.floor(n/4); const t=next; const off=(o.ratio?o.ratio():2)/((o.ratio?o.ratio():2)+1)*B;
+        if(beat===0){ o.curDeg=o.chord(bar); }
+        const ch=JK[o.key()][o.curDeg]; const bass=[ch.n[0],ch.n[1],ch.n[2],ch.n[1]];
+        T.note(down12(bass[beat]),t,B*.9,.3,undefined,'piano');
+        ride(t,beat===0?.09:.07); if(beat===1||beat===3) ride(t+off,.06);
+        if(beat===0) T.chord(ch.n,t,B*1.6,.15); if(beat===1) T.chord(ch.n,t+off,B*.5,.11);
+        const d=Math.max(0,(t-c.currentTime)*1000),dg=o.curDeg; setTimeout(()=>{ if(on&&o.onBeat) o.onBeat(dg,beat,bar); },d);
+        next+=B; n++; } }
+    return { start(){ if(on) return; on=true; n=0; next=ac().currentTime+.1; pump(); timer=setInterval(pump,40); }, stop(){ if(!on) return; on=false; clearInterval(timer); if(o.onStop) o.onStop(); }, get on(){return on;} }; }
+  function hearChord(ns,dur){ T.chord(ns,0,dur||1.8,.2); }
+
+  const rows=[0,1,2,3,4,5].map(i=>({r:document.querySelector('[data-save="rrole'+i+'"]'),t:document.querySelector('[data-save="rtext'+i+'"]')}));
+  const rv=document.getElementById('rview');
+  function good(){ return rows.map((x,i)=>({i,role:x.r.value,txt:x.t.value.trim()})).filter(x=>x.role&&x.txt.length>=10); }
+  function paint(){ const g=good(); rv.innerHTML=g.length?g.map((x,k)=>(k?'<span class="ar" aria-hidden="true">→</span>':'')+'<div class="st"><b>'+x.role+'</b>'+x.txt.replace(/</g,'&lt;').slice(0,80)+'</div>').join(''):'<span>Choose a kind of work and write a few words at each stop.</span>';
+    const m=document.getElementById('rmsg'); m.className='msg'; m.textContent=g.length+' stops complete'+(g.length>=4?'. That is enough.':' (you need at least 4).'); }
+  rows.forEach(x=>{ x.r.addEventListener('change',paint); x.t.addEventListener('input',paint); }); paint();
+  window.routeDone=()=>good().length>=4&&document.getElementById('ans-rsong').value.trim().length>0&&document.getElementById('ans-rsurp').value.trim().length>0;
+  document.getElementById('ans-rsong').addEventListener('input',()=>{});
+  const prog=['ii','V','I','I'];
+  const band=JBand({key:()=>'C',ratio:()=>2,chord:(bar)=>prog[bar%4]});
+  document.getElementById('lGo').onclick=()=>band.start(); document.getElementById('lStop').onclick=()=>band.stop();
+  document.addEventListener('tabshow',()=>band.stop());
+  const fg=localStorage.getItem('mt1-w30-l1:instinct'); document.querySelector('#firstGuess span').textContent=fg&&fg.trim()?fg:'(Nothing saved on this device. Write your first answer from memory in the box below.)';
+  window.pdfExtra=()=>'<h3>My route</h3><ol>'+good().map(x=>'<li><b>'+x.role+'</b>: '+x.txt.replace(/</g,'&lt;')+'</li>').join('')+'</ol><h3>My first instinct</h3><p>'+(fg||'').replace(/</g,'&lt;')+'</p>';
+})();
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300000-w30-l3", "title": "Lesson 3 \u00b7 From Creator to Listener", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false, "selector": "textarea[data-save]"}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300000","tagged":"2026-12-14","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"},{"id":"mo2","state":"MO","label":"Missouri Learning Standards"},{"id":"mo3","state":"MO","label":"Missouri Learning Standards"}],"item":[{"fw":"fl","code":"MU.68.F.2.1","role":"practice"},{"fw":"fl","code":"MU.68.C.1.1","role":"practice"},{"fw":"tx","code":"117.208(c)(1)(A)","role":"practice"}],"blocks":{"your-route":{"hash":"fbdf970a5e39","tags":[{"fw":"fl","code":"MU.68.F.2.1","role":"practice"},{"fw":"tx","code":"117.208(c)(4)(D)","role":"practice"},{"fw":"ar","code":"CN.11","role":"practice"}]},"your-route-at-a-glance":{"hash":"d14e58aa2611","tags":[{"fw":"fl","code":"MU.68.F.2.1","role":"practice"},{"fw":"tx","code":"117.208(c)(4)(D)","role":"practice"},{"fw":"ar","code":"CN.11","role":"practice"}]},"describe-a-moment-of-swing":{"hash":"4caa05bef834","tags":[{"fw":"fl","code":"MU.68.C.1.1","role":"practice"},{"fw":"tx","code":"117.208(c)(1)(A)","role":"practice"}]}}}</script>
+</body></html>

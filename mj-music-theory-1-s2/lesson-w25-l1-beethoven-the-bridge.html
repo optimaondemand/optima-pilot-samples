@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 1 · Beethoven: The Bridge</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.tl{display:flex;gap:4px;margin:14px 0 6px}
+.tl button{border:2px solid var(--navy);background:#fff;color:var(--navy);font:700 17px/1.2 inherit;font-family:inherit;border-radius:10px;padding:14px 8px;cursor:pointer;text-align:center}
+.tl button small{display:block;font-weight:600;font-size:16px;color:var(--muted)}
+.tl button.on{background:var(--navy);color:#fff}.tl button.on small{color:#dfe6f4}
+.tl button.rom{border-color:var(--red)}.tl button.rom.on{background:var(--red);border-color:var(--red)}
+.tl .b1{flex:150}.tl .b2{flex:70}.tl .b3{flex:80}
+.eracard{min-height:92px}
+.bridge{display:grid;grid-template-columns:1fr 36px 1fr 36px 1fr;gap:6px;align-items:stretch;margin:14px 0}
+.bridge .bx{background:#fff;border:2px solid var(--navy);border-radius:12px;padding:12px;font-size:16px}
+.bridge .bx b{display:block;letter-spacing:1px;color:var(--navy);margin-bottom:4px}
+.bridge .mid{border-color:var(--red);background:var(--red-l)}.bridge .mid b{color:var(--red)}
+.bridge .ar{align-self:center;text-align:center;font-size:28px;color:var(--red)}
+@media (max-width:760px){.bridge{grid-template-columns:1fr}.bridge .ar{transform:rotate(90deg)}}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+.vs .side{background:#fff;border:2px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+.vs .side h4{margin:0 0 6px;font-size:18px;color:var(--navy)}
+.meter{height:26px;background:#e7e0cf;border-radius:13px;overflow:hidden;margin:8px 0}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--navy),var(--red));transition:width .18s}
+.mlab{display:flex;justify-content:space-between;font-size:16px;color:var(--muted)}
+@media (max-width:760px){.vs{grid-template-columns:1fr}}
+.rg{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin:10px 0;max-width:640px}
+.rg div{height:44px;border-radius:6px;display:grid;place-items:center;font-size:16px;font-weight:700;border:2px solid var(--line);background:#fff;color:var(--muted)}
+.rg div.rest{border-style:dashed}
+.rg div.short{background:var(--red);border-color:var(--red);color:#fff}
+.rg div.long{background:var(--navy);border-color:var(--navy);color:#fff}
+.rg div.now{outline:4px solid #f0a43a;outline-offset:1px}
+</style></head>
+<body data-lesson="mt1-w25-l1" data-hero="img/w25-hero-beethoven.jpg" data-hero-credit="Joseph Karl Stieler, Beethoven with the manuscript of the Missa solemnis, 1820. Public domain, via Wikimedia Commons.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · M/J MUSIC THEORY 1</div><h1><a href="index.html" title="Back to the semester map">Lesson 1 · Beethoven: The Bridge</a></h1><div class="meta">Week 25 · Romantic Era: Beethoven and Beyond · Lesson 1 of 3 · 10 points · about 40 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Start Here">
+<h2>Romantic music: when the rules start to bend</h2>
+<div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to place the Classical and Romantic periods on a timeline.</li><li>I will be able to explain how Beethoven connects the Classical and Romantic styles.</li><li>I will be able to hear and name Beethoven's four-note motive.</li></ul></div><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Around 1800, composers started asking a bold question: what if the rules are not the point? Today you meet the man who stood with one foot in each world. You will hear the same tune dressed in two styles and then spot four notes that changed music.</div></div><p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p><div class="act"><span class="num">1</span><h3>Your name</h3>
+<input type="text" data-save="name" placeholder="First and last name">
+</div><div class="act g"><span class="num">2</span><h3>First instinct</h3>
+<p>Composers who follow a style's rules write music that sounds balanced and expected. Composers who break them can write something thrilling, or something that just falls apart. <b>When is breaking the rules of a style the right choice for a composer, and when is it just chaos?</b> Two or three sentences. There is no wrong answer.</p><textarea id="ans-instinct" data-save="instinct" data-label="My first instinct: when breaking the rules is the right choice and when it is chaos" placeholder="I think..."></textarea><p>How familiar are you with music from the Romantic period (about 1820 to 1900)?</p><select data-save="conf1" data-label="Familiarity with Romantic music at the start (1 to 5)"><option value="">Choose 1 to 5</option><option>1 · not yet</option><option>2</option><option>3</option><option>4</option><option>5 · very confident</option></select>
+</div>
+<div class="next"><button class="btn">Continue to Three Eras →</button></div>
+</section>
+<section class="tab" data-title="Three Eras">
+<h2>Where the Romantic period fits</h2>
+<p>Music history is told in eras. You already know the Baroque and Classical periods. The <b>Romantic period</b> comes next, from about <b>1820 to 1900</b>. In it, composers made personal feeling the most important goal of music.</p>
+<div class="tl" role="group" aria-label="Timeline of three eras"><button class="b1" data-e="0">BAROQUE<small>c. 1600 to 1750</small></button><button class="b2" data-e="1">CLASSICAL<small>c. 1750 to 1820</small></button><button class="b3 rom on" data-e="2">ROMANTIC<small>c. 1820 to 1900</small></button></div>
+<div class="card eracard" id="eracard" aria-live="polite"></div>
+<div class="act g"><span class="num">3</span><h3>Read the timeline</h3>
+<p>The three buttons are drawn to scale. Press each era and read its card. Then answer.</p><p>The Romantic period is usually dated about...</p><div class="choice" data-q="q1" data-label="The Romantic period dates" data-ans="1820 to 1900" data-ok="Yes. About 1820 to 1900." data-no="Press the red Romantic button and read the dates."><button>1600 to 1750</button><button>1750 to 1820</button><button>1820 to 1900</button><button>1900 to 1950</button></div><p>A piece is dated 1790. It most likely belongs to the...</p><div class="choice" data-q="q-era" data-label="A piece dated 1790" data-ans="Classical period" data-ok="Right. 1790 falls inside the Classical years, about 1750 to 1820." data-no="Find 1790 on the timeline. Which button covers it?"><button>Baroque period</button><button>Classical period</button><button>Romantic period</button><button>Twentieth century</button></div>
+</div>
+<div class="next"><button class="btn">Continue to Beethoven →</button></div>
+</section>
+<section class="tab" data-title="Beethoven">
+<h2>Beethoven: one foot in each world</h2>
+<figure class="fig"><img src="img/w25-beethoven-stieler.jpg" alt="A portrait of Beethoven seated, with a pen and a large page of music, in a dark coat and a white cravat" loading="lazy" data-zoom="2.6"><figcaption>Beethoven (1770 to 1827), painted about 1820. Move the magnifying glass over his hands and the paper.<span class="cr">Image: Joseph Karl Stieler, Beethoven with the manuscript of the Missa solemnis, 1820, Wikimedia Commons. Public domain. <a href="https://commons.wikimedia.org/wiki/File:Joseph_Karl_Stieler%27s_Beethoven_mit_dem_Manuskript_der_Missa_solemnis.jpg" target="_blank" rel="noopener">Source</a></span></figcaption></figure><p><b>Ludwig van Beethoven</b> was trained as a Classical composer. He studied with Haydn. His early symphonies keep the balanced forms and clean harmony of that style. But his mature music pushed far beyond Classical rules.</p>
+<div class="bridge"><div class="bx"><b>CLASSICAL ROOTS</b>Studied with Haydn. Balanced forms. Clear, clean harmony.</div><div class="ar" aria-hidden="true">→</div><div class="bx mid"><b>BEETHOVEN, 1770 to 1827</b>Symphony No. 3, the "Eroica." The Moonlight Sonata. The Ninth Symphony.</div><div class="ar" aria-hidden="true">→</div><div class="bx"><b>ROMANTIC ERA</b>Intense feeling. Large orchestras. Extreme dynamics. Program music.</div></div>
+<p>His Third Symphony, the <b>Eroica</b> (1803), was longer, louder, and more emotionally raw than the symphonies before it. It is often called a <b>turning point</b> toward the Romantic style. In 1824 he finished his Ninth Symphony. By then he was deaf, yet he wrote one of the most powerful works in music, and it adds a choir to the symphony.</p>
+<div class="act g"><span class="num">4</span><h3>Look closely, then check</h3>
+<p>Look at the painting. What is Beethoven holding in his hands?</p><div class="choice" data-q="p1" data-label="What Beethoven holds in the portrait" data-ans="A pencil and a large book of handwritten music" data-ok="Yes. He holds a pencil in one hand and a thick book of handwritten music in the other." data-no="Use the magnifying glass on his hands and the page."><button>A pencil and a large book of handwritten music</button><button>A violin and a bow</button><button>A conductor&#x27;s baton and a top hat</button><button>A sealed letter and a candle</button></div><p>Which detail shows Beethoven's Classical roots?</p><div class="choice" data-q="q-roots" data-label="A Classical root of Beethoven" data-ans="He studied with Haydn" data-ok="Yes. Haydn taught him, and his early symphonies keep the Classical balance." data-no="Check the left box of the diagram."><button>He studied with Haydn</button><button>He wrote only for solo piano</button><button>He lived in the twentieth century</button><button>He refused to write symphonies</button></div><p>Why is Beethoven's Third Symphony, the Eroica (1803), often called a turning point?</p><div class="choice" data-q="q3" data-label="Why the Eroica is a turning point" data-ans="It was bigger, longer, and more emotionally intense than the Classical symphonies before it" data-ok="Right. It stretched the size and feeling of the symphony toward the Romantic style." data-no="Reread the paragraph about the Eroica."><button>It was bigger, longer, and more emotionally intense than the Classical symphonies before it</button><button>It was the first symphony Beethoven ever wrote</button><button>It was written for a single solo instrument</button><button>It was the first symphony ever composed</button></div><p>Which fact is true of Beethoven's Ninth Symphony (1824)?</p><div class="choice" data-q="q9" data-label="Beethoven&#x27;s Ninth Symphony" data-ans="He was deaf when he wrote it, and it adds a choir" data-ok="Yes. A deaf composer added voices to the symphony orchestra." data-no="Reread the end of the paragraph above."><button>It was his very first symphony</button><button>He was deaf when he wrote it, and it adds a choir</button><button>It was written in the Baroque style</button><button>It uses only solo instruments</button></div>
+</div><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="He was trained in the Classical style, and his early music keeps it. His later music is bigger and more personal, and the Romantic composers followed that direction. He sits between the two eras.">Why do people say Beethoven was a bridge?</button><button data-a="He had heard music all his life, so he could imagine the sound of the notes from the page. He lost his hearing gradually, and he kept composing.">How could Beethoven write music if he was deaf?</button><button data-a="Many people see it as a turning point, not a starting line. Eras blend into each other, so historians say it points the way toward Romantic music.">Is it true that the Eroica started the Romantic era?</button><button data-a="A motive is a very short musical idea, a few notes, that a composer can repeat and change many times in one piece.">What is a motive?</button></div><div class="ans"></div></details>
+<div class="next"><button class="btn">Continue to Two Eras →</button></div>
+</section>
+<section class="tab" data-title="Two Eras">
+<h2>Same tune, two eras</h2>
+<div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Here is one short tune in C major. I will dress it in two ways. Listen with your eyes closed the first time. Then watch the loudness meter while it plays again.</div></div><div class="vs"><div class="side"><h4>Classical-style treatment</h4><p>Even loudness, small sound, plain chords.</p><button class="btn" id="pc">▶ Play</button><div class="meter"><i id="mc"></i></div><div class="mlab"><span>soft</span><span>loud</span></div></div><div class="side"><h4>Romantic-style treatment</h4><p>Wider loud and soft, a fuller sound, more weight in the bass.</p><button class="btn" id="pr">▶ Play</button><div class="meter"><i id="mr"></i></div><div class="mlab"><span>soft</span><span>loud</span></div></div></div>
+<div class="act g"><span class="num">5</span><h3>What changed?</h3>
+<p>Play both versions at least once, then answer.</p><div class="choice" data-q="q-cmp" data-label="Two versions of one tune" data-ans="The Romantic-style version swelled from very soft to loud and sounded fuller" data-ok="Yes. The notes of the tune are the same. The size and the loud-soft range changed." data-no="Play both again. Does the meter move the same way in both?"><button>The Romantic-style version swelled from very soft to loud and sounded fuller</button><button>The Romantic-style version was played in a different key</button><button>The Romantic-style version used different notes in the melody</button><button>The Romantic-style version was exactly as loud all the way through</button></div><p>Which version felt more personal to you, and why? One or two sentences.</p><textarea id="ans-feel" data-save="feel" data-label="Which version felt more personal and why" placeholder="The version that felt more personal was... because..."></textarea>
+</div>
+<div class="next"><button class="btn">Continue to The Motive →</button></div>
+</section>
+<section class="tab" data-title="The Motive">
+<h2>Four notes that changed music</h2>
+<p>The first movement of Beethoven's <b>Symphony No. 5</b> in C minor starts with a <b>motive</b>: a tiny idea of three short notes and one long note. Then he plays it again one step lower. He builds the whole movement from this fragment.</p>
+<div id="mot"></div><p><button class="btn" id="motp">▶ Hear the motive</button> <button class="btn ghost" id="slow">▶ Hear it slowly</button></p>
+<p>Here is the rhythm of the first statement, in eighth-note beats. The motive starts after a short rest.</p>
+<div class="rg" id="rg" aria-label="One rest, three short notes, then one long note"><div class="rest">rest</div><div class="short">short</div><div class="short">short</div><div class="short">short</div><div class="long">LONG</div><div class="long">·</div><div class="long">·</div><div class="long">·</div></div>
+<div class="act g"><span class="num">6</span><h3>Count the short notes</h3>
+<p>How many short notes come before the long note?</p><div class="choice" data-q="q-mot" data-label="Short notes in the motive" data-ans="Three" data-ok="Yes: three short notes, then one long note." data-no="Press the play button and count, or count the red boxes."><button>Two</button><button>Three</button><button>Four</button><button>Five</button></div>
+</div><div class="listen"><h3>Beethoven, Symphony No. 5, first movement</h3><div class="lf"><b>Listen for:</b> the opening motive in the first seconds, then how many times you can catch it in the first minute. It comes back in many instruments, loud and soft.</div><audio controls preload="none" src="audio/w25-beethoven5-i.mp3"></audio><p class="credit">Audio: Beethoven, Symphony No. 5, first movement, Musopen recording, Wikimedia Commons. Public domain. <a href="https://commons.wikimedia.org/wiki/File:Ludwig_van_Beethoven_-_symphony_no._5_in_c_minor,_op._67_-_i._allegro_con_brio.ogg" target="_blank" rel="noopener">Source</a></p></div><div class="act g"><span class="num">7</span><h3>Your listening notes</h3>
+<p>Listen to the first minute. About how many times did you hear the motive? Type a number.</p><input type="text" id="ans-count" data-save="count" data-label="How many times I heard the motive in the first minute" placeholder="A number, such as 8"><p>Pick one moment and say what changed about the motive there: louder or softer, higher or lower, or a different instrument.</p><textarea id="ans-moment" data-save="moment" data-label="A moment where the motive changed" placeholder="At about ... the motive sounded ... because ..."></textarea>
+</div>
+<div class="next"><button class="btn">Continue to Wrap Up →</button></div>
+</section>
+<section class="tab" data-title="Wrap Up">
+<h2>Wrap up: the bridge in your own words</h2>
+<div class="act g"><span class="num">8</span><h3>One Classical, one Romantic</h3>
+<p>Beethoven connects two styles. Name <b>one thing in his music that is Classical</b> and <b>one thing that is Romantic</b>. Use details from this lesson.</p><textarea id="ans-bridge" data-save="bridge" data-label="One Classical and one Romantic thing about Beethoven" placeholder="Classical: ... Romantic: ..."></textarea>
+</div><div class="act"><span class="num">9</span><h3>Before you turn in</h3>
+<div class="checklist"><label><input type="checkbox"> I watched the loudness meter and answered the check about the two versions.</label><label><input type="checkbox"> I counted the motive and wrote one listening note.</label><label><input type="checkbox"> I answered every check and wrote my first instinct.</label></div>
+<p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p>
+<button class="btn green" id="pdfBtn">📄 Save my PDF</button>
+</div>
+</section>
+</main>
+<footer>M/J Music Theory 1 · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="theory.js"></script>
+<script src="deco.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+function hear(id,seq,o){ const b=$(id); if(b) b.onclick=()=>T.play(seq,o||{}); }
+function stf(id,items,o){ o=o||{}; const el=$(id); const s=T.staff(el,items,o); const b=$(id+'p'); if(b) b.onclick=()=>s.play({bpm:o.bpm||80,count:o.count||0,voice:o.voice}); return s; }
+function kbd(id,o){ return T.keyboard($(id),o); }
+/* play events with their own volume: ev=[{t:beats,n:'C4' or [..],d:beats,v:0.2}] */
+function playEv(ev,bpm,voice,onnote,onend){ const c=ac(), b=60/bpm, t0=c.currentTime+.08, ts=[]; let end=0;
+  ev.forEach((e,i)=>{ const t=t0+e.t*b, d=e.d*b*.95; end=Math.max(end,e.t+e.d);
+    if(Array.isArray(e.n)) T.chord(e.n,t,d,e.v||.2,undefined,e.voice||voice); else if(e.n!=null) T.note(e.n,t,d,e.v||.2,undefined,e.voice||voice);
+    if(onnote) ts.push(setTimeout(()=>onnote(i,e),(t-c.currentTime)*1000)); });
+  if(onend) ts.push(setTimeout(onend,end*b*1000+80));
+  return {stop(){ ts.forEach(clearTimeout); }}; }
+
+/* one 4-measure tune in C major, built from the feature switches */
+function phraseEvents(o){
+  const mel=[['C4',0],['E4',1],['G4',2],['E4',3],['F4',4],['A4',5],['C5',6],[o.chrom?'Eb5':'A4',7],['D5',8],['B4',9],['G4',10],['B4',11],['C5',12,4]];
+  const ch=[[['C3','E3','G3'],0,2],[['C3','E3','G3'],2,2],[['C3','F3','A3'],4,2],[o.chrom?['F#2','A2','C3','Eb3']:['C3','F3','A3'],6,2],[['B2','D3','G3'],8,2],[['B2','D3','G3'],10,2],[['C3','E3','G3'],12,4]];
+  const bass=[['C2',0],['F2',4],['G2',8],['C2',12]];
+  /* loudness per beat: even, or wide with a sudden drop */
+  const wide=[.05,.05,.06,.06,.08,.11,.14,.18,.23,.27,.3,.32,.07,.07,.07,.07];
+  const flat=.17;
+  const vol=b=>o.dyn?wide[Math.min(15,Math.floor(b))]:flat;
+  /* tempo freedom: beat length multipliers; a slow-down at the end */
+  const F=o.rub?[1,1,1,1,.92,.9,.9,.92,1.08,1.14,1.2,1.3,1.5,1.6,1.7,1.9]:Array(16).fill(1);
+  const cum=[0]; F.forEach((f,i)=>cum.push(cum[i]+f));
+  const tm=b=>{ const i=Math.min(15,Math.floor(b)); return cum[i]+(b-i)*F[i]; };
+  const ev=[];
+  mel.forEach(([n,b,d])=>{ const dd=(d||1); const t=tm(b), e=tm(b+dd)-t; const v=vol(b)*(o.big?1.15:1.2);
+    ev.push({t,n,d:e,v,kind:'mel',b}); if(o.big) ev.push({t,n:n.replace(/\d/,x=>(+x-1)),d:e,v:v*.55,kind:'dbl',b,voice:'organ'}); });
+  ch.forEach(([n,b,d])=>{ const t=tm(b), e=tm(b+d)-t; ev.push({t,n,d:e,v:vol(b)*(o.big?.9:.8),kind:'chord',b}); if(o.big) ev.push({t,n,d:e,v:vol(b)*.6,kind:'pad',b,voice:'organ'}); });
+  if(o.big) bass.forEach(([n,b])=>{ const t=tm(b), e=tm(b+(b==12?4:4))-t; ev.push({t,n,d:e,v:vol(b)*1.1,kind:'bass',b}); });
+  return {ev,end:cum[16],vol};
+}
+function playPhrase(o,onbeat,onend){ const p=phraseEvents(o); const bpm=84;
+  return playEv(p.ev,bpm,undefined,(i,e)=>{ if(e.kind==='mel'&&onbeat) onbeat(e.b,p.vol(e.b),e.n); },()=>{ onend&&onend(); }); }
+
+(function(){
+  const ERA=[['Baroque, about 1600 to 1750','Bach and Handel. Ornate melodies over a steady bass line, and loud and soft changing in sudden steps called terraced dynamics.'],
+    ['Classical, about 1750 to 1820','Haydn and Mozart. Balanced phrases, clear forms such as sonata form, and clean harmony.'],
+    ['Romantic, about 1820 to 1900','Beethoven\'s later music through Tchaikovsky. Big feeling, bigger orchestras, wide loud and soft, and music about stories and homelands.']];
+  const card=$('eracard'); function era(i){ card.innerHTML='<b>'+ERA[i][0]+'</b><p>'+ERA[i][1]+'</p>'; document.querySelectorAll('.tl button').forEach(b=>b.classList.toggle('on',+b.dataset.e===i)); }
+  document.querySelectorAll('.tl button').forEach(b=>b.onclick=()=>era(+b.dataset.e)); era(2);
+  /* two versions with a meter */
+  function ver(btn,meter,o){ $(btn).onclick=()=>{ const m=$(meter); playPhrase(o,(b,v)=>{ m.style.width=Math.min(100,v*300)+'%'; },()=>{ m.style.width='0%'; }); }; }
+  ver('pc','mc',{}); ver('pr','mr',{big:true,dyn:true});
+  /* the motive */
+  const s=T.staff($('mot'),[{n:'G4',label:'short'},{n:'G4',label:'short'},{n:'G4',label:'short'},{n:'Eb4',label:'LONG',open:true},{n:'F4',label:'short'},{n:'F4',label:'short'},{n:'F4',label:'short'},{n:'D4',label:'LONG',open:true}],{bars:[2,3,6],dx:62,alt:'Treble clef: G G G E-flat, then F F F D'});
+  function mseq(){ return [['G4',.5],['G4',.5],['G4',.5],['Eb4',2],['F4',.5],['F4',.5],['F4',.5],['D4',2]]; }
+  function mp(bpm){ const idx=[0,1,2,3,4,5,6,7]; const rgd=[...$('rg').children]; return T.play(mseq(),{bpm,voice:'organ',onnote:i=>{ s.clear(); s.hi(i); rgd.forEach(x=>x.classList.remove('now')); if(i<4) rgd[i+1].classList.add('now'); },onend:()=>{ s.clear(); rgd.forEach(x=>x.classList.remove('now')); }}); }
+  $('motp').onclick=()=>mp(110); $('slow').onclick=()=>mp(60);
+})();
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300000-w25-l1", "title": "Lesson 1 \u00b7 Beethoven: The Bridge", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false, "selector": "textarea[data-save]"}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300000","tagged":"2026-12-14","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"},{"id":"mo2","state":"MO","label":"Missouri Learning Standards"},{"id":"mo3","state":"MO","label":"Missouri Learning Standards"}],"item":[{"fw":"fl","code":"MU.68.H.2.3","role":"teach"},{"fw":"tx","code":"117.208(c)(4)(B)","role":"teach"},{"fw":"al","code":"16","role":"teach"},{"fw":"mo","code":"MU:Re7B.6b","role":"teach"},{"fw":"mo2","code":"MU:Re7B.7b","role":"teach"},{"fw":"mo3","code":"MU:Re7B.8b","role":"teach"},{"fw":"ar","code":"RE.7","role":"teach"}],"blocks":{"where-the-romantic-period-fits":{"hash":"6697c1c789ba","tags":[{"fw":"fl","code":"MU.68.H.2.3","role":"teach"},{"fw":"tx","code":"117.208(c)(4)(B)","role":"teach"},{"fw":"al","code":"16","role":"teach"},{"fw":"mo","code":"MU:Re7B.6b","role":"teach"},{"fw":"mo2","code":"MU:Re7B.7b","role":"teach"},{"fw":"mo3","code":"MU:Re7B.8b","role":"teach"},{"fw":"ar","code":"RE.7","role":"teach"}]},"beethoven-one-foot-in-each-world":{"hash":"24f4468ef0e1","tags":[{"fw":"fl","code":"MU.68.H.2.3","role":"teach"},{"fw":"tx","code":"117.208(c)(4)(B)","role":"teach"},{"fw":"al","code":"16","role":"teach"},{"fw":"mo","code":"MU:Re7B.6b","role":"teach"},{"fw":"mo2","code":"MU:Re7B.7b","role":"teach"},{"fw":"mo3","code":"MU:Re7B.8b","role":"teach"},{"fw":"ar","code":"RE.7","role":"teach"}]},"what-changed":{"hash":"1fd55e7dac2e","tags":[{"fw":"fl","code":"MU.68.C.1.2","role":"practice"},{"fw":"al","code":"17","role":"practice"},{"fw":"ar","code":"RE.8","role":"practice"},{"fw":"mo","code":"MU:Re8A.6a","role":"practice"},{"fw":"mo2","code":"MU:Re8A.7a","role":"practice"},{"fw":"mo3","code":"MU:Re8A.8a","role":"practice"}]},"your-listening-notes":{"hash":"65be87012e13","tags":[{"fw":"fl","code":"MU.68.C.1.1","role":"practice"},{"fw":"tx","code":"117.208(c)(1)(A)","role":"practice"}]},"wrap-up-the-bridge-in-your-own-words":{"hash":"95bd303424f4","tags":[{"fw":"fl","code":"MU.68.H.2.3","role":"practice"},{"fw":"tx","code":"117.208(c)(4)(B)","role":"practice"},{"fw":"al","code":"16","role":"practice"},{"fw":"mo","code":"MU:Re7B.6b","role":"practice"},{"fw":"mo2","code":"MU:Re7B.7b","role":"practice"},{"fw":"mo3","code":"MU:Re7B.8b","role":"practice"},{"fw":"ar","code":"RE.7","role":"practice"}]}}}</script>
+</body></html>

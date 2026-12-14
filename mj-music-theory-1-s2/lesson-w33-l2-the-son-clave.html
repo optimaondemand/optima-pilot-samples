@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 2 · The Son Clave</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.btn{font-size:16px}
+.ctl select,select,input[type=text],textarea{font-size:16px}
+.cgrid{display:grid;grid-template-columns:78px repeat(8,1fr);gap:4px;align-items:center;margin:6px 0}
+.cgrid .lab{font-size:16px;font-weight:700;color:var(--navy);letter-spacing:.5px}
+.cgrid .hd{font-size:16px;text-align:center;color:var(--muted)}
+.cgrid .cell{height:40px;border-radius:6px;border:1.5px solid var(--line);background:#fff;cursor:pointer;padding:0}
+.cgrid .cell:nth-child(odd){background:#f4efe2}
+.cgrid .cell.on{background:var(--red);border-color:var(--red)}
+.cgrid .cell.show{background:var(--navy);border-color:var(--navy)}
+.cgrid .cell.now{outline:3px solid var(--red);outline-offset:1px}
+.cgrid .cell.ro{cursor:default}
+.group{display:flex;gap:4px;margin:2px 0 10px 82px}
+.group div{border:2px solid var(--red);border-top:none;border-radius:0 0 10px 10px;text-align:center;font-weight:700;color:var(--red);font-size:20px;padding:2px 0}
+.stage{background:linear-gradient(135deg,#fff,#f1f3fb);border-radius:14px;padding:14px 16px;margin:10px 0}
+.ab{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0;align-items:center}
+.ctl{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:8px 0}
+.ctl label{font-size:16px;font-weight:600;color:var(--navy)}
+.ctl select{font:inherit;font-size:16px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:#fff}
+.labmsg{min-height:26px;font-size:16px;margin:6px 0;color:var(--navy);font-weight:600}
+.pad{display:block;width:100%;max-width:520px;height:120px;margin:10px 0;border-radius:16px;border:3px solid var(--navy);background:#fff;color:var(--navy);font:700 24px/1 "Segoe UI",system-ui,sans-serif;cursor:pointer}
+.pad.hit{background:var(--red);color:#fff;border-color:var(--red)}
+.minis{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;margin:10px 0}
+.minis .m{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px}
+.minis .m b{color:var(--navy);font-size:18px}
+.res{width:100%;border-collapse:collapse;margin:10px 0;font-size:16px}
+.res td,.res th{border:1.5px solid var(--line);padding:8px 10px;text-align:left}
+.res th{background:#f4efe2;color:var(--navy)}
+@media (max-width:760px){.cgrid{grid-template-columns:52px repeat(8,1fr)}.group{margin-left:56px}}
+.live{display:grid;grid-template-columns:70px repeat(16,1fr);gap:3px;align-items:center;margin:8px 0}
+.live .lab{font-size:16px;font-weight:700;color:var(--navy)}
+.live .c{height:26px;border-radius:5px;border:1.5px solid var(--line);background:#fff}
+.live .c.b2{margin-left:6px}
+.live .c.on{background:var(--navy);border-color:var(--navy)}
+.live .c.on.red{background:var(--red);border-color:var(--red)}
+.live .c.now{outline:3px solid var(--red);outline-offset:1px}
+.layers{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.layers button{font:600 16px/1 inherit;font-family:inherit;padding:10px 14px;border-radius:999px;border:2px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer}
+.layers button.on{background:var(--navy);color:#fff}
+.layers button.flip{border-color:var(--red);color:var(--red)}
+.layers button.flip.on{background:var(--red);color:#fff}
+.mhead{font-weight:700;color:var(--navy);margin:10px 0 0;font-size:18px}
+@media (max-width:760px){.live{grid-template-columns:52px repeat(16,1fr)}}
+</style></head>
+<body data-lesson="mt1-w33-l2" data-hero="img/w33-hero2.jpg" data-hero-credit="Photo: Jack Delano, Farm Security Administration, 1941, Library of Congress. Public domain.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · M/J MUSIC THEORY 1</div><h1><a href="index.html" title="Back to the semester map">Lesson 2 · The Son Clave</a></h1><div class="meta">Week 33 · Global Rhythmic Traditions · Lesson 2 of 3 · 10 points · about 45 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="The Clave">
+  <h2>The son clave</h2>
+  <div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to give the positions of the 3-2 and 2-3 son clave.</li><li>I will be able to explain what the clave does in an ensemble.</li><li>I will be able to see that the three-side of the clave is a tresillo.</li></ul></div>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>The clave, Spanish for key or keystone, is the foundational rhythm of Afro-Cuban music. It is a pattern that stretches over two bars. Every other instrument either lines up with it or leans against it on purpose. Let me show you exactly where the strokes fall.</div></div>
+  <p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p>
+  <p>The <b>son clave</b> has five strokes over two bars. It comes in two forms, and the only difference is which bar comes first.</p>
+  <div class="card"><h3 style="margin-top:0">3-2 son clave</h3><ul><li><b>Bar 1 (the 3-side):</b> positions 1, 4, and 7. In counts: beat 1, the "and" of 2, and beat 4.</li><li><b>Bar 2 (the 2-side):</b> positions 3 and 5. In counts: beat 2 and beat 3.</li></ul></div>
+  <div class="stage"><div class="mhead">3-2 son clave</div><div id="g32"></div></div>
+  <div class="card"><h3 style="margin-top:0">2-3 son clave</h3><p>Swap the bars.</p><ul><li><b>Bar 1 (the 2-side):</b> positions 3 and 5. In counts: beat 2 and beat 3.</li><li><b>Bar 2 (the 3-side):</b> positions 1, 4, and 7. In counts: beat 1, the "and" of 2, and beat 4.</li></ul></div>
+  <div class="stage"><div class="mhead">2-3 son clave</div><div id="g23"></div></div>
+  <div class="ab"><button class="btn green" id="h32">▶ Hear the 3-2 clave</button><button class="btn green" id="h23">▶ Hear the 2-3 clave</button><button class="btn ghost" id="hStop">■ Stop</button></div>
+  <div class="key"><b class="k">KEY POINT</b>The 3-side of the clave is the tresillo: positions 1, 4, and 7. The 2-side is positions 3 and 5. The clave is not a drum part. It is a reference point: every other instrument lines up with it or plays against it on purpose.</div>
+  <div class="act g"><span class="num">1</span><h3>Check the clave</h3>
+    <p>1. The clave in Afro-Cuban music works as...</p>
+    <div class="choice" data-q="cl1" data-label="The job of the clave" data-ans="the rhythmic anchor that all the other instruments relate to" data-ok="Yes. Players align to it, or play against it on purpose." data-no="Reread the key point: is it a melody, a chord pattern, or a reference?"><button>the melody that the singer follows</button><button>the chord progression under the song</button><button>the rhythmic anchor that all the other instruments relate to</button><button>the time signature printed at the start</button></div>
+    <p>2. In the 3-2 son clave, how many attacks are in bar 1?</p>
+    <div class="choice" data-q="cl2" data-label="Bar 1 of the 3-2 clave" data-ans="3 attacks" data-ok="Right: three, on positions 1, 4, and 7." data-no="In 3-2, the 3 comes first."><button>2 attacks</button><button>4 attacks</button><button>3 attacks</button><button>1 attack</button></div>
+    <p>3. In the 2-3 son clave, how many attacks are in bar 2?</p>
+    <div class="choice" data-q="cl3" data-label="Bar 2 of the 2-3 clave" data-ans="3 attacks" data-ok="Yes. The 2-3 swaps the bars, so the three-side comes second." data-no="In 2-3, the 2 comes first and the 3 comes second."><button>3 attacks</button><button>2 attacks</button><button>1 attack</button><button>4 attacks</button></div>
+  </div>
+  <details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs">
+    <button data-a="Clave is Spanish for key or keystone. The pattern keeps the whole rhythm in place, like the keystone of an arch.">What does clave mean?</button>
+    <button data-a="Both are used. A song is written for one of them, and the band stays with it. Musicians say a part is on clave when it fits.">Which form is used more, 3-2 or 2-3?</button>
+    <button data-a="Not always. Even when nobody plays it, the musicians feel it and organize their parts around it.">Is the clave always heard?</button>
+    <button data-a="In a real band the clave is two wooden sticks struck together. In this lesson it is a wooden tick made in your browser.">How do the strokes become sound?</button>
+  </div><div class="ans"></div></details>
+  <div class="next"><button class="btn">Continue to Build It →</button></div>
+</section>
+<section class="tab" data-title="Build It">
+  <h2>Build both claves</h2>
+  <div class="act g" data-done="buildDone"><span class="num">2</span><h3>Place the five strokes</h3>
+    <p>Choose which clave to build. Click boxes to place its five strokes across the two bars. Then press Check. Build both.</p>
+    <div class="ctl"><label>Build the <select id="form"><option value="32">3-2 son clave</option><option value="23">2-3 son clave</option></select></label></div>
+    <div class="stage"><div id="gB"></div>
+    <p><button class="btn" id="hearMine">▶ Hear mine</button> <button class="btn green" id="checkMine">Check my clave</button> <button class="btn ghost" id="clearMine">Clear</button></p>
+    <div class="labmsg" id="bmsg" aria-live="polite"></div>
+    <p>Built so far: <b id="blist">none</b></p></div>
+  </div>
+  <div class="act g"><span class="num">3</span><h3>Apply it</h3>
+    <p>1. Which description is the 3-2 son clave?</p>
+    <div class="choice" data-q="cl4" data-label="Applied: describe the 3-2 clave" data-ans="Bar 1 on positions 1, 4, 7. Bar 2 on positions 3, 5." data-ok="Yes. The three-side first, then positions 3 and 5." data-no="In 3-2 the three-side comes first and it is the tresillo: 1, 4, 7."><button>Bar 1 on positions 1, 3, 5. Bar 2 on positions 2, 5.</button><button>Bar 1 on positions 3, 5. Bar 2 on positions 1, 4, 7.</button><button>Bar 1 on positions 1, 4, 8. Bar 2 on positions 3, 5.</button><button>Bar 1 on positions 1, 4, 7. Bar 2 on positions 3, 5.</button></div>
+    <p>2. In the 2-3 son clave, which positions does bar 2 use?</p>
+    <div class="choice" data-q="cl5" data-label="Applied: bar 2 of the 2-3 clave" data-ans="1, 4, and 7" data-ok="Right. In 2-3 the bars swap, so bar 2 is the three-side." data-no="Swap the bars of the 3-2 clave."><button>3 and 5</button><button>1, 4, and 7</button><button>1 and 5</button><button>2, 5, and 8</button></div>
+  </div>
+  <div class="next"><button class="btn">Continue to Band Lab →</button></div>
+</section>
+<section class="tab" data-title="Band Lab">
+  <h2>Band lab: the clave holds it together</h2>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Here is a tiny band written to fit the 3-2 clave. Turn the layers on one at a time. Then flip the clave to 2-3 without changing the band, and listen to what happens to the fit.</div></div>
+  <div class="act g" data-done="bandDone"><span class="num">4</span><h3>Layer the band</h3>
+    <p>The <b>bass</b> in this lab is a simple part written for the lab. It plays on positions 1, 4, and 7 in bar 1 and on positions 1 and 5 in bar 2. The <b>chords</b> play on beats 1 and 3 of each bar.</p>
+    <div class="layers" id="layers"><button data-l="clave" class="on">Clave</button><button data-l="bass">Bass</button><button data-l="chords">Chords</button><button data-l="click">Click</button></div>
+    <div class="ab"><button class="btn green" id="bGo">▶ Start the band</button><button class="btn ghost" id="bStop">■ Stop</button><button class="btn flip" id="flip" style="border:2px solid var(--red);color:var(--red);background:#fff;font-weight:600">Flip the clave to 2-3</button></div>
+    <div class="live" id="live" aria-hidden="true"></div>
+    <div class="labmsg" id="bandmsg" aria-live="polite"></div>
+    <p>Turn on all four layers, play the band, and flip the clave. What happened to the way the parts fit together? Which part could you lean on to find beat 1?</p>
+    <textarea id="ans-flip" data-save="flip" data-label="Band lab: what happened when the clave flipped, and what I leaned on" placeholder="When I flipped the clave, I heard..."></textarea>
+  </div>
+  <div class="next"><button class="btn">Continue to Tap Lab →</button></div>
+</section>
+<section class="tab" data-title="Tap Lab">
+  <h2>Tap lab: clap it with the click</h2>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Now you do the playing. You will hear a four-beat count-in and then only the click. Tap the big pad, or press the space bar, on every attack of the pattern. Start with the tresillo, then the 3-2 clave, then the 2-3 clave.</div></div>
+  <div class="act g" data-done="tapDone" data-obl-immersive="a rhythm you tap against a click: the tresillo, then the 3-2 clave, then the 2-3 clave, scored on how many attacks you land in time"><span class="num">5</span><h3>Tap each pattern in time</h3>
+    <div class="ctl"><label>Pattern <select id="lvl"><option value="tres">Tresillo (positions 1, 4, 7)</option><option value="c32">3-2 son clave</option><option value="c23">2-3 son clave</option></select></label><label>Speed <select id="ltempo"><option value="64">Slow</option><option value="80" selected>Medium</option></select></label><label><input type="checkbox" id="guide" checked> Show the grid while I tap</label></div>
+    <div class="stage"><div id="gT"></div></div>
+    <div class="ab"><button class="btn" id="tHear">▶ Hear the pattern first</button><button class="btn green" id="tGo">▶ Start: count-in, then tap</button><button class="btn ghost" id="tStop">■ Stop</button></div>
+    <button class="pad" id="pad" aria-label="Tap pad">TAP</button>
+    <div class="labmsg" id="tmsg" aria-live="polite"></div>
+    <table class="res" id="tres"><tr><th>Pattern</th><th>Best score</th></tr><tr><td>Tresillo</td><td id="b-tres">not tried</td></tr><tr><td>3-2 son clave</td><td id="b-c32">not tried</td></tr><tr><td>2-3 son clave</td><td id="b-c23">not tried</td></tr></table>
+    <p>Which pattern was hardest to keep in time, and what did you do to keep your place?</p>
+    <textarea id="ans-tap" data-save="tap" data-label="Tap lab: the hardest pattern and how I kept my place" placeholder="The hardest was... I kept my place by..."></textarea>
+  </div>
+  <div class="next"><button class="btn">Continue to Turn In →</button></div>
+</section>
+<section class="tab" data-title="Turn In">
+  <h2>Wrap up</h2>
+  <div class="act g"><span class="num">6</span><h3>Say it in your own words</h3>
+    <p>Explain the difference between the 3-2 and the 2-3 son clave, and say which positions each bar uses.</p>
+    <textarea id="ans-diff" data-save="diff" data-label="3-2 versus 2-3 son clave in my own words" placeholder="In the 3-2 clave bar 1 uses... In the 2-3 clave..."></textarea>
+  </div>
+  <div class="act"><span class="num">7</span><h3>Before you turn in</h3>
+    <div class="checklist"><label><input type="checkbox"> I built both claves on the grids.</label><label><input type="checkbox"> I tried the band lab and flipped the clave.</label><label><input type="checkbox"> I tapped all three patterns against the click.</label><label><input type="checkbox"> I answered every check.</label></div>
+    <p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p>
+    <p><label><b>Your name</b> <input type="text" data-save="name" placeholder="First and last name"></label></p>
+    <button class="btn green" id="pdfBtn">📄 Save my PDF</button>
+  </div>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Two bars, five strokes, and a whole tradition lines up with it. Next you will find where these rhythms show up in the music you hear.</div></div>
+</section>
+</main>
+<footer>M/J Music Theory 1 · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="theory.js"></script>
+<script src="deco.js"></script>
+<script>
+(function(){
+  const P='mt1-w33-l2:';
+  /* rhythm helpers: eighth-note grid, sounds, looper, tap scoring */
+  const TRES=[0,3,6], C32=[0,3,6,10,12], C23=[2,4,8,11,14];
+  const CNT=['1','&','2','&','3','&','4','&'];
+  function env(t,d,v,dest){ const c=ac(),g=c.createGain(); g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(v,t+.004); g.gain.exponentialRampToValueAtTime(.001,t+d); g.connect(dest||c.destination); return g; }
+  function wood(t,v,dest){ const c=ac(),o=c.createOscillator(); o.type='sine'; o.frequency.value=2300; o.connect(env(t,.09,v,dest)); o.start(t); o.stop(t+.12); const o2=c.createOscillator(); o2.type='triangle'; o2.frequency.value=1150; o2.connect(env(t,.06,v*.4,dest)); o2.start(t); o2.stop(t+.08); }
+  function mkGrid(el,bars,o={}){ el.innerHTML=''; el.classList.add('rg'); const cells=[];
+    for(let b=0;b<bars;b++){ const g=document.createElement('div'); g.className='cgrid'; let h='<span class="lab">position</span>'+CNT.map((_,i)=>'<span class="hd">'+(i+1)+'</span>').join('')+'<span class="lab">count</span>'+CNT.map(x=>'<span class="hd">'+x+'</span>').join('')+'<span class="lab">'+(o.rowLabel||(bars>1?'bar '+(b+1):'attack'))+'</span>'; g.innerHTML=h;
+      for(let i=0;i<8;i++){ const c=document.createElement('button'); c.type='button'; c.className='cell'+(o.ro?' ro':''); c.setAttribute('aria-label','Bar '+(b+1)+', position '+(i+1)+', count '+CNT[i]); if(o.ro) c.tabIndex=-1; g.appendChild(c); cells.push(c); }
+      el.appendChild(g); }
+    return {cells,show(set,cls){ cells.forEach((c,k)=>{ c.classList.toggle(cls||'show',set.includes(k)); }); },now(k){ cells.forEach((c,i)=>c.classList.toggle('now',i===k)); }}; }
+  function Loop(bpm,len,onStep,onVis){ const E=60/bpm/2; let on=false,next=0,n=0,timer=null,t0=0;
+    function pump(){ const c=ac(); while(next<c.currentTime+.25){ const s=n%len; onStep(next,s,n); const d=Math.max(0,(next-c.currentTime)*1000); const k=s; setTimeout(()=>{ if(on&&onVis) onVis(k); },d); next+=E; n++; } }
+    return {E,start(){ if(on) return; on=true; n=0; t0=ac().currentTime+.12; next=t0; pump(); timer=setInterval(pump,40); },stop(){ on=false; clearInterval(timer); if(onVis) onVis(-1); },get on(){return on;},get t0(){return t0;}}; }
+
+  const flags=JSON.parse(localStorage.getItem(P+'f')||'{}'), sv=()=>localStorage.setItem(P+'f',JSON.stringify(flags));
+  let cur=null; const stopCur=()=>{ if(cur){ cur.stop(); cur=null; } };
+  /* tab 1 */
+  const g32=mkGrid(document.getElementById('g32'),2,{ro:true,rowLabel:null}); g32.show(C32);
+  const g23=mkGrid(document.getElementById('g23'),2,{ro:true}); g23.show(C23);
+  function playClave(pat,gr){ stopCur(); const lp=Loop(80,16,(t,s,n)=>{ if(n>=48){ if(n===48) setTimeout(()=>{ lp.stop(); },50); return; } if(s%2===0) T.click(t,s===0); if(pat.includes(s)) wood(t,.5); },s=>gr.now(s)); cur=lp; lp.start(); }
+  document.getElementById('h32').onclick=()=>playClave(C32,g32);
+  document.getElementById('h23').onclick=()=>playClave(C23,g23);
+  document.getElementById('hStop').onclick=()=>{ stopCur(); g32.now(-1); g23.now(-1); };
+  /* tab 2 build */
+  const gB=mkGrid(document.getElementById('gB'),2,{}); const mine=new Set(JSON.parse(localStorage.getItem(P+'mine')||'[]')); const form=document.getElementById('form');
+  const paint=()=>{ gB.show([...mine],'on'); localStorage.setItem(P+'mine',JSON.stringify([...mine])); };
+  gB.cells.forEach((c,i)=>c.onclick=()=>{ mine.has(i)?mine.delete(i):mine.add(i); paint(); }); paint();
+  const done=JSON.parse(localStorage.getItem(P+'done')||'{}'); const list=()=>{ document.getElementById('blist').textContent=[done['32']?'3-2':'',done['23']?'2-3':''].filter(Boolean).join(' and ')||'none'; }; list();
+  document.getElementById('hearMine').onclick=()=>{ stopCur(); const lp=Loop(80,16,(t,s,n)=>{ if(n>=32){ if(n===32) setTimeout(()=>lp.stop(),50); return; } if(s%2===0) T.click(t,s===0); if(mine.has(s)) wood(t,.5); },s=>gB.now(s)); cur=lp; lp.start(); };
+  document.getElementById('clearMine').onclick=()=>{ mine.clear(); paint(); document.getElementById('bmsg').textContent=''; };
+  document.getElementById('checkMine').onclick=()=>{ const m=document.getElementById('bmsg'), f=form.value, want=f==='32'?C32:C23, s=[...mine].sort((a,b)=>a-b).join();
+    if(s===want.join()){ done[f]=1; localStorage.setItem(P+'done',JSON.stringify(done)); list(); m.textContent='That is the '+(f==='32'?'3-2':'2-3')+' son clave.'+(done['32']&&done['23']?' Both are built.':' Now build the other one.'); chime(); }
+    else { const b1=[...mine].filter(i=>i<8).length, b2=[...mine].filter(i=>i>=8).length; const other=(f==='32'?C23:C32).join(); if(s===other) m.textContent='That is the other clave, with the bars swapped. For '+(f==='32'?'3-2':'2-3')+', put the '+(f==='32'?'three':'two')+'-stroke bar first.'; else m.textContent='Not yet. You have '+b1+' strokes in bar 1 and '+b2+' in bar 2. '+(f==='32'?'The 3-2 needs 3 then 2: positions 1, 4, 7, then 3, 5.':'The 2-3 needs 2 then 3: positions 3, 5, then 1, 4, 7.'); } };
+  form.onchange=()=>{ mine.clear(); paint(); document.getElementById('bmsg').textContent=''; };
+  window.buildDone=()=>!!(done['32']&&done['23']);
+  /* tab 3 band */
+  const BASS1=[0,3,6], BASS2=[8,12], on={clave:true,bass:false,chords:false,click:false}; let flipped=false, master=null;
+  const live=document.getElementById('live'); const rows=['clave','bass']; const lc={};
+  rows.forEach(r=>{ const l=document.createElement('span'); l.className='lab'; l.textContent=r; live.appendChild(l); lc[r]=[]; for(let i=0;i<16;i++){ const c=document.createElement('span'); c.className='c'+(i===8?' b2':''); live.appendChild(c); lc[r].push(c); } });
+  function paintLive(){ const cl=flipped?C23:C32; lc.clave.forEach((c,i)=>{ c.classList.toggle('on',on.clave&&cl.includes(i)); c.classList.add('red'); }); lc.bass.forEach((c,i)=>c.classList.toggle('on',on.bass&&(BASS1.includes(i)||BASS2.includes(i)))); }
+  paintLive();
+  const bmsg=document.getElementById('bandmsg'); let band=null;
+  function bandStart(){ if(band) return; master=ac().createGain(); master.gain.value=.9; master.connect(ac().destination);
+    band=Loop(88,16,(t,s)=>{ const cl=flipped?C23:C32; if(on.clave&&cl.includes(s)) wood(t,.5,master); if(on.bass&&(BASS1.includes(s)||BASS2.includes(s))) T.note(s%8===6?'G2':'C3',t,.3,.34,master); if(on.chords&&(s===0||s===4||s===8||s===12)) T.chord(['C4','E4','G4'],t,.55,.14,master); if(on.click&&s%2===0) T.click(t,s===0,master); },i=>{ [...lc.clave,...lc.bass].forEach(c=>c.classList.remove('now')); if(i>=0){ lc.clave[i].classList.add('now'); lc.bass[i].classList.add('now'); } }); band.start(); flags.played=1; sv(); }
+  function bandStop(){ if(band){ band.stop(); band=null; } if(master){ try{ master.gain.setValueAtTime(0,ac().currentTime); }catch(e){} } }
+  document.getElementById('bGo').onclick=()=>{ stopCur(); bandStart(); };
+  document.getElementById('bStop').onclick=bandStop;
+  document.querySelectorAll('#layers button').forEach(b=>b.onclick=()=>{ const l=b.dataset.l; on[l]=!on[l]; b.classList.toggle('on',on[l]); paintLive(); if(Object.values(on).every(Boolean)&&band) flags.all=1; sv(); });
+  document.getElementById('flip').onclick=e=>{ if(!(flags.all&&band)){ bmsg.textContent='Turn on all four layers and start the band first.'; return; } flipped=!flipped; e.target.textContent=flipped?'Flip the clave back to 3-2':'Flip the clave to 2-3'; paintLive();
+    if(flipped){ flags.flip=1; sv(); bmsg.textContent='The band was written for the 3-2 clave. Now the clave has its two-stroke bar first, so its accents no longer line up with the bass in bar 1. Hear the clash?'; } else bmsg.textContent='Back in 3-2: the clave and the bass fit again.'; };
+  window.bandDone=()=>!!(flags.all&&flags.flip&&document.getElementById('ans-flip').value.trim());
+  /* tab 4 tap lab */
+  const LV={tres:{name:'Tresillo',bars:[TRES,TRES,TRES,TRES],len:8},c32:{name:'3-2 son clave',bars:[C32.filter(i=>i<8),C32.filter(i=>i>=8).map(i=>i-8),C32.filter(i=>i<8),C32.filter(i=>i>=8).map(i=>i-8)],len:8},c23:{name:'2-3 son clave',bars:[C23.filter(i=>i<8),C23.filter(i=>i>=8).map(i=>i-8),C23.filter(i=>i<8),C23.filter(i=>i>=8).map(i=>i-8)],len:8}};
+  const gT=mkGrid(document.getElementById('gT'),1,{ro:true,rowLabel:'attack'}); const lvl=document.getElementById('lvl'), tempo=document.getElementById('ltempo'), tmsg=document.getElementById('tmsg'), pad=document.getElementById('pad'), guide=document.getElementById('guide');
+  const best=JSON.parse(localStorage.getItem(P+'best')||'{}');
+  function showBest(){ ['tres','c32','c23'].forEach(k=>{ document.getElementById('b-'+k).textContent=best[k]!==undefined?best[k]+'%':'not tried'; }); } showBest();
+  function paintGuide(bar){ const pat=LV[lvl.value].bars[Math.max(0,Math.min(3,bar))]; gT.show(guide.checked?pat:[]); } paintGuide(0); lvl.onchange=()=>{ paintGuide(0); }; guide.onchange=()=>paintGuide(0);
+  let tap=null; /* {t0,E,taps:[],lp,targets} */
+  function scoreRun(targets,taps,E){ const win=Math.min(.2,.48*E); const used=new Set(); let hit=0; targets.forEach(tt=>{ let bj=-1,bd=1e9; taps.forEach((x,j)=>{ if(used.has(j)) return; const d=Math.abs(x-tt); if(d<bd){ bd=d; bj=j; } }); if(bj>=0&&bd<=win){ used.add(bj); hit++; } }); return {hit,n:targets.length,extra:taps.length-used.size}; }
+  function doTap(){ pad.classList.add('hit'); setTimeout(()=>pad.classList.remove('hit'),90); wood(ac().currentTime,.35); if(tap&&tap.live) tap.taps.push(ac().currentTime); }
+  pad.addEventListener('pointerdown',e=>{ e.preventDefault(); doTap(); });
+  document.addEventListener('keydown',e=>{ if(e.code==='Space'&&tap&&tap.live&&!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||'')){ e.preventDefault(); if(!e.repeat) doTap(); } });
+  function stopTap(){ if(tap&&tap.lp) tap.lp.stop(); tap=null; gT.now(-1); }
+  document.getElementById('tStop').onclick=()=>{ stopTap(); tmsg.textContent='Stopped.'; };
+  document.getElementById('tHear').onclick=()=>{ stopTap(); const L=LV[lvl.value], b=+tempo.value; const lp=Loop(b,8,(t,s,n)=>{ const bar=Math.floor(n/8); if(bar>=4){ if(n===32) setTimeout(()=>{ lp.stop(); },50); return; } paintGuideTime(bar); if(s%2===0) T.click(t,s===0); if(L.bars[bar].includes(s)) wood(t,.5); },s=>gT.now(s)); tap={lp,live:false}; lp.start(); };
+  function paintGuideTime(bar){ const d=Math.max(0,0); setTimeout(()=>{ gT.show(LV[lvl.value].bars[bar]); },0); }
+  document.getElementById('tGo').onclick=()=>{ stopTap(); const L=LV[lvl.value], b=+tempo.value, E=60/b/2; const id=lvl.value; paintGuide(0);
+    tap={taps:[],live:false,targets:[],E};
+    const lp=Loop(b,8,(t,s,n)=>{ const bar=Math.floor(n/8); /* bar 0 = count-in, bars 1-4 = scored */
+      if(n>=40){ if(n===40) setTimeout(()=>finish(id),Math.max(100,(t-ac().currentTime)*1000+350)); return; }
+      if(s%2===0) T.click(t,s===0);
+      if(bar>=1){ if(L.bars[bar-1].includes(s)) tap.targets.push(t); } },
+      (s)=>{ gT.now(s); });
+    tap.lp=lp; lp.start(); tap.live=true; tmsg.textContent='Count-in: 1, 2, 3, 4. Then tap the attacks.';
+    /* grid follows bars */ let k=0; tap.timer=setInterval(()=>{ if(!tap||!tap.lp.on){ clearInterval(tap&&tap.timer); return; } const el=ac().currentTime-tap.lp.t0, bar=Math.floor(el/(E*8))-1; if(bar>=0&&bar<4) paintGuide(bar); else gT.show([]); },80); };
+  function finish(id){ if(!tap) return; const r=scoreRun(tap.targets,tap.taps,tap.E); const pct=r.n?Math.round(100*r.hit/r.n):0; tap.live=false; clearInterval(tap.timer); tap.lp.stop(); tap=null;
+    if(best[id]===undefined||pct>best[id]) best[id]=pct; localStorage.setItem(P+'best',JSON.stringify(best)); showBest(); flags['tried_'+id]=1; sv();
+    tmsg.textContent='You landed '+r.hit+' of '+r.n+' attacks in time ('+pct+'%) with '+r.extra+' extra tap'+(r.extra===1?'':'s')+'.'+(pct>=75?' Strong.':' Try it again, and keep your eyes on the grid and your ears on the click.'); if(pct>=75) chime(); gT.show(LV[id].bars[0]); }
+  window.tapDone=()=>!!(flags.tried_tres&&flags.tried_c32&&flags.tried_c23&&document.getElementById('ans-tap').value.trim());
+  document.addEventListener('tabshow',()=>{ stopCur(); bandStop(); stopTap(); });
+  window.pdfExtra=()=>'<h3>Tap lab best scores</h3><p>Tresillo: '+(best.tres!==undefined?best.tres+'%':'not tried')+'. 3-2 clave: '+(best.c32!==undefined?best.c32+'%':'not tried')+'. 2-3 clave: '+(best.c23!==undefined?best.c23+'%':'not tried')+'.</p><h3>Claves built</h3><p>3-2: '+(done['32']?'yes':'no')+'. 2-3: '+(done['23']?'yes':'no')+'.</p>';
+})();
+</script>
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300000-w33-l2", "title": "Lesson 2 \u00b7 The Son Clave", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false, "selector": "textarea[data-save]"}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300000","tagged":"2026-12-14","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"},{"id":"mo2","state":"MO","label":"Missouri Learning Standards"},{"id":"mo3","state":"MO","label":"Missouri Learning Standards"}],"item":[{"fw":"tx","code":"117.208(c)(1)(B)","role":"teach"},{"fw":"tx","code":"117.208(c)(1)(C)","role":"teach"}],"blocks":{"3-2-son-clave":{"hash":"980571652a57","tags":[{"fw":"tx","code":"117.208(c)(1)(B)","role":"teach"},{"fw":"tx","code":"117.208(c)(1)(C)","role":"teach"}]},"apply-it":{"hash":"e69377450bda","tags":[{"fw":"tx","code":"117.208(c)(1)(B)","role":"practice"},{"fw":"tx","code":"117.208(c)(1)(C)","role":"practice"}]},"tap-lab-clap-it-with-the-click":{"hash":"2fc98ab65b30","tags":[{"fw":"tx","code":"117.208(c)(5)(E)","role":"practice"}]},"wrap-up":{"hash":"a56826026f39","tags":[{"fw":"tx","code":"117.208(c)(1)(B)","role":"practice"},{"fw":"tx","code":"117.208(c)(1)(C)","role":"practice"}]}}}</script>
+</body></html>

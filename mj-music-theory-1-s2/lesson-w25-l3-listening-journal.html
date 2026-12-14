@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 3 · Your Listening Journal</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.ctable{width:100%;border-collapse:collapse;margin:12px 0;font-size:17px;background:#fff;border-radius:12px;overflow:hidden}
+.ctable th{background:var(--navy);color:#fff;text-align:left;padding:10px 12px}
+.ctable td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+.ctable td:first-child{font-weight:700;color:var(--navy)}
+@media (max-width:640px){.ctable{font-size:16px}.ctable th,.ctable td{padding:8px}}
+.iv{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+.iv div{background:#fff;border:2px solid var(--line);border-radius:12px;padding:14px}
+.iv div b{display:block;letter-spacing:1px;margin-bottom:4px}
+.iv .a b{color:var(--navy)}.iv .a{border-top:6px solid var(--navy)}
+.iv .b b{color:var(--red)}.iv .b{border-top:6px solid var(--red)}
+@media (max-width:640px){.iv{grid-template-columns:1fr}}
+.words{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.words span{background:var(--navy-l);color:var(--navy);border-radius:999px;padding:5px 14px;font-weight:600;font-size:16px}
+.jp{border-left:6px solid var(--red);background:#fff;border-radius:0 12px 12px 0;padding:10px 16px;margin:12px 0}
+.jp b{color:var(--red);letter-spacing:1px}
+textarea.long{min-height:150px}
+</style></head>
+<body data-lesson="mt1-w25-l3" data-hero="img/w25-hero-chopin.jpg" data-hero-credit="Ary Scheffer, Portrait of Frederic Chopin, 1847. Public domain, via Wikimedia Commons.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · M/J MUSIC THEORY 1</div><h1><a href="index.html" title="Back to the semester map">Lesson 3 · Your Listening Journal</a></h1><div class="meta">Week 25 · Romantic Era: Beethoven and Beyond · Lesson 3 of 3 · 10 points · about 45 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Seven Composers">
+<h2>Seven Romantic composers</h2>
+<div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to name seven major Romantic composers and what each is known for.</li><li>I will be able to write a three-paragraph listening journal about a Romantic piece.</li><li>I will be able to compare what a composer may have intended with the effect the music had on me.</li></ul></div><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>You have heard the features. Now you meet the people behind them, and then you do what a music critic does: listen closely and write about it, including a guess about what the composer wanted.</div></div><p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p><div class="act"><span class="num">1</span><h3>Your name</h3>
+<input type="text" data-save="name" placeholder="First and last name">
+</div><table class="ctable"><thead><tr><th>Composer</th><th>Dates</th><th>Known for</th></tr></thead><tbody><tr><td>Beethoven</td><td>1770 to 1827</td><td>9 symphonies, 32 piano sonatas, the bridge between Classical and Romantic</td></tr><tr><td>Schubert</td><td>1797 to 1828</td><td>More than 600 lieder, the "Unfinished" Symphony</td></tr><tr><td>Chopin</td><td>1810 to 1849</td><td>Solo piano: nocturnes, etudes, mazurkas, polonaises</td></tr><tr><td>Schumann</td><td>1810 to 1856</td><td>Piano music, songs, connections to literature</td></tr><tr><td>Brahms</td><td>1833 to 1897</td><td>4 symphonies, Classical form with Romantic emotion</td></tr><tr><td>Wagner</td><td>1813 to 1883</td><td>Opera as "music drama," revolutionary harmony</td></tr><tr><td>Tchaikovsky</td><td>1840 to 1893</td><td>Ballets such as <i>Swan Lake</i> and <i>The Nutcracker</i>, symphonies, concertos</td></tr></tbody></table>
+<p><b>Lieder</b> (one song is a <b>Lied</b>) are German art songs for solo voice and piano. Schubert wrote more than 600 of them and made the art song and the song cycle famous. Beethoven's <i>An die ferne Geliebte</i> (1816) is often called the first song cycle.</p>
+<figure class="fig"><img src="img/w25-chopin-scheffer.jpg" alt="A portrait painting of Frederic Chopin, a pale man with dark hair, in a dark coat" loading="lazy"><figcaption>Frederic Chopin (1810 to 1849), painted by Ary Scheffer in 1847. He wrote mostly for solo piano.<span class="cr">Image: Ary Scheffer, Portrait of Frederic Chopin, 1847, Wikimedia Commons. Public domain. <a href="https://commons.wikimedia.org/wiki/File:Ary_Scheffer_Chopin_portrait_Dordrecht_Museum_1847.jpg" target="_blank" rel="noopener">Source</a></span></figcaption></figure><div class="act g"><span class="num">2</span><h3>Who and what?</h3>
+<p>The term <b>lieder</b> refers to...</p><div class="choice" data-q="q5" data-label="What lieder are" data-ans="German art songs for solo voice and piano" data-ok="Yes. Voice and piano, a poem set to music." data-no="Reread the paragraph about lieder above the picture."><button>A type of orchestral overture</button><button>A form of instrumental program music</button><button>A Baroque counterpoint technique</button><button>German art songs for solo voice and piano</button></div><p>Which composer is most closely tied to turning opera into "music drama" with revolutionary harmony?</p><div class="choice" data-q="q7" data-label="The composer of music drama" data-ans="Wagner" data-ok="Right. Wagner." data-no="Look at the Known for column of the table."><button>Schubert</button><button>Wagner</button><button>Chopin</button><button>Brahms</button></div><p>Which Romantic composer wrote mostly for solo piano, including nocturnes, etudes, and mazurkas?</p><div class="choice" data-q="q10" data-label="The solo piano composer" data-ans="Chopin" data-ok="Yes. Chopin." data-no="Find &quot;Solo piano&quot; in the table."><button>Chopin</button><button>Brahms</button><button>Wagner</button><button>Tchaikovsky</button></div>
+</div><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="Scores by composers who died long ago are in the public domain. Your teacher can point you to a free score library.">Where can I find scores by these composers?</button><button data-a="Use the player on the next tab. It gives you the piece or a long excerpt so you can write about what you hear. A longer listen gives you more to write about.">Do I have to listen to a whole symphony?</button><button data-a="That is useful information. Write what in the music bothered you. Dislike is a response, and you can name the dynamics or the sound that caused it.">What if I do not like the piece I picked?</button><button data-a="The notes and instruments are what the music does. The effect is what happens inside you when you hear it. A journal can describe both.">What is the difference between the notes and the effect?</button></div><div class="ans"></div></details>
+<div class="next"><button class="btn">Continue to Choose and Listen →</button></div>
+</section>
+<section class="tab" data-title="Choose and Listen">
+<h2>Choose a piece and listen</h2>
+<p>Pick <b>one piece</b> from the list below. Listen to it all the way through at least once, with headphones if you can. Take rough notes in your head or in the box in the next step.</p>
+<div class="listen"><h3>Beethoven, Symphony No. 5, first movement</h3><div class="lf"><b>Listen for:</b> the famous four-note motive and how Beethoven builds tension with it.</div><audio controls preload="none" src="audio/w25-beethoven5-i.mp3"></audio><p class="credit">Audio: Beethoven, Symphony No. 5, first movement, Musopen recording, Wikimedia Commons. Public domain. <a href="https://commons.wikimedia.org/wiki/File:Ludwig_van_Beethoven_-_symphony_no._5_in_c_minor,_op._67_-_i._allegro_con_brio.ogg" target="_blank" rel="noopener">Source</a></p></div><div class="listen"><h3>Chopin, Nocturne in E-flat major, Op. 9 No. 2</h3><div class="lf"><b>Listen for:</b> a singing right-hand melody over a rocking left-hand accompaniment, and the decorations near the ends of phrases.</div><audio controls preload="none" src="audio/w25-chopin-nocturne-op9-2.mp3"></audio><p class="credit">Audio: Chopin, Nocturne in E-flat major, Op. 9 No. 2, played by Peter Johnston, Musopen, Wikimedia Commons. CC0. <a href="https://commons.wikimedia.org/wiki/File:Chopin_Nocturne_No._2_in_E_Flat_Major,_Op._9.ogg" target="_blank" rel="noopener">Source</a></p></div><div class="listen"><h3>Brahms, Symphony No. 1, fourth movement (excerpt)</h3><div class="lf"><b>Listen for:</b> the slow, dark opening and the long, singing horn call that comes after it.</div><audio controls preload="none" src="audio/w25-brahms1-iv-excerpt.mp3"></audio><p class="credit">Audio: Brahms, Symphony No. 1, fourth movement (first six and a half minutes), Musopen Symphony Orchestra, Wikimedia Commons. CC0. <a href="https://commons.wikimedia.org/wiki/File:Brahms,_Symphony_No._1_in_C_Minor,_Op._68_-_IV._Adagio_-_Pi%C3%B9_andante_-_Allegro_non_troppo,_ma_con_brio.ogg" target="_blank" rel="noopener">Source</a></p></div><div class="act g"><span class="num">3</span><h3>Your choice</h3>
+<p>Which piece are you writing about?</p><select data-save="piece" data-label="The piece I chose for my journal"><option value="">Choose one</option><option>Beethoven, Symphony No. 5, first movement</option><option>Chopin, Nocturne in E-flat major, Op. 9 No. 2</option><option>Brahms, Symphony No. 1, fourth movement (excerpt)</option></select>
+</div>
+<div class="next"><button class="btn">Continue to Write the Journal →</button></div>
+</section>
+<section class="tab" data-title="Write the Journal">
+<h2>Write your three-paragraph journal</h2>
+<p>Write in your own words. Two to five sentences per paragraph is plenty. Use words from this course:</p>
+<div class="words"><span>dynamics</span><span>tempo</span><span>texture</span><span>chromaticism</span><span>orchestration</span><span>melody</span><span>motive</span><span>program music</span></div>
+<div class="act g"><span class="num">4</span><h3>Paragraph 1: describe the music</h3>
+<p>What did you hear? Describe the <b>dynamics</b>, the <b>instruments</b>, any <b>themes</b> you recognized, and any <b>tempo changes</b>.</p><textarea class="long" id="ans-p1" data-save="p1" data-label="Journal paragraph 1: describing the music" placeholder="The piece begins ... The instruments ... The tempo ..."></textarea>
+</div><div class="act g"><span class="num">5</span><h3>Paragraph 2: your response and one Romantic feature</h3>
+<p>How did the music make you feel? Which Romantic feature did you hear most clearly: <b>expanded orchestra, chromaticism, extreme dynamics, program music, or nationalism</b>? Give one <b>specific moment</b> as your example.</p><textarea class="long" id="ans-p2" data-save="p2" data-label="Journal paragraph 2: my response and one Romantic feature" placeholder="This music made me feel ... The feature I heard most clearly was ... At about ... I heard ..."></textarea>
+</div><div class="iv"><div class="a"><b>INTENT</b>What you think the composer wanted a listener to feel or picture. This is your guess, made from listening, before you read anything about the piece.</div><div class="b"><b>IMPACT</b>What the music actually did to you. Use music words: dynamics, tempo, texture, chromaticism, and so on.</div></div>
+<div class="act g"><span class="num">6</span><h3>Paragraph 3: intent and impact</h3>
+<div class="jp"><b>YOUR PARAGRAPH NEEDS THREE THINGS</b><br>1. Your guess about what the composer wanted a listener to feel or picture (the intent).<br>2. The actual effect the music had on you (the impact), in music words.<br>3. Do the two match? Name one moment where the music delivered what you guessed, or surprised you by doing something different.</div><textarea class="long" id="ans-p3" data-save="p3" data-label="Journal paragraph 3: composer intent versus effect on the listener" placeholder="I think the composer wanted ... The music actually made me ... These match / do not match because ... At about ... "></textarea>
+</div>
+<div class="next"><button class="btn">Continue to Your Response →</button></div>
+</section>
+<section class="tab" data-title="Your Response">
+<h2>Your response: one composer, one feature</h2>
+<div class="act g"><span class="num">7</span><h3>Pick a composer and a work</h3>
+<p>Choose one Romantic composer from the table and describe <b>one work</b> by that composer. Then state <b>one specific musical feature</b> that makes the work feel Romantic to you. Give a detail: a moment, an instrument, a dynamic, or a word about the harmony.</p><select data-save="composer" data-label="The composer I chose"><option value="">Choose a composer</option><option>Beethoven</option><option>Schubert</option><option>Chopin</option><option>Schumann</option><option>Brahms</option><option>Wagner</option><option>Tchaikovsky</option></select><input type="text" id="ans-work" data-save="work" data-label="The work I chose" placeholder="Title of one work by that composer"><textarea id="ans-feature" data-save="feature" data-label="A specific musical feature that makes the work feel Romantic" placeholder="In this work, ... makes it feel Romantic to me because ..."></textarea>
+</div>
+<div class="next"><button class="btn">Continue to Look Back →</button></div>
+</section>
+<section class="tab" data-title="Look Back">
+<h2>Look back at your first instinct</h2>
+<div class="act g"><span class="num">8</span><p>At the start you answered a question about breaking the rules of a style. Here is what you wrote:</p><div class="key" id="firstGuess"><b class="k">MY FIRST INSTINCT</b><span></span></div><h3>Now that you have heard Beethoven, the six Romantic features, and one piece you chose, how would you answer differently?</h3><textarea id="ans-revisit" data-save="revisit" data-label="My answer now: when breaking the rules is the right choice and when it is chaos" placeholder="Now I think..."></textarea><h3>Which Romantic feature surprised you most, or was hardest to hear clearly?</h3><input type="text" id="ans-surprise" data-save="surprise" data-label="The Romantic feature that surprised me or was hardest to hear" placeholder="Feature, and why"><p>How confident are you now that you can identify Romantic features in a piece of music?</p><select data-save="conf2" data-label="Confidence at the end (1 to 5)"><option value="">Choose 1 to 5</option><option>1 · not yet</option><option>2</option><option>3</option><option>4</option><option>5 · very confident</option></select><h3>Following your ear</h3><p>Curiosity means following your ear into unfamiliar music. What is one piece from this lesson that you want to hear more of, and what made you curious?</p><textarea id="ans-curious" data-save="curious" data-label="One piece I want to hear more of" placeholder="I want to hear more of ... because ..."></textarea></div>
+<div class="act"><span class="num">9</span><h3>Before you turn in</h3>
+<div class="checklist"><label><input type="checkbox"> My journal has three paragraphs, and paragraph 2 names a specific moment.</label><label><input type="checkbox"> Paragraph 3 has my guess about intent and the actual effect on me.</label><label><input type="checkbox"> I answered every check, wrote my composer response, and revisited my first instinct.</label></div>
+<p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p>
+<button class="btn green" id="pdfBtn">📄 Save my PDF</button>
+</div>
+</section>
+</main>
+<footer>M/J Music Theory 1 · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="theory.js"></script>
+<script src="deco.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+function hear(id,seq,o){ const b=$(id); if(b) b.onclick=()=>T.play(seq,o||{}); }
+function stf(id,items,o){ o=o||{}; const el=$(id); const s=T.staff(el,items,o); const b=$(id+'p'); if(b) b.onclick=()=>s.play({bpm:o.bpm||80,count:o.count||0,voice:o.voice}); return s; }
+function kbd(id,o){ return T.keyboard($(id),o); }
+/* play events with their own volume: ev=[{t:beats,n:'C4' or [..],d:beats,v:0.2}] */
+function playEv(ev,bpm,voice,onnote,onend){ const c=ac(), b=60/bpm, t0=c.currentTime+.08, ts=[]; let end=0;
+  ev.forEach((e,i)=>{ const t=t0+e.t*b, d=e.d*b*.95; end=Math.max(end,e.t+e.d);
+    if(Array.isArray(e.n)) T.chord(e.n,t,d,e.v||.2,undefined,e.voice||voice); else if(e.n!=null) T.note(e.n,t,d,e.v||.2,undefined,e.voice||voice);
+    if(onnote) ts.push(setTimeout(()=>onnote(i,e),(t-c.currentTime)*1000)); });
+  if(onend) ts.push(setTimeout(onend,end*b*1000+80));
+  return {stop(){ ts.forEach(clearTimeout); }}; }
+
+(function(){
+  const fg=localStorage.getItem('mt1-w25-l1:instinct'); document.querySelector('#firstGuess span').textContent=fg&&fg.trim()?fg:'(Nothing saved on this device. Write your first answer from memory in the box below.)';
+})();
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300000-w25-l3", "title": "Lesson 3 \u00b7 Your Listening Journal", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false, "selector": "textarea[data-save]"}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300000","tagged":"2026-12-14","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"},{"id":"mo2","state":"MO","label":"Missouri Learning Standards"},{"id":"mo3","state":"MO","label":"Missouri Learning Standards"}],"item":[{"fw":"fl","code":"MU.68.C.1.2","role":"assess"},{"fw":"al","code":"17","role":"assess"},{"fw":"ar","code":"RE.8","role":"assess"},{"fw":"mo","code":"MU:Re8A.6a","role":"assess"},{"fw":"mo2","code":"MU:Re8A.7a","role":"assess"},{"fw":"mo3","code":"MU:Re8A.8a","role":"assess"},{"fw":"fl","code":"MU.68.O.3.1","role":"assess"}],"blocks":{"paragraph-1-describe-the-music":{"hash":"6770662840c8","tags":[{"fw":"fl","code":"MU.68.C.1.1","role":"assess"},{"fw":"tx","code":"117.208(c)(1)(A)","role":"assess"},{"fw":"fl","code":"MU.68.O.3.1","role":"assess"},{"fw":"al","code":"17","role":"assess"},{"fw":"ar","code":"RE.8","role":"assess"},{"fw":"mo","code":"MU:Re8A.6a","role":"assess"},{"fw":"mo2","code":"MU:Re8A.7a","role":"assess"},{"fw":"mo3","code":"MU:Re8A.8a","role":"assess"}]},"paragraph-3-intent-and-impact":{"hash":"dd1b9f2890ce","tags":[{"fw":"fl","code":"MU.68.C.1.2","role":"assess"},{"fw":"al","code":"17","role":"assess"},{"fw":"ar","code":"RE.8","role":"assess"},{"fw":"mo","code":"MU:Re8A.6a","role":"assess"},{"fw":"mo2","code":"MU:Re8A.7a","role":"assess"},{"fw":"mo3","code":"MU:Re8A.8a","role":"assess"}]},"your-response-one-composer-one-feature":{"hash":"71dfa075f3c3","tags":[{"fw":"fl","code":"MU.68.H.2.3","role":"practice"},{"fw":"tx","code":"117.208(c)(4)(B)","role":"practice"},{"fw":"al","code":"16","role":"practice"},{"fw":"mo","code":"MU:Re7B.6b","role":"practice"},{"fw":"mo2","code":"MU:Re7B.7b","role":"practice"},{"fw":"mo3","code":"MU:Re7B.8b","role":"practice"},{"fw":"ar","code":"RE.7","role":"practice"}]}}}</script>
+</body></html>

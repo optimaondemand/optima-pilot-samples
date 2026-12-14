@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 2 · Read a Score</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.srow{display:grid;grid-template-columns:150px 1fr;align-items:center;gap:6px;border-bottom:1px solid var(--line)}
+.srow .sl{padding:6px}.srow .sl b{display:block;color:var(--navy);font-size:17px}.srow .sl small{color:var(--muted);font-size:16px}
+.srow .t-staffwrap{margin:4px 0;box-shadow:none}
+.desk{background:linear-gradient(135deg,#fff,#f1f3fb);border-radius:14px;padding:14px 16px;margin:10px 0}
+.deskrow{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.deskrow button{font:600 17px/1 inherit;font-family:inherit;padding:10px 14px;border-radius:999px;border:2px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer}
+.deskrow button.on{background:var(--navy);color:#fff}
+.deskrow button.go{border-color:var(--red);color:var(--red)}
+.deskrow button.go.on{background:var(--red);color:#fff}
+.msg{min-height:28px;font-size:17px;font-weight:600;color:var(--navy);margin:6px 0}
+@media(max-width:760px){.srow{grid-template-columns:1fr}}
+.srow>*{min-width:0}@media(max-width:760px){.srow{grid-template-columns:minmax(0,1fr)}}
+</style></head>
+<body data-lesson="mt1-w34-l2" data-hero="img/w34-beethoven-5-autograph.jpg" data-hero-credit="Ludwig van Beethoven, handwritten score of Symphony No. 5. Public domain, via Wikimedia Commons.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · M/J MUSIC THEORY 1</div><h1><a href="index.html" title="Back to the semester map">Lesson 2 · Read a Score</a></h1><div class="meta">Week 34 · Score Reading · Lesson 2 of 3 · 10 points · about 40 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="The Excerpt">
+  <h2>Read a short score</h2>
+  <div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to list the instruments of a score from top to bottom and name their families.</li><li>I will be able to find the transposing instruments by their names and convert their written notes to concert pitch.</li><li>I will be able to hear what happens when a conductor ignores the transposition.</li></ul></div>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Here is a three-measure excerpt written for this lesson. It has a flute, a clarinet in B♭, a horn in F and a cello. This is a transposing score, so each part is shown exactly as the player reads it. The staves line up, so a column of notes is one moment in time.</div></div>
+  <p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p>
+  <div class="score" id="score1" aria-label="Score excerpt"></div>
+  <p class="credit">Excerpt written for this lesson. The parts are shown as the players read them (written pitch).</p>
+  <div class="act g"><span class="num">1</span><h3>Read the page</h3>
+    <p>Which instrument family does the horn in F belong to?</p>
+    <div class="choice" data-q="fam1" data-label="Family of the horn" data-ans="Brass" data-ok="Yes. The horn sits in the brass group." data-no="Look at the label under the horn&#x27;s name."><button>Woodwinds</button><button>Strings</button><button>Brass</button><button>Percussion</button></div>
+    <p>Which instrument is written on a bass clef staff in this excerpt?</p>
+    <div class="choice" data-q="fam2" data-label="Bass clef instrument" data-ans="Cello" data-ok="Yes. The cello plays the lowest notes, so it uses bass clef." data-no="Find the staff that does not start with the treble clef."><button>Flute</button><button>Clarinet in B♭</button><button>Horn in F</button><button>Cello</button></div>
+    <p>List the instruments from top to bottom and write the family of each.</p>
+    <textarea id="ans-order" data-save="order" data-label="Instruments top to bottom, with families" placeholder="1. ..."></textarea>
+  </div>
+  <div class="next"><button class="btn">Continue to Conductor's Desk →</button></div>
+</section>
+<section class="tab" data-title="Conductor's Desk">
+  <h2>Take the conductor's seat</h2>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Three jobs. First, play the score at concert pitch, which is what an audience hears. Second, play it exactly as written, as if nobody transposed. Third, silence the flute and listen to the accompaniment alone. Then tell me what you heard.</div></div>
+  <div class="act g" data-done="deskDone" data-obl-immersive="a conductor's desk: a four-part score you can play at concert pitch, play as written, and mute part by part"><span class="num">2</span><h3>The conductor's desk</h3>
+    <div class="desk">
+      <div class="score" id="score2"></div>
+      <div class="deskrow" id="mutes"><span><b>Players:</b></span></div>
+      <div class="deskrow"><button class="go" id="pConc">▶ Play at concert pitch</button><button class="go" id="pWrit">▶ Play as written (nobody transposes)</button><button id="pStop">■ Stop</button></div>
+      <div class="msg" id="deskmsg" aria-live="polite">Press a play button. Tap a player's name to mute or bring back that part.</div>
+    </div>
+    <p>What did the "as written" version sound like, and why did it sound that way? Use the words written pitch and concert pitch.</p>
+    <textarea id="ans-clash" data-save="clash" data-label="Conductor's desk: what the as-written version sounded like and why" placeholder="When everyone played what was written, I heard..."></textarea>
+  </div>
+  <details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="The clarinet and horn parts were written higher on purpose. Their instruments sound lower than written, so the page and the sound only match after the transposition.">Why does the as-written version sound wrong?</button><button data-a="No. The flute reads and sounds the same note.">Is the flute transposing?</button><button data-a="The concert pitch version. The as-written version is only for hearing the mismatch.">Which version would an audience hear?</button></div><div class="ans"></div></details>
+  <div class="next"><button class="btn">Continue to Transposing →</button></div>
+</section>
+<section class="tab" data-title="Transposing">
+  <h2>Find the transposing instruments</h2>
+  <div class="key"><b class="k">LOOK AT THE NAMES</b>A name that includes "in" and a letter tells you the key of the instrument: Clarinet in B♭, Horn in F. When the player reads a written C, the letter is the note you hear. A flute, a cello and a violin have no letter, so they sound what is written.</div>
+  <p>Older scores may say Horn in G, Horn in D or Trumpet in C. The same idea works: the letter names the note you hear when the player reads C.</p>
+  <div class="act g"><span class="num">3</span><h3>Convert the first notes</h3>
+    <p>The clarinet's first written note in the excerpt is F♯. What concert pitch do you hear?</p>
+    <div class="choice" data-q="x1" data-label="Clarinet first note" data-ans="E" data-ok="Yes. A whole step below F♯ is E." data-no="The clarinet is in B♭, so go down a whole step. Check it on the desk."><button>F♯</button><button>E♭</button><button>E</button><button>G♯</button></div>
+    <p>The horn's first written note is G. What concert pitch do you hear?</p>
+    <div class="choice" data-q="x2" data-label="Horn first note" data-ans="C" data-ok="Yes. A perfect fifth below G is C." data-no="A horn in F sounds a perfect fifth lower than written. Count down five letter names from G."><button>G</button><button>F</button><button>D</button><button>C</button></div>
+    <p>Which instruments in the excerpt transpose? For each one, say what its written-to-concert difference is. If an instrument does not transpose, say how you can tell.</p>
+    <textarea id="ans-which" data-save="which" data-label="Which instruments transpose, and how" placeholder="The clarinet in B♭ ... The flute ..."></textarea>
+  </div>
+  <div class="next"><button class="btn">Continue to Conductor's View →</button></div>
+</section>
+<section class="tab" data-title="Conductor's View">
+  <h2>What the score shows the conductor</h2>
+  <p>A single player holds a <b>part</b>: only their own staff. The conductor holds the <b>score</b>: every part at once. Think about the excerpt you just played.</p>
+  <div class="act g"><span class="num">4</span><h3>Name one thing</h3>
+    <p>Name one thing the full score shows a conductor that a single player's part does NOT show. Use the excerpt as your example.</p>
+    <textarea id="ans-cview" data-save="cview" data-label="One thing a score shows that a single part does not" placeholder="The score shows..."></textarea>
+  </div>
+  <div class="card"><h3 style="margin-top:0">If you want to see real scores (optional)</h3><p>Full scores of many symphonies are free to read on <a href="https://imslp.org" target="_blank" rel="noopener">IMSLP</a>, a library of public-domain music. Open one, look at the first page, and try to find the family order from top to bottom.</p></div>
+  <div class="act"><span class="num">5</span><h3>Before you turn in</h3><div class="checklist"><label><input type="checkbox"> I read the excerpt and answered the checks.</label><label><input type="checkbox"> I played the score at concert pitch and as written, and wrote what I heard.</label><label><input type="checkbox"> I explained which instruments transpose.</label></div><p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p><p><label><b>Your name</b> <input type="text" data-save="name" placeholder="First and last name"></label></p>
+    <button class="btn green" id="pdfBtn">📄 Save my PDF</button></div>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>A conductor hears the page in the head before the orchestra plays a note. You just did a small version of that.</div></div>
+</section>
+</main>
+<footer>M/J Music Theory 1 · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="theory.js"></script>
+<script src="deco.js"></script>
+<script>
+(function(){
+
+  const BPM=80, BARS=[3,7], BEATS=[1,1,1,1,1,1,1,1,4];
+  const PARTS=[
+    {id:'fl',name:'Flute',fam:'Woodwinds',clef:'treble',voice:'organ',vol:.13,
+     writ:['E5','G5','E5','C5','D5','E5','D5','B4','C5'],conc:['E5','G5','E5','C5','D5','E5','D5','B4','C5']},
+    {id:'cl',name:'Clarinet in B♭',fam:'Woodwinds',clef:'treble',voice:'organ',vol:.11,
+     writ:['F#4','F#4','F#4','F#4','A4','A4','A4','A4','A4'],conc:['E4','E4','E4','E4','G4','G4','G4','G4','G4']},
+    {id:'hn',name:'Horn in F',fam:'Brass',clef:'treble',voice:'organ',vol:.11,
+     writ:['G4','G4','G4','G4','A4','A4','A4','A4','G4'],conc:['C4','C4','C4','C4','D4','D4','D4','D4','C4']},
+    {id:'vc',name:'Cello',fam:'Strings',clef:'bass',voice:'piano',vol:.2,
+     writ:['C3','C3','C3','C3','G2','G2','G2','G2','C3'],conc:['C3','C3','C3','C3','G2','G2','G2','G2','C3']}];
+  const items=a=>a.map((n,i)=>i===8?{n:n,whole:true,open:true,beats:4}:{n:n});
+  function drawScore(host,view){ const api={}; PARTS.forEach(p=>{ const row=document.createElement('div'); row.className='srow';
+      row.innerHTML='<div class="sl"><b>'+p.name+'</b><small>'+p.fam+'</small></div><div class="sc"></div>'; host.appendChild(row);
+      api[p.id]=T.staff(row.querySelector('.sc'),items(p[view]),{clef:p.clef,bars:BARS,click:false,alt:p.name+' staff'}); }); return api; }
+  let CUR=null;
+  function stopScore(){ if(CUR){ CUR(); CUR=null; } }
+  function playScore(mode,mute,onCol,onEnd){ stopScore(); const c=ac(), m=c.createGain(); m.connect(c.destination); const sec=60/BPM, t0=c.currentTime+.15, timers=[];
+    PARTS.forEach(p=>{ if(mute&&mute[p.id]) return; p[mode].forEach((n,i)=>{ T.note(n,t0+i*sec,(i<8?1:4)*sec*.92,p.vol,m,p.voice); }); });
+    for(let i=0;i<9;i++) timers.push(setTimeout(()=>onCol&&onCol(i),(.15+i*sec)*1000));
+    timers.push(setTimeout(()=>{ onEnd&&onEnd(); },(.15+12*sec)*1000+80));
+    CUR=()=>{ try{ m.gain.setValueAtTime(0,c.currentTime); }catch(e){} timers.forEach(clearTimeout); onEnd&&onEnd(); }; }
+
+  drawScore(document.getElementById('score1'),'writ');
+  const api=drawScore(document.getElementById('score2'),'writ');
+  const flags=JSON.parse(localStorage.getItem('mt1-w34-l2:desk')||'{}'); const save=()=>localStorage.setItem('mt1-w34-l2:desk',JSON.stringify(flags));
+  const mute={}, mb=document.getElementById('mutes'), msg=document.getElementById('deskmsg');
+  PARTS.forEach(p=>{ const b=document.createElement('button'); b.className='on'; b.textContent=p.name; b.setAttribute('aria-pressed','true'); b.onclick=()=>{ mute[p.id]=!mute[p.id]; b.classList.toggle('on',!mute[p.id]); b.setAttribute('aria-pressed',String(!mute[p.id])); }; mb.appendChild(b); });
+  function col(i){ PARTS.forEach(p=>{ api[p.id].clear(); api[p.id].hi(i); }); }
+  function end(){ PARTS.forEach(p=>api[p.id].clear()); }
+  document.getElementById('pConc').onclick=()=>{ const quietFl=mute.fl&&!mute.cl&&!mute.hn&&!mute.vc; playScore('conc',mute,col,end);
+    flags.conc=1; if(quietFl) flags.acc=1; msg.textContent=quietFl?'The accompaniment alone: clarinet, horn and cello, at concert pitch.':'Concert pitch: what the audience hears.'; save(); };
+  document.getElementById('pWrit').onclick=()=>{ playScore('writ',mute,col,end); flags.writ=1; save(); msg.textContent='As written: the clarinet and horn now sound too high. This is what happens if nobody transposes.'; };
+  document.getElementById('pStop').onclick=()=>stopScore();
+  document.addEventListener('tabshow',()=>stopScore());
+  window.deskDone=()=>!!(flags.conc&&flags.writ&&flags.acc&&document.getElementById('ans-clash').value.trim());
+  window.pdfExtra=()=>'<h3>Conductor\'s desk</h3><p>Concert pitch played: '+(flags.conc?'yes':'no')+'. As written played: '+(flags.writ?'yes':'no')+'. Accompaniment alone played: '+(flags.acc?'yes':'no')+'.</p>';
+})();
+</script>
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300000-w34-l2", "title": "Lesson 2 \u00b7 Read a Score", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false, "selector": "textarea[data-save]"}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300000","tagged":"2026-12-14","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"},{"id":"mo2","state":"MO","label":"Missouri Learning Standards"},{"id":"mo3","state":"MO","label":"Missouri Learning Standards"}],"item":[{"fw":"tx","code":"117.208(c)(2)(A)","role":"practice"},{"fw":"al","code":"9","role":"practice"},{"fw":"ar","code":"PR.5","role":"practice"},{"fw":"mo","code":"MU:Pr4B.6b","role":"practice"},{"fw":"mo2","code":"MU:Pr4B.7b","role":"practice"}],"blocks":{"read-the-page":{"hash":"0bcbaa48b1cc","tags":[{"fw":"tx","code":"117.208(c)(2)(A)","role":"practice"},{"fw":"al","code":"9","role":"practice"},{"fw":"ar","code":"PR.5","role":"practice"},{"fw":"mo","code":"MU:Pr4B.6b","role":"practice"},{"fw":"mo2","code":"MU:Pr4B.7b","role":"practice"}]},"convert-the-first-notes":{"hash":"2e9f8df1206b","tags":[{"fw":"tx","code":"117.208(c)(1)(B)","role":"practice"}]},"name-one-thing":{"hash":"d578efd69c2f","tags":[{"fw":"al","code":"8","role":"assess"},{"fw":"mo","code":"MU:Pr4B.6a","role":"assess"},{"fw":"mo2","code":"MU:Pr4B.7a","role":"assess"},{"fw":"mo3","code":"MU:Pr4B.8a","role":"assess"},{"fw":"tx","code":"117.208(c)(1)(B)","role":"assess"}]}}}</script>
+</body></html>

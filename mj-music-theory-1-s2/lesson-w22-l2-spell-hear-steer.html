@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 2 · Spell It, Hear It, Steer It</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.fig img{max-height:460px;width:auto;max-width:100%;display:block;margin:0 auto}
+.stage{background:linear-gradient(135deg,#fff,#f1f3fb);border-radius:14px;padding:14px 16px;margin:10px 0}
+.labmsg{min-height:26px;font-size:17px;margin:6px 0;color:var(--navy);font-weight:600}
+.chip{display:inline-block;font:600 17px/1 inherit;padding:8px 12px;border-radius:999px;border:2px solid var(--navy);background:#fff;color:var(--navy);margin:3px}
+.chip.r{border-color:var(--red);color:var(--red)}
+.rowb{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+.rowb input[type=text]{width:130px;font:600 18px/1.2 inherit;padding:8px 10px;border:2px solid var(--line);border-radius:8px}
+.rowb input.ok{border-color:var(--ok);background:var(--ok-l)}
+.rowb input.bad{border-color:var(--no)}
+.rowb select{font:600 17px/1.2 inherit;padding:8px;border-radius:8px;border:2px solid var(--line);background:#fff}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0}
+.flow .box{background:#fff;border:2px solid var(--navy);border-radius:12px;padding:8px 14px;text-align:center;min-width:76px}
+.flow .box b{display:block;font-size:22px;color:var(--navy)}
+.flow .box span{font-size:16px;color:var(--muted)}
+.flow .box.sec{border-color:var(--red);background:var(--red-l)}
+.flow .box.sec b{color:var(--red)}
+.flow .ar{font-size:26px;color:var(--red)}
+.tbl{width:100%;border-collapse:collapse;font-size:17px;margin:10px 0}
+.tbl th{background:var(--navy);color:#fff;text-align:left;padding:8px 12px}
+.tbl td{padding:8px 12px;border-bottom:1px solid var(--line)}
+.tbl tr:nth-child(even) td{background:#f4efe2}
+.mini{font-size:16px;color:var(--muted)}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--navy-l);color:var(--navy);font-weight:700;font-size:16px}
+details.more{border:2px dashed var(--red);border-radius:12px;padding:10px 14px;margin:14px 0;background:var(--red-l)}
+details.more summary{cursor:pointer;font-weight:700;color:var(--red);font-size:18px}
+@media(max-width:760px){.rowb input[type=text]{width:100px}}
+
+.cards{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.cards button{min-width:92px;padding:10px 8px;border-radius:12px;border:2px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer;font-family:inherit;text-align:center}
+.cards button b{display:block;font-size:22px}
+.cards button span{font-size:16px}
+.cards button.sec{border-color:var(--red);background:var(--red-l);color:var(--red)}
+.slots{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.slot{min-width:96px;height:78px;border:3px dashed var(--line);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:16px;background:#fff;cursor:pointer;color:var(--muted)}
+.slot b{font-size:22px;color:var(--navy)}
+.slot.f{border-style:solid;border-color:var(--navy)}
+.slot.f.sec{border-color:var(--red);background:var(--red-l)}
+.slot.f.sec b{color:var(--red)}
+.slot.now{outline:4px solid var(--navy);outline-offset:2px}
+.keys button{padding:8px 16px;border-radius:999px;border:2px solid var(--navy);background:#fff;font:700 18px/1 inherit;font-family:inherit;color:var(--navy);cursor:pointer;margin-right:6px}
+.keys button.on{background:var(--navy);color:#fff}
+.sp{margin:10px 0;padding:10px 12px;background:#fff;border:1.5px solid var(--line);border-radius:12px}
+.sp .q{font-weight:700;color:var(--navy);margin-bottom:6px}
+.sp .res{font-size:17px;font-weight:600;min-height:24px;margin-top:4px}
+</style></head>
+<body data-lesson="mt1-w22-l2" data-hero="img/w22-mozart-k284-autograph.jpg" data-hero-credit="Image: Mozart, Piano Sonata No. 6, K. 284, autograph manuscript, c. 1775, Jagiellonian Library, via Wikimedia Commons. Public domain.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · M/J MUSIC THEORY 1</div><h1><a href="index.html" title="Back to the semester map">Lesson 2 · Spell It, Hear It, Steer It</a></h1><div class="meta">Week 22 · Secondary Dominants and Tonicization · Lesson 2 of 3 · 10 points · about 40 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Spell V/V">
+<h2>Build V/V by letter names</h2>
+<div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to spell V/V in several keys by writing the letter names of its chord.</li><li>I will be able to hear a secondary dominant and pick it out of four progressions.</li><li>I will be able to build a chord progression with V/V right before V.</li></ul></div>
+<div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>A wrong note name is the one thing a chord cannot forgive. Today we spell every chord by letters first: letters skip one in a chord, A to C to E to G. Then we check by ear.</div></div>
+<p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p>
+<p>Here is the recipe for <b>V/V</b>, the most common secondary dominant.</p><ol><li>Write out the major scale.</li><li>Find <b>V</b>, the fifth note.</li><li>Find the V of that chord. It is a perfect fifth above V, which is the <b>second note of the scale</b>.</li><li>Make it a major chord, and add a minor seventh on top if you want the dominant seventh (V7/V).</li></ol>
+<p>The third of V/V is always the <b>raised fourth note</b> of the scale. That is the chromatic note. Here is the pattern in four keys. Tap a row to hear it.</p>
+<table class="tbl" id="vv"><thead><tr><th>Key</th><th>V</th><th>V/V as a seventh chord</th><th>Chromatic note</th><th>Hear</th></tr></thead><tbody></tbody></table>
+<div class="act g" data-done="spellDone"><span class="num">1</span><h3>Spell it, then check it</h3>
+<p>Type the notes of the <b>V/V seventh chord</b> in each key, with spaces between them (type # for sharp and b for flat). Then press Check.</p>
+<div id="spl"></div>
+</div>
+<details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs">
+<button data-a="V is the fifth note of the scale. The note a perfect fifth above the fifth note wraps around to the second note. So the dominant of V sits on scale degree 2.">Why is V/V built on the second note of the scale?</button>
+<button data-a="In F major, G7 is G, B, D, F. F is a note of the key. The note that is not in F major is the B natural, because F major has B-flat.">Why is the F in G7 not chromatic in F major?</button>
+<button data-a="No. V/V works as a plain major chord too. The seventh makes the pull stronger.">Do I need the seventh?</button>
+<button data-a="Type # for sharp and b for flat. The page understands both letters and signs.">Can I write sharps with the sharp sign?</button>
+</div><div class="ans"></div></details>
+<div class="next"><button class="btn">Continue to Hear V/V &rarr;</button></div>
+</section>
+
+<section class="tab" data-title="Hear V/V">
+<h2>Train your ear: find the borrowed pull</h2>
+<p>You will hear four progressions in C major, one at a time. Only one of them has a chord from outside the key that pulls toward the next chord. Chord names stay hidden until you answer.</p>
+<div class="stage"><div class="rowb"><button class="btn" data-p="0">&#9654; Progression 1</button><button class="btn" data-p="1">&#9654; Progression 2</button><button class="btn" data-p="2">&#9654; Progression 3</button><button class="btn" data-p="3">&#9654; Progression 4</button></div><div id="kb2"></div></div>
+<div class="act g"><span class="num">2</span><h3>Which one has the secondary dominant?</h3>
+<p>Listen to all four. Which progression contains a secondary dominant?</p>
+<div class="choice" data-q="ear" data-label="Hearing the secondary dominant in C major" data-ans="Progression 3" data-ok="Yes. Progression 3 is C, D7, G, C. The D7 has the F♯ and it pulls to G." data-no="Listen again for the one chord that sounds brighter and leans hard toward the next chord."><button>Progression 1</button><button>Progression 2</button><button>Progression 3</button><button>Progression 4</button></div>
+</div>
+<div class="act g"><span class="num">3</span><h3>A note about reading it</h3>
+<p>In C major, V is G. So V/V is D, and V/V resolves to G. Which interval separates a secondary dominant from its target chord? Think about moving D to G.</p>
+<p>A secondary dominant resolves to its target chord by moving its root down by...</p>
+<div class="choice" data-q="q6" data-label="Interval of resolution" data-ans="a perfect fifth" data-ok="Yes. D down to G is a perfect fifth. Every dominant resolves that way." data-no="Count from D down to G on the keyboard: D, C, B, A, G."><button>a major third</button><button>a minor seventh</button><button>a tritone</button><button>a perfect fifth</button></div>
+</div>
+<div class="next"><button class="btn">Continue to Chord Machine &rarr;</button></div>
+</section>
+
+<section class="tab" data-title="Chord Machine">
+<h2>Steer the progression yourself</h2>
+<div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>This is your machine. Choose a key, then fill five slots with chord cards. Mission: start on I, end on I, and put V/V right before V. Do it in two different keys.</div></div>
+<div class="act g" data-done="machineDone" data-obl-immersive="a chord machine you steer through progressions in four keys, hearing and seeing each chord"><span class="num">4</span><h3>The Chord Machine</h3>
+<div class="stage"><div class="keys" id="keys"></div>
+<div class="mini">Cards (red cards are not in the key):</div><div class="cards" id="cards"></div>
+<div class="slots" id="slots"></div>
+<div id="stm"></div><div id="kb3"></div>
+<div class="rowb"><button class="btn green" id="mplay">&#9654; Play my progression</button><button class="btn ghost" id="mclear">Clear</button></div>
+<div class="labmsg" id="mmsg" aria-live="polite"></div><div class="mini" id="mchrom"></div>
+<div class="mini" id="mdone"></div></div>
+</div>
+<details class="more"><summary>Go further: other targets (optional)</summary><p>Any major or minor chord of the key can be the target. Same recipe: find the target, go a perfect fifth above its root, make it major or a dominant seventh. In C major:</p><table class="tbl"><thead><tr><th>Label</th><th>Target</th><th>Chord</th><th>Hear</th></tr></thead><tbody id="goto"></tbody></table><p class="mini">A plain C major triad is the I chord already. To make V/IV stand out, we use C7, whose B&#9837; is the chromatic note.</p></details>
+<div class="next"><button class="btn">Continue to Check and Turn In &rarr;</button></div>
+</section>
+
+<section class="tab" data-title="Check and Turn In">
+<h2>Check what you can do</h2>
+<div class="act g"><span class="num">5</span><h3>Check it</h3>
+<p>In C major, V/V is...</p>
+<div class="choice" data-q="q3" data-label="V/V in C major" data-ans="D major or D7" data-ok="Yes. D, F♯, A (and C for D7). It sits a fifth above G." data-no="V/V is the V chord of G. What is a perfect fifth above G?"><button>G major or G7</button><button>D major or D7</button><button>F major or F7</button><button>E major or E7</button></div>
+<p>The progression I, V/V, V, I is notable because...</p>
+<div class="choice" data-q="q9" data-label="I, V/V, V, I" data-ans="it includes a secondary dominant that intensifies the approach to V" data-ok="Right. The V/V makes the arrival on V, and then home, feel stronger." data-no="Which chord in I, V/V, V, I is not in the key?"><button>it modulates to the dominant key permanently</button><button>it has the same chords as a plain I, IV, V, I</button><button>it uses only diatonic chords with no accidentals</button><button>it includes a secondary dominant that intensifies the approach to V</button></div>
+<p>In F major, which chord is V/V?</p>
+<div class="choice" data-q="vvf" data-label="V/V in F major" data-ans="G7 (G, B, D, F)" data-ok="Yes. In F major V is C, and the dominant of C is G. The B natural is the chromatic note." data-no="Find V in F major first. Then find the chord a fifth above that root."><button>C7 (C, E, G, B♭)</button><button>F7 (F, A, C, E♭)</button><button>G7 (G, B, D, F)</button><button>D7 (D, F♯, A, C)</button></div>
+</div>
+<div class="act"><span class="num">6</span><h3>Before you turn in</h3>
+<div class="checklist"><label><input type="checkbox"> I spelled V/V in four keys.</label><label><input type="checkbox"> I found the progression with the secondary dominant by ear.</label><label><input type="checkbox"> I completed the Chord Machine mission in two keys.</label></div>
+<p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p>
+<p><label><b>Your name</b> <input type="text" data-save="name" placeholder="First and last name"></label></p>
+    <button class="btn green" id="pdfBtn">&#128196; Save my PDF</button></div>
+</section>
+</main>
+<footer>M/J Music Theory 1 · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="theory.js"></script>
+<script src="deco.js"></script>
+<script>
+(function(){
+  const P='mt1-w22-l2:';
+
+  const LET='CDEFGAB', PCM={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+  const pcOf=n=>PCM[n[0]]+(n[1]==='#'?1:n[1]==='b'?-1:0);
+  function accFor(l,pc){ let d=(((pc-PCM[l])%12)+18)%12-6; return d===0?'':d===1?'#':d===-1?'b':d===2?'##':'bb'; }
+  const MAJ=[0,2,4,5,7,9,11];
+  function scale(k){ const r=LET.indexOf(k[0]),p=pcOf(k); return MAJ.map((s,i)=>{ const l=LET[(r+i)%7]; return l+accFor(l,p+s); }); }
+  function build(root,q){ const r=LET.indexOf(root[0]),p=pcOf(root),iv={M:[0,4,7],m:[0,3,7],'7':[0,4,7,10],'m7':[0,3,7,10]}[q],oct='GAB'.includes(root[0])?3:4;
+    return iv.map((s,k)=>{ const li=r+2*k,l=LET[li%7]; return l+accFor(l,p+s)+(oct+Math.floor(li/7)); }); }
+  const pretty=n=>n.replace(/-?\d$/,'').replace('##','\u{1D12A}').replace('#','\u266F').replace(/^([A-G])b/,'$1\u266D');
+  const RN={I:[1,'M'],ii:[2,'m'],iii:[3,'m'],IV:[4,'M'],V:[5,'M'],vi:[6,'m']}, SEC={'V/V':5,'V/IV':4,'V/ii':2,'V/vi':6,'V/iii':3};
+  function chordIn(key,lab,sev){ const sc=scale(key); let root,q;
+    if(RN[lab]){ root=sc[RN[lab][0]-1]; q=RN[lab][1]; if(sev&&q==='M') q='7'; }
+    else { const d=SEC[lab], tgt=sc[d-1], pc=(pcOf(tgt)+7)%12, l=sc[(d+3)%7][0]; root=l+accFor(l,pc); q=sev?'7':'M'; }
+    const notes=build(root,q); return {lab,root,q,notes,name:pretty(root)+(q==='m'?'m':q==='7'?'7':''),pn:notes.map(pretty)}; }
+  const bindSave=el=>{ const k=LID+':'+el.dataset.save; el.value=localStorage.getItem(k)||''; el.addEventListener('input',()=>localStorage.setItem(k,el.value)); };
+  function hearChords(list,o){ o=o||{}; return T.play(list.map(c=>[c.notes||c,o.beats||2]),{bpm:o.bpm||80,voice:o.voice,count:o.count||0,onnote:o.onnote,onend:o.onend}); }
+
+  const KEYS=['C','G','D','F'];
+  /* table */
+  const tb=document.querySelector('#vv tbody');
+  KEYS.forEach(k=>{ const v=chordIn(k,'V'), vv=chordIn(k,'V/V',true), sc=scale(k).map(n=>n);
+    const chrom=vv.notes.map(n=>n.replace(/-?\d$/,'')).filter(n=>!sc.includes(n));
+    const tr=document.createElement('tr'); tr.innerHTML='<td><b>'+k+' major</b></td><td>'+v.name+'</td><td>'+vv.name+': '+vv.pn.join(', ')+'</td><td>'+chrom.map(pretty).join(', ')+(chrom.length&&chrom[0][1]===undefined?' (natural)':'')+'</td><td><button class="btn ghost" style="padding:4px 12px">&#9654;</button></td>';
+    tr.querySelector('button').onclick=()=>T.play([[vv.notes,2],[v.notes,3]],{bpm:80,voice:'organ'}); tb.appendChild(tr); });
+  /* spell */
+  const spl=document.getElementById('spl'), okSet={}; 
+  const norm=s=>s.replace(/\u266F/g,'#').replace(/\u266D/g,'b').split(/[\s,]+/).filter(Boolean).map(t=>t[0].toUpperCase()+t.slice(1).toLowerCase());
+  KEYS.slice().sort((a,b)=>['G','C','D','F'].indexOf(a)-['G','C','D','F'].indexOf(b)).forEach((k,i)=>{
+    const v=chordIn(k,'V'), vv=chordIn(k,'V/V',true), want=vv.notes.map(n=>n.replace(/-?\d$/,'')), id='sp'+k;
+    const d=document.createElement('div'); d.className='sp';
+    d.innerHTML='<div class="q">'+(i+1)+'. In '+k+' major, V is '+v.name+'. Spell the V/V seventh chord.</div><div class="rowb"><input type="text" id="'+id+'" data-save="spell'+k+'" data-label="V/V seventh chord in '+k+' major" placeholder="four notes" aria-label="V/V in '+k+' major"><button class="btn green">Check</button><button class="btn ghost" hidden>Show me</button></div><div class="res" aria-live="polite"></div>';
+    spl.appendChild(d);
+    const inp=d.querySelector('input'), res=d.querySelector('.res'), bs=d.querySelectorAll('button');
+    bindSave(inp);
+    const done=()=>{ okSet[k]=1; inp.className='ok'; res.textContent=vv.name+' is '+vv.pn.join(', ')+'. It resolves to '+v.name+'.'; T.play([[vv.notes,2],[v.notes,3]],{bpm:80,voice:'organ'}); localStorage.setItem(P+'sp-ok-'+k,'1'); };
+    if(localStorage.getItem(P+'sp-ok-'+k)) { okSet[k]=1; inp.className='ok'; res.textContent=vv.name+' is '+vv.pn.join(', ')+'.'; }
+    bs[0].onclick=()=>{ const got=norm(inp.value), set=new Set(got), need=new Set(want);
+      const good=got.length>=3&&got.every(n=>need.has(n))&&want.slice(0,3).every(n=>set.has(n));
+      if(good) done(); else { inp.className='bad'; res.textContent='Not yet. Find V first, then go a perfect fifth above it. Skip a letter between notes.'; bs[1].hidden=false; } };
+    bs[1].onclick=()=>{ inp.value=want.join(' '); inp.dispatchEvent(new Event('input')); done(); };
+  });
+  window.spellDone=()=>KEYS.every(k=>okSet[k]);
+  /* hear four */
+  const PROG=[['I','vi','IV','V'],['I','IV','V','I'],['I','V/V','V','I'],['I','ii','V','I']];
+  const kb2=T.keyboard('#kb2',{from:'C3',to:'C5'});
+  document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{ const cs=PROG[+b.dataset.p].map(l=>chordIn('C',l,l==='V/V')); T.play(cs.map(c=>[c.notes,2]),{bpm:84,voice:'organ',onnote:i=>{ kb2.clear(); kb2.hi(cs[i].notes); },onend:()=>kb2.clear()}); });
+  /* go further */
+  const g=document.getElementById('goto');
+  [['V/IV','IV'],['V/ii','ii'],['V/vi','vi']].forEach(([l,t])=>{ const c=chordIn('C',l,true), tg=chordIn('C',t), tr=document.createElement('tr');
+    tr.innerHTML='<td><b>'+l+'</b></td><td>'+tg.name+' ('+t+')</td><td>'+c.name+': '+c.pn.join(', ')+'</td><td><button class="btn ghost" style="padding:4px 12px">&#9654;</button></td>'; tr.querySelector('button').onclick=()=>T.play([[c.notes,2],[tg.notes,3]],{bpm:80,voice:'organ'}); g.appendChild(tr); });
+  /* machine */
+  let key='C', slots=[]; const N=5, ok=JSON.parse(localStorage.getItem(P+'mach')||'{}');
+  const LABS=['I','ii','IV','V','vi','V/V'], keysEl=document.getElementById('keys'), cardsEl=document.getElementById('cards'), slotsEl=document.getElementById('slots');
+  const kb3=T.keyboard('#kb3',{from:'F3',to:'G5'}), stm=document.getElementById('stm'), mmsg=document.getElementById('mmsg'), mchrom=document.getElementById('mchrom'), mdone=document.getElementById('mdone');
+  const cf=l=>chordIn(key,l,l==='V/V');
+  function drawKeys(){ keysEl.innerHTML=''; KEYS.forEach(k=>{ const b=document.createElement('button'); b.textContent=k+' major'; b.className=k===key?'on':''; b.onclick=()=>{ key=k; slots=[]; mmsg.textContent=''; drawAll(); }; keysEl.appendChild(b); }); }
+  function drawCards(){ cardsEl.innerHTML=''; LABS.forEach(l=>{ const c=cf(l), b=document.createElement('button'); b.className=l.includes('/')?'sec':''; b.innerHTML='<b>'+c.name+'</b><span>'+l+'</span>'; b.onclick=()=>{ if(slots.length<N){ slots.push(l); T.play([[c.notes,2]],{bpm:100,voice:'organ'}); drawSlots(); } }; cardsEl.appendChild(b); }); }
+  let stf=null;
+  function drawSlots(){ slotsEl.innerHTML=''; for(let i=0;i<N;i++){ const l=slots[i], d=document.createElement('div'); d.className='slot'+(l?' f'+(l.includes('/')?' sec':''):''); d.innerHTML=l?('<b>'+cf(l).name+'</b>'+l):'slot '+(i+1); d.onclick=()=>{ if(l){ slots.splice(i,1); drawSlots(); } }; slotsEl.appendChild(d); }
+    if(slots.length){ stf=T.staff(stm,slots.map(l=>({n:cf(l).notes,label:cf(l).name+' ('+l+')'}))); } else { stm.innerHTML=''; stf=null; }
+    const sc=scale(key), ch=new Set(); slots.forEach(l=>cf(l).notes.forEach(n=>{ const p=n.replace(/-?\d$/,''); if(!sc.includes(p)) ch.add(p); }));
+    mchrom.textContent=slots.length?('Chromatic notes in your progression: '+(ch.size?[...ch].map(pretty).join(', '):'none, every note is in the key')):'';
+    const n=Object.keys(ok).length; mdone.textContent='Mission completed in '+n+' of 2 keys'+(n?': '+Object.keys(ok).join(', '):'')+'.'; }
+  function drawAll(){ drawKeys(); drawCards(); drawSlots(); }
+  document.getElementById('mclear').onclick=()=>{ slots=[]; mmsg.textContent=''; drawSlots(); };
+  document.getElementById('mplay').onclick=()=>{ if(slots.length<N){ mmsg.textContent='Fill all five slots first.'; return; }
+    const cs=slots.map(cf); const sl=slotsEl.children;
+    T.play(cs.map(c=>[c.notes,2]),{bpm:84,voice:'organ',onnote:i=>{ [...sl].forEach((s,j)=>s.classList.toggle('now',j===i)); kb3.clear(); kb3.hi(cs[i].notes); stf&&(stf.clear(),stf.hi(i)); },onend:()=>{ [...sl].forEach(s=>s.classList.remove('now')); kb3.clear(); stf&&stf.clear(); }});
+    const vi=slots.indexOf('V/V'), hasPair=slots.some((l,i)=>l==='V/V'&&slots[i+1]==='V'), endsOk=slots[0]==='I'&&slots[N-1]==='I';
+    if(vi<0) mmsg.textContent='No V/V yet. Add the red card right before V.';
+    else if(!hasPair) mmsg.textContent='V/V wants to move down a fifth to V. Hear how it hangs when it goes somewhere else? Put V right after it.';
+    else if(!endsOk) mmsg.textContent='The V/V pulls to V correctly. Now start on I and end on I.';
+    else { mmsg.textContent='Mission complete in '+key+' major: V/V pulled into V, and V took you home.'; if(!ok[key]){ ok[key]=1; localStorage.setItem(P+'mach',JSON.stringify(ok)); chime(); drawSlots(); } } };
+  window.machineDone=()=>Object.keys(ok).length>=2;
+  drawAll();
+})();
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300000-w22-l2", "title": "Lesson 2 \u00b7 Spell It, Hear It, Steer It", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false, "selector": "textarea[data-save]"}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300000","tagged":"2026-12-14","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"},{"id":"mo2","state":"MO","label":"Missouri Learning Standards"},{"id":"mo3","state":"MO","label":"Missouri Learning Standards"}],"item":[{"fw":"tx","code":"117.208(c)(1)(B)","role":"practice"}],"blocks":{"spell-it-then-check-it":{"hash":"38a02db153bc","tags":[{"fw":"tx","code":"117.208(c)(1)(B)","role":"practice"}]},"which-one-has-the-secondary-dominant":{"hash":"3b8866917be5","tags":[{"fw":"fl","code":"MU.68.C.1.1","role":"practice"},{"fw":"tx","code":"117.208(c)(1)(A)","role":"practice"}]},"steer-the-progression-yourself":{"hash":"859a4725174a","tags":[{"fw":"fl","code":"MU.68.F.3.3","role":"practice"},{"fw":"al","code":"2","role":"practice"},{"fw":"ar","code":"CR.2","role":"practice"},{"fw":"mo","code":"MU:Cr2A.6a","role":"practice"},{"fw":"mo2","code":"MU:Cr2A.7a","role":"practice"},{"fw":"mo3","code":"MU:Cr2A.8a","role":"practice"}]},"check-what-you-can-do":{"hash":"44e5ee22f951","tags":[{"fw":"tx","code":"117.208(c)(1)(B)","role":"practice"}]}}}</script>
+</body></html>

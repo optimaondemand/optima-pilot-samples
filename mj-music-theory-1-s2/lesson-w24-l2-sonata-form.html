@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 2 · Sonata Form</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.fig img{max-height:460px;width:auto;max-width:100%;display:block;margin:0 auto}
+.stage{background:linear-gradient(135deg,#fff,#f1f3fb);border-radius:14px;padding:14px 16px;margin:10px 0}
+.labmsg{min-height:26px;font-size:17px;margin:6px 0;color:var(--navy);font-weight:600}
+.chip{display:inline-block;font:600 17px/1 inherit;padding:8px 12px;border-radius:999px;border:2px solid var(--navy);background:#fff;color:var(--navy);margin:3px}
+.chip.r{border-color:var(--red);color:var(--red)}
+.rowb{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+.rowb input[type=text]{width:130px;font:600 18px/1.2 inherit;padding:8px 10px;border:2px solid var(--line);border-radius:8px}
+.rowb input.ok{border-color:var(--ok);background:var(--ok-l)}
+.rowb input.bad{border-color:var(--no)}
+.rowb select{font:600 17px/1.2 inherit;padding:8px;border-radius:8px;border:2px solid var(--line);background:#fff}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0}
+.flow .box{background:#fff;border:2px solid var(--navy);border-radius:12px;padding:8px 14px;text-align:center;min-width:76px}
+.flow .box b{display:block;font-size:22px;color:var(--navy)}
+.flow .box span{font-size:16px;color:var(--muted)}
+.flow .box.sec{border-color:var(--red);background:var(--red-l)}
+.flow .box.sec b{color:var(--red)}
+.flow .ar{font-size:26px;color:var(--red)}
+.tbl{width:100%;border-collapse:collapse;font-size:17px;margin:10px 0}
+.tbl th{background:var(--navy);color:#fff;text-align:left;padding:8px 12px}
+.tbl td{padding:8px 12px;border-bottom:1px solid var(--line)}
+.tbl tr:nth-child(even) td{background:#f4efe2}
+.mini{font-size:16px;color:var(--muted)}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--navy-l);color:var(--navy);font-weight:700;font-size:16px}
+details.more{border:2px dashed var(--red);border-radius:12px;padding:10px 14px;margin:14px 0;background:var(--red-l)}
+details.more summary{cursor:pointer;font-weight:700;color:var(--red);font-size:18px}
+@media(max-width:760px){.rowb input[type=text]{width:100px}}
+
+.sonata{display:grid;grid-template-columns:5fr 3fr 5fr;gap:8px;margin:14px 0}
+.sonata .sec{border-radius:14px;padding:12px;border:2px solid var(--navy);background:#fff}
+.sonata .sec h4{margin:0 0 6px;color:var(--navy);font-size:19px;letter-spacing:1px}
+.sonata .sub{display:flex;gap:6px;margin:6px 0}
+.sonata .sub div{flex:1;border-radius:10px;padding:8px;text-align:center;background:var(--navy-l);color:var(--navy);font-size:17px;line-height:1.3}
+.sonata .sub div b{display:block;font-size:18px}
+.sonata .sub div.k{background:var(--navy);color:#fff}
+.sonata .sub div.v{background:var(--red);color:#fff}
+.sonata .dev{border-color:var(--red);background:var(--red-l)}
+.sonata .mood{font-size:16px;color:var(--muted);margin-top:6px;font-style:italic}
+.build{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0}
+.build .blk{border:2px solid var(--line);border-radius:12px;padding:10px;background:#fff;text-align:center;min-width:0}
+.build .blk h4{margin:0 0 6px;font-size:16px;color:var(--navy)}
+.build .blk.home{border-color:var(--ok);background:var(--ok-l)}
+.build .blk.away{border-color:var(--red);background:var(--red-l)}
+.build .blk.now{outline:4px solid var(--navy);outline-offset:2px}
+.build select{width:100%;font:600 16px/1.2 inherit;padding:6px;border-radius:8px;border:2px solid var(--line);background:#fff}
+.build .fixed{font-weight:700;font-size:18px;color:var(--navy);padding:6px 0}
+.build .st{font-size:16px;margin-top:6px;font-weight:600}
+@media(max-width:900px){.sonata{grid-template-columns:1fr}.build{grid-template-columns:1fr 1fr}}
+</style></head>
+<body data-lesson="mt1-w24-l2" data-hero="img/w22-mozart-k284-autograph.jpg" data-hero-credit="Image: Mozart, Piano Sonata No. 6, K. 284, autograph manuscript, c. 1775, Jagiellonian Library, via Wikimedia Commons. Public domain.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · M/J MUSIC THEORY 1</div><h1><a href="index.html" title="Back to the semester map">Lesson 2 · Sonata Form</a></h1><div class="meta">Week 24 · The Classical Period and Sonata Form · Lesson 2 of 3 · 10 points · about 45 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="The Map">
+<h2>Sonata form: the map of a movement</h2>
+<div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to put the three parts of sonata form in order and say what each one does.</li><li>I will be able to explain why the second theme moves to the dominant key and comes home in the recapitulation.</li><li>I will be able to build a sonata movement by choosing the keys of its themes.</li></ul></div>
+<div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>A symphony or sonata movement can be ten minutes long. Sonata form is how composers kept listeners oriented: state the ideas, shake them up, then bring everything home. Press the buttons to hear the two themes we will use.</div></div>
+<p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p>
+<p><b>Sonata form</b> is a three-part structure used for the first movements of Classical symphonies, sonatas, and string quartets. It is a musical argument in three stages: state your ideas, develop and challenge them, bring them home.</p>
+<div class="sonata" role="img" aria-label="Sonata form in three parts: Exposition with primary theme in the tonic, transition, and secondary theme in the dominant; Development, unstable; Recapitulation with both themes in the tonic"><div class="sec"><h4>EXPOSITION</h4><div class="sub"><div class="k"><b>Primary theme</b>tonic (I)</div><div><b>Transition</b>moves away</div><div class="v"><b>Secondary theme</b>dominant (V)</div></div><div class="mood">sounds like a statement</div></div><div class="sec dev"><h4>DEVELOPMENT</h4><div class="sub"><div><b>Themes explored</b>in new keys</div></div><div class="mood">sounds unstable</div></div><div class="sec"><h4>RECAPITULATION</h4><div class="sub"><div class="k"><b>Primary theme</b>tonic (I)</div><div class="k"><b>Secondary theme</b>tonic (I)</div></div><div class="mood">sounds like coming home</div></div></div>
+<div class="rowb"><button class="btn" id="ta">&#9654; Hear Theme A (bold)</button><button class="btn" id="tb">&#9654; Hear Theme B (singing)</button></div>
+<div class="act g"><span class="num">1</span><h3>Check the order</h3>
+<p>In sonata form, the three sections in order are...</p>
+<div class="choice" data-q="q5" data-label="Order of sonata form" data-ans="Exposition, Development, Recapitulation" data-ok="Yes: state, explore, return." data-no="Look at the map: which section is on the left, in the middle, and on the right?"><button>Development, Exposition, Recapitulation</button><button>Exposition, Recapitulation, Development</button><button>Recapitulation, Development, Exposition</button><button>Exposition, Development, Recapitulation</button></div>
+</div>
+<details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs">
+<button data-a="It means &quot;recap,&quot; a summing up. The main themes come back so the listener can hear them one more time, now all at home.">What does recapitulation mean?</button>
+<button data-a="No, but it is the most common plan for first movements of Classical symphonies, sonatas, and string quartets.">Is every first movement in sonata form?</button>
+<button data-a="The tonic is the home key, the key named in the title, such as C major in a piece in C major.">What is the tonic?</button>
+</div><div class="ans"></div></details>
+<div class="next"><button class="btn">Continue to Two Keys &rarr;</button></div>
+</section>
+
+<section class="tab" data-title="Two Keys">
+<h2>The exposition sets up a key tension</h2>
+<p>In the exposition, the <b>primary theme</b> is in the home key (the <b>tonic</b>). Then a <b>transition</b> moves the music away. The <b>secondary theme</b> arrives in a new key: in a major-key movement, that key is almost always the <b>dominant</b>, the key built on the fifth note of the scale. In C major, the dominant is G. The new key makes the music feel like it has left home.</p>
+<div class="stage"><p>Hear Theme B twice. In the first version it stays in C. In the second it arrives in G.</p><div class="rowb"><button class="btn ghost" id="k1">&#9654; Theme B in C (no contrast)</button><button class="btn green" id="k2">&#9654; Theme B in G (the dominant)</button></div><div class="labmsg" id="m2" aria-live="polite"></div></div>
+<p>Minor keys follow a similar plan with a different target. In Mozart's Symphony No. 40 in G minor, the second theme is in B&#9837; major, the relative major, not in the dominant.</p>
+<div class="act g"><span class="num">2</span><h3>Check the rule</h3>
+<p>In a major-key Classical sonata, the secondary theme in the Exposition is typically in the...</p>
+<div class="choice" data-q="q6" data-label="Key of the secondary theme" data-ans="dominant key" data-ok="Yes. The dominant, the key of the fifth note." data-no="The new key sits a fifth above home."><button>tonic key</button><button>subdominant key</button><button>relative minor key</button><button>dominant key</button></div>
+<p>A sonata movement is in D major. In the exposition, the secondary theme is typically in...</p>
+<div class="choice" data-q="d" data-label="Secondary theme key in D major" data-ans="A major" data-ok="Yes. The dominant of D major is A, the fifth note of the D major scale: D, E, F♯, G, A." data-no="Count five notes up the D major scale: D, E, F♯, G, ..."><button>D major</button><button>G major</button><button>A major</button><button>B minor</button></div>
+</div>
+<div class="next"><button class="btn">Continue to Development &rarr;</button></div>
+</section>
+
+<section class="tab" data-title="Development">
+<h2>The development: unstable on purpose</h2>
+<p>The <b>development</b> takes the themes apart and moves them through different keys. Nothing is settled. It often ends by landing on the dominant of the home key, which sets up the return. Press play to hear a short development: a fragment of Theme A in A minor, then D minor, then E minor, ending on a G7 chord.</p>
+<div class="flow"><div class="box"><b>Am</b><span>first key</span></div><div class="ar">&rarr;</div><div class="box"><b>Dm</b><span>second key</span></div><div class="ar">&rarr;</div><div class="box"><b>Em</b><span>third key</span></div><div class="ar">&rarr;</div><div class="box sec"><b>G7</b><span>dominant of C, ready to return</span></div></div>
+<div class="rowb"><button class="btn green" id="dv">&#9654; Hear the development</button></div>
+<div class="act g"><span class="num">3</span><h3>Check the development</h3>
+<p>The Development section of sonata form is best described as...</p>
+<div class="choice" data-q="q7" data-label="The development" data-ans="an unstable exploration of themes through different keys" data-ok="Yes. Themes get broken up and moved through new keys." data-no="Which choice sounds restless and exploratory?"><button>a full restatement of both themes in the tonic key</button><button>a slow introduction to the main themes</button><button>a stable section in the subdominant key</button><button>an unstable exploration of themes through different keys</button></div>
+</div>
+<div class="next"><button class="btn">Continue to Coming Home &rarr;</button></div>
+</section>
+
+<section class="tab" data-title="Coming Home">
+<h2>The recapitulation: both themes at home</h2>
+<p>In the <b>recapitulation</b> the themes return. The primary theme comes back in the tonic, and this time the secondary theme is <b>also in the tonic</b>. The tension from the exposition is resolved: the theme that was in G is now in C.</p>
+<div class="key"><b class="k">THE KEY CONTRAST</b>Exposition: the secondary theme is in the dominant (V). Recapitulation: the secondary theme is in the tonic (I). That shift from V to I is what makes the recapitulation feel like coming home.</div>
+<div class="card"><div class="word">Two famous pieces to know</div><p>Mozart's Piano Sonata K. 545 in C major bends the rule: its recapitulation starts in F, with the primary theme in the subdominant, and then brings the secondary theme home to C. Mozart's Symphony No. 40 follows the minor-key plan: its second theme is in B&#9837; major, and it returns in G minor. Composers knew the rule well enough to play with it.</p></div>
+<div class="act g"><span class="num">4</span><h3>Check the return</h3>
+<p>What makes the recapitulation sound like coming home?</p>
+<div class="choice" data-q="q8" data-label="The recapitulation" data-ans="The secondary theme now appears in the tonic key instead of the dominant" data-ok="Right. Both themes in the home key." data-no="What was different about the secondary theme in the exposition?"><button>The primary theme returns at a faster tempo</button><button>The Development section repeats</button><button>The secondary theme now appears in the tonic key instead of the dominant</button><button>A new theme is introduced for the first time</button></div>
+</div>
+<div class="next"><button class="btn">Continue to Build a Sonata &rarr;</button></div>
+</section>
+
+<section class="tab" data-title="Build a Sonata">
+<h2>Build a sonata movement</h2>
+<div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>This is your composer's desk. The movement is in C major. The exposition starts on Theme A in C. You choose the key of Theme B in the exposition, and the keys of both themes in the recapitulation. Then hear your movement.</div></div>
+<div class="act g" data-done="buildDone" data-obl-immersive="a sonata movement desk: choose the key of each theme and hear the exposition, a development, and the return"><span class="num">5</span><h3>Choose the keys, then play the movement</h3>
+<div class="stage"><div class="build" id="bd"></div><div class="rowb"><button class="btn green" id="bplay">&#9654; Play my movement</button><button class="btn ghost" id="bstop">&#9632; Stop</button></div><div class="labmsg" id="bmsg" aria-live="polite"></div></div>
+</div>
+<div class="act"><span class="num">6</span><h3>Before you turn in</h3>
+<div class="checklist"><label><input type="checkbox"> I heard Theme A and Theme B in two keys.</label><label><input type="checkbox"> I heard the development and answered every check.</label><label><input type="checkbox"> I built a sonata movement with both themes home at the end.</label></div>
+<p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p>
+<p><label><b>Your name</b> <input type="text" data-save="name" placeholder="First and last name"></label></p>
+    <button class="btn green" id="pdfBtn">&#128196; Save my PDF</button></div>
+</section>
+</main>
+<footer>M/J Music Theory 1 · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="theory.js"></script>
+<script src="deco.js"></script>
+<script>
+(function(){
+  const P='mt1-w24-l2:';
+
+  let CURPL=null;
+  function PL(notes,o){ o=o||{}; if(CURPL) CURPL.stop(); const c=ac(), beat=60/(o.bpm||90), m=c.createGain(); m.connect(c.destination); const t0=c.currentTime+.08, tm=[]; let end=0;
+    notes.forEach(([n,s,d,v,vc],i)=>{ if(n!=null){ (Array.isArray(n)?n:[n]).forEach(x=>T.note(x,t0+s*beat,d*beat*.95,(v||.2)/(Array.isArray(n)?Math.sqrt(n.length):1),m,vc||o.voice||'piano')); }
+      if(o.onnote) tm.push(setTimeout(()=>o.onnote(i),s*beat*1000)); end=Math.max(end,s+d); });
+    tm.push(setTimeout(()=>{ if(CURPL===h) CURPL=null; o.onend&&o.onend(); },end*beat*1000+80));
+    const h={stop(){ tm.forEach(clearTimeout); try{ m.gain.setValueAtTime(0,c.currentTime); }catch(e){} if(CURPL===h) CURPL=null; }}; return CURPL=h; }
+
+  const KEYS={'C major':{base:60,minor:false,flats:false},'G major':{base:55,minor:false,flats:false},'F major':{base:65,minor:false,flats:true},'A minor':{base:57,minor:true,flats:false}};
+  const TA=[[0,1],[4,1],[7,1],[12,2],[11,1],[9,1],[7,2]], TB=[[7,2],[9,1],[11,1],[12,2],[11,1],[9,1],[7,2]];
+  const MIN={4:3,9:8,11:10};
+  function theme(th,key,t0,v,voice){ const K=KEYS[key]; let t=t0; const out=[]; th.forEach(([o,d])=>{ const off=K.minor&&MIN[o]!==undefined?MIN[o]:o; out.push([T.name(K.base+off,K.flats),t,d,v||.24,voice||'piano']); t+=d; }); return {notes:out,end:t}; }
+  const BPM=100;
+  document.getElementById('ta').onclick=()=>PL(theme(TA,'C major',0).notes,{bpm:BPM});
+  document.getElementById('tb').onclick=()=>PL(theme(TB,'C major',0).notes,{bpm:BPM});
+  const m2=document.getElementById('m2');
+  document.getElementById('k1').onclick=()=>{ PL(theme(TA,'C major',0).notes.concat(theme(TB,'C major',10).notes),{bpm:BPM}); m2.textContent='Theme A, then Theme B, both in C. Nothing changes: no feeling of arrival.'; };
+  document.getElementById('k2').onclick=()=>{ PL(theme(TA,'C major',0).notes.concat(theme(TB,'G major',10).notes),{bpm:BPM}); m2.textContent='Theme A in C, then Theme B in G. The new key feels brighter and farther from home.'; };
+  /* development */
+  function devSeq(t0){ const s=[]; let t=t0; [['A3','C4','E4'],['D4','F4','A4'],['E4','G4','B4']].forEach(f=>{ for(let r=0;r<2;r++){ f.forEach(n=>{ s.push([n,t,.5,.22,'piano']); t+=.5; }); f.slice().reverse().forEach(n=>{ s.push([n,t,.5,.2,'piano']); t+=.5; }); } }); s.push([['G3','B3','D4','F4'],t,3,.2,'organ']); return {notes:s,end:t+3}; }
+  document.getElementById('dv').onclick=()=>PL(devSeq(0).notes,{bpm:110});
+  /* build */
+  const OPTS=['C major','G major','F major','A minor'], bd=document.getElementById('bd');
+  const defs=[{id:'eA',h:'Exposition: Theme A',fixed:'C major'},{id:'eB',h:'Exposition: Theme B'},{id:'dv',h:'Development',fixed:'unstable tour'},{id:'rA',h:'Recap: Theme A'},{id:'rB',h:'Recap: Theme B'}];
+  const sel={}, blks={}; let played=localStorage.getItem(P+'played')==='1';
+  defs.forEach(d=>{ const b=document.createElement('div'); b.className='blk'; b.innerHTML='<h4>'+d.h+'</h4>'+(d.fixed?'<div class="fixed">'+d.fixed+'</div>':'<select data-save="'+d.id+'" data-label="Sonata desk: key for '+d.h+'" aria-label="key for '+d.h+'"><option value="">Choose a key</option>'+OPTS.map(o=>'<option>'+o+'</option>').join('')+'</select>')+'<div class="st"></div>'; bd.appendChild(b); blks[d.id]=b; if(!d.fixed){ sel[d.id]=b.querySelector('select'); bindSave(sel[d.id]); sel[d.id].addEventListener('input',paint); } });
+  blks.eA.className='blk home'; blks.eA.querySelector('.st').textContent='home'; blks.dv.className='blk away'; blks.dv.querySelector('.st').textContent='away';
+  function paint(){ ['eB','rA','rB'].forEach(id=>{ const v=sel[id].value, b=blks[id]; b.className='blk'+(v?(v==='C major'?' home':' away'):''); b.querySelector('.st').textContent=v?(v==='C major'?'home':'away from home'):''; }); }
+  function bindSave(el){ const k=LID+':'+el.dataset.save; el.value=localStorage.getItem(k)||''; el.addEventListener('input',()=>localStorage.setItem(k,el.value)); }
+  paint();
+  let hl=[];
+  document.getElementById('bplay').onclick=()=>{ const v={eB:sel.eB.value,rA:sel.rA.value,rB:sel.rB.value}, msg=document.getElementById('bmsg');
+    if(!v.eB||!v.rA||!v.rB){ msg.textContent='Choose a key for all three themes first.'; return; }
+    let t=0; const seq=[], marks=[]; const add=(id,r)=>{ marks.push([t,id]); seq.push(...r.notes); t=r.end+1; };
+    add('eA',theme(TA,'C major',t)); add('eB',theme(TB,v.eB,t)); const dv=devSeq(t); marks.push([t,'dv']); seq.push(...dv.notes); t=dv.end+1; add('rA',theme(TA,v.rA,t)); add('rB',theme(TB,v.rB,t));
+    PL(seq,{bpm:BPM,onend:()=>Object.values(blks).forEach(b=>b.classList.remove('now'))});
+    const beat=60/BPM*1000; marks.forEach(([tt,id])=>setTimeout(()=>{ Object.values(blks).forEach(b=>b.classList.remove('now')); blks[id].classList.add('now'); },tt*beat+80));
+    const ok=v.eB==='G major'&&v.rA==='C major'&&v.rB==='C major';
+    if(ok){ msg.textContent='Yes. Theme B moved to the dominant, G, in the exposition, and came home to C in the recapitulation. That is sonata form.'; played=true; localStorage.setItem(P+'played','1'); chime(); }
+    else if(v.rB!=='C major') msg.textContent='Listen to the end: Theme B has not come home. In the recapitulation the secondary theme returns in the tonic, C major.';
+    else if(v.rA!=='C major') msg.textContent='The recapitulation begins with Theme A at home in the tonic, C major.';
+    else msg.textContent='In a major-key movement the secondary theme in the exposition goes to the dominant. What is the dominant of C?'; };
+  document.getElementById('bstop').onclick=()=>{ if(CURPL) CURPL.stop(); };
+  window.buildDone=()=>played&&sel.eB.value==='G major'&&sel.rA.value==='C major'&&sel.rB.value==='C major';
+})();
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300000-w24-l2", "title": "Lesson 2 \u00b7 Sonata Form", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false, "selector": "textarea[data-save]"}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300000","tagged":"2026-12-14","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"},{"id":"mo2","state":"MO","label":"Missouri Learning Standards"},{"id":"mo3","state":"MO","label":"Missouri Learning Standards"}],"item":[{"fw":"tx","code":"117.208(c)(1)(D)","role":"teach"},{"fw":"al","code":"15","role":"teach"},{"fw":"ar","code":"RE.7","role":"teach"},{"fw":"mo","code":"MU:Re7B.6a","role":"teach"},{"fw":"mo2","code":"MU:Re7B.7a","role":"teach"},{"fw":"mo3","code":"MU:Re7B.8a","role":"teach"}],"blocks":{"sonata-form-the-map-of-a-movement":{"hash":"b2ed6671feb3","tags":[{"fw":"tx","code":"117.208(c)(1)(D)","role":"teach"},{"fw":"al","code":"15","role":"teach"},{"fw":"ar","code":"RE.7","role":"teach"},{"fw":"mo","code":"MU:Re7B.6a","role":"teach"},{"fw":"mo2","code":"MU:Re7B.7a","role":"teach"},{"fw":"mo3","code":"MU:Re7B.8a","role":"teach"}]},"check-the-order":{"hash":"70bdf281dbe5","tags":[{"fw":"tx","code":"117.208(c)(1)(D)","role":"teach"},{"fw":"al","code":"15","role":"teach"},{"fw":"ar","code":"RE.7","role":"teach"},{"fw":"mo","code":"MU:Re7B.6a","role":"teach"},{"fw":"mo2","code":"MU:Re7B.7a","role":"teach"},{"fw":"mo3","code":"MU:Re7B.8a","role":"teach"}]},"the-development-unstable-on-purpose":{"hash":"b5ec2b2b288f","tags":[{"fw":"tx","code":"117.208(c)(1)(D)","role":"teach"},{"fw":"al","code":"15","role":"teach"},{"fw":"ar","code":"RE.7","role":"teach"},{"fw":"mo","code":"MU:Re7B.6a","role":"teach"},{"fw":"mo2","code":"MU:Re7B.7a","role":"teach"},{"fw":"mo3","code":"MU:Re7B.8a","role":"teach"}]},"check-the-return":{"hash":"0fdd9b95ff6e","tags":[{"fw":"tx","code":"117.208(c)(1)(D)","role":"practice"},{"fw":"al","code":"15","role":"practice"},{"fw":"ar","code":"RE.7","role":"practice"},{"fw":"mo","code":"MU:Re7B.6a","role":"practice"},{"fw":"mo2","code":"MU:Re7B.7a","role":"practice"},{"fw":"mo3","code":"MU:Re7B.8a","role":"practice"}]}}}</script>
+</body></html>

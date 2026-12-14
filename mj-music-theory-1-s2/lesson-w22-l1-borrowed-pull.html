@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 1 · The Borrowed Pull</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.fig img{max-height:460px;width:auto;max-width:100%;display:block;margin:0 auto}
+.stage{background:linear-gradient(135deg,#fff,#f1f3fb);border-radius:14px;padding:14px 16px;margin:10px 0}
+.labmsg{min-height:26px;font-size:17px;margin:6px 0;color:var(--navy);font-weight:600}
+.chip{display:inline-block;font:600 17px/1 inherit;padding:8px 12px;border-radius:999px;border:2px solid var(--navy);background:#fff;color:var(--navy);margin:3px}
+.chip.r{border-color:var(--red);color:var(--red)}
+.rowb{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+.rowb input[type=text]{width:130px;font:600 18px/1.2 inherit;padding:8px 10px;border:2px solid var(--line);border-radius:8px}
+.rowb input.ok{border-color:var(--ok);background:var(--ok-l)}
+.rowb input.bad{border-color:var(--no)}
+.rowb select{font:600 17px/1.2 inherit;padding:8px;border-radius:8px;border:2px solid var(--line);background:#fff}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0}
+.flow .box{background:#fff;border:2px solid var(--navy);border-radius:12px;padding:8px 14px;text-align:center;min-width:76px}
+.flow .box b{display:block;font-size:22px;color:var(--navy)}
+.flow .box span{font-size:16px;color:var(--muted)}
+.flow .box.sec{border-color:var(--red);background:var(--red-l)}
+.flow .box.sec b{color:var(--red)}
+.flow .ar{font-size:26px;color:var(--red)}
+.tbl{width:100%;border-collapse:collapse;font-size:17px;margin:10px 0}
+.tbl th{background:var(--navy);color:#fff;text-align:left;padding:8px 12px}
+.tbl td{padding:8px 12px;border-bottom:1px solid var(--line)}
+.tbl tr:nth-child(even) td{background:#f4efe2}
+.mini{font-size:16px;color:var(--muted)}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--navy-l);color:var(--navy);font-weight:700;font-size:16px}
+details.more{border:2px dashed var(--red);border-radius:12px;padding:10px 14px;margin:14px 0;background:var(--red-l)}
+details.more summary{cursor:pointer;font-weight:700;color:var(--red);font-size:18px}
+@media(max-width:760px){.rowb input[type=text]{width:100px}}
+
+.stg{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}
+</style></head>
+<body data-lesson="mt1-w22-l1" data-hero="img/w22-mozart-k284-autograph.jpg" data-hero-credit="Image: Mozart, Piano Sonata No. 6, K. 284, autograph manuscript, c. 1775, Jagiellonian Library, via Wikimedia Commons. Public domain.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · M/J MUSIC THEORY 1</div><h1><a href="index.html" title="Back to the semester map">Lesson 1 · The Borrowed Pull</a></h1><div class="meta">Week 22 · Secondary Dominants and Tonicization · Lesson 1 of 3 · 10 points · about 40 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Start Here">
+<h2>Week 22: a chord that borrows a pull</h2>
+<div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to explain what tonicization is and how it is different from a change of key.</li><li>I will be able to read the label V/V as "five of five".</li><li>I will be able to find the one chromatic note that gives a secondary dominant away.</li></ul></div>
+<div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Today you will hear one chord do something sneaky. It pretends, for a moment, that another chord is home. Turn your sound on. You will hear every idea before you name it.</div></div>
+<p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p>
+<div class="act"><span class="num">1</span><h3>Your name</h3>
+<input type="text" data-save="name" placeholder="First and last name">
+</div>
+<div class="act g"><span class="num">2</span><h3>First instinct</h3>
+<p>Have you ever heard a chord in a song that felt more intense or surprising than the chords around it? <b>Describe that moment.</b> Two or three sentences. There is no wrong answer.</p>
+<textarea id="ans-instinct" data-save="instinct" data-label="My first instinct: a chord that felt intense or surprising" placeholder="I remember a moment when..."></textarea>
+<p>How confident are you right now with Roman numeral analysis of diatonic chords (I, ii, iii, IV, V, vi)?</p>
+<select data-save="conf1" data-label="Confidence at the start: Roman numerals (1 to 5)"><option value="">Choose 1 to 5</option><option>1 · not yet</option><option>2</option><option>3</option><option>4</option><option>5 · very confident</option></select>
+</div>
+<div class="next"><button class="btn">Continue to The Pull of V7 &rarr;</button></div>
+</section>
+
+<section class="tab" data-title="The Pull of V7">
+<h2>Why a dominant seventh wants to move</h2>
+<p>In C major, the V chord is built on G. Add a seventh above it and you get <b>G7</b>: the notes <b>G, B, D, F</b>. Two of those notes, <b>B and F</b>, sit a <b>tritone</b> apart (three whole steps). A tritone is an unstable interval. Your ear wants it to settle, and it does when B steps up to C and F steps down to E.</p>
+<div class="stage"><div id="st1"></div><div id="kb1"></div>
+<div class="rowb"><button class="btn" id="h1">&#9654; Hear G7</button><button class="btn ghost" id="h2">&#9654; Hear only the tritone (B and F)</button><button class="btn green" id="h3">&#9654; Hear G7, then C</button></div>
+<div class="labmsg" id="m1" aria-live="polite"></div></div>
+<div class="key"><b class="k">KEY IDEA</b>The tritone inside a dominant seventh is the engine. B wants to rise to C. F wants to fall to E. Together they pull the chord toward the tonic.</div>
+<div class="act g"><span class="num">3</span><h3>Listen, then answer</h3>
+<p>Press the three buttons above. Then answer.</p>
+<p>Which two notes of G7 make the tritone?</p>
+<div class="choice" data-q="tri" data-label="Which two notes of G7 make the tritone" data-ans="B and F" data-ok="Yes. B up to F is six half steps, a tritone. Those two notes create the pull." data-no="Count half steps from the lower note to the upper one. A tritone is six half steps."><button>G and B</button><button>B and F</button><button>G and D</button><button>D and F</button></div>
+</div>
+<details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs">
+<button data-a="A tritone is an interval of six half steps, which is three whole steps. B up to F is a tritone. Many musicians describe it as unstable because it sounds like it needs to resolve.">What does tritone mean?</button>
+<button data-a="No. Tonicization lasts one or two chords, and the music stays in the same key. A modulation is a change of key that lasts.">Is tonicization the same as modulation?</button>
+<button data-a="No. It can be a major triad or a dominant seventh chord. The seventh adds extra pull.">Does a secondary dominant have to be a seventh chord?</button>
+<button data-a="A chromatic note is a note outside the key. In C major, a sharp or a flat is chromatic, because C major uses only the white keys.">What does chromatic mean?</button>
+<button data-a="No. A dominant chord is major, or a dominant seventh. It needs a leading tone to pull toward its target.">Can a minor chord be a secondary dominant?</button>
+</div><div class="ans"></div></details>
+<div class="next"><button class="btn">Continue to Tonicization &rarr;</button></div>
+</section>
+
+<section class="tab" data-title="Tonicization">
+<h2>Pretend a chord is home, just for a moment</h2>
+<p>In C major, G is the V chord. G usually pulls to C. But what if you approach G the same way you approach home? You would use G's own dominant, which is <b>D</b> (or D7). D, F&#9839;, A does not belong to C major, because it holds an F&#9839;. For a moment, G feels like home.</p>
+<div class="flow" aria-label="C, D7, G, C"><div class="box"><b>C</b><span>I</span></div><div class="ar">&rarr;</div><div class="box sec"><b>D7</b><span>V/V, has F&#9839;</span></div><div class="ar">&rarr;</div><div class="box"><b>G</b><span>V</span></div><div class="ar">&rarr;</div><div class="box"><b>C</b><span>I</span></div></div>
+<p>That is <b>tonicization</b>: a brief, temporary treatment of a chord that is not the tonic as if it were the tonic. It usually lasts one or two chords. The music never really leaves C major.</p>
+<div class="act g" data-done="hearAB"><span class="num">4</span><h3>Hear the difference</h3>
+<p>Play both. Version A goes straight to G. Version B approaches G with its own dominant.</p>
+<div class="rowb"><button class="btn" id="pa">&#9654; A: C, G, C</button><button class="btn green" id="pb">&#9654; B: C, D7, G, C</button></div>
+<p>What changed in B? Write one sentence about how G sounds in B compared with A.</p>
+<textarea id="ans-ab" data-save="ab" data-label="Hearing A and B: how G sounds different in B" placeholder="In B, G sounds..."></textarea>
+</div>
+<div class="act g"><span class="num">5</span><h3>Check the idea</h3>
+<p>Tonicization is best described as...</p>
+<div class="choice" data-q="q1" data-label="Tonicization" data-ans="a brief, temporary treatment of a non-tonic chord as a local tonic" data-ok="Yes. One or two chords of &quot;pretend home,&quot; then back to the real key." data-no="Reread the paragraph above: how long does it last, and does the key really change?"><button>a permanent change of key that lasts for a whole section</button><button>borrowing a chord from the parallel minor key</button><button>a brief, temporary treatment of a non-tonic chord as a local tonic</button><button>adding chromatic passing notes between two chords</button></div>
+<p>How is tonicization different from a full modulation?</p>
+<div class="choice" data-q="q8" data-label="Tonicization versus modulation" data-ans="Tonicization is brief, one or two chords; modulation is an extended change of key" data-ok="Right. Tonicization is a quick visit. A modulation moves the music into a new key for good." data-no="Think about how long each one lasts."><button>Tonicization lasts many measures and sets up a new key</button><button>Tonicization only happens in minor keys</button><button>Modulation uses secondary dominants; tonicization does not</button><button>Tonicization is brief, one or two chords; modulation is an extended change of key</button></div>
+</div>
+<div class="next"><button class="btn">Continue to Spot It &rarr;</button></div>
+</section>
+
+<section class="tab" data-title="Spot It">
+<h2>Find the borrowed chord</h2>
+<p>The label for a secondary dominant is <b>V/X</b>, read "five of X." V/V is read "five of five": the V chord of the V chord. The X is the chord being treated as home for a moment.</p>
+<div class="card"><div class="word">Four steps to spot one</div><ol><li>Look for a chord with a sharp, flat, or natural that is not in the key.</li><li>Is it a major chord or a dominant seventh? (Minor and diminished chords are not secondary dominants.)</li><li>Drop down a perfect fifth from its root. That chord is the target.</li><li>Is the target a chord that belongs to the key? Then label it V/target.</li></ol></div>
+<p>Here is a progression in C major. Click any chord to hear it, or play the whole line.</p>
+<div class="stage"><div id="st2"></div><div class="rowb"><button class="btn" id="h4">&#9654; Play the progression</button></div></div>
+<div class="act g"><span class="num">6</span><h3>Find the chromatic note</h3>
+<p>The second chord is D7. It contains a note that is not in C major. Which note?</p>
+<div class="choice" data-q="chrom" data-label="Chromatic note in D7 (key of C)" data-ans="F♯" data-ok="Yes. D7 is D, F♯, A, C. The F♯ is the chromatic note." data-no="C major has no sharps or flats. Which of D, F♯, A, C is not a white key?"><button>A</button><button>F♯</button><button>C</button><button>D</button></div>
+<p>How can you tell a secondary dominant is in a progression?</p>
+<div class="choice" data-q="q4" data-label="Recognizing a secondary dominant" data-ans="It contains at least one chromatic note (a note not in the key signature)" data-ok="Right. A chord with a note outside the key is your first clue." data-no="Look back at step 1 of the four steps."><button>It is always the chord right before the tonic</button><button>It contains at least one chromatic note (a note not in the key signature)</button><button>It always appears at the end of a phrase</button><button>It is always a diminished chord</button></div>
+<p>The notation V/V is read as...</p>
+<div class="choice" data-q="q2" data-label="Reading V/V" data-ans="five of five" data-ok="Yes: &quot;five of five,&quot; the dominant of the dominant." data-no="The slash means &quot;of.&quot;"><button>five times five</button><button>five over five, a chord with the fifth in the bass</button><button>five of five</button><button>the fifth inversion</button></div>
+</div>
+<div class="next"><button class="btn">Continue to Say It &rarr;</button></div>
+</section>
+
+<section class="tab" data-title="Say It">
+<h2>Say it in your own words</h2>
+<div class="act g"><span class="num">7</span><h3>Explain it</h3>
+<p>A friend asks, "What is tonicization, and how is it different from changing key?" Answer in two or three sentences.</p>
+<textarea id="ans-say" data-save="say" data-label="Tonicization in my own words, and how it differs from modulation" placeholder="Tonicization is..."></textarea>
+</div>
+<div class="act"><span class="num">8</span><h3>Before you turn in</h3>
+<div class="checklist"><label><input type="checkbox"> I played the tritone and G7 resolving to C.</label><label><input type="checkbox"> I heard versions A and B and wrote what changed.</label><label><input type="checkbox"> I answered every check and wrote my explanation.</label></div>
+<p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p>
+<button class="btn green" id="pdfBtn">&#128196; Save my PDF</button></div>
+<div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>One chord, borrowed for a moment, and the whole phrase leans forward. That is all tonicization is.</div></div>
+</section>
+</main>
+<footer>M/J Music Theory 1 · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="theory.js"></script>
+<script src="deco.js"></script>
+<script>
+(function(){
+  const P='mt1-w22-l1:';
+
+  const LET='CDEFGAB', PCM={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+  const pcOf=n=>PCM[n[0]]+(n[1]==='#'?1:n[1]==='b'?-1:0);
+  function accFor(l,pc){ let d=(((pc-PCM[l])%12)+18)%12-6; return d===0?'':d===1?'#':d===-1?'b':d===2?'##':'bb'; }
+  const MAJ=[0,2,4,5,7,9,11];
+  function scale(k){ const r=LET.indexOf(k[0]),p=pcOf(k); return MAJ.map((s,i)=>{ const l=LET[(r+i)%7]; return l+accFor(l,p+s); }); }
+  function build(root,q){ const r=LET.indexOf(root[0]),p=pcOf(root),iv={M:[0,4,7],m:[0,3,7],'7':[0,4,7,10],'m7':[0,3,7,10]}[q],oct='GAB'.includes(root[0])?3:4;
+    return iv.map((s,k)=>{ const li=r+2*k,l=LET[li%7]; return l+accFor(l,p+s)+(oct+Math.floor(li/7)); }); }
+  const pretty=n=>n.replace(/-?\d$/,'').replace('##','\u{1D12A}').replace('#','\u266F').replace(/^([A-G])b/,'$1\u266D');
+  const RN={I:[1,'M'],ii:[2,'m'],iii:[3,'m'],IV:[4,'M'],V:[5,'M'],vi:[6,'m']}, SEC={'V/V':5,'V/IV':4,'V/ii':2,'V/vi':6,'V/iii':3};
+  function chordIn(key,lab,sev){ const sc=scale(key); let root,q;
+    if(RN[lab]){ root=sc[RN[lab][0]-1]; q=RN[lab][1]; if(sev&&q==='M') q='7'; }
+    else { const d=SEC[lab], tgt=sc[d-1], pc=(pcOf(tgt)+7)%12, l=sc[(d+3)%7][0]; root=l+accFor(l,pc); q=sev?'7':'M'; }
+    const notes=build(root,q); return {lab,root,q,notes,name:pretty(root)+(q==='m'?'m':q==='7'?'7':''),pn:notes.map(pretty)}; }
+  const bindSave=el=>{ const k=LID+':'+el.dataset.save; el.value=localStorage.getItem(k)||''; el.addEventListener('input',()=>localStorage.setItem(k,el.value)); };
+  function hearChords(list,o){ o=o||{}; return T.play(list.map(c=>[c.notes||c,o.beats||2]),{bpm:o.bpm||80,voice:o.voice,count:o.count||0,onnote:o.onnote,onend:o.onend}); }
+
+  const seen=JSON.parse(localStorage.getItem(P+'ab')||'{}');
+  window.hearAB=()=>!!(seen.a&&seen.b);
+  const G7=['G3','B3','D4','F4'], C=['C4','E4','G4'], kb=T.keyboard('#kb1',{from:'F3',to:'G4'});
+  T.staff('#st1',[{n:G7,label:'G7'},{n:['B3','F4'],label:'tritone',color:'#c8462b'},{n:C,label:'C'}]);
+  const m1=document.getElementById('m1');
+  document.getElementById('h1').onclick=()=>{ kb.clear(); kb.hi(G7); T.play([[G7,3]],{bpm:80,voice:'organ'}); m1.textContent='G7: G, B, D, F. B and F are the tritone.'; };
+  document.getElementById('h2').onclick=()=>{ kb.clear(); kb.hi(['B3','F4'],'b'); T.play([[['B3','F4'],3]],{bpm:80,voice:'organ'}); m1.textContent='A tritone: B up to F, six half steps. It sounds unsettled.'; };
+  document.getElementById('h3').onclick=()=>{ kb.clear(); kb.hi(G7); T.play([[G7,2],[C,3]],{bpm:80,voice:'organ',onnote:i=>{ kb.clear(); kb.hi(i?C:G7,i?'b':'a'); }}); m1.textContent='B rises to C. F falls to E. The pull is released.'; };
+  /* A and B */
+  const VA=[[C,2],[['G3','B3','D4'],2],[C,3]], VB=[[C,2],[['D4','F#4','A4','C5'],2],[['G3','B3','D4'],2],[C,3]];
+  document.getElementById('pa').onclick=()=>{ seen.a=1; localStorage.setItem(P+'ab',JSON.stringify(seen)); T.play(VA,{bpm:84,voice:'organ'}); };
+  document.getElementById('pb').onclick=()=>{ seen.b=1; localStorage.setItem(P+'ab',JSON.stringify(seen)); T.play(VB,{bpm:84,voice:'organ'}); };
+  /* spot it */
+  const prog=[chordIn('C','I'),chordIn('C','V/V',true),chordIn('C','V'),chordIn('C','I')];
+  const st2=T.staff('#st2',prog.map(c=>({n:c.notes,label:c.name+(c.lab.includes('/')?' (V/V)':'')})));
+  document.getElementById('h4').onclick=()=>st2.play({bpm:80});
+})();
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300000-w22-l1", "title": "Lesson 1 \u00b7 The Borrowed Pull", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false, "selector": "textarea[data-save]"}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300000","tagged":"2026-12-14","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"},{"id":"mo2","state":"MO","label":"Missouri Learning Standards"},{"id":"mo3","state":"MO","label":"Missouri Learning Standards"}],"item":[{"fw":"tx","code":"117.208(c)(1)(B)","role":"teach"}],"blocks":{"why-a-dominant-seventh-wants-to-move":{"hash":"8929670d63b8","tags":[{"fw":"tx","code":"117.208(c)(1)(B)","role":"teach"}]},"hear-the-difference":{"hash":"d00449057bc4","tags":[{"fw":"fl","code":"MU.68.C.1.1","role":"practice"},{"fw":"tx","code":"117.208(c)(1)(A)","role":"practice"}]},"check-the-idea":{"hash":"f33b1f26ed12","tags":[{"fw":"tx","code":"117.208(c)(1)(B)","role":"practice"}]},"find-the-chromatic-note":{"hash":"570e9123c6fe","tags":[{"fw":"tx","code":"117.208(c)(1)(B)","role":"practice"}]}}}</script>
+</body></html>

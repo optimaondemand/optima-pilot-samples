@@ -748,7 +748,37 @@ _Week 1 and major projects not posted yet_
 
 ### M/J Music Theory 1 (Grades 6–8 · Music · 1300000)
 
-_Week 1 and major projects not posted yet_
+#### Spring Semester, Weeks 19 to 37 (Dr. Cadence)
+
+**Week Lessons**
+
+- [Semester map (60 lessons)](https://optimaondemand.github.io/optima-pilot-samples/mj-music-theory-1-s2/index.html)
+- [Week 19: Sight-Singing and Solfege](https://optimaondemand.github.io/optima-pilot-samples/mj-music-theory-1-s2/lesson-w19-l1-solfege-and-hand-signs.html)
+- [Week 20: Rhythmic Dictation and Hemiola](https://optimaondemand.github.io/optima-pilot-samples/mj-music-theory-1-s2/lesson-w20-l1-rhythmic-dictation-simple-and-compound.html)
+- [Week 21: Seventh Chords](https://optimaondemand.github.io/optima-pilot-samples/mj-music-theory-1-s2/lesson-w21-l1-four-note-chords-five-qualities.html)
+- [Week 22: Secondary Dominants and Tonicization](https://optimaondemand.github.io/optima-pilot-samples/mj-music-theory-1-s2/lesson-w22-l1-borrowed-pull.html)
+- [Week 23: Baroque Music and J.S. Bach](https://optimaondemand.github.io/optima-pilot-samples/mj-music-theory-1-s2/lesson-w23-l1-the-baroque-sound.html)
+- [Week 24: The Classical Period and Sonata Form](https://optimaondemand.github.io/optima-pilot-samples/mj-music-theory-1-s2/lesson-w24-l1-the-classical-style.html)
+- [Week 25: Romantic Era: Beethoven and Beyond](https://optimaondemand.github.io/optima-pilot-samples/mj-music-theory-1-s2/lesson-w25-l1-beethoven-the-bridge.html)
+- [Week 26: Schubert and the Lied](https://optimaondemand.github.io/optima-pilot-samples/mj-music-theory-1-s2/lesson-w26-l1-meet-schubert-and-the-lied.html)
+- [Week 27: World Music: Maqam, Raga, and Polyrhythm](https://optimaondemand.github.io/optima-pilot-samples/mj-music-theory-1-s2/lesson-w27-l1-maqam-between-the-keys.html)
+- [Week 28: Pentatonic Scales](https://optimaondemand.github.io/optima-pilot-samples/mj-music-theory-1-s2/lesson-w28-l1-the-five-note-scale.html)
+- [Week 29: The Blues](https://optimaondemand.github.io/optima-pilot-samples/mj-music-theory-1-s2/lesson-w29-l1-the-12-bar-blues.html)
+- [Week 30: Jazz: ii-V-I](https://optimaondemand.github.io/optima-pilot-samples/mj-music-theory-1-s2/lesson-w30-l1-the-ii-v-i-pattern.html)
+- [Week 31: Pop Song Analysis](https://optimaondemand.github.io/optima-pilot-samples/mj-music-theory-1-s2/lesson-w31-l1-sections-and-song-maps.html)
+- [Week 32: Songwriting Fundamentals](https://optimaondemand.github.io/optima-pilot-samples/mj-music-theory-1-s2/lesson-w32-l1-motives-phrases-and-cadences.html)
+- [Week 33: Global Rhythmic Traditions](https://optimaondemand.github.io/optima-pilot-samples/mj-music-theory-1-s2/lesson-w33-l1-the-tresillo.html)
+- [Week 34: Score Reading](https://optimaondemand.github.io/optima-pilot-samples/mj-music-theory-1-s2/lesson-w34-l1-the-score-page.html)
+- [Week 35: Composition Workshop](https://optimaondemand.github.io/optima-pilot-samples/mj-music-theory-1-s2/lesson-w35-l1-plan-your-piece.html)
+- [Week 36: Music Technology](https://optimaondemand.github.io/optima-pilot-samples/mj-music-theory-1-s2/lesson-w36-l1-inside-a-daw.html)
+- [Week 37: Year-End Review and Portfolio](https://optimaondemand.github.io/optima-pilot-samples/mj-music-theory-1-s2/lesson-w37-l1-review-quarter-three.html)
+
+**Major Project**
+
+- [World Music Research Project](https://optimaondemand.github.io/optima-pilot-samples/mj-music-theory-1-s2/lesson-w27-l4-research-project.html)
+- [Composition and Analysis Project](https://optimaondemand.github.io/optima-pilot-samples/mj-music-theory-1-s2/lesson-w35-l4-write-and-revise.html)
+- [Year-End Check](https://optimaondemand.github.io/optima-pilot-samples/mj-music-theory-1-s2/lesson-w37-l3-name-that-sound-and-the-year-end-check.html)
+- [Year-End Portfolio](https://optimaondemand.github.io/optima-pilot-samples/mj-music-theory-1-s2/lesson-w37-l4-year-end-portfolio.html)
 
 ### M/J Music Theory 2 (Grades 6–8 · Music · 1300010)
 

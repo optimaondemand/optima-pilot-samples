@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 2 · Painting with the Piano</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.voices{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.voices span{background:var(--navy-l);color:var(--navy);border-radius:999px;padding:6px 14px;font-weight:700;font-size:16px}
+.voices span.k{background:var(--red-l);color:var(--red)}
+.trip{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.trip div{background:#fff;border:2px solid var(--line);border-radius:10px;padding:8px;text-align:center;font-weight:700;color:var(--navy);font-size:17px}
+.trip div small{display:block;font-weight:600;font-size:16px;color:var(--muted)}
+.trip div.now{border-color:var(--red);background:var(--red-l)}
+.trip div .dots{letter-spacing:6px;color:var(--red);font-size:22px}
+.wheelbox{display:flex;flex-wrap:wrap;gap:18px;align-items:center;background:linear-gradient(160deg,#fff,#eef1f9);border-radius:16px;padding:14px 16px;margin:10px 0}
+.wheelbox svg{width:180px;height:180px;flex:none}
+.wheelbox .ctl{flex:1;min-width:240px}
+.wheelbox .ctl .btn{margin:4px 6px 4px 0}
+#spokes{transform-origin:100px 100px}
+#spokes.spin{animation:sp var(--spd,1s) linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.st{font-size:17px;color:var(--navy);font-weight:700;min-height:28px}
+.scene{border-radius:16px;padding:16px;margin:10px 0;color:#fff;background:linear-gradient(135deg,#1b2a4e,#3b2a6b);display:flex;gap:16px;align-items:center;transition:background .4s}
+.scene .em{font-size:64px;line-height:1}
+.scene b{font-size:20px;display:block}
+.scene.s0{background:linear-gradient(135deg,#1b2231,#4a3a6e)}.scene.s1{background:linear-gradient(135deg,#6a3d2a,#c8462b)}
+.scene.s2{background:linear-gradient(135deg,#1f4e63,#7ab6c9)}.scene.s3{background:linear-gradient(135deg,#9c6a1f,#f0a43a)}
+.sc4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0}
+.sc4 button{border:2px solid var(--line);background:#fff;border-radius:10px;padding:10px 6px;font:inherit;font-size:16px;font-weight:600;color:var(--navy);cursor:pointer}
+.sc4 button.on{border-color:var(--navy);background:var(--navy-l)}
+.sc4 button.lk::after{content:" ✓";color:var(--ok)}
+@media (max-width:760px){.sc4{grid-template-columns:repeat(2,1fr)}}
+.ctrls{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:12px 0}
+.ctrls fieldset{border:2px solid var(--line);border-radius:12px;padding:8px 12px;background:#fff}
+.ctrls legend{font-weight:700;color:var(--navy);padding:0 6px}
+.ctrls label{display:inline-block;margin:4px 14px 4px 0;font-size:17px;cursor:pointer}
+.ctrls input[type=range]{width:100%}
+@media (max-width:760px){.ctrls{grid-template-columns:1fr}}
+.dots24{display:flex;gap:4px;margin:8px 0;flex-wrap:wrap}
+.dots24 i{width:16px;height:16px;border-radius:50%;background:#e7e0cf}
+.dots24 i.on{background:var(--red)}
+.recipes{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:10px 0}
+.recipes .r{background:#fff;border:2px solid var(--ok);border-radius:12px;padding:10px 12px;font-size:17px}
+.recipes .r b{color:var(--navy)}
+@media (max-width:760px){.recipes{grid-template-columns:1fr}}
+</style></head>
+<body data-lesson="mt1-w26-l2" data-hero="img/w26-hero-erlkoenig.jpg" data-hero-credit="Moritz von Schwind, Der Erlkönig, about 1830, Belvedere, Vienna. Public domain, via Wikimedia Commons.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · M/J MUSIC THEORY 1</div><h1><a href="index.html" title="Back to the semester map">Lesson 2 · Painting with the Piano</a></h1><div class="meta">Week 26 · Schubert and the Lied · Lesson 2 of 3 · 10 points · about 45 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Word-Painting">
+<h2>When the piano imitates the words</h2>
+<div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to explain word-painting and give an example from a Schubert song.</li><li>I will be able to hear how a piano figure can imitate a horse or a spinning wheel.</li><li>I will be able to set a scene to music by choosing pattern, register, speed, and mood.</li></ul></div><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Schubert let the piano act like a character. It can gallop, spin, rain, or ring a bell. That trick has a name: word-painting. Let me show you the most famous gallop in music.</div></div><p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p><div class="act"><span class="num">1</span><h3>Your name</h3>
+<input type="text" data-save="name" placeholder="First and last name">
+</div><p><b>Word-painting</b> is when the music imitates the meaning of the words. Schubert was a master of it, especially in the piano part.</p>
+<figure class="fig"><img src="img/w26-erlkoenig-schwind.jpg" alt="A painting of a rider on a galloping horse in a windy night landscape, with a pale ghostly figure in flowing white robes behind him and small figures hiding in the trees" loading="lazy" data-zoom="2.4"><figcaption>A painter's picture of the Erlkönig poem, about 1830. Look for the horse, the rider, and the ghostly king.<span class="cr">Image: Moritz von Schwind, Der Erlkönig, about 1830, Belvedere, Vienna, Wikimedia Commons. Public domain. <a href="https://commons.wikimedia.org/wiki/File:Moritz_von_Schwind_-_Der_Erlk%C3%B6nig_-_615_-_%C3%96sterreichische_Galerie_Belvedere.jpg" target="_blank" rel="noopener">Source</a></span></figcaption></figure><h3>Erlkönig (The Erlking)</h3>
+<p>A father rides through the night on horseback, carrying his sick child. The poem is by Goethe. One singer sings four roles:</p>
+<div class="voices"><span>Narrator</span><span>Father</span><span>Child</span><span class="k">The Erlking</span></div>
+<p>The piano hammers out fast, repeated triplets almost without a break until the last line. You can hear the galloping hooves and the panic before anyone says a word. The Erlking, who tempts the child, sings softly and sweetly. The child's cries rise higher and higher as the fear grows.</p>
+<div class="trip" id="trip" aria-label="Three quick notes on every beat"><div>1<span class="dots">•••</span><small>trip-let</small></div><div>2<span class="dots">•••</span><small>trip-let</small></div><div>3<span class="dots">•••</span><small>trip-let</small></div><div>4<span class="dots">•••</span><small>trip-let</small></div></div>
+<p>Three quick notes on every beat, over and over, with no rest. Here is a simplified sketch of the idea, made for this page. It is not Schubert's score.</p>
+<p><button class="btn green" id="gal">▶ Hear the gallop sketch</button> <button class="btn ghost" id="galslow">▶ Slower</button></p>
+<div class="act g"><span class="num">2</span><h3>Name what you hear</h3>
+<p>Play the sketch. What do the nonstop triplets in the piano paint?</p><div class="choice" data-q="q6" data-label="What the triplets paint" data-ans="A galloping horse" data-ok="Yes. The relentless pulse is the galloping horse, and the panic that rides with it." data-no="Play the sketch again. Think of hooves."><button>A church bell ringing</button><button>A gentle rain</button><button>A spinning wheel</button><button>A galloping horse</button></div><p>Word-painting means...</p><div class="choice" data-q="q5" data-label="What word-painting means" data-ans="The music imitates the meaning of the words" data-ok="Right. The music itself imitates what the words say." data-no="Read the first sentence of this tab again."><button>The singer paints a picture during the concert</button><button>The music imitates the meaning of the words</button><button>Writing lyrics on a canvas</button><button>A kind of key signature</button></div>
+</div><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="The poem was written by the German writer Johann Wolfgang von Goethe. Schubert set it to music in 1815, when he was 18.">Who wrote the poem for Erlkönig?</button><button data-a="The child cries out again and again, and the cries climb higher each time. The rising pitch makes the fear grow and the scene feel more urgent.">Why does the child's voice keep getting higher?</button><button data-a="Yes. A triplet fits three notes into the time of one beat. Schubert keeps the same repeated pattern going almost the whole song.">Is the piano figure really a triplet?</button><button data-a="Erlkönig is a German name for a legendary forest king. The word is often translated as Erlking.">Why is the song called Erlkönig?</button></div><div class="ans"></div></details>
+<div class="next"><button class="btn">Continue to The Spinning Wheel →</button></div>
+</section>
+<section class="tab" data-title="The Spinning Wheel">
+<h2>Gretchen at the spinning wheel</h2>
+<p>In <b>Gretchen am Spinnrade</b>, a young woman sits at her spinning wheel and thinks about someone she loves. The piano plays a circling, whirring figure that almost never stops. It is the wheel turning, right there in the music. When she thinks of his kiss, the piano figure stops, and then it starts up again slowly.</p>
+<p>Try it. Start the wheel, then press the other button.</p>
+<div class="act g"><span class="num">3</span><h3>Spin the wheel</h3>
+<div class="wheelbox"><svg viewBox="0 0 200 200" role="img" aria-label="A spinning wheel with eight spokes"><circle cx="100" cy="100" r="86" fill="none" stroke="#14284b" stroke-width="8"/><g id="spokes"><line x1="100" y1="14" x2="100" y2="186" stroke="#c8462b" stroke-width="6"/><line x1="14" y1="100" x2="186" y2="100" stroke="#c8462b" stroke-width="6"/><line x1="39" y1="39" x2="161" y2="161" stroke="#c8462b" stroke-width="6"/><line x1="161" y1="39" x2="39" y2="161" stroke="#c8462b" stroke-width="6"/><circle cx="100" cy="100" r="10" fill="#14284b"/></g></svg><div class="ctl"><button class="btn green" id="wsp">▶ Start the wheel</button><button class="btn" id="wkiss">Think of his kiss</button><button class="btn ghost" id="wre">Try to start again</button><div class="st" id="wst" aria-live="polite">The wheel is still.</div></div></div><p>In the piano part, the circling figure is meant to sound like...</p><div class="choice" data-q="q7" data-label="What the circling figure paints" data-ans="A spinning wheel" data-ok="Yes. The nonstop circling is the wheel turning." data-no="Press the start button. Which everyday object turns round and round?"><button>Ocean waves</button><button>A ticking clock</button><button>A spinning wheel</button><button>Thunder</button></div>
+</div><p>Notice what the stop does. Without any words, you feel the moment when her thoughts take over. That is the strength of word-painting: the piano can say what the singer does not.</p>
+
+<div class="next"><button class="btn">Continue to Painting Studio →</button></div>
+</section>
+<section class="tab" data-title="Painting Studio">
+<h2>Painting Studio: set a scene to music</h2>
+<div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Now you are the composer. Choose a scene, then pick a pattern, a register, a speed, a mood, and a loudness. Play it, change it, and lock in the version that fits. Lock in two scenes.</div></div><div class="act g" data-done="studioDone" data-obl-immersive="A studio where you set scenes to music with a piano pattern, register, speed, and mood"><span class="num">4</span><h3>Build the piano part for two scenes</h3>
+<div class="sc4" id="scs"><button data-s="0">Gallop in a storm</button><button data-s="1">The spinning wheel</button><button data-s="2">A calm lake at dawn</button><button data-s="3">Church bells</button></div><div class="scene s0" id="scene"><div class="em" id="sem" aria-hidden="true">🐎</div><div><b id="stt">A rider gallops through a stormy night</b><span id="sdd">The piano is the horse. What should it do?</span></div></div><div class="ctrls"><fieldset><legend>Pattern</legend><label><input type="radio" name="pat" value="trip" checked> Repeating triplets</label><label><input type="radio" name="pat" value="circ"> Circling figure</label><label><input type="radio" name="pat" value="rock"> Rocking arpeggio</label><label><input type="radio" name="pat" value="bell"> Bell strokes</label></fieldset><fieldset><legend>Register</legend><label><input type="radio" name="reg" value="low" checked> Low</label><label><input type="radio" name="reg" value="mid"> Middle</label><label><input type="radio" name="reg" value="high"> High</label></fieldset><fieldset><legend>Mood</legend><label><input type="radio" name="mood" value="maj" checked> Major</label><label><input type="radio" name="mood" value="min"> Minor</label></fieldset><fieldset><legend>Loudness</legend><label><input type="radio" name="vol" value="soft"> Soft</label><label><input type="radio" name="vol" value="med" checked> Medium</label><label><input type="radio" name="vol" value="loud"> Loud</label></fieldset><fieldset style="grid-column:1/-1"><legend>Speed: <span id="bpmv">80</span> beats per minute</legend><input type="range" id="bpm" min="40" max="160" value="80" aria-label="Speed"></fieldset></div><div class="dots24" id="dots" aria-hidden="true"></div><p><button class="btn green" id="splay">▶ Play my setting</button> <button class="btn" id="slock" disabled>Lock in this scene</button> <span id="smsg" aria-live="polite">Play your setting before you lock it in.</span></p><div class="recipes" id="recs"></div>
+</div><div class="act g"><span class="num">5</span><h3>Why it fits</h3>
+<p>Choose one of your locked scenes. Which choice (pattern, register, speed, mood, or loudness) did the most to make the music fit the scene? Explain in two or three sentences.</p><textarea id="ans-why" data-save="why" data-label="Which choice made my scene fit, and why" placeholder="For the scene ... the choice that mattered most was ... because ..."></textarea><p>Schubert chose repeating triplets for a galloping horse and a circling figure for a spinning wheel. How is that like or unlike what you chose?</p><textarea id="ans-compare" data-save="compare" data-label="How my choices compare with Schubert&#x27;s" placeholder="My choice was like Schubert&#x27;s because ... It was different because ..."></textarea>
+</div>
+<div class="next"><button class="btn">Continue to Listen →</button></div>
+</section>
+<section class="tab" data-title="Listen">
+<h2>Listen: find the painting in a real recording</h2>
+<div class="listen"><h3>Schubert, Erlkönig, sung by Ernestine Schumann-Heink (1913 recording)</h3><div class="lf"><b>Listen for:</b> one singer taking the roles of the narrator, the father, the child, and the Erlking. This recording is more than a hundred years old, so the sound is thin and scratchy.</div><audio controls preload="none" src="audio/w26-erlkoenig-schumann-heink.mp3"></audio><p class="credit">Audio: Schubert, Erlkönig, sung by Ernestine Schumann-Heink, recorded 1913 by the Victor Talking Machine Company, Wikimedia Commons. Public domain. <a href="https://commons.wikimedia.org/wiki/File:Schubert_-_Schumann-Heink_-_Erlk%C3%B6nig.ogg" target="_blank" rel="noopener">Source</a></p></div><div class="act g"><span class="num">6</span><h3>Your listening response</h3>
+<p>Describe <b>one moment</b> where the piano paints the words and name exactly what it is imitating (for example, a galloping horse or a spinning wheel). Use four to six sentences.</p><textarea id="ans-paint" data-save="paint" data-label="One moment where the piano paints the words" placeholder="In ... the piano ... It imitates ..."></textarea>
+</div><div class="act"><span class="num">7</span><h3>Before you turn in</h3>
+<div class="checklist"><label><input type="checkbox"> I heard the gallop sketch and watched the spinning wheel stop and restart.</label><label><input type="checkbox"> I locked in two scenes in the Painting Studio and explained one choice.</label><label><input type="checkbox"> I answered every check and wrote my listening response.</label></div>
+<p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p>
+<button class="btn green" id="pdfBtn">📄 Save my PDF</button>
+</div>
+</section>
+</main>
+<footer>M/J Music Theory 1 · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="theory.js"></script>
+<script src="deco.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+function hear(id,seq,o){ const b=$(id); if(b) b.onclick=()=>T.play(seq,o||{}); }
+function stf(id,items,o){ o=o||{}; const el=$(id); const s=T.staff(el,items,o); const b=$(id+'p'); if(b) b.onclick=()=>s.play({bpm:o.bpm||80,count:o.count||0,voice:o.voice}); return s; }
+function kbd(id,o){ return T.keyboard($(id),o); }
+/* play events with their own volume: ev=[{t:beats,n:'C4' or [..],d:beats,v:0.2}] */
+function playEv(ev,bpm,voice,onnote,onend){ const c=ac(), b=60/bpm, t0=c.currentTime+.08, ts=[]; let end=0;
+  ev.forEach((e,i)=>{ const t=t0+e.t*b, d=e.d*b*.95; end=Math.max(end,e.t+e.d);
+    if(Array.isArray(e.n)) T.chord(e.n,t,d,e.v||.2,undefined,e.voice||voice); else if(e.n!=null) T.note(e.n,t,d,e.v||.2,undefined,e.voice||voice);
+    if(onnote) ts.push(setTimeout(()=>onnote(i,e),(t-c.currentTime)*1000)); });
+  if(onend) ts.push(setTimeout(onend,end*b*1000+80));
+  return {stop(){ ts.forEach(clearTimeout); }}; }
+
+(function(){
+  const ROOT={low:36,mid:48,high:60}; /* C2, C3, C4 as MIDI numbers */
+  /* gallop sketch */
+  function gallop(bpm){ const ev=[]; for(let b=0;b<8;b++){ for(let k=0;k<3;k++){ ev.push({t:b+k/3,n:[55,67],d:.3,v:k?.11:.18}); } if(b%2===0) ev.push({t:b,n:43,d:1,v:.2}); } return playEv(ev,bpm,undefined,null,null); }
+  const tr=[...$('trip').children];
+  function gal(bpm){ if(gal.t) gal.t.forEach(clearTimeout); gal.t=[]; gallop(bpm); const beat=60000/bpm; for(let b=0;b<8;b++){ gal.t.push(setTimeout(()=>{ tr.forEach((x,i)=>x.classList.toggle('now',i===b%4)); },b*beat+80)); } gal.t.push(setTimeout(()=>tr.forEach(x=>x.classList.remove('now')),8*beat+80)); }
+  $('gal').onclick=()=>gal(112); $('galslow').onclick=()=>gal(68);
+  /* spinning wheel */
+  let wt=null, wv=null, wspd=0.5;
+  function whirr(speed){ const ev=[]; const pat=[62,65,69,65]; for(let i=0;i<64;i++){ ev.push({t:i*.25,n:pat[i%4]+(i%8<4?0:0),d:.22,v:.09}); } return playEv(ev,speed,undefined,null,null); }
+  function spinning(on,spd){ $('spokes').classList.toggle('spin',on); $('spokes').style.setProperty('--spd',(spd||1)+'s'); }
+  $('wsp').onclick=()=>{ if(wv) wv.stop(); wv=whirr(150); spinning(true,.8); $('wst').textContent='The wheel turns. Listen to the circling figure.'; };
+  $('wkiss').onclick=()=>{ if(wv) wv.stop(); T.play([[null,1]],{bpm:60}); spinning(false); $('wst').textContent='She thinks of his kiss. The wheel stops. Silence.'; };
+  $('wre').onclick=()=>{ if(wv) wv.stop(); const ev=[]; const pat=[62,65,69,65]; let t=0, gap=.5; for(let i=0;i<24;i++){ ev.push({t,n:pat[i%4],d:gap*.9,v:.09}); t+=gap; gap=Math.max(.25,gap*.93); } wv=playEv(ev,150,undefined,null,null); spinning(true,2.2); setTimeout(()=>spinning(true,1.4),2000); setTimeout(()=>spinning(true,.8),4000); $('wst').textContent='She tries again, slowly, and the wheel speeds up.'; };
+  /* painting studio */
+  const SC=[['🐎','A rider gallops through a stormy night','The piano is the horse. What should it do?'],['🧶','A spinning wheel turns while someone dreams','The piano is the wheel. How should it move?'],['🌅','A calm lake at dawn','The piano is the still water and the first light.'],['🔔','Church bells on a quiet morning','The piano is the bells, ringing far away.']];
+  let cur=0, played=false; const locked=JSON.parse(localStorage.getItem('mt1-w26-l2:locked')||'{}');
+  const dots=$('dots'); for(let i=0;i<24;i++){ const d=document.createElement('i'); dots.appendChild(d); }
+  function val(n){ return document.querySelector('input[name='+n+']:checked').value; }
+  function setting(){ return {pat:val('pat'),reg:val('reg'),mood:val('mood'),vol:val('vol'),bpm:+$('bpm').value}; }
+  function events(s){ const r=ROOT[s.reg], third=s.mood==='maj'?4:3, ev=[], V={soft:.07,med:.14,loud:.26}[s.vol];
+    if(s.pat==='trip'){ for(let b=0;b<8;b++) for(let k=0;k<3;k++) ev.push({t:b+k/3,n:[r+12,r+24],d:.3,v:k?V*.7:V*1.15}); }
+    if(s.pat==='circ'){ const c=[0,third,7,third]; for(let i=0;i<32;i++) ev.push({t:i*.25,n:r+12+c[i%4],d:.22,v:V*.8}); }
+    if(s.pat==='rock'){ const c=[0,7,12,third+12,12,7]; for(let i=0;i<16;i++) ev.push({t:i*.5,n:r+c[i%6],d:.9,v:V}); }
+    if(s.pat==='bell'){ const c=[12,19,16+(third-4),24]; for(let i=0;i<4;i++) ev.push({t:i*2,n:r+24+[0,7,third,12][i]-(i===2?0:0),d:2,v:V*1.1}); }
+    return ev; }
+  function label(s){ return {trip:'repeating triplets',circ:'a circling figure',rock:'a rocking arpeggio',bell:'bell strokes'}[s.pat]+', '+{low:'low',mid:'middle',high:'high'}[s.reg]+' register, '+(s.mood==='maj'?'major':'minor')+', '+s.vol.replace('med','medium')+', '+s.bpm+' bpm'; }
+  function paint(){ document.querySelectorAll('#scs button').forEach((b,i)=>{ b.classList.toggle('on',i===cur); b.classList.toggle('lk',!!locked[i]); });
+    const sc=$('scene'); sc.className='scene s'+cur; $('sem').textContent=SC[cur][0]; $('stt').textContent=SC[cur][1]; $('sdd').textContent=SC[cur][2];
+    const rec=$('recs'); rec.innerHTML=''; Object.keys(locked).forEach(i=>{ const r=document.createElement('div'); r.className='r'; r.innerHTML='<b>'+SC[i][1]+'</b><br>'+label(locked[i])+'<br><button class="btn ghost" data-i="'+i+'">▶ Replay</button>'; rec.appendChild(r); r.querySelector('button').onclick=()=>{ playEv(events(locked[i]),locked[i].bpm,undefined,null,null); }; }); }
+  document.querySelectorAll('#scs button').forEach(b=>b.onclick=()=>{ cur=+b.dataset.s; played=false; $('slock').disabled=true; $('smsg').textContent='Play your setting before you lock it in.'; paint(); });
+  $('bpm').oninput=()=>{ $('bpmv').textContent=$('bpm').value; played=false; $('slock').disabled=true; };
+  document.querySelectorAll('.ctrls input[type=radio]').forEach(r=>r.onchange=()=>{ played=false; $('slock').disabled=true; $('smsg').textContent='Play your setting before you lock it in.'; });
+  let run=null;
+  $('splay').onclick=()=>{ if(run) run.stop(); const s=setting(), ev=events(s); const n=ev.length; dots.querySelectorAll('i').forEach(d=>d.classList.remove('on'));
+    run=playEv(ev,s.bpm,undefined,(i)=>{ const k=Math.floor(i/n*24); dots.querySelectorAll('i').forEach((d,j)=>d.classList.toggle('on',j===k)); },()=>{ dots.querySelectorAll('i').forEach(d=>d.classList.remove('on')); });
+    played=true; $('slock').disabled=false; $('smsg').textContent='Like it? Lock it in. Not yet? Change something and play again.'; };
+  $('slock').onclick=()=>{ locked[cur]=setting(); localStorage.setItem('mt1-w26-l2:locked',JSON.stringify(locked)); paint(); $('smsg').textContent='Locked in: '+Object.keys(locked).length+' of 2 scenes needed.'; };
+  paint();
+  window.studioDone=()=>Object.keys(locked).length>=2;
+  window.pdfExtra=()=>'<h3>Painting Studio settings</h3>'+Object.keys(locked).map(i=>'<p><b>'+SC[i][1]+':</b> '+label(locked[i])+'</p>').join('');
+})();
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300000-w26-l2", "title": "Lesson 2 \u00b7 Painting with the Piano", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false, "selector": "textarea[data-save]"}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300000","tagged":"2026-12-14","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"},{"id":"mo2","state":"MO","label":"Missouri Learning Standards"},{"id":"mo3","state":"MO","label":"Missouri Learning Standards"}],"item":[{"fw":"fl","code":"MU.68.O.3.1","role":"assess"},{"fw":"al","code":"17","role":"assess"},{"fw":"ar","code":"RE.8","role":"assess"},{"fw":"mo","code":"MU:Re8A.6a","role":"assess"},{"fw":"mo2","code":"MU:Re8A.7a","role":"assess"},{"fw":"mo3","code":"MU:Re8A.8a","role":"assess"}],"blocks":{"erlk-nig-the-erlking":{"hash":"84239e726e12","tags":[{"fw":"fl","code":"MU.68.O.3.1","role":"teach"},{"fw":"al","code":"17","role":"teach"},{"fw":"ar","code":"RE.8","role":"teach"},{"fw":"mo","code":"MU:Re8A.6a","role":"teach"},{"fw":"mo2","code":"MU:Re8A.7a","role":"teach"},{"fw":"mo3","code":"MU:Re8A.8a","role":"teach"}]},"name-what-you-hear":{"hash":"a5a8f497f3a6","tags":[{"fw":"fl","code":"MU.68.O.3.1","role":"practice"},{"fw":"al","code":"17","role":"practice"},{"fw":"ar","code":"RE.8","role":"practice"},{"fw":"mo","code":"MU:Re8A.6a","role":"practice"},{"fw":"mo2","code":"MU:Re8A.7a","role":"practice"},{"fw":"mo3","code":"MU:Re8A.8a","role":"practice"}]},"build-the-piano-part-for-two-scenes":{"hash":"3834ef6de068","tags":[{"fw":"fl","code":"MU.68.S.1.6","role":"practice"},{"fw":"tx","code":"117.208(c)(2)(C)","role":"practice"},{"fw":"al","code":"1","role":"practice"},{"fw":"ar","code":"CR.1","role":"practice"},{"fw":"mo","code":"MU:Cr1A.6a","role":"practice"},{"fw":"mo2","code":"MU:Cr1A.7a","role":"practice"},{"fw":"mo3","code":"MU:Cr1A.8a","role":"practice"}]},"why-it-fits":{"hash":"77b3b5c9f384","tags":[{"fw":"fl","code":"MU.68.O.3.1","role":"practice"},{"fw":"al","code":"17","role":"practice"},{"fw":"ar","code":"RE.8","role":"practice"},{"fw":"mo","code":"MU:Re8A.6a","role":"practice"},{"fw":"mo2","code":"MU:Re8A.7a","role":"practice"},{"fw":"mo3","code":"MU:Re8A.8a","role":"practice"},{"fw":"fl","code":"MU.68.C.2.3","role":"practice"},{"fw":"al","code":"4","role":"practice"},{"fw":"ar","code":"CR.3","role":"practice"},{"fw":"mo","code":"MU:Cr3A.6a","role":"practice"},{"fw":"mo2","code":"MU:Cr3A.7a","role":"practice"},{"fw":"mo3","code":"MU:Cr3A.8a","role":"practice"}]},"your-listening-response":{"hash":"dff941825c31","tags":[{"fw":"fl","code":"MU.68.O.3.1","role":"assess"},{"fw":"al","code":"17","role":"assess"},{"fw":"ar","code":"RE.8","role":"assess"},{"fw":"mo","code":"MU:Re8A.6a","role":"assess"},{"fw":"mo2","code":"MU:Re8A.7a","role":"assess"},{"fw":"mo3","code":"MU:Re8A.8a","role":"assess"}]}}}</script>
+</body></html>

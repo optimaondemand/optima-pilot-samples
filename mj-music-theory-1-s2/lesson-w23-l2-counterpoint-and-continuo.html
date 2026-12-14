@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 2 · Counterpoint and Continuo</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.fig img{max-height:460px;width:auto;max-width:100%;display:block;margin:0 auto}
+.stage{background:linear-gradient(135deg,#fff,#f1f3fb);border-radius:14px;padding:14px 16px;margin:10px 0}
+.labmsg{min-height:26px;font-size:17px;margin:6px 0;color:var(--navy);font-weight:600}
+.chip{display:inline-block;font:600 17px/1 inherit;padding:8px 12px;border-radius:999px;border:2px solid var(--navy);background:#fff;color:var(--navy);margin:3px}
+.chip.r{border-color:var(--red);color:var(--red)}
+.rowb{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+.rowb input[type=text]{width:130px;font:600 18px/1.2 inherit;padding:8px 10px;border:2px solid var(--line);border-radius:8px}
+.rowb input.ok{border-color:var(--ok);background:var(--ok-l)}
+.rowb input.bad{border-color:var(--no)}
+.rowb select{font:600 17px/1.2 inherit;padding:8px;border-radius:8px;border:2px solid var(--line);background:#fff}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0}
+.flow .box{background:#fff;border:2px solid var(--navy);border-radius:12px;padding:8px 14px;text-align:center;min-width:76px}
+.flow .box b{display:block;font-size:22px;color:var(--navy)}
+.flow .box span{font-size:16px;color:var(--muted)}
+.flow .box.sec{border-color:var(--red);background:var(--red-l)}
+.flow .box.sec b{color:var(--red)}
+.flow .ar{font-size:26px;color:var(--red)}
+.tbl{width:100%;border-collapse:collapse;font-size:17px;margin:10px 0}
+.tbl th{background:var(--navy);color:#fff;text-align:left;padding:8px 12px}
+.tbl td{padding:8px 12px;border-bottom:1px solid var(--line)}
+.tbl tr:nth-child(even) td{background:#f4efe2}
+.mini{font-size:16px;color:var(--muted)}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--navy-l);color:var(--navy);font-weight:700;font-size:16px}
+details.more{border:2px dashed var(--red);border-radius:12px;padding:10px 14px;margin:14px 0;background:var(--red-l)}
+details.more summary{cursor:pointer;font-weight:700;color:var(--red);font-size:18px}
+@media(max-width:760px){.rowb input[type=text]{width:100px}}
+
+.lanes{margin:10px 0;overflow-x:auto}
+.lane{display:grid;grid-template-columns:90px repeat(10,1fr);gap:4px;margin:4px 0;min-width:640px;align-items:center}
+.lane .lab{font-weight:700;color:var(--navy)}
+.lane .c{height:40px;border-radius:8px;border:2px solid var(--line);background:#fff;text-align:center;font-weight:700;line-height:36px;color:var(--muted)}
+.lane .c.g{background:#f4efe2}
+.lane.v1 .c.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.lane.v2 .c.on{background:var(--red);border-color:var(--red);color:#fff}
+.lane .c.e{border-style:dashed;background:transparent;border-color:transparent}
+.vt{border-collapse:collapse;margin:8px 0;font-size:18px}
+.vt td,.vt th{padding:8px 14px;border:1.5px solid var(--line);text-align:center}
+.vt th{background:var(--navy);color:#fff}
+.vt td.vn{font-weight:700;background:var(--navy-l);color:var(--navy);text-align:left}
+.vt td.on{background:var(--red);color:#fff}
+.cont{display:grid;grid-template-columns:110px repeat(4,1fr);gap:6px;margin:10px 0;min-width:600px;align-items:center}
+.cont .lab{font-weight:700;color:var(--navy)}
+.cont .c{border:2px solid var(--line);border-radius:10px;padding:8px 4px;text-align:center;background:#fff;font-size:18px;min-height:46px}
+.cont .c.now{border-color:var(--red);background:var(--red-l)}
+.cont .c.off{opacity:.35}
+.fb{font-size:17px}
+.real{margin:12px 0;padding:10px 12px;background:#fff;border:1.5px solid var(--line);border-radius:12px}
+.real .q{font-weight:700;color:var(--navy);margin-bottom:6px}
+.real .bigfig{display:inline-block;min-width:44px;text-align:center;font:700 30px/1 Georgia,serif;color:var(--red);border-left:3px solid var(--red);padding-left:10px;margin-left:10px}
+.real button.ch{margin:4px 6px 4px 0}
+.real button.ok{background:var(--ok-l);border-color:var(--ok);color:var(--ok)}
+.real button.bad{background:#fbe4df;border-color:var(--no)}
+.scroller{overflow-x:auto}
+@media(max-width:520px){table.vt{display:block;max-width:100%;overflow-x:auto}}
+</style></head>
+<body data-lesson="mt1-w23-l2" data-hero="img/w23-ruckers-harpsichord-1644.jpg" data-hero-credit="Image: Harpsichord by Andreas Ruckers, Antwerp, 1644, photograph from the Bibliotheque nationale de France, via Wikimedia Commons. Public domain.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · M/J MUSIC THEORY 1</div><h1><a href="index.html" title="Back to the semester map">Lesson 2 · Counterpoint and Continuo</a></h1><div class="meta">Week 23 · Baroque Music and J.S. Bach · Lesson 2 of 3 · 10 points · about 45 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Counterpoint">
+<h2>Counterpoint: lines that move on their own</h2>
+<div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to tell counterpoint apart from a melody with chords under it.</li><li>I will be able to follow a single voice in a four-voice phrase.</li><li>I will be able to read figured bass numbers and choose the chord a harpsichord player would add.</li></ul></div>
+<div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>There are two ways to build music from several notes at once. Chords under a tune, or several tunes at once. The second way is counterpoint, and it is the signature of Baroque music.</div></div>
+<p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p>
+<p><b>Counterpoint</b> is two or more independent melodic lines sounding at the same time. Each line has its own shape and its own rhythm. The simplest kind is a <b>round</b>. Press play: the first line starts alone, then a second voice enters two bars later with the very same tune.</p>
+<div class="stage"><div class="lanes" role="img" aria-label="Two lanes of bars: voice 1 plays bars 1 to 8, voice 2 enters at bar 3"><div class="lane v1" id="l1"><span class="lab">Voice 1</span></div><div class="lane v2" id="l2"><span class="lab">Voice 2</span></div></div>
+<div class="rowb"><button class="btn" id="r1">&#9654; Voice 1 alone</button><button class="btn green" id="r2">&#9654; The round: both voices</button></div></div>
+<div class="act g"><span class="num">1</span><h3>Hear four clips, then choose</h3>
+<p>Play each clip. They all use the same familiar tune, built in different ways.</p>
+<div class="rowb"><button class="btn ghost" data-c="0">&#9654; Clip A</button><button class="btn ghost" data-c="1">&#9654; Clip B</button><button class="btn ghost" data-c="2">&#9654; Clip C</button><button class="btn ghost" data-c="3">&#9654; Clip D</button></div>
+<p>Which clip is counterpoint?</p>
+<div class="choice" data-q="ear" data-label="Which clip is counterpoint" data-ans="Clip C" data-ok="Yes. In Clip C two lines of the same tune overlap, each one a melody." data-no="In counterpoint, the second sound is also a tune, not just chords under the first one."><button>Clip A</button><button>Clip B</button><button>Clip C</button><button>Clip D</button></div>
+<p>Counterpoint is defined as...</p>
+<div class="choice" data-q="q4" data-label="Counterpoint" data-ans="two or more independent melodic voices moving simultaneously" data-ok="Yes. Not melody plus chords, but several melodies at once." data-no="Think about the round you heard: how many tunes sounded at once?"><button>one melody supported by chordal accompaniment</button><button>a single unaccompanied melody</button><button>two or more independent melodic voices moving simultaneously</button><button>a bass line with figured bass numbers</button></div>
+</div>
+<details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs">
+<button data-a="Yes. A round is the simplest form of imitative counterpoint: each voice has the same melody, entering at different times. Bach wrote far more complex pieces of this kind.">Is a round really counterpoint?</button>
+<button data-a="Harmony asks what chords the notes make together. Counterpoint asks how each separate line moves. Baroque composers cared about both at once.">What is the difference between counterpoint and harmony?</button>
+<button data-a="It is the traditional French tune known as Frere Jacques. It is a folk melody in the public domain.">What is the round tune?</button>
+</div><div class="ans"></div></details>
+<div class="next"><button class="btn">Continue to Four Voices &rarr;</button></div>
+</section>
+
+<section class="tab" data-title="Four Voices">
+<h2>Four voices, one chord at a time</h2>
+<p>Bach wrote hundreds of hymn settings called <b>chorales</b> for four voices: <b>soprano</b> (highest), <b>alto</b>, <b>tenor</b>, and <b>bass</b> (lowest). Here is a short four-voice phrase in the same style, written for this lesson. It is not a Bach score. It goes C major, F major, G major, C major.</p>
+<div class="stage"><table class="vt" id="vt"><thead><tr><th>Voice</th><th>Chord 1<br>C</th><th>Chord 2<br>F</th><th>Chord 3<br>G</th><th>Chord 4<br>C</th></tr></thead><tbody></tbody></table>
+<div class="rowb"><button class="btn" data-v="S">&#9654; Soprano</button><button class="btn" data-v="A">&#9654; Alto</button><button class="btn" data-v="T">&#9654; Tenor</button><button class="btn" data-v="B">&#9654; Bass</button><button class="btn green" data-v="all">&#9654; All four together</button></div>
+<div class="labmsg" id="m2" aria-live="polite"></div></div>
+<div class="act g"><span class="num">2</span><h3>Follow one voice</h3>
+<p>Play the soprano alone, then the bass alone. Which one moves in smaller steps, and which one leaps?</p>
+<textarea id="ans-voices" data-save="voices" data-label="Four voices: which line moves by step and which leaps" placeholder="The soprano..., and the bass..."></textarea>
+</div>
+<div class="next"><button class="btn">Continue to Basso Continuo &rarr;</button></div>
+</section>
+
+<section class="tab" data-title="Basso Continuo">
+<h2>Basso continuo: the engine room</h2>
+<p><b>Basso continuo</b> (Italian for "continuous bass") is the backbone of almost all Baroque ensemble music. A bass instrument such as a cello or bassoon plays a written bass line. A chord instrument such as a harpsichord or organ plays chords above it. The chord player reads <b>figured bass</b>: numbers under each bass note that name the intervals to play above it.</p>
+<div class="flow"><div class="box"><b>Cello</b><span>plays the bass line</span></div><div class="ar">+</div><div class="box"><b>Numbers</b><span>figured bass</span></div><div class="ar">=</div><div class="box sec"><b>Harpsichord</b><span>fills in the chords</span></div></div>
+<p>In C major, here is how three bass notes would be decoded. No number means a triad: a third and a fifth above the bass. A <b>6</b> means a third and a sixth above the bass. A <b>7</b> means a third, a fifth, and a seventh above the bass.</p>
+<div class="stage"><div id="stfig"></div><div class="rowb"><button class="btn" id="fg1">&#9654; Hear the chords</button></div><div class="labmsg" id="m3" aria-live="polite"></div></div>
+<div class="act g"><span class="num">3</span><h3>Decode and check</h3>
+<p>In C major, a bass note E carries the figure 6. The harpsichordist plays a third and a sixth above E. Which chord is that?</p>
+<div class="choice" data-q="fig" data-label="Figured bass: E with a 6" data-ans="E, G, C" data-ok="Yes. A third above E is G and a sixth above E is C." data-no="Count up from E: a third is the second letter up, a sixth is the fifth letter up."><button>E, G, B</button><button>E, A, C</button><button>E, G, C</button><button>E, G♯, B</button></div>
+<p>In basso continuo, the figured bass numbers tell the chord player...</p>
+<div class="choice" data-q="q6" data-label="Figured bass" data-ans="which intervals to play above the bass note" data-ok="Yes. The numbers name the intervals above the bass." data-no="The numbers sit below the bass note. What could they be counting?"><button>which key signature to use</button><button>the tempo and the dynamics</button><button>which notes to add to the melody</button><button>which intervals to play above the bass note</button></div>
+<p>The basso continuo texture includes...</p>
+<div class="choice" data-q="q9" data-label="Continuo texture" data-ans="a bass instrument playing a bass line and a chord instrument filling in harmony above it" data-ok="Right. Bass line plus chords." data-no="Look back at the diagram: cello plus harpsichord."><button>a solo singer and a piano</button><button>a bass instrument playing a bass line and a chord instrument filling in harmony above it</button><button>four equal voices moving in counterpoint</button><button>a full orchestra with a conductor</button></div>
+</div>
+<details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs">
+<button data-a="Continuo is short for basso continuo, the continuous bass. The bass line and the chord player sound for the whole piece, from first note to last.">Why is it called continuo?</button>
+<button data-a="A bass note with no figure means a plain triad above it: a third and a fifth.">What if there is no number?</button>
+<button data-a="No. Players improvised how to spread, repeat, and decorate the chords. The numbers told them which notes were allowed.">Did the chord player have to play exactly the same thing each time?</button>
+</div><div class="ans"></div></details>
+<div class="next"><button class="btn">Continue to Continuo Studio &rarr;</button></div>
+</section>
+
+<section class="tab" data-title="Continuo Studio">
+<h2>Be the harpsichordist</h2>
+<div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>This is the continuo studio. You get a bass line and its numbers. Read the figure, choose the right chord for each bass note, then turn on the players one at a time and hear a Baroque band.</div></div>
+<div class="act g" data-done="contDone" data-obl-immersive="a Baroque continuo band: read the figured bass, choose the chords, and hear cello, harpsichord, and flute together"><span class="num">4</span><h3>Read the figures, then play the band</h3>
+<div class="stage"><div id="real"></div>
+<div class="labmsg" id="m4" aria-live="polite"></div></div>
+<div class="stage" id="band" style="opacity:.5"><div class="mini">The band is waiting for all four chords.</div>
+<div class="scroller"><div class="cont" id="cont"></div></div>
+<div class="rowb" id="lay"><button class="chip" data-l="bass" aria-pressed="true">Cello (bass line)</button><button class="chip" data-l="harp" aria-pressed="true">Harpsichord (your chords)</button><button class="chip" data-l="mel" aria-pressed="false">Flute (melody)</button></div>
+<div class="rowb"><button class="btn green" id="bgo">&#9654; Play the band</button><button class="btn ghost" id="bstop">&#9632; Stop</button></div></div>
+</div>
+<div class="next"><button class="btn">Continue to Listen &rarr;</button></div>
+</section>
+
+<section class="tab" data-title="Listen">
+<h2>Listen: a bass line holding up a melody</h2>
+<div class="listen"><h3>J.S. Bach, "Air" from Orchestral Suite No. 3 in D major, BWV 1068</h3>
+<div class="lf"><b>Listen for:</b> the long, slow melody on top, and under it a steady bass line that keeps walking, stepping from note to note.</div>
+<audio controls preload="none" src="audio/w23-air-suite3.mp3"></audio>
+<p class="credit">Bach, Air from Orchestral Suite No. 3, played by violinist Yehudi Menuhin, 1948 film recording. Public domain, via Wikimedia Commons.</p></div>
+<div class="act g"><span class="num">5</span><h3>Your listening notes</h3>
+<p>Press play and watch the time on the player. Pick one moment and write the time and what you hear in the long melody on top or the walking bass line underneath.</p>
+<input type="text" id="ans-t1" data-save="t1" data-label="Air: time of my moment" placeholder="A time on the player">
+<textarea id="ans-o1" data-save="o1" data-label="Air: what I heard in the bass or the melody" placeholder="At this moment I hear..."></textarea>
+</div>
+<div class="act"><span class="num">6</span><h3>Before you turn in</h3>
+<div class="checklist"><label><input type="checkbox"> I heard the round and picked the counterpoint clip.</label><label><input type="checkbox"> I followed the four voices.</label><label><input type="checkbox"> I decoded the figured bass and played the continuo band.</label><label><input type="checkbox"> I listened to the Air and wrote my notes.</label></div>
+<p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p>
+<p><label><b>Your name</b> <input type="text" data-save="name" placeholder="First and last name"></label></p>
+    <button class="btn green" id="pdfBtn">&#128196; Save my PDF</button></div>
+</section>
+</main>
+<footer>M/J Music Theory 1 · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="theory.js"></script>
+<script src="deco.js"></script>
+<script>
+(function(){
+  const P='mt1-w23-l2:';
+
+  const LET='CDEFGAB', PCM={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+  const pcOf=n=>PCM[n[0]]+(n[1]==='#'?1:n[1]==='b'?-1:0);
+  function accFor(l,pc){ let d=(((pc-PCM[l])%12)+18)%12-6; return d===0?'':d===1?'#':d===-1?'b':d===2?'##':'bb'; }
+  const MAJ=[0,2,4,5,7,9,11];
+  function scale(k){ const r=LET.indexOf(k[0]),p=pcOf(k); return MAJ.map((s,i)=>{ const l=LET[(r+i)%7]; return l+accFor(l,p+s); }); }
+  function build(root,q){ const r=LET.indexOf(root[0]),p=pcOf(root),iv={M:[0,4,7],m:[0,3,7],'7':[0,4,7,10],'m7':[0,3,7,10]}[q],oct='GAB'.includes(root[0])?3:4;
+    return iv.map((s,k)=>{ const li=r+2*k,l=LET[li%7]; return l+accFor(l,p+s)+(oct+Math.floor(li/7)); }); }
+  const pretty=n=>n.replace(/-?\d$/,'').replace('##','\u{1D12A}').replace('#','\u266F').replace(/^([A-G])b/,'$1\u266D');
+  const RN={I:[1,'M'],ii:[2,'m'],iii:[3,'m'],IV:[4,'M'],V:[5,'M'],vi:[6,'m']}, SEC={'V/V':5,'V/IV':4,'V/ii':2,'V/vi':6,'V/iii':3};
+  function chordIn(key,lab,sev){ const sc=scale(key); let root,q;
+    if(RN[lab]){ root=sc[RN[lab][0]-1]; q=RN[lab][1]; if(sev&&q==='M') q='7'; }
+    else { const d=SEC[lab], tgt=sc[d-1], pc=(pcOf(tgt)+7)%12, l=sc[(d+3)%7][0]; root=l+accFor(l,pc); q=sev?'7':'M'; }
+    const notes=build(root,q); return {lab,root,q,notes,name:pretty(root)+(q==='m'?'m':q==='7'?'7':''),pn:notes.map(pretty)}; }
+  const bindSave=el=>{ const k=LID+':'+el.dataset.save; el.value=localStorage.getItem(k)||''; el.addEventListener('input',()=>localStorage.setItem(k,el.value)); };
+  function hearChords(list,o){ o=o||{}; return T.play(list.map(c=>[c.notes||c,o.beats||2]),{bpm:o.bpm||80,voice:o.voice,count:o.count||0,onnote:o.onnote,onend:o.onend}); }
+
+  let CURPL=null;
+  function PL(notes,o){ o=o||{}; if(CURPL) CURPL.stop(); const c=ac(), beat=60/(o.bpm||90), m=c.createGain(); m.connect(c.destination); const t0=c.currentTime+.08, tm=[]; let end=0;
+    notes.forEach(([n,s,d,v,vc],i)=>{ if(n!=null){ (Array.isArray(n)?n:[n]).forEach(x=>T.note(x,t0+s*beat,d*beat*.95,(v||.2)/(Array.isArray(n)?Math.sqrt(n.length):1),m,vc||o.voice||'piano')); }
+      if(o.onnote) tm.push(setTimeout(()=>o.onnote(i),s*beat*1000)); end=Math.max(end,s+d); });
+    tm.push(setTimeout(()=>{ if(CURPL===h) CURPL=null; o.onend&&o.onend(); },end*beat*1000+80));
+    const h={stop(){ tm.forEach(clearTimeout); try{ m.gain.setValueAtTime(0,c.currentTime); }catch(e){} if(CURPL===h) CURPL=null; }}; return CURPL=h; }
+
+  const down=n=>n.slice(0,-1)+(+n.slice(-1)-1);
+  /* round */
+  const FJ=[[['C4',1],['D4',1],['E4',1],['C4',1]],[['C4',1],['D4',1],['E4',1],['C4',1]],[['E4',1],['F4',1],['G4',2]],[['E4',1],['F4',1],['G4',2]],[['G4',.5],['A4',.5],['G4',.5],['F4',.5],['E4',1],['C4',1]],[['G4',.5],['A4',.5],['G4',.5],['F4',.5],['E4',1],['C4',1]],[['C4',1],['G3',1],['C4',2]],[['C4',1],['G3',1],['C4',2]]];
+  const PH='AABBCCDD', l1=document.getElementById('l1'), l2=document.getElementById('l2'), cells={1:[],2:[]};
+  [l1,l2].forEach((ln,k)=>{ for(let c=0;c<10;c++){ const d=document.createElement('div'); const bar=c-(k?2:0); d.className='c'+(bar<0||bar>7?' e':(bar%2?' g':'')); d.textContent=(bar>=0&&bar<=7)?PH[bar]:''; ln.appendChild(d); cells[k+1].push(d); } });
+  function roundSeq(two){ const seq=[], meta=[]; [1,2].forEach(v=>{ if(v===2&&!two) return; let t=v===2?8:0; FJ.forEach((bar,bi)=>bar.forEach(([n,d])=>{ seq.push([v===2?down(n):n,t,d,.2,v===2?'organ':'piano']); meta.push([v,bi+(v===2?2:0)]); t+=d; })); }); return {seq,meta}; }
+  function clearCells(){ [1,2].forEach(v=>cells[v].forEach(c=>c.classList.remove('on'))); }
+  function runRound(two){ const {seq,meta}=roundSeq(two); clearCells(); PL(seq,{bpm:100,onnote:i=>{ clearCells(); const [v,b]=meta[i]; cells[v][b].classList.add('on'); if(two){ const o=seq.map((x,j)=>j).filter(j=>meta[j][0]!==v&&Math.abs(seq[j][1]-seq[i][1])<.01); o.forEach(j=>cells[meta[j][0]][meta[j][1]].classList.add('on')); } },onend:clearCells}); }
+  document.getElementById('r1').onclick=()=>runRound(false); document.getElementById('r2').onclick=()=>runRound(true);
+  /* four clips: A Mary + chords, B Mary alone, C Mary against itself two beats later, D Mary + oom-pah */
+  const MARY=[['E5',1],['D5',1],['C5',1],['D5',1],['E5',1],['E5',1],['E5',2],['D5',1],['D5',1],['D5',2],['E5',1],['G5',1],['G5',2]];
+  const CH={0:['C4','E4','G4'],1:['C4','E4','G4'],2:['G3','B3','D4'],3:['C4','E4','G4']};
+  function maryMel(){ let t=0; return MARY.map(([n,d])=>{ const r=[n,t,d,.22,'piano']; t+=d; return r; }); }
+  const clips=[
+    ()=>{ const s=maryMel(); for(let b=0;b<4;b++) s.push([CH[b],b*4,4,.14,'organ']); return s; },
+    ()=>maryMel(),
+    ()=>{ const s=maryMel(); maryMel().forEach(([n,t,d,v])=>s.push([down(n),t+2,d,v,'organ'])); return s; },
+    ()=>{ const s=maryMel(); for(let b=0;b<4;b++){ const ch=CH[b]; for(let k=0;k<4;k++) s.push(k%2?[ch,b*4+k,1,.12,'piano']:[ch[0].replace(/\d/,m=>+m-1),b*4+k,1,.16,'piano']); } return s; }];
+  document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>PL(clips[+b.dataset.c](),{bpm:96}));
+  /* four voices */
+  const V={S:['C5','C5','B4','C5'],A:['G4','A4','G4','G4'],T:['E4','F4','D4','E4'],B:['C3','F3','G3','C3']}, VN={S:'Soprano',A:'Alto',T:'Tenor',B:'Bass'}, tb=document.querySelector('#vt tbody');
+  ['S','A','T','B'].forEach(k=>{ const tr=document.createElement('tr'); tr.innerHTML='<td class="vn">'+VN[k]+'</td>'+V[k].map(n=>'<td>'+pretty(n)+'</td>').join(''); tb.appendChild(tr); });
+  function markCol(i,vs){ [...tb.rows].forEach((r,ri)=>{ [...r.cells].forEach((c,ci)=>c.classList.toggle('on',ci===i+1&&(vs==='all'||'SATB'[ri]===vs))); }); }
+  document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{ const v=b.dataset.v, seq=[0,1,2,3].map(i=>[v==='all'?['S','A','T','B'].map(k=>V[k][i]):V[v][i],i*2,2,.22,v==='B'?'organ':'piano']);
+    PL(seq,{bpm:80,onnote:i=>markCol(i,v),onend:()=>markCol(-1,v)}); document.getElementById('m2').textContent=v==='all'?'All four voices: four lines, one chord at a time.':VN[v]+' alone: '+V[v].map(pretty).join(', ')+'.'; });
+  /* figured bass decode */
+  T.staff('#stfig',[{n:'C3',label:'C, no number'},{n:'E3',label:'E, 6'},{n:'G2',label:'G, 7'}],{clef:'bass',dx:130});
+  document.getElementById('fg1').onclick=()=>{ PL([[['C3','E3','G3'],0,2,.2],[['E3','G3','C4'],2,2,.2],[['G2','B2','D3','F3'],4,3,.2]],{bpm:70,voice:'organ'}); document.getElementById('m3').textContent='C: C, E, G.   E with 6: E, G, C.   G with 7: G, B, D, F.'; };
+  /* continuo studio */
+  const BARS=[
+    {bass:'C3',fig:'',opts:['C, E, G','C, E\u266D, G','C, F, A'],ok:'C, E, G',harp:['C4','E4','G4'],mel:['E5','G5','E5','C5'],why:'No number: a third and a fifth above C. C, E, G.'},
+    {bass:'A2',fig:'6',opts:['A, C, E','A, C\u266F, E','A, C, F'],ok:'A, C, F',harp:['C4','F4','A4'],mel:['A4','C5','F5','C5'],why:'A 6 means a third and a sixth above A: C and F. A, C, F.'},
+    {bass:'G2',fig:'7',opts:['G, B, D','G, B, D, F','G, B\u266D, D, F'],ok:'G, B, D, F',harp:['B3','D4','F4'],mel:['B4','D5','F5','D5'],why:'A 7 means a third, a fifth, and a seventh above G: B, D, F.'},
+    {bass:'C3',fig:'',opts:['C, E, A','C, F, A','C, E, G'],ok:'C, E, G',harp:['C4','E4','G4'],mel:['C5','C5','C5','C5'],why:'No number: C, E, G.'}];
+  const real=document.getElementById('real'), solved={};
+  BARS.forEach((b,i)=>{ const d=document.createElement('div'); d.className='real';
+    d.innerHTML='<div class="q">Bar '+(i+1)+': bass note '+pretty(b.bass)+'<span class="bigfig">'+(b.fig||'no number')+'</span></div>'+b.opts.map(o=>'<button class="btn ghost ch">'+o+'</button>').join('')+'<div class="mini fbk" aria-live="polite"></div>';
+    real.appendChild(d);
+    d.querySelectorAll('button.ch').forEach(bt=>bt.onclick=()=>{ const good=bt.textContent===b.ok; if(good){ bt.classList.add('ok'); solved[i]=1; d.querySelector('.fbk').textContent=b.why; PL([[[b.bass].concat(b.harp),0,3,.2]],{bpm:70,voice:'organ'}); unlock(); } else { bt.classList.add('bad'); d.querySelector('.fbk').textContent='Not that one. Read the figure again, and count up from the bass note.'; } }); });
+  function unlock(){ if(Object.keys(solved).length===4){ const bd=document.getElementById('band'); bd.style.opacity=1; bd.querySelector('.mini').textContent='All four chords chosen. Turn the players on and off, then press play.'; document.getElementById('m4').textContent='The band is open.'; chime(); } }
+  const cont=document.getElementById('cont'); const rows={bass:[],harp:[],mel:[]};
+  [['bass','Cello'],['harp','Harpsichord'],['mel','Flute']].forEach(([k,lab])=>{ const l=document.createElement('div'); l.className='lab'; l.textContent=lab; cont.appendChild(l);
+    BARS.forEach((b,i)=>{ const c=document.createElement('div'); c.className='c'; c.textContent=k==='bass'?pretty(b.bass):k==='harp'?b.harp.map(pretty).join(' '):b.mel.map(pretty).join(' '); cont.appendChild(c); rows[k].push(c); }); });
+  const on={bass:true,harp:true,mel:false};
+  document.querySelectorAll('#lay button').forEach(b=>b.onclick=()=>{ const k=b.dataset.l; on[k]=!on[k]; b.setAttribute('aria-pressed',on[k]); b.style.background=on[k]?'var(--navy)':'#fff'; b.style.color=on[k]?'#fff':'var(--navy)'; rows[k].forEach(c=>c.classList.toggle('off',!on[k])); });
+  document.querySelectorAll('#lay button').forEach(b=>{ const k=b.dataset.l; b.style.background=on[k]?'var(--navy)':'#fff'; b.style.color=on[k]?'#fff':'var(--navy)'; rows[k].forEach(c=>c.classList.toggle('off',!on[k])); });
+  let played=localStorage.getItem(P+'played')==='1';
+  document.getElementById('bgo').onclick=()=>{ if(Object.keys(solved).length<4) return; const s=[];
+    BARS.forEach((b,i)=>{ const t=i*4;
+      if(on.bass) s.push([b.bass,t,4,.26,'organ']);
+      if(on.harp){ s.push([b.harp,t,2,.18,'piano']); s.push([b.harp,t+2,2,.16,'piano']); }
+      if(on.mel) b.mel.forEach((n,k)=>s.push([n,t+k,1,.2,'voice'])); });
+    PL(s,{bpm:72,onnote:()=>{},onend:()=>rows.bass.concat(rows.harp,rows.mel).forEach(c=>c.classList.remove('now'))});
+    BARS.forEach((b,i)=>setTimeout(()=>{ ['bass','harp','mel'].forEach(k=>rows[k].forEach((c,j)=>c.classList.toggle('now',j===i))); },i*4*60/72*1000+80));
+    if(on.harp){ played=true; localStorage.setItem(P+'played','1'); } };
+  document.getElementById('bstop').onclick=()=>{ if(CURPL) CURPL.stop(); };
+  window.contDone=()=>Object.keys(solved).length===4&&played;
+})();
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300000-w23-l2", "title": "Lesson 2 \u00b7 Counterpoint and Continuo", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false, "selector": "textarea[data-save]"}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300000","tagged":"2026-12-14","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"},{"id":"mo2","state":"MO","label":"Missouri Learning Standards"},{"id":"mo3","state":"MO","label":"Missouri Learning Standards"}],"item":[{"fw":"fl","code":"MU.68.C.1.1","role":"practice"},{"fw":"tx","code":"117.208(c)(1)(A)","role":"practice"}],"blocks":{"counterpoint-lines-that-move-on-their-ow":{"hash":"4f1dbf9010b2","tags":[{"fw":"al","code":"15","role":"teach"},{"fw":"ar","code":"RE.7","role":"teach"},{"fw":"mo","code":"MU:Re7B.6a","role":"teach"},{"fw":"mo2","code":"MU:Re7B.7a","role":"teach"},{"fw":"mo3","code":"MU:Re7B.8a","role":"teach"}]},"hear-four-clips-then-choose":{"hash":"1bf342894d5b","tags":[{"fw":"fl","code":"MU.68.C.1.1","role":"practice"},{"fw":"tx","code":"117.208(c)(1)(A)","role":"practice"},{"fw":"al","code":"15","role":"practice"},{"fw":"ar","code":"RE.7","role":"practice"},{"fw":"mo","code":"MU:Re7B.6a","role":"practice"},{"fw":"mo2","code":"MU:Re7B.7a","role":"practice"},{"fw":"mo3","code":"MU:Re7B.8a","role":"practice"}]},"decode-and-check":{"hash":"5abdd1836266","tags":[{"fw":"tx","code":"117.208(c)(1)(B)","role":"practice"}]},"read-the-figures-then-play-the-band":{"hash":"fdfd69b89b96","tags":[{"fw":"tx","code":"117.208(c)(1)(B)","role":"practice"}]},"your-listening-notes":{"hash":"bfd484e28fc4","tags":[{"fw":"fl","code":"MU.68.C.1.1","role":"practice"},{"fw":"tx","code":"117.208(c)(1)(A)","role":"practice"}]}}}</script>
+</body></html>

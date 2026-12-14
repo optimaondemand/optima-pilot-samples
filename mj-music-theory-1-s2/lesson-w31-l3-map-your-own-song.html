@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 3 · Map Your Own Song</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.btn{font-size:16px}
+.ctl select,select,input[type=text],textarea{font-size:16px}
+.rows{width:100%;border-collapse:collapse;margin:10px 0}
+.rows td,.rows th{border:1.5px solid var(--line);padding:6px 8px;text-align:left;font-size:16px}
+.rows th{background:#f4efe2;color:var(--navy)}
+.rows input[type=text],.rows select{font:inherit;font-size:16px;padding:8px;border:1.5px solid var(--line);border-radius:8px;background:#fff;width:100%;box-sizing:border-box}
+.rows input.t{width:90px}
+.formline{font:700 22px/1.3 "Segoe UI",system-ui,sans-serif;color:var(--navy);letter-spacing:1px;background:#fff;border:1.5px dashed var(--line);border-radius:10px;padding:10px 14px;margin:10px 0;word-break:break-word}
+.ctl{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:10px 0}
+.ctl label{font-size:16px;font-weight:600;color:var(--navy)}
+.ctl select{font:inherit;font-size:16px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:#fff}
+.loopc{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+.loopc .c{background:#fff;border:2px solid var(--navy);border-radius:12px;padding:12px 8px;text-align:center}
+.loopc .c b{display:block;font-size:28px;color:var(--navy)}
+.loopc .c span{display:block;font-size:20px;color:var(--red);font-weight:700;margin-top:4px}
+.loopc .c.now{background:var(--navy)}.loopc .c.now b,.loopc .c.now span{color:#fff}
+.clock{font:700 26px/1 "Segoe UI",system-ui,sans-serif;color:var(--navy);min-width:130px}
+.labmsg{min-height:26px;font-size:16px;margin:6px 0;color:var(--navy);font-weight:600}
+@media (max-width:760px){.loopc{grid-template-columns:repeat(2,1fr)}}
+</style></head>
+<body data-lesson="mt1-w31-l3" data-hero="img/w31-hero3.jpg" data-hero-credit="Photo: Carol M. Highsmith, Library of Congress. No known restrictions on publication.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · M/J MUSIC THEORY 1</div><h1><a href="index.html" title="Back to the semester map">Lesson 3 · Map Your Own Song</a></h1><div class="meta">Week 31 · Pop Song Analysis · Lesson 3 of 3 · 10 points · about 40 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Choose a Song">
+  <h2>Pick a song to map</h2>
+  <div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to map every section of a song I choose, in order, with time stamps.</li><li>I will be able to say where the chorus lands and why it feels like the peak.</li><li>I will be able to make an informed guess at the chorus chord schema, with no lyrics and no copied notation.</li></ul></div>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Now it is your turn to be the music theorist. Pick a song you like, listen on a legal streaming service or video site in another tab, and map it. You describe what you hear in your own words. You never paste lyrics or copy out notation.</div></div>
+  <p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p>
+  <div class="act g"><span class="num">1</span><h3>Your song</h3>
+    <input type="text" id="ans-title" data-save="title" data-label="Song title" placeholder="Song title">
+    <input type="text" id="ans-artist" data-save="artist" data-label="Artist" placeholder="Artist">
+    <select data-save="how" data-label="Where I listened"><option value="">Where did you listen?</option><option>A streaming service</option><option>A video site</option><option>A radio station or other source</option></select>
+  </div>
+  <figure class="fig"><img src="img/w31-jukebox-test.jpg" alt="A man seated on a stool beside a jukebox with its front open, turning a dial on a wall-mounted control panel" loading="lazy" data-zoom="2.5"><figcaption>A worker tests a jukebox at the Wurlitzer plant in North Tonawanda, New York, in February 1942.<span class="cr">Image: Edward Gruber, Office of War Information, 1942, Library of Congress. Public domain.</span></figcaption></figure>
+  <div class="act g"><span class="num">2</span><h3>Look closely: choosing a song</h3>
+    <p>Before streaming, people chose a song by pressing a button on a machine like this one. Move over the picture to magnify it, then answer.</p>
+    <p>1. Look at the jukebox's open front. Describe two things you can see inside it.</p>
+    <input type="text" id="ans-jb1" data-save="jukebox-parts" data-label="Two things I see inside the jukebox" placeholder="Two things I see...">
+    <p>2. Choosing a song from a button or a list is one step. Mapping the song is the next. Write one thing a song map tells you that a song title alone does not.</p>
+    <input type="text" id="ans-jb2" data-save="jukebox-map" data-label="What a map tells me that a title does not" placeholder="A map tells me...">
+  </div>
+  <div class="card"><h3 style="margin-top:0">The rules</h3><ul><li>Open the song in a separate tab so you can pause and replay it.</li><li>Use your own words. Do not copy lyrics.</li><li>Do not copy out notation. A map lists sections and times, nothing more.</li></ul></div>
+  <div class="card"><h3 style="margin-top:0">No song handy? Use a demo.</h3>
+    <p>Press play to hear a synthesized demo song with no lyrics. Map it in the next step as if it were your song. Its map is not shown here.</p>
+    <p><button class="btn green" id="dPlay">▶ Play the demo</button> <button class="btn ghost" id="dStop">■ Stop</button> <span class="clock" id="dClock">0:00</span></p></div>
+  <div class="next"><button class="btn">Continue to Your Song Map →</button></div>
+</section>
+<section class="tab" data-title="Your Song Map">
+  <h2>Your song map</h2>
+  <p>Write each section in order. Put the time it starts as minutes and seconds, such as 0:45 or 1:12. The first row is usually the intro at 0:00. Press <b>Add a row</b> if your song has more sections.</p>
+  <div class="act g" data-done="mapDone"><span class="num">3</span><h3>Build your map</h3>
+    <table class="rows" id="rows"><tr><th>Time</th><th>Section</th><th>What I hear (optional)</th></tr></table>
+    <p><button class="btn ghost" id="addRow">+ Add a row</button> <button class="btn ghost" id="delRow">Remove last row</button> <button class="btn" id="mapCheck">Check my map</button></p>
+    <div class="labmsg" id="mapmsg" aria-live="polite"></div>
+    <p>Your form in letters:</p><div class="formline" id="formline">(fill in the sections above)</div>
+  </div>
+  <details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs">
+    <button data-a="A stretch of the song with its own job and sound: a verse, a chorus, a bridge. If the music changes a lot in energy, instruments, or words, it is probably a new section.">What counts as a section?</button>
+    <button data-a="Pause the song at each change and read the clock. Within a couple of seconds is fine.">What if I cannot tell the timestamps exactly?</button>
+    <button data-a="Choose Instrumental break or Other and describe it in the last column.">What if my song has a part that is not on the list?</button>
+    <button data-a="No. Describe it instead: where it lands, how it feels, and what instruments change.">Can I copy a line of the lyrics to show the chorus?</button>
+  </div><div class="ans"></div></details>
+  <div class="next"><button class="btn">Continue to Chorus and Schema →</button></div>
+</section>
+<section class="tab" data-title="Chorus and Schema">
+  <h2>The chorus and its chords</h2>
+  <p>Go back to your song and focus on the chorus. Then guess its chord schema. A guess is fine: part of the job is trying a loop on the machine below and comparing it with what you hear.</p>
+  <div class="act g"><span class="num">4</span><h3>Where the chorus lands</h3>
+    <p>In two or three sentences, say when the first chorus begins and why it feels like the peak. Think about energy, instruments, and how the melody sounds. Use your own words.</p>
+    <textarea id="ans-chorus" data-save="chorus" data-label="Where the chorus lands and why it feels like the peak" placeholder="The first chorus lands at... It feels like the peak because..."></textarea>
+    <p>My best guess at the chorus chord schema:</p>
+    <select data-save="schema" data-label="My guess at the chorus chord schema"><option value="">Choose one</option><option>I-V-vi-IV</option><option>I-vi-IV-V</option><option>Something else, or not sure yet</option></select>
+    <p>Why did you choose it? What made you think so?</p>
+    <textarea id="ans-why" data-save="why" data-label="Why I chose that schema" placeholder="I chose it because..."></textarea>
+  </div>
+  <h3>Test your guess</h3>
+  <div class="ctl"><label>Key <select id="mkey"><option>C</option><option>G</option><option>D</option><option>F</option><option>A</option></select></label>
+    <label>Schema <select id="msch"><option value="loop">I-V-vi-IV</option><option value="doo">I-vi-IV-V</option></select></label>
+    <button class="btn green" id="mgo">▶ Play it</button> <button class="btn ghost" id="mstop">■ Stop</button></div>
+  <div class="loopc" id="mcards"></div>
+  <div class="act g"><span class="num">5</span><h3>Check your skills</h3>
+    <p>1. In D major, the I-V-vi-IV loop uses which chords?</p>
+    <div class="choice" data-q="sk1" data-label="Applied: I-V-vi-IV in D major" data-ans="D-A-Bm-G" data-ok="Yes. D major is D E F-sharp G A B C-sharp: I = D, V = A, vi = Bm, IV = G." data-no="List the D major scale, then take degrees 1, 5, 6 and 4. The sixth degree is B, and it is minor."><button>D-Bm-G-A</button><button>A-Bm-G-D</button><button>D-A-Bm-G</button><button>D-G-Bm-A</button></div>
+    <p>2. In F major, the I-vi-IV-V schema uses which chords?</p>
+    <div class="choice" data-q="sk2" data-label="Applied: I-vi-IV-V in F major" data-ans="F-Dm-Bb-C" data-ok="Right. F major is F G A B-flat C D E: vi = Dm, IV = B-flat, V = C." data-no="Degrees 1, 6, 4, 5 of F major. Remember F major has a B-flat."><button>F-C-Dm-Bb</button><button>F-Am-Bb-C</button><button>F-Dm-Bb-C</button><button>F-Dm-Gm-C</button></div>
+    <p>3. A chorus plays G, D, Em, C over and over. Which schema is it?</p>
+    <div class="choice" data-q="sk3" data-label="Applied: name the schema from the chords" data-ans="I-V-vi-IV" data-ok="Yes. In G major those chords are I, V, vi, IV." data-no="Start from G as I. Then D is the fifth degree, Em the sixth, C the fourth."><button>I-vi-IV-V</button><button>I-V-vi-IV</button><button>vi-IV-I-V</button><button>I-IV-V-vi</button></div>
+  </div>
+  <div class="next"><button class="btn">Continue to Discussion →</button></div>
+</section>
+<section class="tab" data-title="Discussion">
+  <h2>Written discussion</h2>
+  <p>Answer in your own words. Do not copy lyrics.</p>
+  <div class="act g"><span class="num">6</span><h3>Harmonic schemas</h3>
+    <p>1. Name one song you know that seems to use the I-V-vi-IV four-chord loop. Give the title and artist only.</p>
+    <input type="text" id="ans-d1" data-save="d1" data-label="Discussion: a song that seems to use the I-V-vi-IV loop" placeholder="Title and artist">
+    <p>2. Describe its chorus in your own words, with no lyrics.</p>
+    <textarea id="ans-d2" data-save="d2" data-label="Discussion: the chorus in my own words" placeholder="The chorus feels..."></textarea>
+    <p>3. What is one surprise you had about how songs are structured?</p>
+    <textarea id="ans-d3" data-save="d3" data-label="Discussion: one surprise about how songs are structured" placeholder="I was surprised that..."></textarea>
+  </div>
+  <div class="next"><button class="btn">Continue to Look Back →</button></div>
+</section>
+<section class="tab" data-title="Look Back">
+  <h2>Look back at your first instinct</h2>
+  <div class="act g"><span class="num">7</span>
+    <p>At the start of the week you wrote about why hit songs feel familiar even the first time you hear them. Here is what you wrote:</p>
+    <div class="key" id="firstGuess"><b class="k">MY FIRST INSTINCT</b><span></span></div>
+    <h3>Answer it again now</h3>
+    <p>Use at least two of these terms: verse, chorus, bridge, pre-chorus, harmonic schema, chord loop.</p>
+    <textarea id="ans-revisit" data-save="revisit" data-label="My answer now: why hit songs feel familiar on first listen" placeholder="Now I think..."></textarea>
+    <h3>Which section was hardest to identify?</h3>
+    <select data-save="hardest" data-label="The hardest section to identify when I mapped my song"><option value="">Choose one</option><option>Intro</option><option>Pre-chorus</option><option>Bridge</option><option>Outro</option><option>None of them were hard</option></select>
+    <h3>Originality</h3>
+    <p>Chord progressions cannot be protected by copyright, so many songs share the same chords. How does knowing that change how you think about originality in music?</p>
+    <textarea id="ans-orig" data-save="orig" data-label="How knowing chord progressions are not copyrightable changes how I think about originality" placeholder="I think..."></textarea>
+    <p>How confident are you now at finding verse-chorus form and harmonic schemas in a song?</p>
+    <select data-save="conf2" data-label="Confidence at the end: finding form and schemas (1 to 5)"><option value="">Choose 1 to 5</option><option>1 · not yet</option><option>2</option><option>3</option><option>4</option><option>5 · very confident</option></select>
+  </div>
+  <div class="act"><span class="num">8</span><h3>Before you turn in</h3>
+    <div class="checklist"><label><input type="checkbox"> My song map has the title, artist, every section, and times.</label><label><input type="checkbox"> I used no lyrics and no copied notation.</label><label><input type="checkbox"> I answered every check.</label></div>
+    <p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p>
+    <p><label><b>Your name</b> <input type="text" data-save="name" placeholder="First and last name"></label></p>
+    <button class="btn green" id="pdfBtn">📄 Save my PDF</button>
+  </div>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>You now have a toolkit for hearing any pop song: its sections, its loop, and what copyright does and does not protect. Keep listening like a theorist.</div></div>
+</section>
+</main>
+<footer>M/J Music Theory 1 · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="theory.js"></script>
+<script src="deco.js"></script>
+<script>
+(function(){
+  const P='mt1-w31-l3:';
+/* synthesized model song "Paper Boats" (original, 120 bpm, 4/4, C major): sections of 2 to 4 bars, one chord per bar */
+const SONG=(function(){
+  const BEAT=.5, BAR=2;
+  const CH={C:['C4','E4','G4'],F:['C4','F4','A4'],Am:['C4','E4','A4'],G:['B3','D4','G4'],Dm:['D4','F4','A4']};
+  const BASS={C:'C3',F:'F2',Am:'A2',G:'G2',Dm:'D3'};
+  const VERSE=['C','Am','F','G'],CHOR=['C','G','Am','F'],PRE=['Dm','G'],BRI=['Am','F','Dm','G'];
+  const SECS=[['Intro','intro',['C','F']],['Verse 1','verse',VERSE],['Pre-chorus','pre',PRE],['Chorus','chorus',CHOR],['Verse 2','verse',VERSE],['Pre-chorus','pre',PRE],['Chorus','chorus',CHOR],['Bridge','bridge',BRI],['Chorus','chorus',CHOR,1],['Outro','outro',['C','C']]];
+  const MEL={
+    chorus:[[['E5',1],['G5',1],['G5',1],['E5',1]],[['D5',1],['D5',1],['B4',1],['D5',1]],[['C5',1],['E5',1],['E5',1],['C5',1]],[['A4',1],['C5',1],['A4',2]]],
+    verse:[[['G4',2],['E4',2]],[['E4',2],['A4',2]],[['F4',2],['A4',2]],[['B4',2],['G4',2]]],
+    pre:[[['F4',1],['A4',1],['D5',2]],[['B4',1],['D5',1],['G5',2]]],
+    bridge:[[['E5',2],['C5',2]],[['A4',2],['C5',2]],[['D5',2],['A4',2]],[['B4',2],['G4',2]]]};
+  const down=n=>n.replace(/\d$/,d=>+d-1);
+  let bar=0; const starts=[]; SECS.forEach(s=>{ starts.push(bar*BAR); bar+=s[2].length; }); const TOTAL=bar*BAR;
+  function kick(t,v,dest){ const c=ac(),o=c.createOscillator(),g=c.createGain(); o.frequency.setValueAtTime(130,t); o.frequency.exponentialRampToValueAtTime(45,t+.12); g.gain.setValueAtTime(v,t); g.gain.exponentialRampToValueAtTime(.001,t+.3); o.connect(g); g.connect(dest); o.start(t); o.stop(t+.35); }
+  const EV=[]; const add=(t,fn)=>EV.push({t,fn});
+  SECS.forEach((s,si)=>{ const k=s[1],chs=s[2],fin=s[3];
+    chs.forEach((c,i)=>{ const t0=starts[si]+i*BAR, notes=CH[c];
+      const nt=(n,b,d,v,voice)=>add(t0+b*BEAT,(w,dest)=>T.note(n,w,d*BEAT*.95,v,dest,voice));
+      const mel=(voice,v,dbl)=>{ let b=0; (MEL[k][i%MEL[k].length]).forEach(([n,d])=>{ nt(n,b,d,v,voice); if(dbl) nt(down(n),b,d,v*.8,'piano'); b+=d; }); };
+      const stab=(beats,v)=>beats.forEach(b=>add(t0+b*BEAT,(w,dest)=>T.chord(notes,w,BEAT*.9,v,dest)));
+      const kk=(beats,v)=>beats.forEach(b=>add(t0+b*BEAT,(w,dest)=>kick(w,v,dest)));
+      const cl=(beats,v)=>beats.forEach(b=>add(t0+b*BEAT,(w,dest)=>T.clap(w,v,dest)));
+      const bass=(beats,v)=>beats.forEach(b=>add(t0+b*BEAT,(w,dest)=>T.note(BASS[c],w,BEAT*1.8,v,dest)));
+      if(k==='intro'){ [notes[0],notes[1],notes[2],notes[1]].forEach((n,b)=>nt(n,b,1,.2)); }
+      else if(k==='verse'){ bass([0,2],.3); stab([0,2],.1); kk([0,2],.5); mel('voice',.13); }
+      else if(k==='pre'){ bass([0,2],.3); stab([0,1,2,3],.11); kk([0,2],.55); cl(i===0?[1,3]:[0,1,2,3],.35); mel('voice',.15); }
+      else if(k==='chorus'){ bass([0,1,2,3],.3); stab([0,1,2,3],.12); kk([0,2],.75); cl([1,3],.6); mel('voice',.17,fin); }
+      else if(k==='bridge'){ add(t0,(w,dest)=>T.chord(notes,w,BAR*.95,.16,dest,'organ')); mel('piano',.16); }
+      else if(k==='outro'){ if(i===0) [notes[0],notes[1],notes[2],'C5'].forEach((n,b)=>nt(n,b,1,.2)); else add(t0,(w,dest)=>T.chord(['C4','E4','G4','C5'],w,BAR*1.5,.22,dest)); }
+    }); });
+  EV.sort((a,b)=>a.t-b.t);
+  let cur=null;
+  function stop(){ if(!cur) return; const h=cur; cur=null; clearInterval(h.timer); try{ const c=ac(); h.master.gain.cancelScheduledValues(c.currentTime); h.master.gain.setValueAtTime(h.master.gain.value,c.currentTime); h.master.gain.linearRampToValueAtTime(0,c.currentTime+.12); }catch(e){} h.onEnd&&h.onEnd(); }
+  function play(from,to,onTick,onEnd){ stop(); if(window.speechSynthesis) speechSynthesis.cancel(); const c=ac(), master=c.createGain(); master.gain.value=.9; master.connect(c.destination);
+    const base=c.currentTime+.15-from; let p=EV.findIndex(e=>e.t>=from); if(p<0) p=EV.length; to=to==null?TOTAL:to;
+    const h={master,onEnd}; cur=h;
+    function pump(){ const now=c.currentTime-base; while(p<EV.length&&EV[p].t<now+1.2&&EV[p].t<to){ EV[p].fn(Math.max(base+EV[p].t,c.currentTime),master); p++; }
+      onTick&&onTick(Math.min(now,to)); if(now>=to+.15||(p>=EV.length&&now>TOTAL+2.5)) stop(); }
+    pump(); h.timer=setInterval(pump,100); return h; }
+  return {SECS,starts,TOTAL,play,stop,playing:()=>!!cur};
+})();
+
+  const fmt=s=>{ s=Math.max(0,Math.floor(s)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); };
+  document.getElementById('dPlay').onclick=()=>SONG.play(0,SONG.TOTAL+.8,x=>{ document.getElementById('dClock').textContent=fmt(x); },()=>{});
+  document.getElementById('dStop').onclick=()=>SONG.stop();
+  /* map builder */
+  const tb=document.getElementById('rows'); let rows=JSON.parse(localStorage.getItem(P+'rows')||'null')||Array.from({length:8},()=>({t:'',s:'',n:''}));
+  rows[0]=rows[0]||{t:'',s:'',n:''};
+  const OPTS='<option value="">choose</option>'+['Intro','Verse','Pre-chorus','Chorus','Bridge','Instrumental break','Outro','Other'].map(x=>'<option>'+x+'</option>').join('');
+  function save(){ localStorage.setItem(P+'rows',JSON.stringify(rows)); letters(); }
+  const AB={'Intro':'I','Verse':'V','Pre-chorus':'P','Chorus':'C','Bridge':'B','Instrumental break':'Br','Outro':'O','Other':'?'};
+  function letters(){ let n={}, out=[]; rows.forEach(r=>{ if(!r.s) return; let a=AB[r.s]; if(r.s==='Verse'){ n.v=(n.v||0)+1; a='V'+n.v; } out.push(a); }); document.getElementById('formline').textContent=out.length?out.join(' - '):'(fill in the sections above)'; }
+  function draw(){ [...tb.querySelectorAll('tr.d')].forEach(r=>r.remove());
+    rows.forEach((r,i)=>{ const tr=document.createElement('tr'); tr.className='d'; tr.innerHTML='<td><input type="text" class="t" placeholder="0:00" aria-label="Time, row '+(i+1)+'"></td><td><select aria-label="Section, row '+(i+1)+'">'+OPTS+'</select></td><td><input type="text" placeholder="energy, instruments, what changes" aria-label="What I hear, row '+(i+1)+'"></td>';
+      const [a,b,c]=[tr.querySelectorAll('input')[0],tr.querySelector('select'),tr.querySelectorAll('input')[1]]; a.value=r.t; b.value=r.s; c.value=r.n;
+      a.oninput=()=>{ r.t=a.value; save(); }; b.onchange=()=>{ r.s=b.value; save(); }; c.oninput=()=>{ r.n=c.value; save(); };
+      tb.appendChild(tr); }); letters(); }
+  draw();
+  document.getElementById('addRow').onclick=()=>{ if(rows.length<16){ rows.push({t:'',s:'',n:''}); save(); draw(); } };
+  document.getElementById('delRow').onclick=()=>{ if(rows.length>4){ rows.pop(); save(); draw(); } };
+  const flags=JSON.parse(localStorage.getItem(P+'f')||'{}'), sv=()=>localStorage.setItem(P+'f',JSON.stringify(flags));
+  const secs=t=>{ const m=/^(\d{1,2}):([0-5]\d)$/.exec(t.trim()); return m?(+m[1])*60+(+m[2]):-1; };
+  document.getElementById('mapCheck').onclick=()=>{ const m=document.getElementById('mapmsg'); const f=rows.filter(r=>r.t.trim()||r.s);
+    if(f.length<4){ m.textContent='A song map needs at least four sections. Keep going.'; return; }
+    if(f.some(r=>!r.t.trim()||!r.s)){ m.textContent='Every row needs both a time and a section. Fill in or remove the unfinished rows.'; return; }
+    if(f.some(r=>secs(r.t)<0)){ m.textContent='Write each time as minutes and seconds, like 1:05.'; return; }
+    for(let i=1;i<f.length;i++) if(secs(f[i].t)<=secs(f[i-1].t)){ m.textContent='The times should go up from row to row. Check row '+(i+1)+'.'; return; }
+    if(!f.some(r=>r.s==='Chorus')){ m.textContent='Most songs have a chorus. Mark where it begins, or check your listening again.'; return; }
+    flags.map=1; sv(); m.textContent='Your map is complete and in order: '+f.length+' sections.'; chime(); };
+  window.mapDone=()=>!!flags.map;
+  /* schema tester */
+  const VO={C:['C4','E4','G4'],G:['B3','D4','G4'],Am:['A3','C4','E4'],F:['A3','C4','F4'],Em:['G3','B3','E4'],D:['A3','D4','F#4'],Bm:['B3','D4','F#4'],A:['A3','C#4','E4'],'F#m':['A3','C#4','F#4'],E:['G#3','B3','E4'],Dm:['A3','D4','F4'],Bb:['Bb3','D4','F4']};
+  const KEY={C:['C','G','Am','F'],G:['G','D','Em','C'],D:['D','A','Bm','G'],F:['F','C','Dm','Bb'],A:['A','E','F#m','D']};
+  const ROM={loop:['I','V','vi','IV'],doo:['I','vi','IV','V']};
+  const prog=(k,s)=>{ const [I,V,vi,IV]=KEY[k]; return s==='loop'?[I,V,vi,IV]:[I,vi,IV,V]; };
+  const mk=document.getElementById('mkey'), ms=document.getElementById('msch'), mc=document.getElementById('mcards');
+  function cards(){ const pr=prog(mk.value,ms.value), r=ROM[ms.value]; mc.innerHTML=pr.map((c,i)=>'<div class="c"><b>'+c+'</b><span>'+r[i]+'</span></div>').join(''); }
+  cards(); mk.onchange=ms.onchange=cards;
+  document.getElementById('mgo').onclick=()=>{ const pr=prog(mk.value,ms.value); const sq=pr.concat(pr).map(c=>[VO[c],2]); const cs=[...mc.children]; T.play(sq,{bpm:84,onnote:i=>cs.forEach((c,j)=>c.classList.toggle('now',j===i%4)),onend:()=>cs.forEach(c=>c.classList.remove('now'))}); };
+  document.getElementById('mstop').onclick=()=>{ T.play([],{}); [...mc.children].forEach(c=>c.classList.remove('now')); };
+  /* look back */
+  const fg=localStorage.getItem('mt1-w31-l1:instinct'); { const sp=document.querySelector('#firstGuess span'); if(fg&&fg.trim()) sp.textContent=fg; else { sp.textContent='(Nothing saved on this device. Write your first answer from memory in the box below.)'; const ta=document.createElement('textarea'), key=document.body.dataset.lesson+':fi', note=document.createElement('div'); ta.id='ans-fi'; ta.dataset.save='fi'; ta.dataset.label='My first instinct, written from memory'; ta.placeholder='At the start I thought...'; ta.value=localStorage.getItem(key)||''; note.className='saved'; ta.addEventListener('input',()=>{ localStorage.setItem(key,ta.value); note.textContent='● saved'; }); sp.parentNode.after(ta,note); } }
+  document.addEventListener('tabshow',()=>{ SONG.stop(); T.play([],{}); });
+  window.pdfExtra=()=>{ const f=rows.filter(r=>r.t||r.s); return '<h3>My song map</h3>'+(f.length?'<table border="1" cellpadding="6" style="border-collapse:collapse"><tr><th>Time</th><th>Section</th><th>What I hear</th></tr>'+f.map(r=>'<tr><td>'+r.t.replace(/</g,'&lt;')+'</td><td>'+r.s+'</td><td>'+r.n.replace(/</g,'&lt;')+'</td></tr>').join('')+'</table>':'<p><i>(left blank)</i></p>')+'<p>Form: '+document.getElementById('formline').textContent+'</p>'; };
+})();
+</script>
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300000-w31-l3", "title": "Lesson 3 \u00b7 Map Your Own Song", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false, "selector": "textarea[data-save]"}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300000","tagged":"2026-12-14","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"},{"id":"mo2","state":"MO","label":"Missouri Learning Standards"},{"id":"mo3","state":"MO","label":"Missouri Learning Standards"}],"item":[{"fw":"tx","code":"117.208(c)(1)(D)","role":"assess"},{"fw":"al","code":"15","role":"assess"},{"fw":"ar","code":"RE.7","role":"assess"},{"fw":"mo","code":"MU:Re7B.6a","role":"assess"},{"fw":"mo2","code":"MU:Re7B.7a","role":"assess"},{"fw":"mo3","code":"MU:Re7B.8a","role":"assess"}],"blocks":{"the-rules":{"hash":"db2a9eb3516e","tags":[{"fw":"fl","code":"MU.68.C.1.1","role":"practice"},{"fw":"tx","code":"117.208(c)(1)(A)","role":"practice"}]},"your-song-map":{"hash":"fb06428d5c0b","tags":[{"fw":"tx","code":"117.208(c)(1)(D)","role":"assess"},{"fw":"al","code":"15","role":"assess"},{"fw":"ar","code":"RE.7","role":"assess"},{"fw":"mo","code":"MU:Re7B.6a","role":"assess"},{"fw":"mo2","code":"MU:Re7B.7a","role":"assess"},{"fw":"mo3","code":"MU:Re7B.8a","role":"assess"}]},"where-the-chorus-lands":{"hash":"1d6556a50f83","tags":[{"fw":"tx","code":"117.208(c)(1)(D)","role":"practice"},{"fw":"al","code":"15","role":"practice"},{"fw":"ar","code":"RE.7","role":"practice"},{"fw":"mo","code":"MU:Re7B.6a","role":"practice"},{"fw":"mo2","code":"MU:Re7B.7a","role":"practice"},{"fw":"mo3","code":"MU:Re7B.8a","role":"practice"},{"fw":"fl","code":"MU.68.O.3.1","role":"practice"},{"fw":"al","code":"17","role":"practice"},{"fw":"ar","code":"RE.8","role":"practice"},{"fw":"mo","code":"MU:Re8A.6a","role":"practice"},{"fw":"mo2","code":"MU:Re8A.7a","role":"practice"},{"fw":"mo3","code":"MU:Re8A.8a","role":"practice"}]},"test-your-guess":{"hash":"e15aa209a9aa","tags":[{"fw":"tx","code":"117.208(c)(1)(B)","role":"practice"}]},"originality":{"hash":"b8efb7d486d9","tags":[{"fw":"fl","code":"MU.68.F.3.2","role":"practice"}]}}}</script>
+</body></html>

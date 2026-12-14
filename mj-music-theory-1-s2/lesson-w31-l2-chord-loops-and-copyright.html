@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 2 · Chord Loops and Copyright</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.btn{font-size:16px}
+.ctl select,select,input[type=text],textarea{font-size:16px}
+.loopc{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+.loopc .c{background:#fff;border:2px solid var(--navy);border-radius:12px;padding:12px 8px;text-align:center;transition:background .12s}
+.loopc .c b{display:block;font-size:30px;color:var(--navy)}
+.loopc .c span{display:block;font-size:20px;color:var(--red);font-weight:700;margin-top:4px}
+.loopc .c.now{background:var(--navy)}.loopc .c.now b,.loopc .c.now span{color:#fff}
+.loopc.alt .c{border-color:var(--red)}
+.ctl{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:10px 0}
+.ctl label{font-size:16px;font-weight:600;color:var(--navy)}
+.ctl select{font:inherit;font-size:16px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:#fff}
+.ab{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.sortt{width:100%;border-collapse:collapse;margin:10px 0}
+.sortt td,.sortt th{border:1.5px solid var(--line);padding:8px 10px;text-align:left;font-size:16px}
+.sortt th{background:#f4efe2;color:var(--navy)}
+.sortt select{font:inherit;font-size:16px;padding:6px 8px;border:1.5px solid var(--line);border-radius:8px;background:#fff}
+.sortt td.ok{color:#1d6b3d;font-weight:700}.sortt td.no{color:var(--red);font-weight:700}
+.typed{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;align-items:center;margin:8px 0}
+.typed b{color:var(--navy)}
+.labmsg{min-height:26px;font-size:16px;margin:6px 0;color:var(--navy);font-weight:600}
+.kvs{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+@media (max-width:760px){.loopc{grid-template-columns:repeat(2,1fr)}.typed{grid-template-columns:1fr}}
+</style></head>
+<body data-lesson="mt1-w31-l2" data-hero="img/w31-hero2.jpg" data-hero-credit="Photo: Edward Gruber, Office of War Information, 1942, Library of Congress. Public domain.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · M/J MUSIC THEORY 1</div><h1><a href="index.html" title="Back to the semester map">Lesson 2 · Chord Loops and Copyright</a></h1><div class="meta">Week 31 · Pop Song Analysis · Lesson 2 of 3 · 10 points · about 40 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Chord Loops">
+  <h2>The chord loop under the song</h2>
+  <div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to spell the I-V-vi-IV loop and the I-vi-IV-V doo-wop schema in C major.</li><li>I will be able to hear the difference between the two schemas.</li><li>I will be able to write both schemas in other keys.</li></ul></div>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>A harmonic schema is a chord progression used so often that it works like a template. Listeners already know its sound before they have heard the song. Today you build the two most common ones, hear them, and move them into new keys.</div></div>
+  <p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p>
+  <p>The most common schema in pop is the <b>I-V-vi-IV loop</b>, often called the four-chord loop. The Roman numerals say which note of the scale each chord is built on. In C major the scale notes are C D E F G A B, so <b>I</b> is the chord on C, <b>V</b> on G, <b>vi</b> on A (a minor chord, so the numeral is lower case), and <b>IV</b> on F.</p>
+  <div id="stC"></div>
+  <div class="ab"><button class="btn green" id="playLoop">▶ Hear the loop twice</button><button class="btn ghost" id="stopL">■ Stop</button></div>
+  <p>Click any chord on the staff to hear it, and watch the keys light up.</p>
+  <div id="kbC"></div>
+  <div class="key"><b class="k">KEY POINT</b>In C major: I = C (C-E-G), V = G (G-B-D), vi = Am (A-C-E), IV = F (F-A-C). The loop keeps repeating under a whole verse or chorus.</div>
+  <div class="act g"><span class="num">1</span><h3>Check the loop</h3>
+    <p>1. In C major, the I-V-vi-IV loop uses which chords, in order?</p>
+    <div class="choice" data-q="lp1" data-label="I-V-vi-IV in C" data-ans="C-G-Am-F" data-ok="Yes: I is C, V is G, vi is Am, IV is F." data-no="Spell it by numeral: I = C, V = G, vi = A minor, IV = F."><button>C-Am-F-G</button><button>G-Am-F-C</button><button>C-G-Am-F</button><button>Am-F-C-G</button></div>
+    <p>2. Which of the four chords is a minor chord?</p>
+    <div class="choice" data-q="lp2" data-label="The minor chord in the loop" data-ans="vi" data-ok="Right. The lower-case numeral vi marks a minor chord: Am is A-C-E." data-no="Lower-case Roman numerals mark minor chords."><button>V</button><button>IV</button><button>vi</button><button>I</button></div>
+  </div>
+  <div class="next"><button class="btn">Continue to Two Schemas →</button></div>
+</section>
+<section class="tab" data-title="Two Schemas">
+  <h2>Two schemas, side by side</h2>
+  <p>A second classic is <b>I-vi-IV-V</b>, called the <b>50s doo-wop</b> progression. In C major it is C - Am - F - G. It uses the same four chords as the loop in a different order, so it sounds familiar and different at the same time.</p>
+  <p><b>The I-V-vi-IV loop</b> (A):</p>
+  <div class="loopc" id="cardsA"><div class="c"><b>C</b><span>I</span></div><div class="c"><b>G</b><span>V</span></div><div class="c"><b>Am</b><span>vi</span></div><div class="c"><b>F</b><span>IV</span></div></div>
+  <p><b>The I-vi-IV-V doo-wop schema</b> (B):</p>
+  <div class="loopc alt" id="cardsB"><div class="c"><b>C</b><span>I</span></div><div class="c"><b>Am</b><span>vi</span></div><div class="c"><b>F</b><span>IV</span></div><div class="c"><b>G</b><span>V</span></div></div>
+  <div class="ab"><button class="btn green" id="playA">▶ Hear A</button><button class="btn" id="playB">▶ Hear B</button><button class="btn ghost" id="stopS">■ Stop</button></div>
+  <div class="act g"><span class="num">2</span><h3>Name the schema by ear</h3>
+    <p>Play A and B once each. Then press <b>Hear the mystery loop</b>. Which schema is it?</p>
+    <p><button class="btn" id="playM">▶ Hear the mystery loop</button></p>
+    <div class="choice" data-q="ear1" data-label="Ear check: the mystery loop" data-ans="I-vi-IV-V" data-ok="Yes. The second chord is minor (Am), and it ends going up to G. That is the doo-wop order." data-no="Compare the second chord. In A it is a major chord (G). In B it is a minor chord (Am)."><button>vi-IV-I-V</button><button>I-V-vi-IV</button><button>IV-I-V-vi</button><button>I-vi-IV-V</button></div>
+    <p>1. The 50s doo-wop schema is...</p>
+    <div class="choice" data-q="lp3" data-label="The doo-wop schema" data-ans="I-vi-IV-V" data-ok="Right: C, Am, F, G in C major." data-no="Use the cards above: the doo-wop schema B starts I, then the minor chord vi."><button>I-V-vi-IV</button><button>vi-IV-I-V</button><button>IV-I-V-vi</button><button>I-vi-IV-V</button></div>
+  </div>
+  <details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs">
+    <button data-a="They name the scale degree the chord is built on. Capital letters are major chords and lower-case letters are minor chords. In C major, I is C, IV is F, V is G, and vi is A minor.">What do the Roman numerals mean?</button>
+    <button data-a="The order changes where the tension and relief fall. In the loop, V comes second and the pattern ends on IV. In doo-wop, V comes last and pulls strongly back to I.">Why do the two schemas feel different when they use the same chords?</button>
+    <button data-a="No. They are two common ones. Many songs use other chords, and some borrow a schema and change it.">Is every pop song one of these two?</button>
+  </div><div class="ans"></div></details>
+  <div class="next"><button class="btn">Continue to Loop Machine →</button></div>
+</section>
+<section class="tab" data-title="Loop Machine">
+  <h2>Loop machine: other keys</h2>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>The numerals stay the same in every key. Only the chord names change. Pick a key and a schema, press play, and read the chords you hear. Try the bass and the click to make it feel like a band.</div></div>
+  <div class="act g" data-done="machDone"><span class="num">3</span><h3>Run the machine</h3>
+    <div class="ctl"><label>Key <select id="mkey"><option>C</option><option>G</option><option>D</option><option>F</option><option>A</option></select></label>
+    <label>Schema <select id="msch"><option value="loop">I-V-vi-IV loop</option><option value="doo">I-vi-IV-V doo-wop</option></select></label>
+    <label>Speed <select id="mtempo"><option value="72">Slow</option><option value="96" selected>Medium</option><option value="120">Fast</option></select></label>
+    <label><input type="checkbox" id="mbass" checked> Bass</label> <label><input type="checkbox" id="mclick"> Click</label></div>
+    <div class="loopc" id="mcards"></div>
+    <p><button class="btn green" id="mgo">▶ Start the loop</button> <button class="btn ghost" id="mstop">■ Stop</button></p>
+    <p>Run at least three different key and schema settings. Settings tried: <b id="mcount">0</b> of 3.</p>
+    <p>1. In G major, the I-V-vi-IV loop uses which chords?</p>
+    <div class="choice" data-q="lp4" data-label="I-V-vi-IV in G" data-ans="G-D-Em-C" data-ok="Yes: G major is G A B C D E F-sharp, so I = G, V = D, vi = Em, IV = C." data-no="List the G major scale (G A B C D E F-sharp), then take degrees 1, 5, 6 and 4."><button>G-Em-C-D</button><button>D-Em-C-G</button><button>Em-C-G-D</button><button>G-D-Em-C</button></div>
+    <h3>Spell it yourself</h3>
+    <p>Type the chord names in order, separated by spaces or hyphens, such as <i>G D Em C</i>.</p>
+    <div class="typed"><b>F major, I-V-vi-IV</b><input type="text" id="ans-k1" data-save="k1" data-label="F major, I-V-vi-IV (typed)" placeholder="four chords"></div>
+    <div class="typed"><b>D major, I-vi-IV-V</b><input type="text" id="ans-k2" data-save="k2" data-label="D major, I-vi-IV-V (typed)" placeholder="four chords"></div>
+    <button class="btn" id="kcheck">Check my chords</button>
+    <div class="labmsg" id="kmsg" aria-live="polite"></div>
+  </div>
+  <details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs">
+    <button data-a="Write out the major scale, then number it 1 to 7. I is degree 1, IV is degree 4, V is degree 5, and vi is degree 6. Make vi minor.">How do I find the chords in a new key?</button>
+    <button data-a="F major has one flat in its key signature: B-flat. The fourth note of the scale is B-flat instead of B, so the chord built on it has a B-flat in it.">Why does F major have a B-flat chord?</button>
+    <button data-a="The pattern of tension and relief stays the same. A higher key just sounds brighter and a lower key sounds darker.">Does the key change how the loop feels?</button>
+  </div><div class="ans"></div></details>
+  <div class="next"><button class="btn">Continue to Copyright →</button></div>
+</section>
+<section class="tab" data-title="Copyright">
+  <h2>What copyright protects, and what it does not</h2>
+  <p>Copyright protects a specific combination of <b>melody, lyrics, and recording</b>. It does not protect a chord progression, a time signature, or a key. That is why you can describe the schema of any song without copying it: <b>I-V-vi-IV</b> describes a pattern, not the song.</p>
+  <p>The rule for your analysis work is simple. Link out to a legal recording, describe what you hear in your own words, and do not paste lyrics or copy out notation. Describing form and harmony is what music theorists do.</p>
+  <div class="act g" data-done="sortDone"><span class="num">4</span><h3>Sort it</h3>
+    <p>For each item, choose whether copyright protects it. Then press Check.</p>
+    <table class="sortt"><tr><th>Item</th><th>Your choice</th><th>Result</th></tr><tr><td>The specific melody of a song</td><td><select data-i="0"><option value="">choose</option><option>Protected</option><option>Not protected</option></select></td><td class="r" data-r="0"></td></tr><tr><td>The lyrics of a song</td><td><select data-i="1"><option value="">choose</option><option>Protected</option><option>Not protected</option></select></td><td class="r" data-r="1"></td></tr><tr><td>A recording of a song</td><td><select data-i="2"><option value="">choose</option><option>Protected</option><option>Not protected</option></select></td><td class="r" data-r="2"></td></tr><tr><td>A chord progression such as I-V-vi-IV</td><td><select data-i="3"><option value="">choose</option><option>Protected</option><option>Not protected</option></select></td><td class="r" data-r="3"></td></tr><tr><td>A time signature such as 4/4</td><td><select data-i="4"><option value="">choose</option><option>Protected</option><option>Not protected</option></select></td><td class="r" data-r="4"></td></tr><tr><td>A key such as C major</td><td><select data-i="5"><option value="">choose</option><option>Protected</option><option>Not protected</option></select></td><td class="r" data-r="5"></td></tr></table>
+    <button class="btn" id="sortCheck">Check my sort</button><div class="labmsg" id="smsg" aria-live="polite"></div>
+    <p>1. Two songs use exactly the same four chords in the same order. What does copyright law say?</p>
+    <div class="choice" data-q="cp1" data-label="Same chords in two songs" data-ans="Both songs are allowed, because chord progressions are not protected by copyright" data-ok="Right. Many songs share the same chord loop." data-no="Reread the first paragraph: which parts are protected?"><button>The second song must be pulled, because the first song's chords are protected</button><button>Both songs are allowed only if the artists ask permission first</button><button>Both songs are allowed, because chord progressions are not protected by copyright</button><button>Songs may share a progression only if they are in different keys</button></div>
+    <p>2. Which part of a song IS protected by copyright?</p>
+    <div class="choice" data-q="cp2" data-label="What is protected" data-ans="The specific melody, lyrics, and recording" data-ok="Yes. Those are the creative expression of the song." data-no="Think about what is unique to one song, not shared by many."><button>The chord progression</button><button>The time signature</button><button>The specific melody, lyrics, and recording</button><button>The key signature</button></div>
+  </div>
+  <div class="next"><button class="btn">Continue to Turn In →</button></div>
+</section>
+<section class="tab" data-title="Turn In">
+  <h2>Wrap up</h2>
+  <div class="act g"><span class="num">5</span><h3>Which loop did you like hearing more?</h3>
+    <p>Name the schema you liked better, A or B, and describe why in your own words (the mood, the feeling of the last chord, anything you noticed).</p>
+    <textarea id="ans-fav" data-save="fav" data-label="The schema I liked hearing more, and why" placeholder="I liked... because..."></textarea>
+  </div>
+  <div class="act"><span class="num">6</span><h3>Before you turn in</h3>
+    <div class="checklist"><label><input type="checkbox"> I ran the loop machine with three different settings.</label><label><input type="checkbox"> I spelled both schemas in new keys.</label><label><input type="checkbox"> I answered every check.</label></div>
+    <p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p>
+    <p><label><b>Your name</b> <input type="text" data-save="name" placeholder="First and last name"></label></p>
+    <button class="btn green" id="pdfBtn">📄 Save my PDF</button>
+  </div>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>You can now spell the two most common pop schemas in any key. Next you will find them in a song of your own.</div></div>
+</section>
+</main>
+<footer>M/J Music Theory 1 · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="theory.js"></script>
+<script src="deco.js"></script>
+<script>
+(function(){
+  const P='mt1-w31-l2:';
+  const VO={C:['C4','E4','G4'],G:['B3','D4','G4'],Am:['A3','C4','E4'],F:['A3','C4','F4'],Em:['G3','B3','E4'],D:['A3','D4','F#4'],Bm:['B3','D4','F#4'],A:['A3','C#4','E4'],'F#m':['A3','C#4','F#4'],E:['G#3','B3','E4'],Dm:['A3','D4','F4'],Bb:['Bb3','D4','F4']};
+  const RT={C:'C3',G:'G2',Am:'A2',F:'F2',Em:'E2',D:'D3',Bm:'B2',A:'A2','F#m':'F#2',E:'E2',Dm:'D3',Bb:'Bb2'};
+  const KEY={C:['C','G','Am','F'],G:['G','D','Em','C'],D:['D','A','Bm','G'],F:['F','C','Dm','Bb'],A:['A','E','F#m','D']};
+  const ROM={loop:['I','V','vi','IV'],doo:['I','vi','IV','V']};
+  const prog=(k,s)=>{ const [I,V,vi,IV]=KEY[k]; return s==='loop'?[I,V,vi,IV]:[I,vi,IV,V]; };
+  const flags=JSON.parse(localStorage.getItem(P+'f')||'{}'), sv=()=>localStorage.setItem(P+'f',JSON.stringify(flags));
+  /* tab 1: staff + keyboard */
+  const stc=T.staff('#stC',[VO.C,VO.G,VO.Am,VO.F],{labels:['I · C','V · G','vi · Am','IV · F']});
+  const kb=T.keyboard('#kbC',{from:'A3',to:'G4'});
+  document.querySelector('#stC').addEventListener('click',()=>{ kb.clear(); });
+  document.querySelectorAll('#stC .t-n').forEach((g,i)=>g.addEventListener('click',()=>{ kb.clear(); kb.hi([VO.C,VO.G,VO.Am,VO.F][i]); }));
+  const seq=(names,beats)=>names.map(n=>[VO[n],beats]);
+  document.getElementById('playLoop').onclick=()=>{ const names=['C','G','Am','F','C','G','Am','F'], idx=[0,1,2,3,0,1,2,3]; T.play(seq(names,2),{bpm:84,onnote:i=>{ stc.clear(); stc.hi(idx[i]); kb.clear(); kb.hi(VO[names[i]]); },onend:()=>{ stc.clear(); kb.clear(); }}); };
+  document.getElementById('stopL').onclick=()=>{ T.play([],{}); stc.clear(); kb.clear(); };
+  /* tab 2 */
+  function showSeq(names,boxId){ const cards=[...document.querySelectorAll('#'+boxId+' .c')]; T.play(seq(names,2).concat(seq(names,2)),{bpm:80,onnote:i=>cards.forEach((c,j)=>c.classList.toggle('now',j===i%4)),onend:()=>cards.forEach(c=>c.classList.remove('now'))}); }
+  document.getElementById('playA').onclick=()=>{ flags.a=1; sv(); showSeq(['C','G','Am','F'],'cardsA'); };
+  document.getElementById('playB').onclick=()=>{ flags.b=1; sv(); showSeq(['C','Am','F','G'],'cardsB'); };
+  document.getElementById('stopS').onclick=()=>{ T.play([],{}); document.querySelectorAll('.loopc .c').forEach(c=>c.classList.remove('now')); };
+  document.getElementById('playM').onclick=()=>T.play(seq(['C','Am','F','G','C','Am','F','G'],2),{bpm:80});
+  /* tab 3: loop machine */
+  const mk=document.getElementById('mkey'), ms=document.getElementById('msch'), mt=document.getElementById('mtempo'), mc=document.getElementById('mcards');
+  const tried=new Set(JSON.parse(localStorage.getItem(P+'tried')||'[]'));
+  function cards(){ const pr=prog(mk.value,ms.value), r=ROM[ms.value]; mc.innerHTML=pr.map((c,i)=>'<div class="c"><b>'+c+'</b><span>'+r[i]+'</span></div>').join(''); mc.className='loopc'+(ms.value==='doo'?' alt':''); }
+  cards(); mk.onchange=ms.onchange=()=>{ cards(); if(loop.on){ loop.stop(); loop.start(); } };
+  const loop={on:false,
+    start(){ const c=ac(); this.on=true; this.master=c.createGain(); this.master.gain.value=.9; this.master.connect(c.destination);
+      this.next=c.currentTime+.12; this.n=0; this.tm=setInterval(()=>this.pump(),80); this.pump();
+      tried.add(mk.value+'|'+ms.value); localStorage.setItem(P+'tried',JSON.stringify([...tried])); document.getElementById('mcount').textContent=Math.min(3,tried.size); },
+    pump(){ const c=ac(), beat=60/(+mt.value); const pr=prog(mk.value,ms.value);
+      while(this.next<c.currentTime+.3){ const bi=this.n%4, ci=Math.floor(this.n/4)%4, ch=pr[ci], w=this.next;
+        T.chord(VO[ch],w,beat*.9,bi===0?.24:.17,this.master);
+        if(document.getElementById('mbass').checked&&(bi===0||bi===2)) T.note(RT[ch],w,beat*1.8,.3,this.master);
+        if(document.getElementById('mclick').checked) T.click(w,bi===0,this.master);
+        const d=Math.max(0,(w-c.currentTime)*1000); setTimeout(()=>{ if(this.on) [...mc.children].forEach((x,j)=>x.classList.toggle('now',j===ci)); },d);
+        this.next+=beat; this.n++; } },
+    stop(){ this.on=false; clearInterval(this.tm); try{ this.master.gain.setValueAtTime(0,ac().currentTime); }catch(e){} [...mc.children].forEach(x=>x.classList.remove('now')); } };
+  document.getElementById('mgo').onclick=()=>{ if(loop.on) loop.stop(); T.play([],{}); loop.start(); };
+  document.getElementById('mstop').onclick=()=>loop.stop();
+  document.getElementById('mcount').textContent=Math.min(3,tried.size);
+  const norm=s=>s.toLowerCase().replace(/([a-g])[\s-]*flat/g,'$1b').replace(/♭/g,'b').replace(/([a-g]b?)[\s-]*(minor|min)\b/g,'$1m').trim().split(/[\s,\-]+/).filter(Boolean).join(' ');
+  const WANT={k1:['F','C','Dm','Bb'],k2:['D','Bm','G','A']};
+  document.getElementById('kcheck').onclick=()=>{ const m=document.getElementById('kmsg'); let ok=0, txt=[];
+    ['k1','k2'].forEach(k=>{ const v=norm(document.getElementById('ans-'+k).value); if(v===WANT[k].join(' ').toLowerCase()){ flags[k]=1; ok++; } else if(v) txt.push((k==='k1'?'F major':'D major')+': not yet. Write the major scale, then pick the degrees for the numerals.'); else txt.push('Type four chords for '+(k==='k1'?'F major':'D major')+'.'); });
+    sv(); m.textContent=ok===2?'Both are right.':txt.join(' '); if(ok===2) chime(); };
+  window.machDone=()=>tried.size>=3&&flags.k1&&flags.k2;
+  /* tab 4 sort */
+  const KEYS=['Protected','Protected','Protected','Not protected','Not protected','Not protected'];
+  const sels=[...document.querySelectorAll('.sortt select')]; const sd=JSON.parse(localStorage.getItem(P+'sort')||'[]');
+  sels.forEach((s,i)=>{ if(sd[i]) s.value=sd[i]; s.onchange=()=>{ localStorage.setItem(P+'sort',JSON.stringify(sels.map(x=>x.value))); }; });
+  document.getElementById('sortCheck').onclick=()=>{ let ok=0; sels.forEach((s,i)=>{ const td=document.querySelector('.sortt td[data-r="'+i+'"]'); if(!s.value){ td.textContent=''; return; } const r=s.value===KEYS[i]; if(r) ok++; td.textContent=r?'right':'not quite'; td.className='r '+(r?'ok':'no'); });
+    const m=document.getElementById('smsg'); if(sels.some(s=>!s.value)) m.textContent='Choose an answer for every item first.'; else if(ok===6){ m.textContent='All six are right.'; flags.sort=1; sv(); chime(); } else m.textContent=ok+' of 6 right. Fix the ones marked not quite.'; };
+  window.sortDone=()=>!!flags.sort;
+  document.addEventListener('tabshow',()=>{ loop.stop(); T.play([],{}); });
+  window.pdfExtra=()=>'<h3>Loop machine</h3><p>Settings tried: '+tried.size+'. Schemas spelled in F and D: '+(flags.k1&&flags.k2?'both right':'not finished')+'.</p>';
+})();
+</script>
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300000-w31-l2", "title": "Lesson 2 \u00b7 Chord Loops and Copyright", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false, "selector": "textarea[data-save]"}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300000","tagged":"2026-12-14","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"},{"id":"mo2","state":"MO","label":"Missouri Learning Standards"},{"id":"mo3","state":"MO","label":"Missouri Learning Standards"}],"item":[{"fw":"tx","code":"117.208(c)(1)(B)","role":"teach"},{"fw":"fl","code":"MU.68.F.3.2","role":"practice"}],"blocks":{"the-chord-loop-under-the-song":{"hash":"7ed45ea3a4b6","tags":[{"fw":"tx","code":"117.208(c)(1)(B)","role":"teach"}]},"two-schemas-side-by-side":{"hash":"d86d4ea9af9b","tags":[{"fw":"tx","code":"117.208(c)(1)(B)","role":"teach"}]},"spell-it-yourself":{"hash":"6f3289539513","tags":[{"fw":"tx","code":"117.208(c)(1)(B)","role":"practice"}]},"ask-dr-cadence-2":{"hash":"4c0ea05a2e3d","tags":[{"fw":"fl","code":"MU.68.F.3.2","role":"teach"}]},"sort-it":{"hash":"cc8422e24c8f","tags":[{"fw":"fl","code":"MU.68.F.3.2","role":"practice"}]}}}</script>
+</body></html>

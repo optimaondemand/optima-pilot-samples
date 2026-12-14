@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 3 · Analyze a Minuet</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.cref{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.cref button{font:600 17px/1.2 inherit;font-family:inherit;padding:10px 14px;border-radius:12px;border:2px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer;text-align:left}
+.cref button small{display:block;font-weight:400;font-size:16px;color:var(--muted)}
+.arows{display:grid;grid-template-columns:110px 1fr;gap:6px 10px;align-items:center;margin:8px 0}
+.arows input{font:inherit;font-size:17px;padding:6px 8px;width:100%;box-sizing:border-box}
+.arows label{font-weight:600}
+.fld label{display:block;font-weight:600;margin:12px 0 4px}
+.fld select,.fld input[type=text]{font:inherit;font-size:17px;padding:6px 8px}
+@media(max-width:760px){.arows{grid-template-columns:90px 1fr}}
+.fig img,.fig{max-width:100%}.fig img{height:auto}.fld select{max-width:100%}
+</style></head>
+<body data-lesson="mt1-w35-l3" data-hero="img/w35-beethoven-hero.jpg" data-hero-credit="Joseph Karl Stieler, Beethoven with the manuscript of the Missa solemnis, 1820 (detail). Public domain, via Wikimedia Commons.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · M/J MUSIC THEORY 1</div><h1><a href="index.html" title="Back to the semester map">Lesson 3 · Analyze a Minuet</a></h1><div class="meta">Week 35 · Composition Workshop · Lesson 3 of 4 · 10 points · about 40 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="The Minuet">
+  <h2>Part 4: analyze a minuet by Beethoven</h2>
+  <div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to give the key and mode of a short classical piece from its score.</li><li>I will be able to label chords with Roman numerals in G major.</li><li>I will be able to name a texture and describe a melody with evidence from specific measures.</li></ul></div>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>You compose better when you read how masters did it. The piece is Beethoven's Minuet in G major, WoO 10, No. 2. A minuet is a dance in triple meter. The score is free to read, and you will look at its first 16 measures. First, let me give you the tools: the chords of G major.</div></div>
+  <p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p>
+  <figure class="fig"><img src="img/w35-beethoven-portrait.jpg" alt="Painted portrait of Ludwig van Beethoven holding a pencil and a manuscript book, with wild gray hair and a red scarf" loading="lazy" data-zoom="2.2" style="max-height:520px;width:auto;margin:auto"><figcaption>Ludwig van Beethoven, painted in 1820 holding the manuscript of a large work he was writing. Move the magnifying glass over the book in his hands.<span class="cr">Joseph Karl Stieler, 1820. Public domain, via Wikimedia Commons. <a href="https://commons.wikimedia.org/wiki/File:Joseph_Karl_Stieler%27s_Beethoven_mit_dem_Manuskript_der_Missa_solemnis.jpg" target="_blank" rel="noopener">Source</a></span></figcaption></figure>
+  <div class="card"><h3 style="margin-top:0">Open the score</h3><p>The Minuet in G, WoO 10, No. 2, is in a set of six minuets by Beethoven. The score is free to read on IMSLP, a library of public-domain music.</p><p><a class="btn" href="https://imslp.org/wiki/6_Minuets,_WoO_10_(Beethoven,_Ludwig_van)" target="_blank" rel="noopener">Open the score on IMSLP</a></p></div>
+  <h3>The chords of G major</h3>
+  <p>Press each button to hear the chord and see its notes on the keyboard.</p>
+  <div class="cref" id="cref"></div>
+  <div id="ckb"></div>
+  <div class="act g"><span class="num">1</span><h3>Graded checks: read the chords</h3>
+    <p>In a Roman-numeral analysis, which numeral stands for the chord built on the fifth scale degree?</p>
+    <div class="choice" data-q="r1" data-label="Chord on the fifth degree" data-ans="V" data-ok="Yes. The fifth degree gives V." data-no="Count scale degrees: 1 is I, 5 is..."><button>I</button><button>IV</button><button>vi</button><button>V</button></div>
+    <p>In G major, which notes spell the V chord?</p>
+    <div class="choice" data-q="r2" data-label="V chord in G major" data-ans="D, F♯, A" data-ok="Yes. D major is D, F♯ and A, with the F♯ from the key of G." data-no="V is built on D, the fifth note of G major. Use the key&#x27;s F♯."><button>D, F, A</button><button>D, G, B</button><button>E, G, B</button><button>D, F♯, A</button></div>
+    <p>In G major, the notes E, G and B make which chord?</p>
+    <div class="choice" data-q="r3" data-label="E, G, B in G major" data-ans="vi" data-ok="Yes. E is the sixth note of the scale, and E minor is vi." data-no="Which scale degree is E in G major?"><button>iii</button><button>vi</button><button>IV</button><button>ii</button></div>
+    <p>In G major, the notes C, E and G make which chord?</p>
+    <div class="choice" data-q="r4" data-label="C, E, G in G major" data-ans="IV" data-ok="Yes. C is the fourth note, so the chord is IV." data-no="Find C among the scale notes G, A, B, C, D, E, F♯."><button>I</button><button>V</button><button>vi</button><button>IV</button></div>
+  </div>
+  <div class="next"><button class="btn">Continue to My Analysis →</button></div>
+</section>
+<section class="tab" data-title="My Analysis">
+  <h2>Analyze the first 16 measures</h2>
+  <div class="key"><b class="k">HOW</b>Open the score. Work in the first 16 measures, or the first repeated section. Look at the key signature, play the left-hand notes of each measure to find the chord, and watch the melody. A guess is fine if you mark it as a guess in the last box.</div>
+  <div id="akb"></div>
+  <div class="act g" data-done="anaDone"><span class="num">2</span><h3>Your analysis</h3>
+    <div class="fld">
+      <label for="akey">1. Key and mode</label>
+      <input type="text" id="akey" data-save="akey" data-label="Beethoven analysis: key" placeholder="Key, such as C"> <select id="amode" data-save="amode" data-label="Beethoven analysis: mode"><option value="">Mode</option><option>major</option><option>minor</option></select>
+      <label>2. Roman numerals for at least eight measures</label>
+      <div class="arows"><label for="m1">Row 1</label><span style="display:flex;gap:8px"><input type="text" id="m1" data-save="m1" data-label="Beethoven analysis row 1: measure number" placeholder="Measure" style="max-width:110px"><input type="text" id="n1" data-save="n1" data-label="Beethoven analysis row 1: Roman numeral" placeholder="Roman numeral, such as I or V7"></span><label for="m2">Row 2</label><span style="display:flex;gap:8px"><input type="text" id="m2" data-save="m2" data-label="Beethoven analysis row 2: measure number" placeholder="Measure" style="max-width:110px"><input type="text" id="n2" data-save="n2" data-label="Beethoven analysis row 2: Roman numeral" placeholder="Roman numeral, such as I or V7"></span><label for="m3">Row 3</label><span style="display:flex;gap:8px"><input type="text" id="m3" data-save="m3" data-label="Beethoven analysis row 3: measure number" placeholder="Measure" style="max-width:110px"><input type="text" id="n3" data-save="n3" data-label="Beethoven analysis row 3: Roman numeral" placeholder="Roman numeral, such as I or V7"></span><label for="m4">Row 4</label><span style="display:flex;gap:8px"><input type="text" id="m4" data-save="m4" data-label="Beethoven analysis row 4: measure number" placeholder="Measure" style="max-width:110px"><input type="text" id="n4" data-save="n4" data-label="Beethoven analysis row 4: Roman numeral" placeholder="Roman numeral, such as I or V7"></span><label for="m5">Row 5</label><span style="display:flex;gap:8px"><input type="text" id="m5" data-save="m5" data-label="Beethoven analysis row 5: measure number" placeholder="Measure" style="max-width:110px"><input type="text" id="n5" data-save="n5" data-label="Beethoven analysis row 5: Roman numeral" placeholder="Roman numeral, such as I or V7"></span><label for="m6">Row 6</label><span style="display:flex;gap:8px"><input type="text" id="m6" data-save="m6" data-label="Beethoven analysis row 6: measure number" placeholder="Measure" style="max-width:110px"><input type="text" id="n6" data-save="n6" data-label="Beethoven analysis row 6: Roman numeral" placeholder="Roman numeral, such as I or V7"></span><label for="m7">Row 7</label><span style="display:flex;gap:8px"><input type="text" id="m7" data-save="m7" data-label="Beethoven analysis row 7: measure number" placeholder="Measure" style="max-width:110px"><input type="text" id="n7" data-save="n7" data-label="Beethoven analysis row 7: Roman numeral" placeholder="Roman numeral, such as I or V7"></span><label for="m8">Row 8</label><span style="display:flex;gap:8px"><input type="text" id="m8" data-save="m8" data-label="Beethoven analysis row 8: measure number" placeholder="Measure" style="max-width:110px"><input type="text" id="n8" data-save="n8" data-label="Beethoven analysis row 8: Roman numeral" placeholder="Roman numeral, such as I or V7"></span></div>
+      <label for="tex">3. Texture</label>
+      <select id="tex" data-save="tex" data-label="Beethoven analysis: texture"><option value="">Choose</option><option>Monophony</option><option>Homophony</option><option>Polyphony</option></select>
+      <input type="text" id="texm" data-save="texm" data-label="Beethoven analysis: measure cited for texture" placeholder="One measure that shows it, and what you see there" style="width:100%;margin-top:6px">
+      <label for="melo">4. One observation about the melody (its arc, range, chord tones or rhythm pattern)</label>
+      <textarea id="melo" data-save="melo" data-label="Beethoven analysis: melody observation" placeholder="In measures ... the melody ..."></textarea>
+      <label for="unsure">5. Where were you unsure? Name a measure and say what you tried. If you were sure everywhere, write none.</label>
+      <textarea id="unsure" data-save="unsure" data-label="Beethoven analysis: where I was unsure" placeholder="In measure ... I was not sure whether ... so I tried ..."></textarea>
+    </div>
+  </div>
+  <details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="Name the chord from the bass note first, then check which notes fit. If you cannot decide, write your best guess and mention it in the box about being unsure.">What if the chord has a note I do not know?</button><button data-a="Mode here means major or minor. The key signature and the last chord help you decide.">What does mode mean?</button><button data-a="You only need eight. Choose the ones you are most sure of, and mark the rest as guesses if you try them.">Can I label every measure?</button><button data-a="Start at the first measure on the first page of the minuet. Count measures by barlines. The piece begins with a pickup. Measure 1 is the first full measure.">Where do I find the first 16 measures?</button></div><div class="ans"></div></details>
+  <div class="act"><span class="num">3</span><h3>Before you turn in</h3><div class="checklist"><label><input type="checkbox"> I gave the key and mode.</label><label><input type="checkbox"> I labeled at least eight measures.</label><label><input type="checkbox"> I named the texture with one measure cited, and described the melody.</label><label><input type="checkbox"> I answered every graded check.</label></div><p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p><p><label><b>Your name</b> <input type="text" data-save="name" placeholder="First and last name"></label></p>
+    <button class="btn green" id="pdfBtn">📄 Save my PDF</button></div>
+  
+</section>
+</main>
+<footer>M/J Music Theory 1 · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="theory.js"></script>
+<script src="deco.js"></script>
+<script>
+(function(){
+  const CH=[['I',['G3','B3','D4'],'G, B, D'],['ii',['A3','C4','E4'],'A, C, E'],['IV',['C4','E4','G4'],'C, E, G'],['V',['D4','F#4','A4'],'D, F♯, A'],['V7',['D4','F#4','A4','C5'],'D, F♯, A, C'],['vi',['E4','G4','B4'],'E, G, B']];
+  const kb=T.keyboard(document.getElementById('ckb'),{from:'G3',to:'C5'}); const box=document.getElementById('cref'); T.keyboard(document.getElementById('akb'),{from:'G2',to:'D5'});
+  CH.forEach(([r,n,t])=>{ const b=document.createElement('button'); b.innerHTML=r+'<small>'+t+'</small>'; b.onclick=()=>{ kb.clear(); kb.hi(n); T.chord(n,0,1.6,.25,undefined,'organ'); }; box.appendChild(b); });
+  const $=id=>document.getElementById(id), v=id=>($(id).value||'').trim();
+  window.anaDone=()=>{ let n=0; for(let i=1;i<=8;i++) if(v('m'+i)&&v('n'+i)) n++; return !!(v('akey')&&v('amode')&&n>=8&&v('tex')&&v('texm')&&v('melo')&&v('unsure')); };
+  window.pdfExtra=()=>'';
+})();
+</script>
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300000-w35-l3", "title": "Lesson 3 \u00b7 Analyze a Minuet", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false, "selector": "textarea[data-save]"}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300000","tagged":"2026-12-14","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"},{"id":"mo2","state":"MO","label":"Missouri Learning Standards"},{"id":"mo3","state":"MO","label":"Missouri Learning Standards"}],"item":[{"fw":"al","code":"8","role":"assess"},{"fw":"mo","code":"MU:Pr4B.6a","role":"assess"},{"fw":"mo2","code":"MU:Pr4B.7a","role":"assess"},{"fw":"mo3","code":"MU:Pr4B.8a","role":"assess"},{"fw":"tx","code":"117.208(c)(1)(B)","role":"assess"}],"blocks":{"open-the-score":{"hash":"fc66575a90ee","tags":[{"fw":"fl","code":"MU.68.H.2.3","role":"teach"},{"fw":"tx","code":"117.208(c)(4)(B)","role":"teach"},{"fw":"al","code":"16","role":"teach"},{"fw":"mo","code":"MU:Re7B.6b","role":"teach"},{"fw":"mo2","code":"MU:Re7B.7b","role":"teach"},{"fw":"mo3","code":"MU:Re7B.8b","role":"teach"},{"fw":"ar","code":"RE.7","role":"teach"}]},"the-chords-of-g-major":{"hash":"648b5f5e32f4","tags":[{"fw":"tx","code":"117.208(c)(1)(B)","role":"assess"},{"fw":"tx","code":"117.208(c)(2)(A)","role":"assess"},{"fw":"al","code":"9","role":"assess"},{"fw":"ar","code":"PR.5","role":"assess"},{"fw":"mo","code":"MU:Pr4B.6b","role":"assess"},{"fw":"mo2","code":"MU:Pr4B.7b","role":"assess"}]},"analyze-the-first-16-measures":{"hash":"e07172390801","tags":[{"fw":"al","code":"8","role":"assess"},{"fw":"mo","code":"MU:Pr4B.6a","role":"assess"},{"fw":"mo2","code":"MU:Pr4B.7a","role":"assess"},{"fw":"mo3","code":"MU:Pr4B.8a","role":"assess"},{"fw":"tx","code":"117.208(c)(1)(B)","role":"assess"}]},"your-analysis":{"hash":"c208db51bad4","tags":[{"fw":"al","code":"8","role":"assess"},{"fw":"mo","code":"MU:Pr4B.6a","role":"assess"},{"fw":"mo2","code":"MU:Pr4B.7a","role":"assess"},{"fw":"mo3","code":"MU:Pr4B.8a","role":"assess"},{"fw":"tx","code":"117.208(c)(1)(B)","role":"assess"}]}}}</script>
+</body></html>

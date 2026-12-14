@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 2 · Six Romantic Sounds</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.dyn{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:12px 0}
+.dyn button{font:italic 700 22px/1 Georgia,serif;padding:16px 4px;border-radius:10px;border:2px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer}
+.dyn button:nth-child(n+6){border-color:var(--red);color:var(--red)}
+.dyn button.on{background:var(--navy);color:#fff}.dyn button:nth-child(n+6).on{background:var(--red);color:#fff}
+@media (max-width:640px){.dyn{grid-template-columns:repeat(4,1fr)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chips span{background:var(--navy-l);color:var(--navy);border-radius:999px;padding:6px 14px;font-weight:600;font-size:16px}
+.chips span.new{background:var(--red-l);color:var(--red)}
+.switches{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+.switches button{text-align:left;border:2px solid var(--line);background:#fff;border-radius:12px;padding:12px;font:inherit;font-size:16px;cursor:pointer;color:var(--ink)}
+.switches button b{display:block;font-size:17px;color:var(--navy)}
+.switches button .st{float:right;font-size:16px;font-weight:700;color:var(--muted)}
+.switches button.on{border-color:var(--red);background:var(--red-l)}.switches button.on .st{color:var(--red)}
+@media (max-width:900px){.switches{grid-template-columns:repeat(2,1fr)}}
+.studio{background:linear-gradient(160deg,#fff,#eef1f9);border-radius:16px;padding:14px 16px;margin:10px 0}
+.meter{height:28px;background:#e7e0cf;border-radius:14px;overflow:hidden;margin:8px 0}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--navy),var(--red));transition:width .15s}
+.dscale{display:flex;justify-content:space-between;font:italic 700 18px Georgia,serif;color:var(--navy)}
+.dnow{font:italic 700 36px Georgia,serif;color:var(--red);min-height:44px}
+.mstrip{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}
+.mstrip div{background:#fff;border:2px solid var(--line);border-radius:8px;padding:8px;text-align:center;font-weight:700;color:var(--navy);font-size:17px}
+.mstrip div.now{border-color:var(--navy);background:var(--navy-l)}.mstrip div.odd{color:var(--red)}
+.mstrip div small{display:block;font-weight:600;font-size:16px;color:var(--muted)}
+.snd{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.snd button{font-size:17px}
+</style></head>
+<body data-lesson="mt1-w25-l2" data-hero="img/w25-hero-wanderer.jpg" data-hero-credit="Caspar David Friedrich, Wanderer above the Sea of Fog, about 1818. Public domain, via Wikimedia Commons.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · M/J MUSIC THEORY 1</div><h1><a href="index.html" title="Back to the semester map">Lesson 2 · Six Romantic Sounds</a></h1><div class="meta">Week 25 · Romantic Era: Beethoven and Beyond · Lesson 2 of 3 · 10 points · about 40 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Big and Loud">
+<h2>Big forces and extreme dynamics</h2>
+<div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to name and hear six features of Romantic style.</li><li>I will be able to read dynamic markings from ppp to fff and hear the difference.</li><li>I will be able to tell chromatic notes from notes that belong to the key.</li></ul></div><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Romantic composers wanted more of everything: more players, more volume range, more color. Today you hear each feature, then you take control of all of them in one studio.</div></div><p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p><div class="act"><span class="num">1</span><h3>Your name</h3>
+<input type="text" data-save="name" placeholder="First and last name">
+</div><p><b>Large forces.</b> The Romantic orchestra grew. Composers added instruments such as the tuba, the piccolo, and the English horn, and ensembles reached 100 or more players.</p>
+<div class="chips" aria-label="Instruments added to the orchestra"><span class="new">+ tuba</span><span class="new">+ piccolo</span><span class="new">+ English horn</span><span>strings</span><span>woodwinds</span><span>brass</span><span>percussion</span></div>
+<p><b>Extreme dynamics.</b> Dynamics are the loud and soft levels, written with Italian letters. Classical music mostly stayed in the middle. Romantic music stretches from <b>ppp</b> (nearly silent) to <b>fff</b> (shattering) and jumps between them. Press each marking and hear the same chord at that level.</p>
+<div class="dyn" id="dyn"></div><div class="dnow" id="dnow" aria-live="polite"></div>
+<div class="act g"><span class="num">2</span><h3>Dynamics check</h3>
+<p>Which marking means the loudest?</p><div class="choice" data-q="q-dyn" data-label="The loudest dynamic marking" data-ans="fff" data-ok="Yes. Three f&#x27;s is the loudest on this scale." data-no="Press the buttons from left to right. Which one is loudest?"><button>mf</button><button>ff</button><button>pp</button><button>fff</button></div><p>Which feature is <b>not</b> mainly associated with the Romantic period?</p><div class="choice" data-q="q2" data-label="Not a Romantic feature" data-ans="Terraced dynamics, only sudden steps between loud and soft" data-ok="Right. Terraced dynamics belong to the Baroque. Romantic music uses smooth swells as well." data-no="Think about which era used sudden steps between only loud and soft."><button>An expanded orchestra</button><button>Program music</button><button>Terraced dynamics, only sudden steps between loud and soft</button><button>Chromaticism</button></div>
+</div>
+<div class="next"><button class="btn">Continue to Chromatic Color →</button></div>
+</section>
+<section class="tab" data-title="Chromatic Color">
+<h2>Chromatic color</h2>
+<p><b>Chromaticism</b> is the frequent use of notes and chords from outside the current key. In C major, the white-key notes belong to the key. The extra notes in between, the black keys, are <b>chromatic</b> notes. They add color, tension, and emotional restlessness.</p>
+<p>First, a tune that stays inside C major. Then the chromatic scale, which uses every key, black and white.</p>
+<div id="in"></div><p><button class="btn" id="inp">▶ Hear the tune in C major</button></p>
+<div id="chs"></div><p><button class="btn" id="chsp">▶ Hear the chromatic scale</button></p>
+<p>Try the keyboard. White keys are in C major. Press three or more different black keys and listen to how they color the sound.</p>
+<div id="kb"></div>
+<div class="act g"><span class="num">3</span><h3>Black keys are chromatic</h3>
+<p id="kbmsg">Black keys you have played: 0 of 3.</p><p>Which kind of key gives C major a chromatic note?</p><div class="choice" data-q="q-bk" data-label="Which keys are chromatic in C major" data-ans="Any black key" data-ok="Yes. Every black key is a note outside C major." data-no="C major uses only the white keys."><button>Any black key</button><button>Any white key</button><button>Only the keys E and F</button><button>Only the key for C</button></div>
+</div><p>Now find the chromatic note in a melody. Press play and watch the notes.</p>
+<div id="find"></div><p><button class="btn" id="findp">▶ Hear the melody</button></p>
+<div class="act g"><span class="num">4</span><h3>Which note is chromatic?</h3>
+<p>This melody is in C major. Which numbered note is outside the key?</p><div class="choice" data-q="q8" data-label="Chromatic note in a C major melody" data-ans="Note 3" data-ok="Yes. Note 3 is F sharp, a black key, so it does not belong to C major." data-no="Count the notes from the left. Which one has a sharp sign?"><button>Note 2</button><button>Note 3</button><button>Note 4</button><button>Note 5</button></div>
+</div><div class="card"><h3 style="margin-top:0">Go further: a famous chromatic chord</h3><p>Wagner's opera <i>Tristan und Isolde</i> opens with a chord spelled F, B, D sharp, G sharp. It sounds unsettled because it does not clearly belong to one key. Then it moves to an E7 chord.</p><div id="tri"></div><p><button class="btn ghost" id="trip">▶ Hear the chord, then E7</button></p></div>
+
+<div class="next"><button class="btn">Continue to Stories and Homelands →</button></div>
+</section>
+<section class="tab" data-title="Stories and Homelands">
+<h2>Stories, homelands, and big feelings</h2>
+<p><b>Program music</b> is instrumental music attached to a story or a picture. Berlioz wrote a symphony that describes an opium dream. Richard Strauss's tone poem <i>Don Quixote</i> includes a sheep scene: muted brass playing a fluttering sound.</p>
+<p>A <b>symphonic poem</b> (or tone poem) is a one-movement orchestral work inspired by a poem, a story, or a picture.</p>
+<p><b>Nationalism</b> means using folk melodies and national subjects to show a people's identity. Smetana's <i>Ma Vlast</i> ("My Homeland") paints the Czech landscape, rivers and legends included.</p>
+<p><b>Individual expression</b> means the composer's own life and feelings become the music.</p>
+<div class="act g"><span class="num">5</span><h3>Match the sound to the picture</h3>
+<p>Three short sound sketches. Play each one, then choose which scene it paints.</p><div class="snd"><button class="btn" id="sk1">▶ Sketch A</button><button class="btn" id="sk2">▶ Sketch B</button><button class="btn" id="sk3">▶ Sketch C</button></div><p>Sketch A: quick, light notes high on the keyboard, played short and separate. Which scene fits?</p><div class="choice" data-q="sk-a" data-label="Sketch A scene" data-ans="Falling rain" data-ok="Yes. Light, high, separate notes sound like drops." data-no="Play sketch A again. Is it heavy or light? High or low?"><button>Falling rain</button><button>A giant marching closer</button><button>A slow sunrise</button><button>A heavy door slamming</button></div><p>Sketch B: low notes that start very soft and grow louder and louder. Which scene fits?</p><div class="choice" data-q="sk-b" data-label="Sketch B scene" data-ans="A storm rolling closer" data-ok="Yes. Low sound plus a crescendo feels like something big coming nearer." data-no="Play sketch B again. Think about low notes and a long crescendo."><button>A bird landing on a branch</button><button>A storm rolling closer</button><button>A music box</button><button>Snow falling</button></div><p>Sketch C: a smooth melody that climbs slowly upward and brightens. Which scene fits?</p><div class="choice" data-q="sk-c" data-label="Sketch C scene" data-ans="A sunrise" data-ok="Yes. A smooth upward line fits a slow sunrise." data-no="Play sketch C again. Smooth or choppy? Rising or falling?"><button>A car crash</button><button>A clock ticking</button><button>A sunrise</button><button>A game of hide and seek</button></div>
+</div><figure class="fig"><img src="img/w25-wanderer-friedrich.jpg" alt="A man in a dark coat stands on a rocky ledge with his back to us, looking out over mountain peaks and a sea of white fog" loading="lazy" data-zoom="2.6"><figcaption>Caspar David Friedrich, <i>Wanderer above the Sea of Fog</i>, about 1818, a famous Romantic painting. Move the magnifying glass over the figure and the fog.<span class="cr">Image: Caspar David Friedrich, Wanderer above the Sea of Fog, about 1818, Wikimedia Commons. Public domain. <a href="https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Wanderer_above_the_sea_of_fog.jpg" target="_blank" rel="noopener">Source</a></span></figcaption></figure><div class="act g"><span class="num">6</span><h3>Look closely at the painting</h3>
+<p>In the painting, which way is the man facing?</p><div class="choice" data-q="p-way" data-label="Which way the wanderer faces" data-ans="Away from us, toward the mountains and fog" data-ok="Yes. We see his back, so we look out at the view with him." data-no="Look at the man&#x27;s back and the direction of his head."><button>Toward us, looking at the viewer</button><button>Away from us, toward the mountains and fog</button><button>Toward a village on the left</button><button>Down at his feet</button></div><p>What fills the space below and beyond him?</p><div class="choice" data-q="p-fog" data-label="What fills the valley" data-ans="Fog drifting around the mountain peaks" data-ok="Yes. Mist and peaks, a wide empty world around one small person." data-no="Use the magnifying glass on the lower half of the painting."><button>A crowd of people</button><button>A calm blue lake</button><button>Fog drifting around the mountain peaks</button><button>Tall city buildings</button></div><p>Pick <b>one Romantic feature</b> (dynamics, chromaticism, a big orchestra, a story, or national pride) and say how a composer could match this painting with it. Two sentences.</p><textarea id="ans-paint" data-save="paint" data-label="The music I would pair with the painting" placeholder="I would use ... because the painting shows ..."></textarea>
+</div><div class="act g"><span class="num">7</span><h3>Name the feature</h3>
+<p>A composer writes a one-movement orchestral piece based on a poem. This is a...</p><div class="choice" data-q="q4" data-label="One movement orchestral piece from a poem" data-ans="Symphonic poem" data-ok="Right. A symphonic poem is a one-movement orchestral work inspired by something outside music." data-no="Look for the answer that has one movement and an orchestra only."><button>Symphonic poem</button><button>Song for voice and piano</button><button>String quartet</button><button>Opera with an orchestra</button></div><p>An orchestral piece follows the events of a story: a ride, a storm, a battle. This is...</p><div class="choice" data-q="q6" data-label="Music that follows a story" data-ans="Program music" data-ok="Yes. Instrumental music that tells a story or shows a scene is program music." data-no="Music that follows a story has a name. Which choice fits?"><button>Absolute music, with no story</button><button>Program music</button><button>A lied</button><button>Terraced dynamics</button></div>
+</div><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="It is a one-movement piece for orchestra based on a poem, a story, or a picture. It is also called a tone poem.">What is a symphonic poem?</button><button data-a="Strauss used muted brass instruments and a fluttering technique called flutter-tonguing, so the sound bleats like a flock of sheep.">Why do the sheep in Don Quixote sound so strange?</button><button data-a="It means using folk melodies and subjects from a people&#x27;s own culture to show national identity. Smetana&#x27;s Ma Vlast is a well-known example.">What does nationalism mean in music?</button><button data-a="A chromatic note is one that is not in the key. In C major, every black key is chromatic.">What makes a note chromatic?</button></div><div class="ans"></div></details>
+<div class="next"><button class="btn">Continue to Rule-Breaker Studio →</button></div>
+</section>
+<section class="tab" data-title="Rule-Breaker Studio">
+<h2>Rule-Breaker Studio</h2>
+<div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Here is a plain little tune in C major, the kind a Classical composer might write. Flip the four switches one at a time, then together. Each switch breaks a Classical habit. Watch the meter and the chord strip while it plays.</div></div><div class="act g" data-done="studioDone" data-obl-immersive="A studio where you switch Romantic features on and off and hear one tune change"><span class="num">8</span><h3>Break the rules, one switch at a time</h3>
+<p>Turn a switch on, press <b>Play my version</b>, and listen. Try all four switches at least once.</p><div class="studio"><div class="switches" id="sw"><button data-k="big" aria-pressed="false"><span class="st">OFF</span><b>Bigger orchestra</b>Doubled melody, a held pad, a deep bass</button><button data-k="dyn" aria-pressed="false"><span class="st">OFF</span><b>Wide dynamics</b>Nearly silent to very loud, then a sudden drop</button><button data-k="chrom" aria-pressed="false"><span class="st">OFF</span><b>Chromatic color</b>One note and one chord from outside the key</button><button data-k="rub" aria-pressed="false"><span class="st">OFF</span><b>Bend the tempo</b>Hurry, linger, then slow down at the end</button></div><div id="stf"></div><div class="mstrip" id="ms"><div>C major</div><div>F major</div><div>G major</div><div>C major</div></div><div class="dscale" aria-hidden="true"><span>ppp</span><span>pp</span><span>p</span><span>mp</span><span>mf</span><span>f</span><span>ff</span><span>fff</span></div><div class="meter"><i id="mt"></i></div><div class="dnow" id="dn" aria-live="polite"></div><p><button class="btn green" id="go">▶ Play my version</button> <button class="btn ghost" id="rs">Switch everything off</button></p><p id="stmsg" aria-live="polite">Switches tried while playing: 0 of 4.</p></div>
+</div><div class="act g"><span class="num">9</span><h3>Drama or chaos?</h3>
+<p>Which switch felt the most like breaking a rule? Did the change feel like <b>drama</b> that served the music, or like <b>chaos</b>? Give a reason.</p><textarea id="ans-rule" data-save="rule" data-label="Which switch broke a rule the most, and was it drama or chaos" placeholder="The switch that broke the most rules was ... It felt like drama / chaos because ..."></textarea>
+</div>
+<div class="next"><button class="btn">Continue to Chopin →</button></div>
+</section>
+<section class="tab" data-title="Chopin">
+<h2>Chopin: personal feeling at the piano</h2>
+<p><b>Frederic Chopin</b> (1810 to 1849) wrote almost entirely for solo piano: nocturnes, etudes, mazurkas, and polonaises. A <b>nocturne</b> is a dreamy piece for the night. This one uses a singing right-hand melody over a rocking left hand.</p>
+<div class="listen"><h3>Chopin, Nocturne in E-flat major, Op. 9 No. 2</h3><div class="lf"><b>Listen for:</b> the ornate, song-like melody in the right hand, and the steady arpeggio pattern underneath in the left hand.</div><audio controls preload="none" src="audio/w25-chopin-nocturne-op9-2.mp3"></audio><p class="credit">Audio: Chopin, Nocturne in E-flat major, Op. 9 No. 2, played by Peter Johnston, Musopen, Wikimedia Commons. CC0. <a href="https://commons.wikimedia.org/wiki/File:Chopin_Nocturne_No._2_in_E_Flat_Major,_Op._9.ogg" target="_blank" rel="noopener">Source</a></p></div><div class="act g"><span class="num">10</span><h3>Your listening notes</h3>
+<p>Write two sentences about the emotional character of this piece. Name one thing you heard that makes it feel Romantic.</p><textarea id="ans-chopin" data-save="chopin" data-label="Emotional character of the Chopin nocturne and one Romantic feature" placeholder="The music feels ... I hear ... which is Romantic because ..."></textarea>
+</div><div class="act"><span class="num">11</span><h3>Before you turn in</h3>
+<div class="checklist"><label><input type="checkbox"> I played the Rule-Breaker Studio with all four switches.</label><label><input type="checkbox"> I matched the sound sketches and looked closely at the painting.</label><label><input type="checkbox"> I answered every check and wrote my listening notes.</label></div>
+<p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p>
+<button class="btn green" id="pdfBtn">📄 Save my PDF</button>
+</div>
+</section>
+</main>
+<footer>M/J Music Theory 1 · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="theory.js"></script>
+<script src="deco.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+function hear(id,seq,o){ const b=$(id); if(b) b.onclick=()=>T.play(seq,o||{}); }
+function stf(id,items,o){ o=o||{}; const el=$(id); const s=T.staff(el,items,o); const b=$(id+'p'); if(b) b.onclick=()=>s.play({bpm:o.bpm||80,count:o.count||0,voice:o.voice}); return s; }
+function kbd(id,o){ return T.keyboard($(id),o); }
+/* play events with their own volume: ev=[{t:beats,n:'C4' or [..],d:beats,v:0.2}] */
+function playEv(ev,bpm,voice,onnote,onend){ const c=ac(), b=60/bpm, t0=c.currentTime+.08, ts=[]; let end=0;
+  ev.forEach((e,i)=>{ const t=t0+e.t*b, d=e.d*b*.95; end=Math.max(end,e.t+e.d);
+    if(Array.isArray(e.n)) T.chord(e.n,t,d,e.v||.2,undefined,e.voice||voice); else if(e.n!=null) T.note(e.n,t,d,e.v||.2,undefined,e.voice||voice);
+    if(onnote) ts.push(setTimeout(()=>onnote(i,e),(t-c.currentTime)*1000)); });
+  if(onend) ts.push(setTimeout(onend,end*b*1000+80));
+  return {stop(){ ts.forEach(clearTimeout); }}; }
+
+/* one 4-measure tune in C major, built from the feature switches */
+function phraseEvents(o){
+  const mel=[['C4',0],['E4',1],['G4',2],['E4',3],['F4',4],['A4',5],['C5',6],[o.chrom?'Eb5':'A4',7],['D5',8],['B4',9],['G4',10],['B4',11],['C5',12,4]];
+  const ch=[[['C3','E3','G3'],0,2],[['C3','E3','G3'],2,2],[['C3','F3','A3'],4,2],[o.chrom?['F#2','A2','C3','Eb3']:['C3','F3','A3'],6,2],[['B2','D3','G3'],8,2],[['B2','D3','G3'],10,2],[['C3','E3','G3'],12,4]];
+  const bass=[['C2',0],['F2',4],['G2',8],['C2',12]];
+  /* loudness per beat: even, or wide with a sudden drop */
+  const wide=[.05,.05,.06,.06,.08,.11,.14,.18,.23,.27,.3,.32,.07,.07,.07,.07];
+  const flat=.17;
+  const vol=b=>o.dyn?wide[Math.min(15,Math.floor(b))]:flat;
+  /* tempo freedom: beat length multipliers; a slow-down at the end */
+  const F=o.rub?[1,1,1,1,.92,.9,.9,.92,1.08,1.14,1.2,1.3,1.5,1.6,1.7,1.9]:Array(16).fill(1);
+  const cum=[0]; F.forEach((f,i)=>cum.push(cum[i]+f));
+  const tm=b=>{ const i=Math.min(15,Math.floor(b)); return cum[i]+(b-i)*F[i]; };
+  const ev=[];
+  mel.forEach(([n,b,d])=>{ const dd=(d||1); const t=tm(b), e=tm(b+dd)-t; const v=vol(b)*(o.big?1.15:1.2);
+    ev.push({t,n,d:e,v,kind:'mel',b}); if(o.big) ev.push({t,n:n.replace(/\d/,x=>(+x-1)),d:e,v:v*.55,kind:'dbl',b,voice:'organ'}); });
+  ch.forEach(([n,b,d])=>{ const t=tm(b), e=tm(b+d)-t; ev.push({t,n,d:e,v:vol(b)*(o.big?.9:.8),kind:'chord',b}); if(o.big) ev.push({t,n,d:e,v:vol(b)*.6,kind:'pad',b,voice:'organ'}); });
+  if(o.big) bass.forEach(([n,b])=>{ const t=tm(b), e=tm(b+(b==12?4:4))-t; ev.push({t,n,d:e,v:vol(b)*1.1,kind:'bass',b}); });
+  return {ev,end:cum[16],vol};
+}
+function playPhrase(o,onbeat,onend){ const p=phraseEvents(o); const bpm=84;
+  return playEv(p.ev,bpm,undefined,(i,e)=>{ if(e.kind==='mel'&&onbeat) onbeat(e.b,p.vol(e.b),e.n); },()=>{ onend&&onend(); }); }
+
+(function(){
+  /* dynamics ladder */
+  const D=[['ppp',.02],['pp',.035],['p',.06],['mp',.1],['mf',.15],['f',.22],['ff',.3],['fff',.38]];
+  const dy=$('dyn'); D.forEach(([m,v])=>{ const b=document.createElement('button'); b.textContent=m; b.setAttribute('aria-label',m);
+    b.onclick=()=>{ dy.querySelectorAll('button').forEach(x=>x.classList.remove('on')); b.classList.add('on'); $('dnow').textContent=m; T.chord(['C3','G3','C4','E4'],0,1.2,v,undefined,'organ'); }; dy.appendChild(b); });
+  /* staves */
+  stf('in',['C4','D4','E4','G4','E4','D4','C4'],{bpm:100,labels:['1','2','3','4','5','6','7']});
+  const chn=['C4','C#4','D4','D#4','E4','F4','F#4','G4','G#4','A4','A#4','B4','C5'];
+  stf('chs',chn.map(n=>({n,color:n.includes('#')?'#c8462b':undefined})),{bpm:200,dx:44});
+  const fnd=stf('find',['E4','G4','F#4','A4','G4'].map((n,i)=>({n,label:'Note '+(i+1)})),{bpm:80});
+  /* keyboard */
+  const used=new Set();
+  const k=kbd('kb',{from:'C4',to:'C5',onkey:(n)=>{ if(n.includes('#')){ used.add(n); $('kbmsg').textContent='Black keys you have played: '+Math.min(3,used.size)+' of 3'+(used.size>=3?'. Nice.':'.'); } }});
+  /* tristan */
+  const tri=T.staff($('tri'),[{n:['F3','B3','D#4','G#4'],label:'Tristan chord'},{n:['E3','G#3','B3','D4'],label:'E7'}],{dx:90});
+  $('trip').onclick=()=>T.play([[['F3','B3','D#4','G#4'],3],[['E3','G#3','B3','D4'],3]],{bpm:60,voice:'organ',onnote:i=>{tri.clear();tri.hi(i);},onend:()=>tri.clear()});
+  /* sound sketches */
+  $('sk1').onclick=()=>{ const ev=[]; ['G5','E5','A5','F5','G5','D5','A5','E5','G5','F5'].forEach((n,i)=>ev.push({t:i*.4+(i%3)*.07,n,d:.12,v:.09})); playEv(ev,60); };
+  $('sk2').onclick=()=>{ const ev=[]; for(let i=0;i<10;i++) ev.push({t:i*.5,n:['C2','C2','Db2','C2','C2'][i%5],d:.45,v:.03+i*.035,voice:'organ'}); ev.push({t:5,n:['C2','G2','C3'],d:2,v:.4,voice:'organ'}); playEv(ev,60); };
+  $('sk3').onclick=()=>{ const m=['C4','D4','E4','G4','A4','C5','E5','G5']; const ev=m.map((n,i)=>({t:i*.75,n,d:.8,v:.08+i*.025,voice:'voice'})); ev.push({t:6,n:['C4','E4','G4','C5'],d:2.5,v:.3,voice:'organ'}); playEv(ev,60); };
+  /* the studio */
+  const state={big:false,dyn:false,chrom:false,rub:false}, tried=Object.assign({big:false,dyn:false,chrom:false,rub:false},JSON.parse(localStorage.getItem('mt1-w25-l2:tried')||'{}'));
+  let stv=null, run=null;
+  function mark(v){ return v<.055?'ppp':v<.075?'pp':v<.1?'p':v<.13?'mp':v<.19?'mf':v<.25?'f':v<.3?'ff':'fff'; }
+  function draw(){ const mel=['C4','E4','G4','E4','F4','A4','C5',state.chrom?'Eb5':'A4','D5','B4','G4','B4','C5'];
+    stv=T.staff($('stf'),mel.map((n,i)=>({n,color:(state.chrom&&i===7)?'#c8462b':undefined,whole:i===12,open:i===12})),{dx:44,alt:'The tune in C major'});
+    const ms=[...$('ms').children]; ms[1].innerHTML=state.chrom?'F major, then F# diminished 7<small>chord outside the key</small>':'F major'; ms[1].classList.toggle('odd',state.chrom); }
+  draw(); msg();
+  function msg(){ const n=Object.values(tried).filter(Boolean).length; $('stmsg').textContent='Switches tried while playing: '+n+' of 4.'; }
+  document.querySelectorAll('#sw button').forEach(b=>b.onclick=()=>{ const kk=b.dataset.k; state[kk]=!state[kk]; b.classList.toggle('on',state[kk]); b.setAttribute('aria-pressed',state[kk]); b.querySelector('.st').textContent=state[kk]?'ON':'OFF'; if(kk==='chrom') draw(); });
+  $('rs').onclick=()=>{ Object.keys(state).forEach(kk=>state[kk]=false); document.querySelectorAll('#sw button').forEach(b=>{b.classList.remove('on');b.setAttribute('aria-pressed','false');b.querySelector('.st').textContent='OFF';}); draw(); };
+  $('go').onclick=()=>{ if(run) run.stop(); Object.keys(state).forEach(kk=>{ if(state[kk]) tried[kk]=true; }); localStorage.setItem('mt1-w25-l2:tried',JSON.stringify(tried)); msg();
+    const ms=[...$('ms').children];
+    run=playPhrase(state,(b,v)=>{ stv.clear(); stv.hi(b); $('mt').style.width=Math.min(100,v*260)+'%'; $('dn').textContent=mark(v); ms.forEach((m,i)=>m.classList.toggle('now',i===Math.floor(b/4))); },()=>{ stv.clear(); $('mt').style.width='0%'; $('dn').textContent=''; ms.forEach(m=>m.classList.remove('now')); }); };
+  window.studioDone=()=>Object.values(tried).every(Boolean);
+  window.pdfExtra=()=>'<h3>Rule-Breaker Studio</h3><p>Switches tried while playing: '+Object.values(tried).filter(Boolean).length+' of 4</p>';
+})();
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300000-w25-l2", "title": "Lesson 2 \u00b7 Six Romantic Sounds", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false, "selector": "textarea[data-save]"}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300000","tagged":"2026-12-14","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"},{"id":"mo2","state":"MO","label":"Missouri Learning Standards"},{"id":"mo3","state":"MO","label":"Missouri Learning Standards"}],"item":[{"fw":"fl","code":"MU.68.H.2.3","role":"teach"},{"fw":"tx","code":"117.208(c)(4)(B)","role":"teach"},{"fw":"al","code":"16","role":"teach"},{"fw":"mo","code":"MU:Re7B.6b","role":"teach"},{"fw":"mo2","code":"MU:Re7B.7b","role":"teach"},{"fw":"mo3","code":"MU:Re7B.8b","role":"teach"},{"fw":"ar","code":"RE.7","role":"teach"},{"fw":"fl","code":"MU.68.O.3.1","role":"teach"},{"fw":"al","code":"17","role":"teach"},{"fw":"ar","code":"RE.8","role":"teach"},{"fw":"mo","code":"MU:Re8A.6a","role":"teach"},{"fw":"mo2","code":"MU:Re8A.7a","role":"teach"},{"fw":"mo3","code":"MU:Re8A.8a","role":"teach"}],"blocks":{"big-forces-and-extreme-dynamics":{"hash":"7f622d15e66e","tags":[{"fw":"tx","code":"117.208(c)(2)(A)","role":"teach"},{"fw":"al","code":"9","role":"teach"},{"fw":"ar","code":"PR.5","role":"teach"},{"fw":"mo","code":"MU:Pr4B.6b","role":"teach"},{"fw":"mo2","code":"MU:Pr4B.7b","role":"teach"}]},"which-note-is-chromatic":{"hash":"ca538b9d9c09","tags":[{"fw":"tx","code":"117.208(c)(1)(B)","role":"practice"}]},"stories-homelands-and-big-feelings":{"hash":"8f9f5fa120c7","tags":[{"fw":"fl","code":"MU.68.H.2.3","role":"teach"},{"fw":"tx","code":"117.208(c)(4)(B)","role":"teach"},{"fw":"al","code":"16","role":"teach"},{"fw":"mo","code":"MU:Re7B.6b","role":"teach"},{"fw":"mo2","code":"MU:Re7B.7b","role":"teach"},{"fw":"mo3","code":"MU:Re7B.8b","role":"teach"},{"fw":"ar","code":"RE.7","role":"teach"},{"fw":"fl","code":"MU.68.O.3.1","role":"teach"},{"fw":"al","code":"17","role":"teach"},{"fw":"ar","code":"RE.8","role":"teach"},{"fw":"mo","code":"MU:Re8A.6a","role":"teach"},{"fw":"mo2","code":"MU:Re8A.7a","role":"teach"},{"fw":"mo3","code":"MU:Re8A.8a","role":"teach"}]},"match-the-sound-to-the-picture":{"hash":"c49cc64602fc","tags":[{"fw":"fl","code":"MU.68.O.3.1","role":"practice"},{"fw":"al","code":"17","role":"practice"},{"fw":"ar","code":"RE.8","role":"practice"},{"fw":"mo","code":"MU:Re8A.6a","role":"practice"},{"fw":"mo2","code":"MU:Re8A.7a","role":"practice"},{"fw":"mo3","code":"MU:Re8A.8a","role":"practice"}]},"drama-or-chaos":{"hash":"62983276aac0","tags":[{"fw":"fl","code":"MU.68.C.1.2","role":"practice"},{"fw":"al","code":"17","role":"practice"},{"fw":"ar","code":"RE.8","role":"practice"},{"fw":"mo","code":"MU:Re8A.6a","role":"practice"},{"fw":"mo2","code":"MU:Re8A.7a","role":"practice"},{"fw":"mo3","code":"MU:Re8A.8a","role":"practice"}]},"your-listening-notes":{"hash":"4730b3ce5a45","tags":[{"fw":"fl","code":"MU.68.O.3.1","role":"practice"},{"fw":"al","code":"17","role":"practice"},{"fw":"ar","code":"RE.8","role":"practice"},{"fw":"mo","code":"MU:Re8A.6a","role":"practice"},{"fw":"mo2","code":"MU:Re8A.7a","role":"practice"},{"fw":"mo3","code":"MU:Re8A.8a","role":"practice"}]}}}</script>
+</body></html>

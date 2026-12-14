@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 1 · Sections and Song Maps</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.btn{font-size:16px}
+.ctl select,select,input[type=text],textarea{font-size:16px}
+.secs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:12px 0}
+.secs .s{background:#fff;border:1.5px solid var(--line);border-top:5px solid var(--navy);border-radius:10px;padding:12px 14px}
+.secs .s.hot{border-top-color:var(--red)}
+.secs .s b{display:block;font-size:20px;color:var(--navy);letter-spacing:.5px}
+.secs .s p{margin:6px 0 10px;font-size:16px}
+.energy{display:flex;align-items:flex-end;gap:6px;height:190px;margin:14px 0 4px;padding:10px;background:#fff;border:1.5px solid var(--line);border-radius:12px}
+.energy div{flex:1;display:flex;align-items:flex-end;justify-content:center;border-radius:6px 6px 0 0;background:var(--navy);color:#fff;font-size:16px;font-weight:700;text-align:center;padding-bottom:4px;min-width:0}
+.energy div.c{background:var(--red)}
+.xport{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+.clock{font:700 30px/1 "Segoe UI",system-ui,sans-serif;color:var(--navy);min-width:150px}
+.pbar{height:14px;background:#e6dfd0;border-radius:8px;overflow:hidden;margin:6px 0 12px}
+.pbar i{display:block;height:100%;width:0;background:var(--red)}
+.tagbtns{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.tagbtns button{font:700 18px/1 inherit;font-family:inherit;padding:16px 20px;border-radius:12px;border:2px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer;min-width:130px}
+.tagbtns button:active{background:var(--navy);color:#fff}
+.stamps{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0;min-height:38px}
+.stamps span{border:1.5px solid var(--navy);border-radius:999px;padding:6px 12px;font-size:16px;font-weight:600;color:var(--navy);background:#fff}
+.res{width:100%;border-collapse:collapse;margin:10px 0;font-size:16px}
+.res td,.res th{border:1.5px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.res th{background:#f4efe2;color:var(--navy)}
+.res td.ok{color:#1d6b3d;font-weight:700}.res td.no{color:var(--red);font-weight:700}
+.mapt td:first-child{font-weight:700;color:var(--navy);white-space:nowrap}
+.mapt button{font:600 16px/1 inherit;font-family:inherit;padding:8px 12px}
+.labmsg{min-height:26px;font-size:16px;margin:6px 0;color:var(--navy);font-weight:600}
+@media (max-width:760px){.res{font-size:16px}.energy{height:150px}}
+@media(max-width:520px){table.mapt{display:block;max-width:100%;overflow-x:auto}}
+</style></head>
+<body data-lesson="mt1-w31-l1" data-hero="img/w31-hero.jpg" data-hero-credit="Photo: Carol M. Highsmith, Library of Congress. No known restrictions on publication.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · M/J MUSIC THEORY 1</div><h1><a href="index.html" title="Back to the semester map">Lesson 1 · Sections and Song Maps</a></h1><div class="meta">Week 31 · Pop Song Analysis · Lesson 1 of 3 · 10 points · about 40 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Start Here">
+  <h2>Week 31: how a hit song is built</h2>
+  <div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to name the main sections of a pop song and say what each one does.</li><li>I will be able to explain verse-chorus form and find it by ear.</li><li>I will be able to read a song map with time stamps and make one of my own.</li></ul></div>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Why do so many hit songs feel familiar the very first time you hear them? This week you learn the blueprints underneath: the sections, the chord loops, and how to map a song without copying a single lyric. Today you hear one whole song built from those parts, and then you map it by ear. Headphones on.</div></div>
+  <p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p>
+  <div class="act"><span class="num">1</span><h3>Your name</h3>
+    <input type="text" data-save="name" placeholder="First and last name">
+  </div>
+  <div class="act g"><span class="num">2</span><h3>First instinct</h3>
+    <p>Think about a song you heard for the first time and it already felt familiar. <b>Why do you think so many hit songs feel familiar even the first time you hear them?</b> Two or three sentences. There is no wrong answer.</p>
+    <textarea id="ans-instinct" data-save="instinct" data-label="My first instinct: why hit songs feel familiar on first listen" placeholder="I think..."></textarea>
+    <p>How much do you already know about how songs are put together?</p>
+    <select data-save="conf1" data-label="Confidence at the start: how songs are put together (1 to 5)"><option value="">Choose 1 to 5</option><option>1 · not much</option><option>2</option><option>3</option><option>4</option><option>5 · a lot</option></select>
+  </div>
+  <div class="next"><button class="btn">Continue to The Sections →</button></div>
+</section>
+<section class="tab" data-title="The Sections">
+  <h2>The sections of a pop song</h2>
+  <p>Every section has a job. Press <b>Hear one</b> to listen to a short synthesized song, built for this lesson, so you can hear what each job sounds like. The song is called "Paper Boats." It is original and made in the browser, so there are no lyrics.</p>
+  <div class="secs"><div class="s"><b>Intro</b><p>Opens the song, often with no singing. It sets the mood.</p><button class="btn ghost" data-sec="0">▶ Hear one</button></div><div class="s"><b>Verse</b><p>Tells the story. The words change each time, and the energy is usually lower.</p><button class="btn ghost" data-sec="1">▶ Hear one</button></div><div class="s"><b>Pre-chorus</b><p>A short build between the verse and the chorus. It raises the tension. Not every song has one.</p><button class="btn ghost" data-sec="2">▶ Hear one</button></div><div class="s hot"><b>Chorus</b><p>The emotional peak. The words stay the same every time, and everyone sings along.</p><button class="btn ghost" data-sec="3">▶ Hear one</button></div><div class="s"><b>Bridge</b><p>A contrast section late in the song. It gives a change of scene before the last chorus.</p><button class="btn ghost" data-sec="7">▶ Hear one</button></div><div class="s"><b>Outro</b><p>Closes the song, often by winding down.</p><button class="btn ghost" data-sec="9">▶ Hear one</button></div></div>
+  <p><button class="btn ghost" id="stopA">■ Stop</button></p>
+  <p>Most hit songs use <b>verse-chorus form</b>: story sections (verses) alternate with a repeated high-energy section (the chorus). Here is the energy of a typical one. The red blocks are the choruses.</p>
+  <div class="energy" role="img" aria-label="Bar chart of energy by section: intro low, verse low, chorus high, verse low, chorus high, bridge medium, chorus highest, outro low">
+    <div style="height:28%">Intro</div><div style="height:40%">Verse</div><div class="c" style="height:90%">Chorus</div><div style="height:40%">Verse</div><div class="c" style="height:90%">Chorus</div><div style="height:58%">Bridge</div><div class="c" style="height:100%">Chorus</div><div style="height:25%">Outro</div>
+  </div>
+  <p class="credit">A typical verse-chorus form. Taller blocks mean higher energy.</p>
+  <div class="key"><b class="k">KEY POINT</b>Song writers label a form with letters: <b>V1-C-V2-C-B-C</b> means verse 1, chorus, verse 2, chorus, bridge, chorus.</div>
+  <div class="act g"><span class="num">3</span><h3>Check the sections</h3>
+    <p>1. A song form alternates story sections with a repeated high-energy section. What is it called?</p>
+    <div class="choice" data-q="sec1" data-label="Verse-chorus form" data-ans="Verse-chorus form" data-ok="Yes. Verses carry the story; the chorus keeps coming back." data-no="Think about the energy chart: which section keeps returning at the highest energy?"><button>Strophic form</button><button>Verse-chorus form</button><button>Binary form</button><button>Rondo</button></div>
+    <p>2. Which section tells the story, with different words each time it comes around?</p>
+    <div class="choice" data-q="sec2" data-label="The verse" data-ans="Verse" data-ok="Right. The words change in each verse, which is how the story moves forward." data-no="Reread the card for each section. Which one changes its words each time?"><button>Chorus</button><button>Intro</button><button>Outro</button><button>Verse</button></div>
+    <p>3. A song starts quiet, then the drums stop for a few bars, then it returns with a huge last chorus. Which section is the quiet change of scene?</p>
+    <div class="choice" data-q="sec3" data-label="The change of scene before the last chorus" data-ans="Bridge" data-ok="Yes. A bridge gives contrast before the last chorus." data-no="The pre-chorus builds toward a chorus. Which section gives a change of scene?"><button>Bridge</button><button>Pre-chorus</button><button>Verse</button><button>Intro</button></div>
+  </div>
+  <details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs">
+    <button data-a="In a verse the words change and the story moves forward. In a chorus the words stay the same, and it is usually the biggest and most memorable part.">What is the difference between a verse and a chorus?</button>
+    <button data-a="No. Many songs skip it. Songs that have one use it for contrast late in the song.">Does every song have a bridge?</button>
+    <button data-a="Real songs belong to their creators, so this demo was made for the lesson. It uses piano, bass, drum and voice-like sounds from your browser. A real band would sound richer.">Why is this song just synthesized?</button>
+    <button data-a="It builds tension so the chorus feels like a release. In this song you can hear claps join and the melody climb.">What does the pre-chorus do?</button>
+  </div><div class="ans"></div></details>
+  <div class="next"><button class="btn">Continue to Song Map Lab →</button></div>
+</section>
+<section class="tab" data-title="Song Map Lab">
+  <h2>Song Map Lab: map it by ear</h2>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Now the real test. I will play the whole song with no labels. The song begins with its intro. Every time a new section begins, tap its name. Do not worry if you miss some: you can play it as many times as you like. Then press Check to see how close your map is.</div></div>
+  <div class="act g" data-done="labDone" data-obl-immersive="a whole song you map by ear while it plays: tap each section name the moment it begins, then check against the real map"><span class="num">4</span><h3>Tap each new section as it begins</h3>
+    <div class="xport"><button class="btn green" id="playAll">▶ Play the song</button><button class="btn ghost" id="stopAll">■ Stop</button><div class="clock" id="clock" aria-live="off">0:00</div></div>
+    <div class="pbar"><i id="barfill"></i></div>
+    <div class="tagbtns" id="tags"><button data-l="Verse">Verse</button><button data-l="Pre-chorus">Pre-chorus</button><button data-l="Chorus">Chorus</button><button data-l="Bridge">Bridge</button><button data-l="Outro">Outro</button></div>
+    <div class="stamps" id="stamps" aria-live="polite"></div>
+    <p><button class="btn ghost" id="undo">Undo last tap</button> <button class="btn ghost" id="clr">Start over</button> <button class="btn" id="chk">Check my map</button></p>
+    <div class="labmsg" id="labmsg" aria-live="polite"></div>
+    <div id="labres"></div>
+    <p>Which section was hardest to hear beginning, and what clue helped you decide?</p>
+    <textarea id="ans-hard" data-save="hard" data-label="Song Map Lab: the hardest section to hear and the clue I used" placeholder="The hardest one was... The clue was..."></textarea>
+  </div>
+  <div class="next"><button class="btn">Continue to Read a Map →</button></div>
+</section>
+<section class="tab" data-title="Read a Map">
+  <h2>A model song map</h2>
+  <p>A song map lists every section in order with a time stamp. A map made by a careful listener has four parts: (a) the title and artist, (b) every section with its time, (c) a sentence or two about where the chorus lands and why it feels like the peak, and (d) a guess at the chorus chord schema. Here is a full map of the demo song, with no lyrics, because the song has none.</p>
+  <div class="card"><h3 style="margin-top:0">Song map: "Paper Boats" (synthesized demo, 1:04)</h3>
+    <table class="res mapt"><tr><th>Time</th><th>Section</th><th>Bars</th><th>Chords in C major</th><th>What I hear</th><th>Listen</th></tr><tr><td>0:00</td><td>Intro</td><td>2</td><td>C, F</td><td>Piano arpeggios alone.</td><td><button class="btn ghost" data-sec="0">▶ Play</button></td></tr><tr><td>0:04</td><td>Verse 1</td><td>4</td><td>C, Am, F, G</td><td>Soft: bass, a light kick drum, a low melody.</td><td><button class="btn ghost" data-sec="1">▶ Play</button></td></tr><tr><td>0:12</td><td>Pre-chorus</td><td>2</td><td>Dm, G</td><td>Claps join and the melody climbs: tension builds.</td><td><button class="btn ghost" data-sec="2">▶ Play</button></td></tr><tr><td>0:16</td><td>Chorus</td><td>4</td><td>C, G, Am, F</td><td>Full drums, claps on beats 2 and 4, the highest melody. The peak.</td><td><button class="btn ghost" data-sec="3">▶ Play</button></td></tr><tr><td>0:24</td><td>Verse 2</td><td>4</td><td>C, Am, F, G</td><td>Back to the soft texture, with the same chords as verse 1.</td><td><button class="btn ghost" data-sec="4">▶ Play</button></td></tr><tr><td>0:32</td><td>Pre-chorus</td><td>2</td><td>Dm, G</td><td>The same build again.</td><td><button class="btn ghost" data-sec="5">▶ Play</button></td></tr><tr><td>0:36</td><td>Chorus</td><td>4</td><td>C, G, Am, F</td><td>The same chorus again. In a real song the words repeat too.</td><td><button class="btn ghost" data-sec="6">▶ Play</button></td></tr><tr><td>0:44</td><td>Bridge</td><td>4</td><td>Am, F, Dm, G</td><td>The drums stop. Organ chords and new chords give contrast.</td><td><button class="btn ghost" data-sec="7">▶ Play</button></td></tr><tr><td>0:52</td><td>Chorus</td><td>4</td><td>C, G, Am, F</td><td>The biggest chorus: the melody is doubled lower.</td><td><button class="btn ghost" data-sec="8">▶ Play</button></td></tr><tr><td>1:00</td><td>Outro</td><td>2</td><td>C</td><td>Piano winds down and ends on C.</td><td><button class="btn ghost" data-sec="9">▶ Play</button></td></tr></table>
+    <p><b>(c) Where the chorus lands.</b> The first chorus lands at 0:16. It feels like the peak because the drums and claps are at full strength, the melody jumps to its highest notes, and the chords change on every bar.</p>
+    <p><b>(d) Chorus schema.</b> I-V-vi-IV (C, G, Am, F).</p>
+    <p><button class="btn ghost" id="stopB">■ Stop</button></p>
+  </div>
+  <div class="act g"><span class="num">5</span><h3>Read the map</h3>
+    <p>1. A map reads V1-C-V2-C-B-C. What does the letter B stand for?</p>
+    <div class="choice" data-q="map1" data-label="The letter B" data-ans="Bridge" data-ok="Yes. B is the bridge." data-no="Think about the section that gives contrast before the last chorus."><button>Bass</button><button>Beat</button><button>Buildup</button><button>Bridge</button></div>
+    <p>2. In the model map, when does the final chorus begin?</p>
+    <div class="choice" data-q="map2" data-label="Model map: the final chorus" data-ans="0:52" data-ok="Yes. It comes right after the bridge." data-no="Find the third row that says Chorus in the Section column."><button>0:36</button><button>0:44</button><button>0:52</button><button>1:00</button></div>
+    <p>3. In the model map, which section gives harmonic or melodic contrast before the last chorus?</p>
+    <div class="choice" data-q="map3" data-label="Contrast before the last chorus" data-ans="Bridge" data-ok="Right. The bridge breaks the verse-chorus pattern." data-no="Find the row where the drums stop and new chords arrive."><button>Verse</button><button>Bridge</button><button>Intro</button><button>Outro</button></div>
+    <p>4. The model map shows a Pre-chorus at 0:12. What does a pre-chorus do?</p>
+    <div class="choice" data-q="map4" data-label="The pre-chorus" data-ans="Builds tension and energy before the chorus" data-ok="Yes. In the demo you hear claps and a climbing melody." data-no="Reread the What I hear column in the pre-chorus rows."><button>Restates the main theme</button><button>Closes the song</button><button>Builds tension and energy before the chorus</button><button>Introduces the first melody</button></div>
+  </div>
+  <div class="next"><button class="btn">Continue to Turn In →</button></div>
+</section>
+<section class="tab" data-title="Turn In">
+  <h2>Wrap up</h2>
+  <div class="act g"><span class="num">6</span><h3>One thing I can now hear</h3>
+    <p>Name one section of a song you know well and say how you can tell it apart from the others (energy, words, instruments, or something else).</p>
+    <textarea id="ans-known" data-save="known" data-label="A section of a song I know and how I tell it apart" placeholder="In a song I know, the chorus is different from the verse because..."></textarea>
+  </div>
+  <div class="act"><span class="num">7</span><h3>Before you turn in</h3>
+    <div class="checklist"><label><input type="checkbox"> I mapped the demo song by ear and pressed Check.</label><label><input type="checkbox"> I answered every check.</label><label><input type="checkbox"> I wrote my first instinct.</label></div>
+    <p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p>
+    <button class="btn green" id="pdfBtn">📄 Save my PDF</button>
+  </div>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Now you can hear a song as sections with jobs. When you are ready, move on to the chord loops that sit underneath them.</div></div>
+</section>
+</main>
+<footer>M/J Music Theory 1 · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="theory.js"></script>
+<script src="deco.js"></script>
+<script>
+(function(){
+  const P='mt1-w31-l1:';
+/* synthesized model song "Paper Boats" (original, 120 bpm, 4/4, C major): sections of 2 to 4 bars, one chord per bar */
+const SONG=(function(){
+  const BEAT=.5, BAR=2;
+  const CH={C:['C4','E4','G4'],F:['C4','F4','A4'],Am:['C4','E4','A4'],G:['B3','D4','G4'],Dm:['D4','F4','A4']};
+  const BASS={C:'C3',F:'F2',Am:'A2',G:'G2',Dm:'D3'};
+  const VERSE=['C','Am','F','G'],CHOR=['C','G','Am','F'],PRE=['Dm','G'],BRI=['Am','F','Dm','G'];
+  const SECS=[['Intro','intro',['C','F']],['Verse 1','verse',VERSE],['Pre-chorus','pre',PRE],['Chorus','chorus',CHOR],['Verse 2','verse',VERSE],['Pre-chorus','pre',PRE],['Chorus','chorus',CHOR],['Bridge','bridge',BRI],['Chorus','chorus',CHOR,1],['Outro','outro',['C','C']]];
+  const MEL={
+    chorus:[[['E5',1],['G5',1],['G5',1],['E5',1]],[['D5',1],['D5',1],['B4',1],['D5',1]],[['C5',1],['E5',1],['E5',1],['C5',1]],[['A4',1],['C5',1],['A4',2]]],
+    verse:[[['G4',2],['E4',2]],[['E4',2],['A4',2]],[['F4',2],['A4',2]],[['B4',2],['G4',2]]],
+    pre:[[['F4',1],['A4',1],['D5',2]],[['B4',1],['D5',1],['G5',2]]],
+    bridge:[[['E5',2],['C5',2]],[['A4',2],['C5',2]],[['D5',2],['A4',2]],[['B4',2],['G4',2]]]};
+  const down=n=>n.replace(/\d$/,d=>+d-1);
+  let bar=0; const starts=[]; SECS.forEach(s=>{ starts.push(bar*BAR); bar+=s[2].length; }); const TOTAL=bar*BAR;
+  function kick(t,v,dest){ const c=ac(),o=c.createOscillator(),g=c.createGain(); o.frequency.setValueAtTime(130,t); o.frequency.exponentialRampToValueAtTime(45,t+.12); g.gain.setValueAtTime(v,t); g.gain.exponentialRampToValueAtTime(.001,t+.3); o.connect(g); g.connect(dest); o.start(t); o.stop(t+.35); }
+  const EV=[]; const add=(t,fn)=>EV.push({t,fn});
+  SECS.forEach((s,si)=>{ const k=s[1],chs=s[2],fin=s[3];
+    chs.forEach((c,i)=>{ const t0=starts[si]+i*BAR, notes=CH[c];
+      const nt=(n,b,d,v,voice)=>add(t0+b*BEAT,(w,dest)=>T.note(n,w,d*BEAT*.95,v,dest,voice));
+      const mel=(voice,v,dbl)=>{ let b=0; (MEL[k][i%MEL[k].length]).forEach(([n,d])=>{ nt(n,b,d,v,voice); if(dbl) nt(down(n),b,d,v*.8,'piano'); b+=d; }); };
+      const stab=(beats,v)=>beats.forEach(b=>add(t0+b*BEAT,(w,dest)=>T.chord(notes,w,BEAT*.9,v,dest)));
+      const kk=(beats,v)=>beats.forEach(b=>add(t0+b*BEAT,(w,dest)=>kick(w,v,dest)));
+      const cl=(beats,v)=>beats.forEach(b=>add(t0+b*BEAT,(w,dest)=>T.clap(w,v,dest)));
+      const bass=(beats,v)=>beats.forEach(b=>add(t0+b*BEAT,(w,dest)=>T.note(BASS[c],w,BEAT*1.8,v,dest)));
+      if(k==='intro'){ [notes[0],notes[1],notes[2],notes[1]].forEach((n,b)=>nt(n,b,1,.2)); }
+      else if(k==='verse'){ bass([0,2],.3); stab([0,2],.1); kk([0,2],.5); mel('voice',.13); }
+      else if(k==='pre'){ bass([0,2],.3); stab([0,1,2,3],.11); kk([0,2],.55); cl(i===0?[1,3]:[0,1,2,3],.35); mel('voice',.15); }
+      else if(k==='chorus'){ bass([0,1,2,3],.3); stab([0,1,2,3],.12); kk([0,2],.75); cl([1,3],.6); mel('voice',.17,fin); }
+      else if(k==='bridge'){ add(t0,(w,dest)=>T.chord(notes,w,BAR*.95,.16,dest,'organ')); mel('piano',.16); }
+      else if(k==='outro'){ if(i===0) [notes[0],notes[1],notes[2],'C5'].forEach((n,b)=>nt(n,b,1,.2)); else add(t0,(w,dest)=>T.chord(['C4','E4','G4','C5'],w,BAR*1.5,.22,dest)); }
+    }); });
+  EV.sort((a,b)=>a.t-b.t);
+  let cur=null;
+  function stop(){ if(!cur) return; const h=cur; cur=null; clearInterval(h.timer); try{ const c=ac(); h.master.gain.cancelScheduledValues(c.currentTime); h.master.gain.setValueAtTime(h.master.gain.value,c.currentTime); h.master.gain.linearRampToValueAtTime(0,c.currentTime+.12); }catch(e){} h.onEnd&&h.onEnd(); }
+  function play(from,to,onTick,onEnd){ stop(); if(window.speechSynthesis) speechSynthesis.cancel(); const c=ac(), master=c.createGain(); master.gain.value=.9; master.connect(c.destination);
+    const base=c.currentTime+.15-from; let p=EV.findIndex(e=>e.t>=from); if(p<0) p=EV.length; to=to==null?TOTAL:to;
+    const h={master,onEnd}; cur=h;
+    function pump(){ const now=c.currentTime-base; while(p<EV.length&&EV[p].t<now+1.2&&EV[p].t<to){ EV[p].fn(Math.max(base+EV[p].t,c.currentTime),master); p++; }
+      onTick&&onTick(Math.min(now,to)); if(now>=to+.15||(p>=EV.length&&now>TOTAL+2.5)) stop(); }
+    pump(); h.timer=setInterval(pump,100); return h; }
+  return {SECS,starts,TOTAL,play,stop,playing:()=>!!cur};
+})();
+
+  const fmt=s=>{ s=Math.max(0,Math.floor(s)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); };
+  const clock=document.getElementById('clock'), fill=document.getElementById('barfill'), msg=document.getElementById('labmsg'), box=document.getElementById('stamps'), res=document.getElementById('labres');
+  let stamps=[], t=0;
+  const flags=JSON.parse(localStorage.getItem(P+'lab')||'{}'), sv=()=>localStorage.setItem(P+'lab',JSON.stringify(flags));
+  function paintStamps(){ box.innerHTML=stamps.map(s=>'<span>'+fmt(s.t)+' '+s.l+'</span>').join('')||'<span style="opacity:.6">No taps yet</span>'; }
+  paintStamps();
+  function tick(x){ t=x; clock.textContent=fmt(x)+' / '+fmt(SONG.TOTAL); fill.style.width=Math.min(100,100*x/SONG.TOTAL)+'%'; }
+  document.getElementById('playAll').onclick=()=>{ SONG.play(0,SONG.TOTAL+.8,tick,()=>{}); flags.played=1; sv(); };
+  document.getElementById('stopAll').onclick=()=>SONG.stop();
+  document.querySelectorAll('#tags button').forEach(b=>b.onclick=()=>{ if(!SONG.playing()){ msg.textContent='Press Play first, then tap the name when a new section begins.'; return; } stamps.push({t:t,l:b.dataset.l}); paintStamps(); msg.textContent=''; });
+  document.getElementById('undo').onclick=()=>{ stamps.pop(); paintStamps(); };
+  document.getElementById('clr').onclick=()=>{ stamps=[]; paintStamps(); res.innerHTML=''; msg.textContent=''; };
+  const FAM={verse:'Verse',pre:'Pre-chorus',chorus:'Chorus',bridge:'Bridge',outro:'Outro'};
+  document.getElementById('chk').onclick=()=>{
+    if(!stamps.length){ msg.textContent='Play the song and tap the section names first.'; return; }
+    SONG.stop(); const used=new Set(); let got=0, rows='';
+    SONG.SECS.forEach((s,i)=>{ if(s[1]==='intro') return; const st=SONG.starts[i];
+      const j=stamps.findIndex((x,k)=>!used.has(k)&&x.l===FAM[s[1]]&&x.t>=st-1&&x.t<=st+3);
+      if(j>=0){ used.add(j); got++; }
+      rows+='<tr><td>'+fmt(st)+'</td><td>'+s[0]+'</td><td class="'+(j>=0?'ok':'no')+'">'+(j>=0?'found':'missed')+'</td></tr>'; });
+    const extra=stamps.length-used.size;
+    msg.textContent='You found '+got+' of 9 section starts'+(extra?' and made '+extra+' extra tap'+(extra>1?'s':'')+'.':'.');
+    res.innerHTML='<table class="res"><tr><th>Real start</th><th>Section</th><th>Your map</th></tr>'+rows+'</table><p>A tap counts if it names the right section within about three seconds of the real start. Play it again to improve your map.</p>';
+    flags.checked=1; flags.got=got; sv(); if(got>=5) chime(); };
+  function sec(i,btn){ const st=SONG.starts[i], en=i+1<SONG.SECS.length?SONG.starts[i+1]:SONG.TOTAL+.8; SONG.play(st,en,null,()=>{}); }
+  document.querySelectorAll('[data-sec]').forEach(b=>b.onclick=()=>sec(+b.dataset.sec,b));
+  ['stopA','stopB'].forEach(id=>{ const e=document.getElementById(id); if(e) e.onclick=()=>SONG.stop(); });
+  document.addEventListener('tabshow',()=>SONG.stop());
+  window.labDone=()=>!!(flags.checked&&document.getElementById('ans-hard').value.trim());
+  window.pdfExtra=()=>'<h3>Song Map Lab</h3><p>Section starts found: '+(flags.checked?flags.got+' of 9':'not checked yet')+'.</p>';
+})();
+</script>
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300000-w31-l1", "title": "Lesson 1 \u00b7 Sections and Song Maps", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false, "selector": "textarea[data-save]"}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300000","tagged":"2026-12-14","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"},{"id":"mo2","state":"MO","label":"Missouri Learning Standards"},{"id":"mo3","state":"MO","label":"Missouri Learning Standards"}],"item":[{"fw":"tx","code":"117.208(c)(1)(D)","role":"teach"},{"fw":"al","code":"15","role":"teach"},{"fw":"ar","code":"RE.7","role":"teach"},{"fw":"mo","code":"MU:Re7B.6a","role":"teach"},{"fw":"mo2","code":"MU:Re7B.7a","role":"teach"},{"fw":"mo3","code":"MU:Re7B.8a","role":"teach"}],"blocks":{"the-sections-of-a-pop-song":{"hash":"d8e2a29fc390","tags":[{"fw":"tx","code":"117.208(c)(1)(D)","role":"teach"},{"fw":"al","code":"15","role":"teach"},{"fw":"ar","code":"RE.7","role":"teach"},{"fw":"mo","code":"MU:Re7B.6a","role":"teach"},{"fw":"mo2","code":"MU:Re7B.7a","role":"teach"},{"fw":"mo3","code":"MU:Re7B.8a","role":"teach"}]},"check-the-sections":{"hash":"3c5c4a66ce2e","tags":[{"fw":"tx","code":"117.208(c)(1)(D)","role":"practice"},{"fw":"al","code":"15","role":"practice"},{"fw":"ar","code":"RE.7","role":"practice"},{"fw":"mo","code":"MU:Re7B.6a","role":"practice"},{"fw":"mo2","code":"MU:Re7B.7a","role":"practice"},{"fw":"mo3","code":"MU:Re7B.8a","role":"practice"}]},"tap-each-new-section-as-it-begins":{"hash":"f16dffa413e8","tags":[{"fw":"tx","code":"117.208(c)(1)(D)","role":"practice"},{"fw":"al","code":"15","role":"practice"},{"fw":"ar","code":"RE.7","role":"practice"},{"fw":"mo","code":"MU:Re7B.6a","role":"practice"},{"fw":"mo2","code":"MU:Re7B.7a","role":"practice"},{"fw":"mo3","code":"MU:Re7B.8a","role":"practice"},{"fw":"fl","code":"MU.68.C.1.1","role":"practice"},{"fw":"tx","code":"117.208(c)(1)(A)","role":"practice"}]},"read-the-map":{"hash":"dccb2db57f59","tags":[{"fw":"tx","code":"117.208(c)(1)(D)","role":"practice"},{"fw":"al","code":"15","role":"practice"},{"fw":"ar","code":"RE.7","role":"practice"},{"fw":"mo","code":"MU:Re7B.6a","role":"practice"},{"fw":"mo2","code":"MU:Re7B.7a","role":"practice"},{"fw":"mo3","code":"MU:Re7B.8a","role":"practice"}]}}}</script>
+</body></html>

@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 2 · Hemiola and Cross-Rhythm</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.stfbar{margin:2px 0 8px}
+.stf{margin:10px 0}
+.hearrow{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.pill{display:inline-block;border:2px solid var(--navy);border-radius:999px;padding:6px 14px;font-weight:700;color:var(--navy);background:#fff}
+.panel{background:linear-gradient(135deg,#fff,#f1f3fb);border-radius:14px;padding:14px 16px;margin:10px 0}
+.msg{min-height:26px;font-size:16px;margin:6px 0;color:var(--navy);font-weight:600}
+.tbl{border-collapse:collapse;width:100%;margin:10px 0;background:#fff}
+.tbl th,.tbl td{border:1.5px solid var(--line);padding:8px 10px;text-align:left;font-size:16px}
+.tbl th{background:var(--navy-l,#e8edf7);color:var(--navy)}
+.opt{border:2px dashed var(--navy);border-radius:14px;padding:12px 16px;margin:16px 0;background:#fbfaf6}
+.opt>summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:17px}
+select{font:inherit;font-size:16px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);max-width:100%}
+input.nn{font:inherit;font-size:16px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;width:200px;max-width:100%}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:760px){.row2{grid-template-columns:1fr}}
+
+.rg{display:grid;gap:4px;align-items:center;margin:6px 0}
+.rg .lab{font-size:15px;font-weight:700;color:var(--navy)}
+.rg .hd{font-size:16px;text-align:center;color:var(--muted)}
+.rg .cell{height:38px;border-radius:6px;border:1.5px solid var(--line);background:#fff;cursor:pointer;padding:0}
+.rg .cell:nth-child(odd){background:#f4efe2}
+.rg .cell.on{background:var(--red);border-color:var(--red)}
+.rg .cell.ro{cursor:default}
+.rg .cell.show{background:var(--navy);border-color:var(--navy)}
+.rg .cell.now{outline:3px solid var(--navy);outline-offset:1px}
+.rg .cell.bar{margin-left:10px}
+.dx{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0;background:#fff}
+.dx h4{margin:0 0 6px;color:var(--navy);font-size:18px}
+.dx.ok{border-color:#2f8f5b}
+.dx .res{font-weight:600;min-height:24px;margin:6px 0}
+
+.hem{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:10px 0}
+.hem .b{border:1.5px solid var(--line);background:#fff;border-radius:8px;text-align:center;padding:8px 2px;font-weight:700;color:var(--navy);font-size:18px}
+.hem .b.bl{border-left:5px solid var(--navy)}
+.hem .g{border-radius:8px;text-align:center;padding:8px;font-weight:700;color:#fff;font-size:16px}
+.hem .g.n{background:var(--navy)}.hem .g.h{background:var(--red)}
+.hem .cap{grid-column:1/-1;font-size:16px;font-weight:700;color:var(--navy);margin-top:4px}
+.stagebox{background:linear-gradient(#1b1d23,#2a2d38);border-radius:16px;padding:16px;color:#fff;margin:10px 0}
+.stagebox .beats{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:12px 0}
+.stagebox .beats i{height:54px;border-radius:10px;background:rgba(255,255,255,.12);display:grid;place-items:center;font-style:normal;font-weight:700;font-size:20px;transition:transform .08s}
+.stagebox .beats i.acc{border:3px solid #e9b9ab}
+.stagebox .beats i.now{background:#e9b9ab;color:#1b1d23;transform:scale(1.08)}
+.stagebox .btn.ghost{color:#fff;border-color:#e9b9ab}
+.bigtap{font-size:22px;padding:16px 34px}
+.score{font-weight:700;font-size:18px;margin:8px 0}
+</style></head>
+<body data-lesson="mt1-w20-l2" data-hero="img/w20-mercier-music-party.jpg" data-hero-credit="Philip Mercier, The Music Party, National Portrait Gallery, London. Public domain, via Wikimedia Commons.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · M/J MUSIC THEORY 1</div><h1><a href="index.html" title="Back to the semester map">Lesson 2 · Hemiola and Cross-Rhythm</a></h1><div class="meta">Week 20 · Rhythmic Dictation and Hemiola · Lesson 2 of 3 · 10 points · about 40 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Start Here">
+
+  <h2>Week 20: when three becomes two</h2>
+  <div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to explain hemiola as three groups of two against two groups of three.</li><li>I will be able to hear and tap a hemiola against a steady click.</li><li>I will be able to describe 3 against 2 as two patterns layered over one pulse.</li></ul></div>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Rhythm can play a trick on you. In waltz time you feel groups of three. Then, for one moment, the music regroups the same beats into twos, and the floor seems to shift under your feet. Today you hear that trick, tap it against a click, and layer two patterns on top of each other.</div></div>
+<p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p>
+  <div class="act"><span class="num">1</span><h3>Your name</h3>
+<input type="text" data-save="name" placeholder="First and last name">
+</div>
+  <div class="act g" data-done="warmDone"><span class="num">2</span><h3>Warm up</h3>
+<p>A bar of 3/4 holds six eighths, and so does a bar of 6/8. Tap along with each.</p>
+    <p><button class="btn" id="w34">▶ Six eighths as 3/4</button> <button class="btn green" id="w68">▶ Six eighths as 6/8</button></p><div class="msg" id="wMsg"></div>
+</div>
+
+<div class="next"><button class="btn">Continue to Hemiola →</button></div>
+</section>
+<section class="tab" data-title="Hemiola">
+
+  <h2>Hemiola: a rhythmic trick</h2>
+  <p><b>Hemiola</b> is a rhythmic device where three groups of two beats are heard in place of two groups of three. The word comes from the Greek for a ratio of one and a half to one. In 3/4 it stretches across <b>two bars</b>: six beats, regrouped as 2+2+2 instead of 3+3.</p>
+  <div class="hem" aria-label="Six beats of 3/4 over two bars">
+    <div class="b bl">1</div><div class="b">2</div><div class="b">3</div><div class="b bl">1</div><div class="b">2</div><div class="b">3</div>
+    <div class="g n" style="grid-column:span 3">Normal: 3</div><div class="g n" style="grid-column:span 3">3</div>
+    <div class="cap">Hemiola: the same six beats, felt as three groups of two</div>
+    <div class="g h" style="grid-column:span 2">2</div><div class="g h" style="grid-column:span 2">2</div><div class="g h" style="grid-column:span 2">2</div>
+  </div>
+  <div class="key"><b class="k">HOW IT IS WRITTEN</b>A hemiola is often written as <b>three half notes across two bars of 3/4</b>. Each half note is two beats long, so the second one starts on beat 3 and the third on beat 2 of the next bar, cutting across the barline. The barline stops marking where the strong beat is.</div>
+  <p>Composers in the Baroque era used hemiola at <b>cadences</b>, the resting points at the ends of phrases. It slows the music for a moment and adds emphasis just before the phrase lands.</p>
+  <div class="act g" data-done="hemHeard"><span class="num">3</span><h3>Hear it</h3>
+<p>Two versions of the same six beats. The loud claps are the strong beats. Tap on the loud ones.</p>
+    <p><button class="btn" id="hNorm">▶ Normal: 3 + 3</button> <button class="btn green" id="hHem">▶ Hemiola: 2 + 2 + 2</button></p>
+    <div class="hem" id="hearBeats"><div class="b">1</div><div class="b">2</div><div class="b">3</div><div class="b">4</div><div class="b">5</div><div class="b">6</div></div>
+</div>
+  <div class="act g"><span class="num">4</span><h3>Check hemiola</h3>
+<p class="q"><b>A hemiola in 3/4 spans how many beats?</b></p>
+<div class="choice" data-q="h_span" data-label="A hemiola in 3/4 spans how many beats?" data-ans="6 beats" data-ok="Yes: two bars of three, six beats." data-no="It stretches across two bars."><button>3 beats</button><button>4 beats</button><button>6 beats</button><button>8 beats</button></div><p class="q"><b>In a hemiola, six beats of 3/4 are heard as</b></p>
+<div class="choice" data-q="h_group" data-label="In a hemiola, six beats of 3/4 are heard as" data-ans="three groups of two" data-ok="Right: three groups of two." data-no="Normal 3/4 gives two groups of three. Hemiola does the opposite."><button>two groups of three</button><button>three groups of two</button><button>one group of six</button><button>six groups of one</button></div><p class="q"><b>Hemiola is most often found</b></p>
+<div class="choice" data-q="h_where" data-label="Hemiola is most often found" data-ans="near the end of a phrase, at a cadence" data-ok="Yes: right before the phrase lands." data-no="Think about what a speed bump before a stop does."><button>at the start of a piece</button><button>in the middle of a development section</button><button>only in rock songs</button><button>near the end of a phrase, at a cadence</button></div>
+</div>
+
+<div class="next"><button class="btn">Continue to Hemiola Stage →</button></div>
+</section>
+<section class="tab" data-title="Hemiola Stage">
+
+  <h2>The hemiola stage</h2>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>You are the drummer. A steady click counts six beats over and over. First, tap only the loud claps in the normal grouping: beats 1 and 4. Then tap the loud claps in the hemiola grouping: beats 1, 3 and 5. Same click, same speed. Only your hands change.</div></div>
+  <div class="act g" data-done="stageDone" data-obl-immersive="a rhythm you tap in time against a click: first the normal 3 + 3 grouping, then the hemiola 2 + 2 + 2"><span class="num">5</span><h3>Tap against the click</h3>
+<div class="stagebox" id="stage">
+    <p style="color:#fff">Press a start button. You hear four clicks, then six rounds of six beats. Tap the big button, or press the space bar, on each loud clap. Outlined boxes are the loud beats.</p>
+    <p><button class="btn ghost" id="stA">▶ Start 3 + 3</button> <button class="btn ghost" id="stB">▶ Start 2 + 2 + 2</button></p>
+    <div class="beats" id="beatRow"></div>
+    <p><button class="btn green bigtap" id="tapBtn">👆 Tap</button></p>
+    <div class="score" id="score" aria-live="polite"></div>
+  </div>
+  <p>Goal: land at least six loud claps in each grouping.</p>
+</div>
+  <div class="act g"><span class="num">6</span><h3>Tell what you felt</h3>
+<p>When you switched from 3 + 3 to 2 + 2 + 2, what changed for you? Where did you feel the downbeat?</p>
+    <textarea id="ans-stage" data-save="stage" data-label="What changed when I switched from 3+3 to 2+2+2" placeholder="When I switched, I felt..."></textarea>
+</div>
+
+<div class="next"><button class="btn">Continue to Cross-Rhythm →</button></div>
+</section>
+<section class="tab" data-title="Cross-Rhythm">
+
+  <h2>Cross-rhythm: two patterns, one pulse</h2>
+  <p>A <b>cross-rhythm</b> layers two different patterns over the same steady pulse. The simplest is <b>3 against 2</b>: one part plays three evenly spaced notes in the time another plays two. <b>Polyrhythm</b> is the wider word for layering different patterns: 3 against 2, 4 against 3, 5 against 4. Cross-rhythms are at the heart of West African drumming, Latin music, jazz, and a lot of modern concert music.</p>
+  <div class="key"><b class="k">NOT THE SAME THING</b>Swing is not a cross-rhythm. Swing changes how each beat is split, long then short. Cross-rhythm needs two layers sounding together.</div>
+  <div class="act g" data-done="xrDone"><span class="num">7</span><h3>Hear 3 against 2</h3>
+<p>Six units share one pulse. The low drum divides them into <b>two</b> groups of three: it hits on units 1 and 4. The clap divides them into <b>three</b> groups of two: it hits on units 1, 3 and 5. They meet on unit 1.</p>
+    <div class="rg" id="xr" style="grid-template-columns:90px repeat(6,1fr)"></div>
+    <p><button class="btn ghost" id="xLo">▶ Low drum (2)</button> <button class="btn ghost" id="xClap">▶ Clap (3)</button> <button class="btn green" id="xBoth">▶ Both together</button></p>
+    <p>Try it: tap your left hand on units 1 and 4 and your right hand on units 1, 3 and 5.</p>
+</div>
+  <div class="act g"><span class="num">8</span><h3>Check cross-rhythm</h3>
+<p class="q"><b>A cross-rhythm layers two contrasting patterns over</b></p>
+<div class="choice" data-q="x_def" data-label="A cross-rhythm layers two contrasting patterns over" data-ans="the same pulse" data-ok="Yes: one shared pulse." data-no="If the pulse changed, the patterns would not cross."><button>different tempos</button><button>different keys</button><button>the same pulse</button><button>different time signatures</button></div><p class="q"><b>&quot;3 against 2&quot; means</b></p>
+<div class="choice" data-q="x_32" data-label="&quot;3 against 2&quot; means" data-ans="three notes in one part while two sound in another" data-ok="Right: two layers over the same span of time." data-no="Think of two hands tapping different numbers of evenly spaced notes."><button>three notes in one part while two sound in another</button><button>three beats per bar, then two beats per bar</button><button>three loud notes followed by two quiet notes</button><button>three instruments against two instruments</button></div><p class="q"><b>Which of these is a cross-rhythm?</b></p>
+<div class="choice" data-q="x_poly" data-label="Which of these is a cross-rhythm?" data-ans="Three evenly spaced notes in one part against two in another" data-ok="Yes: two layers, one pulse." data-no="Look for two patterns sounding at the same time."><button>A swung eighth-note line over a walking bass</button><button>A single syncopated note</button><button>A rhythm that slowly speeds up</button><button>Three evenly spaced notes in one part against two in another</button></div>
+</div>
+
+<div class="next"><button class="btn">Continue to In Real Music →</button></div>
+</section>
+<section class="tab" data-title="In Real Music">
+
+  <h2>Hear it in real music</h2>
+  <p>Hemiola and cross-rhythm turn up in Baroque dances, minuets, and Brahms symphonies, and in folk and dance traditions around the world.</p>
+  <figure class="fig"><img src="img/w20-mercier-music-party.jpg" alt="Four young people in a garden: one plays a cello, one sits at a keyboard, one plays a lute, and one holds a book" loading="lazy" data-zoom="2.6"><figcaption>A music party in a garden, painted in the 1700s, when many dances with hemiola were played. Move the magnifying glass over the players.<span class="cr">Image: Philip Mercier, The Music Party, National Portrait Gallery, London. Public domain, via Wikimedia Commons.</span></figcaption></figure>
+  <div class="act g"><span class="num">9</span><h3>Look closely</h3>
+<p class="q"><b>How many of the four people in the painting are playing an instrument?</b></p>
+<div class="choice" data-q="pic_n" data-label="How many of the four people in the painting are playing an instrument?" data-ans="Three" data-ok="Yes: the cello, the keyboard, and the lute. The fourth person holds a book." data-no="Use the magnifying glass on each person. Look at their hands."><button>Two</button><button>Three</button><button>Four</button><button>One</button></div>
+</div>
+  <div class="act g"><span class="num">10</span><h3>A hemiola near the end of a phrase</h3>
+<p>This short line rises toward the tonic note C. In the first version the notes follow the barlines, three beats each. In the second the same six beats are grouped in twos. Listen for the moment that seems to lean.</p>
+    <p><button class="btn" id="cadN">▶ Normal</button> <button class="btn green" id="cadH">▶ With hemiola</button></p>
+    <div class="msg" id="cadMsg"></div>
+</div>
+  <div class="act g"><span class="num">11</span><h3>Six-eight against three-four</h3>
+<p>Some music switches between 6/8 and 3/4 over and over, so the listener keeps shifting between two big beats and three. Leonard Bernstein's "America," from West Side Story, is a famous example. Here is the push and pull, with the same six pulses grouped each way: two bars of 6/8, then two bars of 3/4.</p>
+    <p><button class="btn" id="alt">▶ Hear the alternation</button></p>
+    <div class="msg" id="altMsg"></div>
+</div>
+  <div class="act g"><span class="num">12</span><h3>Your listening note</h3>
+<p>After hearing the line with hemiola and the alternation, describe in your own words where the beat seemed to move. Name which example, and say what changed.</p>
+    <textarea id="ans-listen" data-save="listen" data-label="Where the beat seemed to move, and in which example" placeholder="In the... example I felt the beat move when..."></textarea>
+</div>
+  <div class="act"><span class="num">13</span><h3>Before you turn in</h3>
+<div class="checklist"><label><input type="checkbox"> I tapped against the click in both groupings.</label><label><input type="checkbox"> I heard 3 against 2 and tapped it.</label><label><input type="checkbox"> I answered every check.</label><label><input type="checkbox"> I wrote what I felt and heard.</label></div>
+<p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p>
+<button class="btn green" id="pdfBtn">📄 Save my PDF</button>
+</div>
+  <details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="No. Syncopation puts a sound on a weak spot inside the beat. Hemiola regroups whole beats so the strong beats seem to move.">Is hemiola the same as syncopation?</button><button data-a="The word comes from Greek, from a phrase meaning one and a half. Three groups of two against two groups of three is a 3 to 2 ratio.">Why is it called hemiola?</button><button data-a="West African drumming, Latin music, jazz, and many modern pieces layer patterns this way. Listen for two drum parts that do not line up beat for beat.">Where else can I hear cross-rhythm?</button></div><div class="ans"></div></details>
+
+</section>
+</main>
+<footer>M/J Music Theory 1 · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="theory.js"></script>
+<script src="deco.js"></script>
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RED='#c8462b';
+function parseSeq(str){const items=[],seq=[],bars=[];str.trim().split(/\s+/).forEach(tok=>{if(tok==='|'){bars.push(items.length-1);return;}
+  const p=tok.split(':'),b=p[1]?+p[1]:1,n=p[0]==='r'?null:(p[0].includes('+')?p[0].split('+'):p[0]);seq.push([n,b]);if(n!==null)items.push({n,beats:b,open:b>=2&&b<4,whole:b>=4});else items.push(null);});
+  return{items,seq,bars};}
+function plainPlay(str,o){const s=parseSeq(str);return T.play(s.seq,o||{});}
+function barsOf(str){const bars=[];let k=-1;str.trim().split(/\s+/).forEach(t=>{if(t==='|')bars.push(k);else if(t.split(':')[0]!=='r')k++;});return bars;}
+function initStaves(root){(root||document).querySelectorAll('.stf:not(.done)').forEach(el=>{el.classList.add('done');
+  const s=parseSeq(el.dataset.notes);const items=[],map=[];const labs=el.dataset.labels?el.dataset.labels.split(/\s+/):null;const hl=el.dataset.color?el.dataset.color.split(',').map(Number):[];
+  let li=0;
+  s.seq.forEach(([n,b],i)=>{if(n===null)return;const it={n,beats:b,open:b>=2&&b<4,whole:b>=4};if(labs){const l=labs[li];it.label=(l==null||l==='_')?'':l.replace(/\./g,' ');}if(hl.includes(li))it.color=RED;items.push(it);map.push(i);li++;});
+  const bars=barsOf(el.dataset.notes);
+  el.api=T.staff(el,items,{clef:el.dataset.clef||'treble',bars});
+  const row=document.createElement('div');row.className='stfbar';
+  const b=document.createElement('button');b.className='btn ghost';b.type='button';b.textContent='▶ Hear it';
+  b.onclick=()=>{const o={bpm:+el.dataset.bpm||80,count:+el.dataset.count||0};if(el.dataset.voice)o.voice=el.dataset.voice;
+    el.api.clear();T.play(s.seq,Object.assign(o,{onnote:i=>{el.api.clear();const j=map.indexOf(i);if(j>=0)el.api.hi(j);},onend:()=>el.api.clear()}));};
+  row.appendChild(b);el.appendChild(row);});}
+function initHear(root){(root||document).querySelectorAll('button.hear:not(.hdone)').forEach(b=>{b.classList.add('hdone');b.onclick=()=>{const o={bpm:+b.dataset.bpm||80,count:+b.dataset.count||0};if(b.dataset.voice)o.voice=b.dataset.voice;plainPlay(b.dataset.play,o);};});}
+function stopAll(){try{T.play([],{})}catch(e){}}
+document.addEventListener('tabshow',stopAll);
+
+const P=LID+':';
+/* warm up */
+const wseen={};
+$('#w34').onclick=()=>{wseen.a=1;T.play([['X',.5],['x',.5],['X',.5],['x',.5],['X',.5],['x',.5]],{bpm:200,count:4});$('#wMsg').textContent='3/4: three beats in a bar.';};
+$('#w68').onclick=()=>{wseen.b=1;T.play([['X',.5],['x',.5],['x',.5],['X',.5],['x',.5],['x',.5]],{bpm:200,count:4});$('#wMsg').textContent='6/8: two big beats.';};
+window.warmDone=()=>wseen.a&&wseen.b;
+/* hemiola hear */
+let hh={};const hb=$$('#hearBeats .b');
+function playHem(acc,key){hh[key]=1;const seq=[];for(let r=0;r<3;r++)for(let i=0;i<6;i++)seq.push([acc.includes(i)?'X':'x',1]);
+  T.play(seq,{bpm:130,count:4,onnote:k=>{hb.forEach(x=>x.classList.remove('bl'));hb[k%6].classList.add('bl');},onend:()=>hb.forEach(x=>x.classList.remove('bl'))});}
+$('#hNorm').onclick=()=>playHem([0,3],'n');$('#hHem').onclick=()=>playHem([0,2,4],'h');
+window.hemHeard=()=>hh.n&&hh.h;
+/* stage */
+const BR=$('#beatRow');for(let i=0;i<6;i++){const e=document.createElement('i');e.textContent=i+1;BR.appendChild(e);}
+const MODES={A:[0,3],B:[0,2,4]};let S=null;const best=JSON.parse(localStorage.getItem(P+'best')||'{}');
+function showScore(){const s=S?'Hits: '+S.hits+' of '+S.total:'';$('#score').textContent=(s?s+'. ':'')+'Best so far: '+(best.A||0)+' hits in the 3 + 3 grouping, '+(best.B||0)+' hits in the 2 + 2 + 2 grouping.';}
+function startStage(m){const acc=MODES[m],bpm=120,b=.5;const seq=[];for(let c=0;c<6;c++)for(let i=0;i<6;i++)seq.push([acc.includes(i)?'X':'x',1]);
+  [...BR.children].forEach((e,i)=>e.classList.toggle('acc',acc.includes(i)));
+  const t0=ac().currentTime+.08+4*b;S={m,acc,b,t0,hits:0,used:new Set(),total:6*acc.length,run:true};window.hsState=S;
+  T.play(seq,{bpm,count:4,onnote:k=>{[...BR.children].forEach(e=>e.classList.remove('now'));BR.children[k%6].classList.add('now');},onend:()=>{[...BR.children].forEach(e=>e.classList.remove('now'));S.run=false;best[m]=Math.max(best[m]||0,S.hits);localStorage.setItem(P+'best',JSON.stringify(best));showScore();}});showScore();}
+window.hsTap=function(now){if(!S||!S.run)return;now=now==null?ac().currentTime:now;let bestK=null,bd=9;for(let c=0;c<6;c++)S.acc.forEach(a=>{const k=c*6+a,d=Math.abs(now-(S.t0+k*S.b));if(d<bd){bd=d;bestK=k;}});
+  if(bd<.22&&!S.used.has(bestK)){S.used.add(bestK);S.hits++;}showScore();};
+$('#stA').onclick=()=>startStage('A');$('#stB').onclick=()=>startStage('B');$('#tapBtn').onclick=()=>{T.click(0,false);hsTap();};
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&S&&S.run&&document.querySelector('section.tab.on #stage')){e.preventDefault();T.click(0,false);hsTap();}});
+window.stageDone=()=>(best.A||0)>=6&&(best.B||0)>=6;showScore();
+/* cross rhythm */
+const xr=$('#xr');xr.innerHTML='<span class="lab">unit</span>'+[1,2,3,4,5,6].map(n=>'<span class="hd">'+n+'</span>').join('')+'<span class="lab">low drum</span>'+[0,1,2,3,4,5].map(i=>'<button class="cell ro'+([0,3].includes(i)?' show':'')+'" tabindex="-1"></button>').join('')+'<span class="lab">clap</span>'+[0,1,2,3,4,5].map(i=>'<button class="cell ro'+([0,2,4].includes(i)?' show':'')+'" tabindex="-1"></button>').join('');
+const xseen={};function layer(lo,cl,key){xseen[key]=1;const c=ac(),t0=c.currentTime+.1,u=.3;for(let r=0;r<4;r++){if(lo)[0,3].forEach(a=>T.note('C3',t0+(r*6+a)*u,.4,.4));if(cl)[0,2,4].forEach(a=>T.clap(t0+(r*6+a)*u,.7));}}
+$('#xLo').onclick=()=>layer(1,0,'lo');$('#xClap').onclick=()=>layer(0,1,'cl');$('#xBoth').onclick=()=>layer(1,1,'both');
+window.xrDone=()=>xseen.lo&&xseen.cl&&xseen.both;
+/* cadence + alternation */
+$('#cadN').onclick=()=>{T.play([['G4',3],['B4',3],[['C4','E4','G4','C5'],3]],{bpm:100,voice:'organ',count:3});$('#cadMsg').textContent='Normal: two bars of three, then the tonic chord.';};
+$('#cadH').onclick=()=>{T.play([['G4',2],['A4',2],['B4',2],[['C4','E4','G4','C5'],3]],{bpm:100,voice:'organ',count:3});$('#cadMsg').textContent='Hemiola: the same six beats as three groups of two, then the tonic chord.';};
+$('#alt').onclick=()=>{const six=[],three=[];for(let r=0;r<2;r++){[['X',0],['x',1],['x',2],['X',3],['x',4],['x',5]].forEach(([w])=>six.push([w,1]));}
+  const seq=[];for(let r=0;r<2;r++){for(let i=0;i<6;i++)seq.push([i%3===0?'X':'x',1]);}for(let r=0;r<2;r++){for(let i=0;i<6;i++)seq.push([i%2===0?'X':'x',1]);}
+  T.play(seq,{bpm:240,count:4});$('#altMsg').textContent='Four bars: two of 6/8 (two big beats), then two of 3/4 (three beats).';};
+window.pdfExtra=()=>'<h3>Best tapping scores</h3><p>3 + 3: '+(best.A||0)+' hits. 2 + 2 + 2: '+(best.B||0)+' hits.</p>';
+
+initStaves();initHear();})();
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300000-w20-l2", "title": "Lesson 2 \u00b7 Hemiola and Cross-Rhythm", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false, "selector": "textarea[data-save]"}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300000","tagged":"2026-12-14","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"},{"id":"mo2","state":"MO","label":"Missouri Learning Standards"},{"id":"mo3","state":"MO","label":"Missouri Learning Standards"}],"item":[{"fw":"tx","code":"117.208(c)(1)(B)","role":"teach"},{"fw":"tx","code":"117.208(c)(1)(C)","role":"teach"},{"fw":"tx","code":"117.208(c)(5)(E)","role":"practice"}],"blocks":{"your-name":{"hash":"13431802ca76","tags":[{"fw":"tx","code":"117.208(c)(1)(B)","role":"teach"},{"fw":"tx","code":"117.208(c)(1)(C)","role":"teach"}]},"tap-against-the-click":{"hash":"efb9ed76669b","tags":[{"fw":"tx","code":"117.208(c)(5)(E)","role":"practice"}]},"cross-rhythm-two-patterns-one-pulse":{"hash":"06e6d5dbe32f","tags":[{"fw":"tx","code":"117.208(c)(1)(B)","role":"teach"},{"fw":"tx","code":"117.208(c)(1)(C)","role":"teach"}]},"hear-3-against-2":{"hash":"d71b6f7d0cf7","tags":[{"fw":"tx","code":"117.208(c)(5)(E)","role":"practice"}]},"six-eight-against-three-four":{"hash":"a7ce14220a5f","tags":[{"fw":"tx","code":"117.208(c)(1)(B)","role":"teach"},{"fw":"tx","code":"117.208(c)(1)(C)","role":"teach"},{"fw":"fl","code":"MU.68.H.2.3","role":"teach"},{"fw":"tx","code":"117.208(c)(4)(B)","role":"teach"},{"fw":"al","code":"16","role":"teach"},{"fw":"mo","code":"MU:Re7B.6b","role":"teach"},{"fw":"mo2","code":"MU:Re7B.7b","role":"teach"},{"fw":"mo3","code":"MU:Re7B.8b","role":"teach"},{"fw":"ar","code":"RE.7","role":"teach"}]},"your-listening-note":{"hash":"db8de419541d","tags":[{"fw":"fl","code":"MU.68.C.1.1","role":"practice"},{"fw":"tx","code":"117.208(c)(1)(A)","role":"practice"}]}}}</script>
+</body></html>

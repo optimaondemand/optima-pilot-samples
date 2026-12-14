@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 1 · Maqam: Notes Between the Keys</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}
+.trio .c{background:#fff;border:2px solid var(--line);border-top:6px solid var(--navy);border-radius:12px;padding:12px;font-size:16px}
+.trio .c.r{border-top-color:var(--red)}
+.trio .c small{display:block;letter-spacing:1px;color:var(--muted);font-weight:700}
+.trio .c b{display:block;font-size:20px;color:var(--navy);margin:2px 0 6px}
+.trio .c p{margin:4px 0;font-size:16px}
+@media (max-width:760px){.trio{grid-template-columns:1fr}}
+.hz{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin:14px 0 4px;max-width:760px}
+.hz .n{background:#fff;border:2px solid var(--navy);border-radius:10px;padding:10px 0;text-align:center;font:700 22px/1 Georgia,serif;color:var(--navy)}
+.hz .n.alt{border-color:var(--red);color:var(--red);background:var(--red-l)}
+.hz2{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:0 0 6px;max-width:760px;padding:0 6%}
+.hz2 .s{text-align:center;font-size:16px;font-weight:700;color:var(--muted)}
+.hz2 .s.a2{color:var(--red)}
+.step{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;font-size:16px}
+.step span{background:var(--navy-l);border-radius:8px;padding:4px 10px}
+.step span.a2{background:var(--red-l);color:var(--red);font-weight:700}
+.slots{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin:10px 0;max-width:760px}
+.slots div{border:2px dashed var(--line);border-radius:10px;min-height:48px;display:grid;place-items:center;font:700 22px Georgia,serif;color:var(--navy);background:#fff}
+.slots div.f{border-style:solid;border-color:var(--navy)}
+.slots div.bad{border-color:var(--no);color:var(--no)}
+.slots div.ok{border-color:var(--ok);color:var(--ok);background:var(--ok-l)}
+.micro{background:linear-gradient(160deg,#fff,#eef1f9);border-radius:16px;padding:14px 16px;margin:10px 0}
+.micro .row{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}
+.micro .lbls{display:flex;justify-content:space-between;font-weight:700;color:var(--navy);font-size:17px}
+.micro input[type=range]{width:100%}
+</style></head>
+<body data-lesson="mt1-w27-l1" data-hero="img/w27-hero-oud.jpg" data-hero-credit="E. W. Lane, A Performer on the Oo'd, 1836, TIMEA. CC BY-SA 2.5, via Wikimedia Commons.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · M/J MUSIC THEORY 1</div><h1><a href="index.html" title="Back to the semester map">Lesson 1 · Maqam: Notes Between the Keys</a></h1><div class="meta">Week 27 · World Music: Maqam, Raga, and Polyrhythm · Lesson 1 of 4 · 10 points · about 45 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Start Here">
+<h2>One tradition among many</h2>
+<div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to explain that Western tonal music is one tradition among many, and name three others.</li><li>I will be able to define maqam and say how it differs from a Western scale, including microtones.</li><li>I will be able to spell and play Maqam Hijaz on D.</li></ul></div><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Everything you have learned this year, the scales, the chords, the bar lines, belongs to one tradition. It is a great one. It is also only one. This week you hear three others, and then you research a fourth on your own. Headphones on.</div></div><p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p><div class="act"><span class="num">1</span><h3>Your name</h3>
+<input type="text" data-save="name" placeholder="First and last name">
+</div><div class="act g"><span class="num">2</span><h3>First instinct</h3>
+<p><b>Is there such a thing as "universal" music that speaks to everyone, or is all music culturally specific?</b> Two or three sentences. There is no wrong answer.</p><textarea id="ans-instinct" data-save="instinct" data-label="My first instinct: is there universal music or is all music culturally specific" placeholder="I think..."></textarea><p>How much experience do you have listening to music from outside the Western European tradition?</p><select data-save="conf1" data-label="Experience with music outside the Western European tradition (1 to 5)"><option value="">Choose 1 to 5</option><option>1 · very little</option><option>2</option><option>3</option><option>4</option><option>5 · a lot</option></select>
+</div>
+<div class="next"><button class="btn">Continue to One of Many →</button></div>
+</section>
+<section class="tab" data-title="One of Many">
+<h2>Three traditions, three logics</h2>
+<p>Music is universal: every human culture in every era has made it. What changes is how pitch, rhythm, texture, and social setting are organized. Many traditions are as sophisticated and as full of theory as Western tonal music. They simply follow a different logic.</p>
+<div class="trio"><div class="c"><small>ARABIC / MIDDLE EASTERN</small><b>Maqam</b><p><b style="font-size:16px;display:inline">Pitch:</b> melodic modes called maqamat, which may include microtones.</p><p><b style="font-size:16px;display:inline">Rhythm:</b> varied, organized by rhythmic modes (iqa'at).</p><p><b style="font-size:16px;display:inline">Texture:</b> a solo melody over a drone or percussion, highly ornamented.</p></div><div class="c r"><small>INDIAN CLASSICAL</small><b>Raga and Tala</b><p><b style="font-size:16px;display:inline">Pitch:</b> a raga is a melodic framework with its own pitches, patterns, mood, and time of day.</p><p><b style="font-size:16px;display:inline">Rhythm:</b> a tala is a repeating cycle, such as teentaal with 16 beats.</p><p><b style="font-size:16px;display:inline">Texture:</b> largely improvised inside the raga and tala.</p></div><div class="c"><small>SUB-SAHARAN AFRICAN</small><b>Polyrhythm and call-and-response</b><p><b style="font-size:16px;display:inline">Pitch:</b> varies by region; often pentatonic or modal.</p><p><b style="font-size:16px;display:inline">Rhythm:</b> several rhythmic layers at once.</p><p><b style="font-size:16px;display:inline">Texture:</b> communal, a leader and a group answering.</p></div></div>
+<figure class="fig"><img src="img/w27-oud-lane-1836.jpg" alt="An old engraving of a man in a turban sitting cross-legged and playing an oud, a pear-shaped lute with a short bent-back neck and decorated sound holes" loading="lazy" data-zoom="2.4"><figcaption>An oud, the lute used in much Arabic music, in an engraving from 1836. Move the magnifying glass along the neck.<span class="cr">Image: E. W. Lane, A Performer on the Oo'd, 1836, Travelers in the Middle East Archive (TIMEA), via Wikimedia Commons. CC BY-SA 2.5. <a href="https://commons.wikimedia.org/wiki/File:A_Performer_on_the_%27Oo%27d._(1836)_-_TIMEA.jpg" target="_blank" rel="noopener">Source</a></span></figcaption></figure><div class="act g"><span class="num">3</span><h3>Look and check</h3>
+<p>Look closely at the neck of the oud in the engraving. What do you see that a guitar neck usually has but this one does not?</p><div class="choice" data-q="p-oud" data-label="What the oud neck lacks" data-ans="Raised frets across the neck" data-ok="Yes. The neck is smooth, with no frets, so a player can slide to any pitch, including notes between the keys of a piano." data-no="Use the magnifying glass on the neck. Look for lines running across it."><button>Strings running along the neck</button><button>Raised frets across the neck</button><button>Tuning pegs at the top</button><button>A hollow body</button></div><p>Which statement is accurate?</p><div class="choice" data-q="q-many" data-label="Western tonal music among other traditions" data-ans="Western tonal music is one tradition among many, each with its own logic" data-ok="Yes. Many traditions are just as sophisticated. They are organized differently." data-no="Reread the paragraph above the three cards."><button>Western tonal music is one tradition among many, each with its own logic</button><button>Western tonal music is the only system with real music theory</button><button>Other traditions have no scales or rhythm rules</button><button>Every tradition uses the same scales and bar lines</button></div>
+</div><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="Maqamat is the plural of maqam. One maqam, many maqamat.">What does maqamat mean?</button><button data-a="A microtone is a pitch smaller than a half step. The step between two piano keys is the smallest step on a piano, so a microtone falls in the gap between two keys.">What is a microtone?</button><button data-a="A drone is a note or two held or repeated all the way through a piece. It gives the melody a steady home pitch to move around.">What is a drone?</button><button data-a="No. It is one system, and it is worth mastering. The point is that other systems are just as thought out, and they solve different musical problems.">Is Western music wrong or worse?</button></div><div class="ans"></div></details>
+<div class="next"><button class="btn">Continue to What Is a Maqam? →</button></div>
+</section>
+<section class="tab" data-title="What Is a Maqam?">
+<h2>A maqam is more than a scale</h2>
+<p>A <b>maqam</b> (plural: <b>maqamat</b>) is a melodic mode. It includes more than a set of pitches:</p>
+<ul><li>a specific set of pitches,</li><li>characteristic ornaments and melodic patterns,</li><li>an emotional or expressive character,</li><li>and traditional performance conventions.</li></ul>
+<p>There are dozens of recognized maqamat, each with its own identity. Some were traditionally linked to a time of day.</p>
+<p>One feature that sets Arabic music apart from Western music is the <b>microtone</b>: a pitch smaller than a half step. On the piano the half step is the smallest step. In a maqam, a note can sit about halfway between two piano keys. Hear it on a note above D.</p>
+<div class="act g"><span class="num">4</span><h3>Hear the note between the keys</h3>
+<div class="micro"><div class="row"><button class="btn" id="m1">▶ D then E♭</button><button class="btn" id="m2">▶ D then the note in between</button><button class="btn" id="m3">▶ D then E</button></div><div class="lbls"><span>E♭</span><span>in between</span><span>E</span></div><input type="range" id="msl" min="100" max="200" value="150" aria-label="Pitch between E-flat and E"><div class="row"><button class="btn ghost" id="msp">▶ Hear D, then the slider's note</button></div></div><p>Compared with a Western scale, a maqam can...</p><div class="choice" data-q="q2" data-label="What sets a maqam apart" data-ans="Use microtones, pitches smaller than a half step" data-ok="Yes. Microtones are a mark of Arabic music, and no piano key plays them." data-no="Think about what you just heard between two piano keys."><button>Use microtones, pitches smaller than a half step</button><button>Use only whole steps</button><button>Require four-part harmony</button><button>Require bar lines and time signatures</button></div><p>Which description best fits a maqam?</p><div class="choice" data-q="q1" data-label="What a maqam is" data-ans="A melodic mode with pitches, ornaments, emotional character, and performance conventions" data-ok="Right. A maqam is a whole way of playing a mode, not only a list of notes." data-no="Reread the four bullet points above."><button>A type of Western scale</button><button>A rhythmic cycle</button><button>A melodic mode with pitches, ornaments, emotional character, and performance conventions</button><button>A style of African drumming</button></div>
+</div><p><b>Maqam Rast</b> has a stable, open feeling, similar to the Western major scale. <b>Maqam Bayati</b> has a minor-like quality and a microtonal second note, the one you just heard in between E-flat and E on D. <b>Maqam Hijaz</b> has a dramatic leap that you already know how to measure.</p>
+
+<div class="next"><button class="btn">Continue to Maqam Hijaz →</button></div>
+</section>
+<section class="tab" data-title="Maqam Hijaz">
+<h2>Maqam Hijaz on D</h2>
+<p>Here is Maqam Hijaz written on D. The notes are <b>D, E♭, F♯, G, A, B♭, C, D</b>. Between the second and third notes (E♭ to F♯) there is a leap of three half steps. That interval is an <b>augmented second</b>.</p>
+<div class="hz" aria-label="Maqam Hijaz on D"><div class="n">D</div><div class="n">E♭</div><div class="n alt">F♯</div><div class="n">G</div><div class="n">A</div><div class="n">B♭</div><div class="n">C</div><div class="n">D</div></div><div class="hz2" aria-hidden="true"><div class="s">half</div><div class="s a2">augmented 2nd</div><div class="s">half</div><div class="s">whole</div><div class="s">half</div><div class="s">whole</div><div class="s">whole</div></div>
+<p>h = half step, W = whole step, A2 = augmented second (3 half steps).</p>
+<div class="step"><span>h</span><span class="a2">A2</span><span>h</span><span>W</span><span>h</span><span>W</span><span>W</span></div>
+<div id="hzs"></div><p><button class="btn" id="hzsp">▶ Hear Maqam Hijaz on D</button></p>
+<p>The same dramatic interval lives in harmonic minor, in a different place. In D harmonic minor it falls between B♭ and C♯, the 6th and 7th notes. Compare the two scales. The red note in each marks where the augmented second ends.</p>
+<div id="hm"></div><p><button class="btn ghost" id="hmp">▶ Hear D harmonic minor</button></p>
+<div class="act g" data-done="builtDone"><span class="num">5</span><h3>Build Maqam Hijaz on D</h3>
+<p>Click the keys in order, from the first D up to the next D: D, E♭, F♯, G, A, B♭, C, D. Then press Check.</p><div id="kb"></div><div class="slots" id="slots" aria-live="polite"></div><p><button class="btn green" id="chk">Check my scale</button> <button class="btn ghost" id="und">Undo</button> <button class="btn ghost" id="clr">Clear</button></p><p id="bmsg" aria-live="polite"></p>
+</div><div class="act g"><span class="num">6</span><h3>Check the interval and the notes</h3>
+<p>Maqam Hijaz is known for containing...</p><div class="choice" data-q="q3" data-label="What Hijaz contains" data-ans="An augmented second, the same interval found in harmonic minor" data-ok="Yes. Three half steps between the 2nd and 3rd notes." data-no="Look at the red label in the diagram."><button>A tritone between its first and fourth notes</button><button>An augmented second, the same interval found in harmonic minor</button><button>Only whole steps and half steps, with no leap</button><button>A perfect fourth as its first interval</button></div><p>Which set of notes is Maqam Hijaz on D?</p><div class="choice" data-q="q-hz" data-label="Which notes make Maqam Hijaz on D" data-ans="D, E♭, F♯, G, A, B♭, C, D" data-ok="Yes. The leap from E♭ to F♯ is the signature of Hijaz." data-no="Spell it from the diagram. The second note is lowered, the third is raised, and there is a flat sixth note."><button>D, E, F♯, G, A, B, C♯, D</button><button>D, E♭, F, G, A, B♭, C, D</button><button>D, E, F, G, A, B♭, C♯, D</button><button>D, E♭, F♯, G, A, B♭, C, D</button></div>
+</div>
+<div class="next"><button class="btn">Continue to Listen →</button></div>
+</section>
+<section class="tab" data-title="Listen">
+<h2>Listen: a maqam over a drone</h2>
+<p>Maqam music is often a solo melody over a drone, with free rhythm and many ornaments. This example is a made-up melody in Maqam Hijaz on D, played over a D and A drone. It is not a real performance, but it shows the shape.</p>
+<p><button class="btn green" id="tq">▶ Hear the melody over the drone</button> <button class="btn ghost" id="tqs">■ Stop</button></p>
+<div class="act g"><span class="num">7</span><h3>Listening notes</h3>
+<p>Listen for the leap in the melody between E♭ and F♯. How would you describe that sound in your own words? Do you hear anything that stretches or bends the notes?</p><textarea id="ans-hijaz" data-save="hijaz" data-label="How the Hijaz leap sounds to me" placeholder="The leap sounds like... The melody..."></textarea>
+</div><div class="act g"><span class="num">8</span><h3>Commit, then compare</h3>
+<p>A maqam is described as "more than a scale." List two things a maqam includes that a Western scale does not specify.</p><textarea id="ans-more" data-save="more" data-label="Two things a maqam includes that a scale does not" placeholder="1. ... 2. ..."></textarea><p><button class="btn ghost" id="rev1" disabled>Show a sample answer</button></p><div class="key" id="revbox" hidden><b class="k">SAMPLE ANSWER</b>A scale names a set of pitches. A maqam also specifies characteristic melodic patterns and ornaments, and an emotional or expressive character. Some maqamat were traditionally linked to a time of day too. Western scales give pitches and intervals and leave the rest to the composer.</div>
+</div><div class="act"><span class="num">9</span><h3>Before you turn in</h3>
+<div class="checklist"><label><input type="checkbox"> I heard the microtone, built Maqam Hijaz on D, and heard it over a drone.</label><label><input type="checkbox"> I answered every check.</label><label><input type="checkbox"> I wrote my first instinct and my listening notes.</label></div>
+<p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p>
+<button class="btn green" id="pdfBtn">📄 Save my PDF</button>
+</div>
+</section>
+</main>
+<footer>M/J Music Theory 1 · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="theory.js"></script>
+<script src="deco.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+function hear(id,seq,o){ const b=$(id); if(b) b.onclick=()=>T.play(seq,o||{}); }
+function stf(id,items,o){ o=o||{}; const el=$(id); const s=T.staff(el,items,o); const b=$(id+'p'); if(b) b.onclick=()=>s.play({bpm:o.bpm||80,count:o.count||0,voice:o.voice}); return s; }
+function kbd(id,o){ return T.keyboard($(id),o); }
+/* play events with their own volume: ev=[{t:beats,n:'C4' or [..],d:beats,v:0.2}] */
+function playEv(ev,bpm,voice,onnote,onend){ const c=ac(), b=60/bpm, t0=c.currentTime+.08, ts=[]; let end=0;
+  ev.forEach((e,i)=>{ const t=t0+e.t*b, d=e.d*b*.95; end=Math.max(end,e.t+e.d);
+    if(Array.isArray(e.n)) T.chord(e.n,t,d,e.v||.2,undefined,e.voice||voice); else if(e.n!=null) T.note(e.n,t,d,e.v||.2,undefined,e.voice||voice);
+    if(onnote) ts.push(setTimeout(()=>onnote(i,e),(t-c.currentTime)*1000)); });
+  if(onend) ts.push(setTimeout(onend,end*b*1000+80));
+  return {stop(){ ts.forEach(clearTimeout); }}; }
+
+(function(){
+  /* microtone demo: midi numbers allow in-between pitches. D4 = 62 */
+  function pair(cents){ T.play([[62,1.2],[62+cents/100,1.6]],{bpm:60,voice:'voice'}); }
+  $('m1').onclick=()=>pair(100); $('m2').onclick=()=>pair(150); $('m3').onclick=()=>pair(200); $('msp').onclick=()=>pair(+$('msl').value);
+  /* hijaz staves */
+  const hz=['D4','Eb4','F#4','G4','A4','Bb4','C5','D5'];
+  const S1=T.staff($('hzs'),hz.map((n,i)=>({n,color:i===2?'#c8462b':undefined})),{dx:56,labels:['D','E♭','F♯','G','A','B♭','C','D']});
+  $('hzsp').onclick=()=>S1.play({bpm:90,voice:'voice'});
+  const hm=['D4','E4','F4','G4','A4','Bb4','C#5','D5'];
+  const S2=T.staff($('hm'),hm.map((n,i)=>({n,color:i===6?'#c8462b':undefined})),{dx:56,labels:['D','E','F','G','A','B♭','C♯','D']});
+  $('hmp').onclick=()=>S2.play({bpm:90,voice:'voice'});
+  /* builder */
+  const WANT=[62,63,66,67,69,70,72,74], NAMES={62:'D',63:'E♭',64:'E',65:'F',66:'F♯',67:'G',68:'G♯',69:'A',70:'B♭',71:'B',72:'C',73:'C♯',74:'D'};
+  const kb=kbd('kb',{from:'D4',to:'D5'});
+  const LAB=m=>NAMES[m]; kb.el.querySelectorAll('.t-key').forEach(k=>{ const m=+k.dataset.midi; k.innerHTML='<span>'+LAB(m)+'</span>'; });
+  let seq=JSON.parse(localStorage.getItem('mt1-w27-l1:seq')||'[]'), built=localStorage.getItem('mt1-w27-l1:built')==='1';
+  const slots=$('slots'); for(let i=0;i<8;i++){ const d=document.createElement('div'); slots.appendChild(d); }
+  function show(res){ [...slots.children].forEach((d,i)=>{ d.className=''; d.textContent=''; if(seq[i]!==undefined){ d.textContent=NAMES[seq[i]]; d.className='f'; if(res) d.className=res[i]?'ok':'bad'; } }); }
+  kb.el.querySelectorAll('.t-key').forEach(k=>k.addEventListener('click',()=>{ if(seq.length<8){ seq.push(+k.dataset.midi); localStorage.setItem('mt1-w27-l1:seq',JSON.stringify(seq)); show(); $('bmsg').textContent=''; } }));
+  $('und').onclick=()=>{ seq.pop(); localStorage.setItem('mt1-w27-l1:seq',JSON.stringify(seq)); show(); $('bmsg').textContent=''; };
+  $('clr').onclick=()=>{ seq=[]; localStorage.setItem('mt1-w27-l1:seq','[]'); show(); $('bmsg').textContent=''; };
+  $('chk').onclick=()=>{ const res=WANT.map((m,i)=>seq[i]===m); show(res);
+    if(seq.length===8&&res.every(Boolean)){ built=true; localStorage.setItem('mt1-w27-l1:built','1'); $('bmsg').textContent='Correct. That is Maqam Hijaz on D. Listen to your scale.'; T.play(WANT.map(m=>[m,1]),{bpm:100,voice:'voice'}); }
+    else $('bmsg').textContent='Not yet. The pattern from D is half step, augmented second (three half steps), half step, whole, half, whole, whole. Fix the red boxes and check again.'; };
+  show(); window.builtDone=()=>built;
+  /* drone melody */
+  let droneT=null, mel=null;
+  function drone(on){ if(droneT){ clearInterval(droneT); droneT=null; } if(on){ const p=()=>T.chord(['D2','A2','D3'],0,2.6,.1,undefined,'organ'); p(); droneT=setInterval(p,2400); } }
+  $('tq').onclick=()=>{ if(mel) mel.stop(); drone(false); drone(true);
+    const m=[['A4',1.5],['Bb4',.5],['A4',.5],['G4',.5],['F#4',2.5],['G4',1],['F#4',.5],['Eb4',.5],['D4',3],[null,1],['Eb4',.75],['D4',.25],['Eb4',1],['F#4',1.5],['G4',.5],['A4',2],['Bb4',1],['C5',.5],['Bb4',.5],['A4',1.5],['G4',.5],['F#4',1],['Eb4',.5],['D4',4]];
+    mel=T.play(m,{bpm:80,voice:'voice',onend:()=>drone(false)}); };
+  $('tqs').onclick=()=>{ if(mel) mel.stop(); drone(false); };
+  /* reveal */
+  const ta=$('ans-more'); ta.addEventListener('input',()=>{ $('rev1').disabled=!ta.value.trim(); }); $('rev1').disabled=!ta.value.trim();
+  $('rev1').onclick=()=>{ $('revbox').hidden=false; };
+  window.pdfExtra=()=>'<h3>My Hijaz scale</h3><p>'+(built?'Built correctly: D, E-flat, F-sharp, G, A, B-flat, C, D':'Not yet built correctly')+'</p>';
+})();
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300000-w27-l1", "title": "Lesson 1 \u00b7 Maqam: Notes Between the Keys", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false, "selector": "textarea[data-save]"}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300000","tagged":"2026-12-14","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"},{"id":"mo2","state":"MO","label":"Missouri Learning Standards"},{"id":"mo3","state":"MO","label":"Missouri Learning Standards"}],"item":[{"fw":"fl","code":"MU.68.H.2.3","role":"teach"},{"fw":"tx","code":"117.208(c)(4)(B)","role":"teach"},{"fw":"al","code":"16","role":"teach"},{"fw":"mo","code":"MU:Re7B.6b","role":"teach"},{"fw":"mo2","code":"MU:Re7B.7b","role":"teach"},{"fw":"mo3","code":"MU:Re7B.8b","role":"teach"},{"fw":"ar","code":"RE.7","role":"teach"},{"fw":"tx","code":"117.208(c)(1)(B)","role":"practice"}],"blocks":{"three-traditions-three-logics":{"hash":"2f1a9d28283e","tags":[{"fw":"fl","code":"MU.68.H.2.3","role":"teach"},{"fw":"tx","code":"117.208(c)(4)(B)","role":"teach"},{"fw":"al","code":"16","role":"teach"},{"fw":"mo","code":"MU:Re7B.6b","role":"teach"},{"fw":"mo2","code":"MU:Re7B.7b","role":"teach"},{"fw":"mo3","code":"MU:Re7B.8b","role":"teach"},{"fw":"ar","code":"RE.7","role":"teach"}]},"hear-the-note-between-the-keys":{"hash":"8d139347ca85","tags":[{"fw":"fl","code":"MU.68.H.2.3","role":"practice"},{"fw":"tx","code":"117.208(c)(4)(B)","role":"practice"},{"fw":"al","code":"16","role":"practice"},{"fw":"mo","code":"MU:Re7B.6b","role":"practice"},{"fw":"mo2","code":"MU:Re7B.7b","role":"practice"},{"fw":"mo3","code":"MU:Re7B.8b","role":"practice"},{"fw":"ar","code":"RE.7","role":"practice"},{"fw":"tx","code":"117.208(c)(1)(B)","role":"practice"}]},"maqam-hijaz-on-d":{"hash":"a8f6f53a5544","tags":[{"fw":"tx","code":"117.208(c)(1)(B)","role":"teach"},{"fw":"fl","code":"MU.68.H.2.3","role":"teach"},{"fw":"tx","code":"117.208(c)(4)(B)","role":"teach"},{"fw":"al","code":"16","role":"teach"},{"fw":"mo","code":"MU:Re7B.6b","role":"teach"},{"fw":"mo2","code":"MU:Re7B.7b","role":"teach"},{"fw":"mo3","code":"MU:Re7B.8b","role":"teach"},{"fw":"ar","code":"RE.7","role":"teach"}]},"build-maqam-hijaz-on-d":{"hash":"c44280c3eb51","tags":[{"fw":"tx","code":"117.208(c)(1)(B)","role":"practice"}]},"listening-notes":{"hash":"4667bcee7f7d","tags":[{"fw":"fl","code":"MU.68.C.1.1","role":"practice"},{"fw":"tx","code":"117.208(c)(1)(A)","role":"practice"}]}}}</script>
+</body></html>

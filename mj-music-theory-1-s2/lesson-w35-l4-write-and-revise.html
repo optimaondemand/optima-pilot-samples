@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 4 · Write and Revise</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+table.chart{border-collapse:collapse;width:100%;margin:8px 0}
+table.chart th,table.chart td{border:1.5px solid var(--line);padding:8px;text-align:left;font-size:16px;vertical-align:top}
+table.chart th{background:var(--navy-l);color:var(--navy)}
+.rubwrap{overflow-x:auto}
+table.rub{min-width:900px}
+.wc{font-weight:700;color:var(--navy);margin:4px 0}
+.wc.ok{color:var(--ok)}
+.rowb{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.fld label{display:block;font-weight:600;margin:12px 0 4px}
+.partcard{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}
+</style></head>
+<body data-lesson="mt1-w35-l4" data-hero="img/w35-beethoven-hero.jpg" data-hero-credit="Joseph Karl Stieler, Beethoven with the manuscript of the Missa solemnis, 1820 (detail). Public domain, via Wikimedia Commons.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · M/J MUSIC THEORY 1</div><h1><a href="index.html" title="Back to the semester map">Lesson 4 · Write and Revise</a></h1><div class="meta">Week 35 · Composition Workshop · Lesson 4 of 4 · 10 points · about 40 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Self-Critique">
+  <h2>Step 6: listen like a critic</h2>
+  <div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to judge my own piece against a plan and pick two concrete changes.</li><li>I will be able to say what I chose to keep, and why.</li><li>I will be able to explain my musical choices in a program note and a revision log.</li></ul></div>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>A composer improves a piece by hearing it, judging it, and changing it on purpose. Nobody has to post anything. You are the first critic, and you are also the first audience. Press play and listen with your eyes closed.</div></div>
+  <p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p>
+  <div class="act g" data-done="critDone"><span class="num">1</span><h3>Hear your piece</h3>
+    <div class="rowb"><button class="btn green" id="hearMine">▶ Play my piece</button><button class="btn ghost" id="stopMine">■ Stop</button></div>
+    <p id="mineinfo" class="credit" aria-live="polite"></p>
+    <p>Listen once without reading. Then answer.</p>
+    <div class="fld">
+      <label for="ans-sc1">What style did you choose, and why?</label>
+      <textarea id="ans-sc1" data-save="sc1" data-label="Self-critique: style and why" placeholder="I chose ... because..."></textarea>
+      <label for="ans-sc2">One thing you are happy with so far (name the measures)</label>
+      <textarea id="ans-sc2" data-save="sc2" data-label="Self-critique: what I am happy with" placeholder="I like measures ... because..."></textarea>
+      <label for="ans-sc3">One thing you are still working on (name the measures)</label>
+      <textarea id="ans-sc3" data-save="sc3" data-label="Self-critique: what I am still working on" placeholder="I am still working on measures ..."></textarea>
+    </div>
+  </div>
+  <div class="card"><h3 style="margin-top:0">Questions to ask your ears</h3><ul><li>Does the melody have a shape: a climax and a landing? Is the climax where you planned it?</li><li>Do the chords support the melody, or does a bar sound wrong?</li><li>Is the rhythm interesting, or do all the notes feel the same?</li><li>Does the last bar sound finished?</li></ul></div>
+  <details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="Use the composing grid. It keeps your piece, so you can change notes and chords and play it again.">Where do I change my piece?</button><button data-a="Yes. You can play it for a family member, a friend or your teacher and write down what they say. Your own careful listening counts too.">Can someone else give me feedback?</button><button data-a="Listen again for one thing you could make clearer: a climax, a chord, a rhythm. Every piece can be improved in some way.">What if I think my piece is already perfect?</button></div><div class="ans"></div></details>
+  <div class="next"><button class="btn">Continue to Program Note →</button></div>
+</section>
+<section class="tab" data-title="Program Note">
+  <h2>Part 3: your program note</h2>
+  <p>A <b>program note</b> is what you read in a concert program before a piece is performed. Write one for an informed reader, someone who has taken music theory. Aim for 200 to 300 words and answer all three:</p>
+  <ol><li>What inspired your motive? What were you trying to express or create?</li><li>What form and style did you choose, and why?</li><li>What was the hardest part, and how did you work through it?</li></ol>
+  <div class="act g" data-done="noteDone"><span class="num">2</span><h3>Write your program note</h3>
+    <textarea id="ans-pnote" data-save="pnote" data-label="Program note (200 to 300 words)" placeholder="My piece begins with..." style="min-height:260px"></textarea>
+    <div class="wc" id="pwc"></div>
+  </div>
+  <div class="act g"><span class="num">3</span><h3>Graded checks</h3>
+    <p>A program note is...</p>
+    <div class="choice" data-q="n1" data-label="Program note" data-ans="a short written explanation of a piece for an informed audience" data-ok="Yes. It is a real genre you read at concerts." data-no="Think of the page you read before a performance begins."><button>the title of the piece</button><button>a list of every chord used</button><button>a short written explanation of a piece for an informed audience</button><button>the dynamic markings in the score</button></div>
+  </div>
+  <div class="next"><button class="btn">Continue to Revision Log →</button></div>
+</section>
+<section class="tab" data-title="Revision Log">
+  <h2>Part 5: your revision log</h2>
+  <p>To change notes, reopen your composing grid lesson, make the change, then come back here.</p>
+  <p>Now show how you used feedback to improve the piece. Feedback can come from your own careful listening, from someone you played it for, or from your teacher. In 100 to 150 words:</p>
+  <ol><li>Name <b>two</b> specific pieces of feedback.</li><li>For each, describe the <b>specific change</b> you made, naming the measures or the musical element. For example: "My ears said measures 5 to 8 felt static, so I raised the melody to reach a high D in measure 7 to give it an arc."</li><li>Name one thing you chose <b>not</b> to change, and say why your first choice was stronger.</li></ol>
+  <div class="act g" data-done="logDone"><span class="num">4</span><h3>Write your log</h3>
+    <textarea id="ans-rlog" data-save="rlog" data-label="Revision log (100 to 150 words)" placeholder="Feedback 1: ... Change: ..." style="min-height:200px"></textarea>
+    <div class="wc" id="rwc"></div>
+  </div>
+  <div class="act g"><span class="num">5</span><h3>Graded check</h3>
+    <p>Which revision-log sentence is the strongest?</p>
+    <div class="choice" data-q="n3" data-label="Strongest revision log sentence" data-ans="My ears said bars 5 to 8 felt flat, so in bar 7 I raised the melody to a high D to build an arc." data-ok="Yes. It names the feedback, the bars and the exact change." data-no="The strongest sentence names the measures and the exact change."><button>I made some changes and it sounds better now.</button><button>My ears said bars 5 to 8 felt flat, so in bar 7 I raised the melody to a high D to build an arc.</button><button>I fixed the piece to make it good.</button><button>I changed things in the middle because it needed it.</button></div>
+  </div>
+  <div class="next"><button class="btn">Continue to The Rubric →</button></div>
+</section>
+<section class="tab" data-title="The Rubric">
+  <h2>The 40-point rubric</h2>
+  <p>Your whole project, the piece and chart, the program note, the Beethoven analysis and the revision log, is scored by your teacher against these four criteria, each worth 10 points. This lesson is worth 10 points on its own.</p>
+  <div class="rubwrap"><table class="chart rub"><tr><th>Criterion</th><th>Full credit (10 pts)</th><th>Partial credit (5 to 7 pts)</th><th>Minimal credit (1 to 4 pts)</th><th>No credit (0 pts)</th></tr><tr><th scope="row">Understanding of the material</th><td>The composition accurately uses at least two music theory concepts from the year (scale or key, chord progression, form, rhythm, texture). The Beethoven analysis correctly identifies key, chords and texture with specific measure citations. Both show real understanding, not just vocabulary.</td><td>Most elements are present and mostly correct. One or two inaccuracies in the chord analysis or the Beethoven analysis, but the framework is sound.</td><td>Significant errors in harmonic analysis or form. Some theory knowledge applied inconsistently.</td><td>Work is absent, copied, or shows no engagement with the course.</td></tr><tr><th scope="row">Quality of reasoning</th><td>The chord chart is consistent: the chords labeled match the melody. The program note explains specific decisions (why this form, why this progression) instead of only describing what happened. The Beethoven analysis cites specific measures. The revision log names two specific pieces of feedback and the concrete change made for each, and defends one choice left unchanged.</td><td>Reasoning is present but underdeveloped. The program note describes choices without explaining them. The log names feedback but describes the changes only vaguely. Minor inconsistencies in the chord chart.</td><td>Little reasoning. The program note is vague or generic. The log is missing or lists feedback with no changes. The chart does not match the piece.</td><td>No chart, program note or revision log, or generic content with no link to the student's own work.</td></tr><tr><th scope="row">Clarity and precision of expression</th><td>The piece is clear and readable: a stated key, a steady meter, one note per beat in the right place. The program note is clear, specific prose that uses technical terms correctly. The Beethoven analysis labels are placed accurately.</td><td>A few unclear places in the piece. The program note is readable but imprecise in spots.</td><td>Many unclear places that make the piece hard to follow. The program note is unclear or misuses terms.</td><td>Work is illegible or not submitted.</td></tr><tr><th scope="row">Intellectual honesty</th><td>The program note names at least one specific thing the student found difficult or does not fully understand, and explains what they tried. The analysis marks any measure where the student was unsure of a chord label. Honest statements of uncertainty are credited, not penalized.</td><td>The program note mentions difficulty in passing but does not explain it. The analysis marks no uncertainty even where errors appear.</td><td>Little self-awareness. Claims everything worked perfectly although errors are present.</td><td>No reflection submitted, or work appears copied.</td></tr></table><p><b>Total: 40 points.</b> Your teacher reads for specificity and honesty, not length. A short response that names exact measures, exact chords and a real difficulty earns full credit. A long response that stays vague does not.</p></div>
+  <div class="card"><h3 style="margin-top:0">Your project at a glance</h3>
+    <div class="partcard"><b>1. Composition.</b> 16 measures with a melody and chords, saved on the composing grid.</div>
+    <div class="partcard"><b>2. Chord chart.</b> A chord for every measure, printed with your piece.</div>
+    <div class="partcard"><b>3. Program note.</b> 200 to 300 words, written in this lesson.</div>
+    <div class="partcard"><b>4. Beethoven analysis.</b> Key, eight Roman numerals, texture, melody, and where you were unsure.</div>
+    <div class="partcard"><b>5. Revision log.</b> 100 to 150 words, written in this lesson.</div>
+  </div>
+  <div class="act g"><span class="num">6</span><h3>Check your project against the rubric</h3>
+    <div class="checklist"><label><input type="checkbox"> My piece uses at least two ideas from the year: scale or key, a chord progression, a form, a rhythm, a texture.</label><label><input type="checkbox"> My program note explains why I made my choices.</label><label><input type="checkbox"> My program note names something that was hard and what I tried.</label><label><input type="checkbox"> My Beethoven analysis cites measures and marks where I was unsure.</label><label><input type="checkbox"> My revision log names two changes and one thing I kept.</label></div>
+    <p>The intellectual honesty part of the rubric rewards students who...</p>
+    <div class="choice" data-q="n2" data-label="Intellectual honesty" data-ans="name something difficult or uncertain and explain what they tried" data-ok="Yes. Honest uncertainty is credited, not penalized." data-no="Look at the honesty row of the rubric."><button>write the longest program note</button><button>use the most advanced chords</button><button>name something difficult or uncertain and explain what they tried</button><button>include the most measures</button></div>
+  </div>
+  <div class="next"><button class="btn">Continue to Look Back →</button></div>
+</section>
+<section class="tab" data-title="Look Back">
+  <h2>Look back at your first instinct</h2>
+  <div class="act g"><span class="num">7</span><h3>Then and now</h3>
+    <p>At the start of the week you wrote what it means to compose. Here is what you wrote:</p>
+    <div class="key" id="firstGuess"><b class="k">MY FIRST INSTINCT</b><span></span></div>
+    <h3>Now that you have finished a piece, how would you describe what composition actually is?</h3>
+    <textarea id="ans-revisit" data-save="revisit" data-label="My answer now: what composition is" placeholder="Now I think..."></textarea>
+    <p>How confident are you that you could write an original melody now?</p>
+    <select data-save="conf2" data-label="Confidence writing an original melody at the end (1 to 5)"><option value="">Choose 1 to 5</option><option>1 · not yet</option><option>2</option><option>3</option><option>4</option><option>5 · very confident</option></select>
+    <h3>Decisions</h3>
+    <p>What is the one decision in your piece that you are most sure about? What is the one you are still uncertain about?</p>
+    <textarea id="ans-decide" data-save="decide" data-label="The decision I am sure about and the one I am unsure about" placeholder="I am most sure about... I am still unsure about..."></textarea>
+    <h3>Perseverance</h3>
+    <p>Perseverance means finishing something even when it gets hard. Describe one moment when you kept going on this piece even though you were stuck.</p>
+    <textarea id="ans-persev" data-save="persev" data-label="A moment I kept going" placeholder="I was stuck when... and I kept going by..."></textarea>
+  </div>
+  <div class="act"><span class="num">8</span><h3>Before you turn in</h3><div class="checklist"><label><input type="checkbox"> I wrote my program note and my revision log.</label><label><input type="checkbox"> I completed the Beethoven analysis and my chord chart is printed with my piece.</label><label><input type="checkbox"> I answered every graded check.</label></div><p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p><p><label><b>Your name</b> <input type="text" data-save="name" placeholder="First and last name"></label></p>
+    <button class="btn green" id="pdfBtn">📄 Save my PDF</button></div>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>A finished piece is a plan, a draft, and many small decisions. You made all of them.</div></div>
+</section>
+</main>
+<footer>M/J Music Theory 1 · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="theory.js"></script>
+<script src="deco.js"></script>
+<script>
+(function(){
+  const $=id=>document.getElementById(id), wc=s=>(s.trim().match(/\S+/g)||[]).length;
+  const pretty=n=>(n||'').replace(/\d+$/,'').replace('#','♯').replace(/^([A-G])b/,'$1♭');
+  function counter(ta,out,min,max){ const f=()=>{ const n=wc(ta.value); out.textContent=n+' words (aim for '+min+' to '+max+')'; out.className='wc'+(n>=min&&n<=max?' ok':''); }; ta.addEventListener('input',f); setTimeout(f,0); }
+  counter($('ans-pnote'),$('pwc'),200,300); counter($('ans-rlog'),$('rwc'),100,150);
+  window.noteDone=()=>wc($('ans-pnote').value)>=200; window.logDone=()=>wc($('ans-rlog').value)>=100;
+  window.critDone=()=>['ans-sc1','ans-sc2','ans-sc3'].every(i=>$(i).value.trim())&&!!JSON.parse(localStorage.getItem('mt1-w35-l4:crit')||'{}').heard;
+  const P=JSON.parse(localStorage.getItem('mt1-w35-l2:play')||'null'); const info=$('mineinfo');
+  const have=P&&P.mel&&P.mel.some(x=>x&&x!=='-');
+  info.textContent=have?(P.key+' '+P.style+', '+P.bpm+' beats per minute'):'No piece found yet. Build one on the composing grid, then come back to listen.';
+  let stop=null; const planC=localStorage.getItem('mt1-w35-l1:climax');
+  $('hearMine').onclick=()=>{ if(!have) return; if(stop) stop(); const c=ac(), m=c.createGain(); m.connect(c.destination); const sec=60/P.bpm, t0=c.currentTime+.2; for(let k=0;k<4;k++) T.click(t0+k*sec,k===0,m); const s0=t0+4*sec;
+    let i=0; while(i<64){ const n=P.mel[i]; if(n&&n!=='-'){ let len=1; while(i+len<64&&P.mel[i+len]==='-') len++; T.note(n,s0+i*sec,len*sec*.95,.22,m,'piano'); i+=len; } else i++; }
+    for(let b=0;b<16;b++) if(P.chords[b]&&P.chords[b].length) T.chord(P.chords[b],s0+b*4*sec,3.9*sec,.2,m,'organ');
+    stop=()=>{ try{m.gain.setValueAtTime(0,c.currentTime);}catch(e){} };
+    const f=JSON.parse(localStorage.getItem('mt1-w35-l4:crit')||'{}'); f.heard=1; localStorage.setItem('mt1-w35-l4:crit',JSON.stringify(f)); };
+  $('stopMine').onclick=()=>{ if(stop) stop(); };
+  document.addEventListener('tabshow',()=>{ if(stop) stop(); });
+  const fg=localStorage.getItem('mt1-w35-l1:instinct'); { const sp=document.querySelector('#firstGuess span'); if(fg&&fg.trim()) sp.textContent=fg; else { sp.textContent='(Nothing saved on this device. Write your first answer from memory in the box below.)'; const ta=document.createElement('textarea'), key=document.body.dataset.lesson+':fi', note=document.createElement('div'); ta.id='ans-fi'; ta.dataset.save='fi'; ta.dataset.label='My first instinct, written from memory'; ta.placeholder='At the start I thought...'; ta.value=localStorage.getItem(key)||''; note.className='saved'; ta.addEventListener('input',()=>{ localStorage.setItem(key,ta.value); note.textContent='● saved'; }); sp.parentNode.after(ta,note); } }
+  window.pdfExtra=()=>{ const esc=x=>(x||'').replace(/</g,'&lt;').replace(/\n/g,'<br>'); const L3=k=>localStorage.getItem('mt1-w35-l3:'+k)||''; const L1=k=>localStorage.getItem('mt1-w35-l1:'+k)||'';
+    let r='<h2>Project: Composition and Analysis (scored by the teacher out of 40)</h2><h3>Part 1 and 2: my composition and chord chart</h3>';
+    if(have){ r+='<p>'+P.key+' '+P.style+' at '+P.bpm+' beats per minute. Plan: form '+esc(L1('form'))+'; climax planned in '+esc(L1('climax'))+'.</p><table border="1" cellpadding="4" style="border-collapse:collapse;width:100%"><tr><th>Bar</th><th>Roman</th><th>Chord</th><th>Melody by beat</th></tr>';
+      for(let b=0;b<16;b++){ r+='<tr><td>'+(b+1)+'</td><td>'+P.rom[b]+'</td><td>'+P.sym[b]+'</td><td>'+P.mel.slice(b*4,b*4+4).map(x=>x===null?'rest':x==='-'?'hold':pretty(x)).join(' · ')+'</td></tr>'; } r+='</table>'; } else r+='<p><i>(no piece saved)</i></p>';
+    r+='<h3>Part 4: Beethoven Minuet in G, WoO 10, No. 2</h3><p><b>Key and mode:</b> '+esc(L3('akey'))+' '+esc(L3('amode'))+'</p><p><b>Roman numerals:</b> '+[1,2,3,4,5,6,7,8].map(i=>'m. '+esc(L3('m'+i))+': '+esc(L3('n'+i))).join('; ')+'</p><p><b>Texture:</b> '+esc(L3('tex'))+'. '+esc(L3('texm'))+'</p><p><b>Melody:</b> '+esc(L3('melo'))+'</p><p><b>Where I was unsure:</b> '+esc(L3('unsure'))+'</p>';
+    r+='<p class="small">Parts 3 and 5, the program note and the revision log, are printed above with this lesson\'s answers.</p>'; return r; };
+})();
+</script>
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300000-w35-l4", "title": "Lesson 4 \u00b7 Write and Revise", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false, "selector": "textarea[data-save]"}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300000","tagged":"2026-12-14","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"},{"id":"mo2","state":"MO","label":"Missouri Learning Standards"},{"id":"mo3","state":"MO","label":"Missouri Learning Standards"}],"item":[{"fw":"al","code":"5","role":"assess"},{"fw":"mo","code":"MU:Cr3A.6b","role":"assess"},{"fw":"mo2","code":"MU:Cr3A.7b","role":"assess"},{"fw":"mo3","code":"MU:Cr3A.8b","role":"assess"},{"fw":"al","code":"6","role":"assess"},{"fw":"ar","code":"CR.3","role":"assess"},{"fw":"mo","code":"MU:Cr3B.6a","role":"assess"},{"fw":"mo2","code":"MU:Cr3B.7a","role":"assess"},{"fw":"mo3","code":"MU:Cr3B.8a","role":"assess"}],"blocks":{"hear-your-piece":{"hash":"95a678ce0b89","tags":[{"fw":"fl","code":"MU.68.C.2.3","role":"practice"},{"fw":"al","code":"4","role":"practice"},{"fw":"ar","code":"CR.3","role":"practice"},{"fw":"mo","code":"MU:Cr3A.6a","role":"practice"},{"fw":"mo2","code":"MU:Cr3A.7a","role":"practice"},{"fw":"mo3","code":"MU:Cr3A.8a","role":"practice"}]},"questions-to-ask-your-ears":{"hash":"faafc35cdb70","tags":[{"fw":"fl","code":"MU.68.C.2.3","role":"practice"},{"fw":"al","code":"4","role":"practice"},{"fw":"ar","code":"CR.3","role":"practice"},{"fw":"mo","code":"MU:Cr3A.6a","role":"practice"},{"fw":"mo2","code":"MU:Cr3A.7a","role":"practice"},{"fw":"mo3","code":"MU:Cr3A.8a","role":"practice"},{"fw":"fl","code":"MU.68.C.3.1","role":"practice"},{"fw":"al","code":"18","role":"practice"},{"fw":"mo","code":"MU:Re9A.6a","role":"practice"},{"fw":"mo2","code":"MU:Re9A.7a","role":"practice"},{"fw":"mo3","code":"MU:Re9A.8a","role":"practice"},{"fw":"ar","code":"RE.9","role":"practice"}]},"write-your-program-note":{"hash":"77a80a62f913","tags":[{"fw":"al","code":"5","role":"assess"},{"fw":"mo","code":"MU:Cr3A.6b","role":"assess"},{"fw":"mo2","code":"MU:Cr3A.7b","role":"assess"},{"fw":"mo3","code":"MU:Cr3A.8b","role":"assess"}]},"your-project-at-a-glance":{"hash":"42eb9291cc00","tags":[{"fw":"fl","code":"MU.68.S.1.6","role":"assess"},{"fw":"tx","code":"117.208(c)(2)(C)","role":"assess"},{"fw":"al","code":"1","role":"assess"},{"fw":"ar","code":"CR.1","role":"assess"},{"fw":"mo","code":"MU:Cr1A.6a","role":"assess"},{"fw":"mo2","code":"MU:Cr1A.7a","role":"assess"},{"fw":"mo3","code":"MU:Cr1A.8a","role":"assess"},{"fw":"al","code":"6","role":"assess"},{"fw":"ar","code":"CR.3","role":"assess"},{"fw":"mo","code":"MU:Cr3B.6a","role":"assess"},{"fw":"mo2","code":"MU:Cr3B.7a","role":"assess"},{"fw":"mo3","code":"MU:Cr3B.8a","role":"assess"}]}}}</script>
+</body></html>

@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 1 · Inside a DAW</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.stage{background:linear-gradient(135deg,#fff,#f1f3fb);border-radius:14px;padding:14px 16px;margin:10px 0}
+.daw{background:#24262c;color:#f2f2f2;border-radius:14px;padding:10px;margin:12px 0;font-size:16px}
+.daw .dtop{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:4px 8px 8px;font-weight:700}
+.daw .dbody{display:grid;grid-template-columns:170px 1fr;gap:6px}
+.daw .zone{border:3px solid transparent;border-radius:10px;background:#31343c;padding:6px;cursor:pointer;color:inherit;font:inherit;text-align:left;width:100%}
+.daw .zone:hover,.daw .zone:focus-visible{border-color:#e9b9ab}
+.daw .zone.sel{border-color:#f0a43a}
+.daw .zone.hl{border-color:var(--red);box-shadow:0 0 0 4px rgba(200,70,43,.45);animation:pulse 1s ease-in-out infinite alternate}
+@keyframes pulse{to{box-shadow:0 0 0 9px rgba(200,70,43,.15)}}
+.daw .zone.hl .zlab{visibility:hidden}
+.daw .zlab{display:block;font-size:16px;letter-spacing:2px;color:#f0a43a;margin-bottom:4px}
+.daw .trk{height:42px;display:flex;align-items:center;gap:6px;background:#3a3e48;border-radius:6px;margin:4px 0;padding:0 8px}
+.daw .trk i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.daw .lines{position:relative}
+.daw .row{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;height:42px;margin:4px 0;align-items:stretch}
+.daw .clip{border-radius:5px;font-size:16px;display:flex;align-items:center;padding:0 8px;color:#fff;overflow:hidden;white-space:nowrap}
+.daw .ruler{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;font-size:16px;color:#c9ccd4;text-align:center}
+.daw .head{position:absolute;top:0;bottom:0;left:31%;width:3px;background:#f0a43a}
+.daw .tport{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.daw .tport span.t{background:#4a4e5a;border-radius:6px;padding:6px 14px;font-weight:700}
+.daw .tport span.rec{color:#ff7a66}
+.zinfo{min-height:60px;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0;font-size:17px}
+.twin{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+.twin .card h3{margin:0 0 6px;color:var(--navy)}
+.proll{display:grid;grid-template-columns:34px repeat(16,1fr);gap:2px;margin:8px 0;align-items:stretch}
+.proll .rl{font-size:16px;font-weight:700;color:var(--muted);display:flex;align-items:center;justify-content:center}
+.proll .pc{height:32px;border:1.5px solid var(--line);border-radius:4px;background:#fff;cursor:pointer;padding:0;min-width:0}
+.proll .pc.q{background:#f4efe2}
+.proll .pc.on{background:var(--navy);border-color:var(--navy)}
+.proll .pc.now{outline:3px solid var(--red);outline-offset:1px}
+.proll .ch{font-size:16px;text-align:center;color:var(--muted)}
+.ctl{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.ctl label{font-size:16px;font-weight:600;color:var(--navy)}
+.ctl select,.ctl input[type=range]{font:inherit;font-size:16px}
+.ctl select{padding:6px 10px;border:1.5px solid var(--line);border-radius:8px;background:#fff}
+.labmsg{min-height:26px;font-size:16px;margin:6px 0;color:var(--navy);font-weight:600}
+.wavebox{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:8px;margin:6px 0}
+.wavebox svg{display:block;width:100%;height:90px}
+@media(max-width:760px){.twin{grid-template-columns:1fr}.daw .dbody{grid-template-columns:1fr}}
+</style></head>
+<body data-lesson="mt1-w36-l1" data-hero="img/w36-studio.jpg" data-hero-credit="Photo: Rodrigo César, 2008. Public domain, via Wikimedia Commons.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · M/J MUSIC THEORY 1</div><h1><a href="index.html" title="Back to the semester map">Lesson 1 · Inside a DAW</a></h1><div class="meta">Week 36 · Music Technology · Lesson 1 of 3 · 10 points · about 40 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Start Here">
+  <h2>Week 36: how music is really made now</h2>
+  <div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to name the three main areas of a DAW and say what each one does.</li><li>I will be able to explain the difference between MIDI and audio.</li><li>I will be able to edit a MIDI melody and hear what changes and what stays the same.</li></ul></div>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Almost every song you stream passed through a computer program before you heard it. This week you look behind the screen: what the program is, what it stores, and how to use other people's music honestly. Today you open up a studio that fits on a laptop and fix a tune by changing the data behind it. Headphones help.</div></div>
+  <p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p>
+  <div class="act"><span class="num">1</span><h3>Your name</h3>
+    <input type="text" data-save="name" placeholder="First and last name">
+  </div>
+  <div class="act g"><span class="num">2</span><h3>First instinct</h3>
+    <p>Think about a song you listened to this week. <b>How do you think it was made, and how is that different from how people made music long ago?</b> Two or three sentences. There is no wrong answer.</p>
+    <textarea id="ans-instinct" data-save="instinct" data-label="My first instinct: how technology has changed what it means to make music" placeholder="I think..."></textarea>
+    <p>How familiar are you with music-making software right now?</p>
+    <select data-save="conf1" data-label="Familiarity with music software at the start (1 to 5)"><option value="">Choose 1 to 5</option><option>1 · never used it</option><option>2</option><option>3</option><option>4</option><option>5 · I use it often</option></select>
+  </div>
+  <div class="next"><button class="btn">Continue to Inside a DAW →</button></div>
+</section>
+<section class="tab" data-title="Inside a DAW">
+  <h2>A recording studio on a laptop</h2>
+  <p>A <b>DAW</b> (Digital Audio Workstation) is software for recording, arranging, and mixing sound. Free ones include BandLab and Soundtrap, which run in a browser, and GarageBand on Apple devices. Every DAW has three main areas.</p>
+  <figure class="fig"><img src="img/w36-studio.jpg" alt="A 16-channel audio mixing console seen at an angle, with rows of round knobs, a row of white sliding faders along the front edge, and cables plugged in along the back" loading="lazy" data-zoom="2.4"><figcaption>A 16-channel mixing console. Each white slider along the front is a fader that sets the volume of one channel. A DAW puts the same controls on a screen. Move the magnifying glass over the sliders and knobs.<span class="cr">Image: Rodrigo César, Mixing console, 2008. Public domain, via Wikimedia Commons.</span></figcaption></figure>
+  <div class="act g" data-done="dawDone"><span class="num">3</span><h3>Tour the DAW</h3>
+    <p>This is a typical DAW drawn with HTML, not a screenshot. Click each of the three areas to read its job.</p>
+    <div class="daw" id="daw">
+      <div class="dtop"><span>My Project</span><span>100 BPM · 4/4</span></div>
+      <div class="dbody">
+        <button class="zone" data-z="tracks" aria-label="Track list"><span class="zlab">TRACK LIST</span>
+          <div class="trk"><i style="background:#e9b44c"></i>Keys</div><div class="trk"><i style="background:#5fb3a1"></i>Bass</div><div class="trk"><i style="background:#c8462b"></i>Drums</div><div class="trk"><i style="background:#7ea0e6"></i>Voice</div></button>
+        <button class="zone" data-z="timeline" aria-label="Timeline"><span class="zlab">TIMELINE</span>
+          <div class="ruler"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
+          <div class="lines"><div class="head"></div>
+            <div class="row"><div class="clip" style="grid-column:1/5;background:#b8872a">Keys, chords</div><div class="clip" style="grid-column:5/9;background:#b8872a">Keys, chords</div></div>
+            <div class="row"><div class="clip" style="grid-column:1/9;background:#3f8f7f">Bass line</div></div>
+            <div class="row"><div class="clip" style="grid-column:1/3;background:#a8391f">Drums</div><div class="clip" style="grid-column:3/5;background:#a8391f">Drums</div><div class="clip" style="grid-column:5/7;background:#a8391f">Drums</div><div class="clip" style="grid-column:7/9;background:#a8391f">Drums</div></div>
+            <div class="row"><div class="clip" style="grid-column:3/7;background:#4f72c4">Vocal take</div></div>
+          </div></button>
+      </div>
+      <button class="zone" data-z="transport" aria-label="Transport bar" style="margin-top:6px"><span class="zlab">TRANSPORT</span>
+        <div class="tport"><span class="t">▶ Play</span><span class="t">■ Stop</span><span class="t rec">● Record</span><span class="t">Position 3.1</span></div></button>
+    </div>
+    <div class="zinfo" id="zinfo" aria-live="polite">Click an area to read about it.</div>
+    <p id="zcount" class="credit" style="font-size:16px">Areas visited: 0 of 3</p>
+  </div>
+  <div class="act g"><span class="num">4</span><h3>Name the area</h3>
+    <p>Press the button to light up an area, then name it.</p>
+    <p><button class="btn ghost" data-hl="timeline">Light up an area</button></p>
+    <div class="choice" data-q="tl" data-label="Name the highlighted area (the grid of colored blocks)" data-ans="The Timeline" data-ok="Yes. The Timeline is where blocks of sound sit on a grid. Move a block and you change when it plays." data-no="Look at what is inside the lit area: blocks of sound laid out on a grid of bars."><button>The Transport</button><button>The Track List</button><button>The Timeline</button><button>The Piano Roll</button></div>
+    <p><button class="btn ghost" data-hl="transport">Light up another area</button></p>
+    <div class="choice" data-q="tr" data-label="Name the highlighted area (Play, Stop, Record)" data-ans="The Transport" data-ok="Right. The Transport has the Play, Stop, and Record controls and the position marker." data-no="This area has the same buttons as a music player, plus Record."><button>The Timeline</button><button>The Transport</button><button>The Track List</button><button>The Mixer</button></div>
+  </div>
+  <details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs">
+    <button data-a="No. A DAW is a program, and it runs on a computer, tablet, or in a web browser. Some DAWs also connect to keyboards, microphones, and drum pads.">Do I need special equipment for a DAW?</button>
+    <button data-a="Free ones include BandLab and Soundtrap in a web browser, and GarageBand on Apple devices. Your school or family may use a different one. They all share the same three areas.">Which DAWs are free?</button>
+    <button data-a="Each row is a track. A track holds one instrument, one voice, or one drum part, so you can change each one without touching the others.">What is a track?</button>
+  </div><div class="ans"></div></details>
+  <div class="next"><button class="btn">Continue to MIDI or Audio →</button></div>
+</section>
+<section class="tab" data-title="MIDI or Audio">
+  <h2>Two kinds of data in every DAW</h2>
+  <div class="twin">
+    <div class="card"><h3>AUDIO</h3><p>A recording of real sound. A microphone captures air pressure and stores it as a <b>waveform</b>.</p><p>It plays back exactly as it was performed. But the notes are all mixed into one wave, so fixing one wrong note usually means recording it again.</p></div>
+    <div class="card"><h3>MIDI</h3><p>MIDI means <b>Musical Instrument Digital Interface</b>. It does not store sound at all. It stores <b>instructions</b>: which note, how long, how loud.</p><p>A software instrument reads the instructions and makes the sound. Change an instruction and the music changes.</p></div>
+  </div>
+  <div class="stage">
+    <p><b>Audio looks like this.</b> Press play, then click on the wave and try to pick out one note.</p>
+    <div class="wavebox"><svg id="wave" viewBox="0 0 800 90" preserveAspectRatio="none" role="img" aria-label="A waveform: one continuous wavy line with no separate notes"></svg></div>
+    <button class="btn" id="waveHear">▶ Hear a sung note</button>
+    <div class="labmsg" id="waveMsg" aria-live="polite"></div>
+  </div>
+  <div class="act g" data-obl-immersive="MIDI edit lab: fix a wrong note in a MIDI melody, then change its tempo, instrument, and key" data-done="midiDone"><span class="num">5</span><h3>MIDI Edit Lab: fix the tune</h3>
+    <div class="stage">
+      <p>Each column is one beat. Each row is a pitch. This is a MIDI melody, and <b>one note is wrong</b>. Play it, find the wrong note, and click the right box to fix it. You do not have to re-record anything.</p>
+      <div class="proll" id="proll" aria-label="MIDI piano roll"></div>
+      <div class="ctl">
+        <button class="btn" id="mPlay">▶ Play</button><button class="btn ghost" id="mStop">■ Stop</button>
+        <label>Tempo <input type="range" id="mTempo" min="60" max="160" value="96"> <span id="mTempoV">96</span> BPM</label>
+        <label>Instrument <select id="mVoice"><option value="piano">Piano</option><option value="organ">Organ</option><option value="voice">Singer</option></select></label>
+        <label>Key <select id="mKey"><option value="0">C</option><option value="2">D</option><option value="5">F</option><option value="7">G</option></select></label>
+      </div>
+      <div class="labmsg" id="mMsg" aria-live="polite"></div>
+      <div class="credit" id="mTodo" style="font-size:16px">To do: fix the note · change the tempo · change the instrument · change the key</div>
+    </div>
+    <p>After your fix, what changed, and what did you not have to do? Answer in your own words.</p>
+    <textarea id="ans-midi" data-save="midi" data-label="MIDI Edit Lab: what I changed and what I did not have to redo" placeholder="I fixed... and I did not have to..."></textarea>
+  </div>
+  <div class="act g"><span class="num">6</span><h3>Check the difference</h3>
+    <p>MIDI stores...</p>
+    <div class="choice" data-q="midi" data-label="What MIDI stores" data-ans="instructions: which note, how long, and how loud" data-ok="Yes. MIDI holds instructions, and a software instrument turns them into sound." data-no="Think about the lab: the tune changed instruments without any new recording."><button>a recording of the actual sound waves</button><button>a picture of the printed score</button><button>instructions: which note, how long, and how loud</button><button>the voice of the singer</button></div>
+    <p>Fixing one wrong note is harder in audio than in MIDI because audio...</p>
+    <div class="choice" data-q="aud" data-label="Why audio is harder to edit" data-ans="stores the actual recorded sound, not a separate instruction for each note" data-ok="Right. The notes are blended into one wave, so there is no single note to change." data-no="Look back at the wavy picture. Was there a note you could click?"><button>stores the actual recorded sound, not a separate instruction for each note</button><button>is always played louder than MIDI</button><button>cannot be played back after recording</button><button>sounds less like the original performance</button></div>
+    <p>A producer says, "Same part, but make it an organ instead of a piano." Which kind of data makes this easy?</p>
+    <div class="choice" data-q="swap" data-label="Swapping an instrument" data-ans="MIDI, because the notes are instructions and any instrument can play them" data-ok="Yes. You did exactly this in the lab." data-no="Which kind of data does not contain any sound yet, only instructions?"><button>Audio, because the waveform already includes the instrument</button><button>MIDI, because the notes are instructions and any instrument can play them</button><button>Neither. You must record it again.</button><button>Only a printed score</button></div>
+  </div>
+  <details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs">
+    <button data-a="No. A MIDI file is tiny because it is only a list of instructions. The sound comes from whichever software instrument plays it, so the same file can sound like a piano, an organ, or a synthesizer.">Is MIDI a sound?</button>
+    <button data-a="Yes, but it takes special software and is much harder. Notes in a recording are blended into one wave, so tools have to guess where one note ends and the next begins.">Can audio ever be edited?</button>
+    <button data-a="Artists often use both. They record a real voice as audio and play drums or keys as MIDI, then mix them together in one project.">Do producers use both?</button>
+  </div><div class="ans"></div></details>
+  <div class="next"><button class="btn">Continue to Turn In →</button></div>
+</section>
+<section class="tab" data-title="Turn In">
+  <h2>Wrap up Lesson 1</h2>
+  <div class="act"><span class="num">7</span><h3>Before you turn in</h3>
+    <div class="checklist"><label><input type="checkbox"> I toured all three areas of the DAW.</label><label><input type="checkbox"> I fixed the wrong note and tried tempo, instrument, and key.</label><label><input type="checkbox"> I answered every graded check.</label></div>
+    <p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p>
+    <button class="btn green" id="pdfBtn">📄 Save my PDF</button>
+  </div>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>You now know what a DAW holds and why MIDI is so flexible. The notes can change instrument, tempo, and key without a single new recording.</div></div>
+</section>
+</main>
+<footer>M/J Music Theory 1 · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="theory.js"></script>
+<script src="deco.js"></script>
+<script>
+(function(){
+  const P='mt1-w36-l1:';
+  /* DAW tour */
+  const INFO={tracks:'<b>Track List.</b> One row per track: one instrument, one voice, or one drum part. Each track can be muted, turned up or down, or changed without touching the others.',timeline:'<b>Timeline.</b> Also called the Arrangement view. Blocks of sound sit on a grid of bars. Slide a block left or right and you change when it plays.',transport:'<b>Transport.</b> The same controls as a music player: Play, Stop, and Record, plus a position marker that shows where you are in the song.'};
+  const seenZ=new Set(JSON.parse(localStorage.getItem(P+'zones')||'[]'));
+  const zi=document.getElementById('zinfo'),zc=document.getElementById('zcount');
+  document.querySelectorAll('#daw .zone').forEach(z=>z.onclick=()=>{ document.querySelectorAll('#daw .zone').forEach(x=>x.classList.remove('sel')); z.classList.add('sel'); zi.innerHTML=INFO[z.dataset.z]; seenZ.add(z.dataset.z); localStorage.setItem(P+'zones',JSON.stringify([...seenZ])); zc.textContent='Areas visited: '+seenZ.size+' of 3'; });
+  zc.textContent='Areas visited: '+seenZ.size+' of 3';
+  window.dawDone=()=>seenZ.size>=3;
+  document.querySelectorAll('[data-hl]').forEach(b=>b.onclick=()=>{ document.querySelectorAll('#daw .zone').forEach(x=>x.classList.remove('hl')); const z=document.querySelector('#daw .zone[data-z="'+b.dataset.hl+'"]'); z.classList.add('hl'); z.scrollIntoView({block:'center',behavior:'smooth'}); });
+  /* waveform picture */
+  const w=document.getElementById('wave'); let d='M0 45';
+  for(let x=0;x<=800;x+=2){ const env=Math.min(1,x/60)*Math.min(1,(800-x)/80); d+=' L'+x+' '+(45+env*(24*Math.sin(x/9)+11*Math.sin(x/4.4)+7*Math.sin(x/2.2))).toFixed(1); }
+  w.innerHTML='<path d="'+d+'" fill="none" stroke="#14284b" stroke-width="1.6"/><line x1="0" y1="45" x2="800" y2="45" stroke="#c8462b" stroke-width="1" stroke-dasharray="4 4"/>';
+  document.getElementById('waveHear').onclick=()=>T.play([['A3',3]],{bpm:90,voice:'voice'});
+  w.addEventListener('click',()=>{ document.getElementById('waveMsg').textContent='There is no separate note to click. Everything the microphone heard is blended into one wave. To change a note you would record it again.'; });
+  /* MIDI edit lab */
+  const ROWS=['G4','F4','E4','D4','C4'];
+  const GOAL=['E4','D4','C4','D4','E4','E4','E4',null,'D4','D4','D4',null,'E4','G4','G4',null];
+  const START=['E4','D4','C4','E4','E4','E4','E4',null,'D4','D4','D4',null,'E4','G4','G4',null];
+  let seq=JSON.parse(localStorage.getItem(P+'seq')||'null')||START.slice();
+  const flags=JSON.parse(localStorage.getItem(P+'flags')||'{}'); const sv=()=>{ localStorage.setItem(P+'seq',JSON.stringify(seq)); localStorage.setItem(P+'flags',JSON.stringify(flags)); };
+  const pr=document.getElementById('proll'), cells=[];
+  pr.appendChild(Object.assign(document.createElement('span'),{className:'rl'}));
+  for(let c=0;c<16;c++){ const h=document.createElement('span'); h.className='ch'; h.textContent=(c%4===0)?String(c/4+1):''; pr.appendChild(h); }
+  ROWS.forEach((r,ri)=>{ const l=document.createElement('span'); l.className='rl'; l.textContent=r.replace(/\d/,''); pr.appendChild(l);
+    for(let c=0;c<16;c++){ const b=document.createElement('button'); b.className='pc'+(Math.floor(c/4)%2?' q':''); b.setAttribute('aria-label',r+', beat '+(c+1)); b.onclick=()=>{ seq[c]=seq[c]===r?null:r; sv(); paint(); chk(); T.note(r,0,.6,.22); }; pr.appendChild(b); cells.push([c,r,b]); } });
+  function paint(){ cells.forEach(([c,r,b])=>b.classList.toggle('on',seq[c]===r)); }
+  paint();
+  const msg=document.getElementById('mMsg');
+  function fixed(){ return seq.every((n,i)=>n===GOAL[i]); }
+  function todo(){ const t=document.getElementById('mTodo'); t.textContent='To do: '+[['fix the note',flags.fix],['change the tempo',flags.tempo],['change the instrument',flags.voice],['change the key',flags.key]].map(x=>(x[1]?'✓ ':'')+x[0]).join(' · '); }
+  function chk(){ if(fixed()&&!flags.fix){ flags.fix=1; sv(); msg.textContent='That is the right note. The tune sounds correct now, and you did not record anything.'; chime(); } todo(); }
+  todo();
+  const tempo=document.getElementById('mTempo'),voice=document.getElementById('mVoice'),key=document.getElementById('mKey');
+  tempo.oninput=()=>{ document.getElementById('mTempoV').textContent=tempo.value; if(+tempo.value!==96){ flags.tempo=1; sv(); todo(); } };
+  voice.onchange=()=>{ if(voice.value!=='piano'){ flags.voice=1; sv(); todo(); } };
+  key.onchange=()=>{ if(key.value!=='0'){ flags.key=1; sv(); todo(); } };
+  function items(){ const out=[]; let i=0; while(i<16){ if(seq[i]){ let n=1; while(i+n<16&&!seq[i+n]&&n<4) n++; out.push([T.midi(seq[i])+(+key.value),n,i]); i+=n; } else { out.push([null,1,i]); i++; } } return out; }
+  document.getElementById('mPlay').onclick=()=>{ const it=items(); flags.played=1; sv(); T.play(it.map(x=>[x[0],x[1]]),{bpm:+tempo.value,voice:voice.value,onnote:k=>{ cells.forEach(x=>x[2].classList.remove('now')); const c=it[k][2]; cells.filter(x=>x[0]===c).forEach(x=>x[2].classList.add('now')); },onend:()=>cells.forEach(x=>x[2].classList.remove('now'))}); if(!fixed()&&!flags.fix) msg.textContent='Listen for the note that does not belong. Is it near the start?'; };
+  document.getElementById('mStop').onclick=()=>{ T.play([],{}); cells.forEach(x=>x[2].classList.remove('now')); };
+  window.midiDone=()=>!!(flags.fix&&flags.tempo&&flags.voice&&flags.key&&flags.played&&document.getElementById('ans-midi').value.trim());
+  window.pdfExtra=()=>'<h3>MIDI Edit Lab</h3><p>Wrong note fixed: '+(flags.fix?'yes':'no')+'. Tempo changed: '+(flags.tempo?'yes':'no')+'. Instrument changed: '+(flags.voice?'yes':'no')+'. Key changed: '+(flags.key?'yes':'no')+'.</p>';
+})();
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300000-w36-l1", "title": "Lesson 1 \u00b7 Inside a DAW", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false, "selector": "textarea[data-save]"}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300000","tagged":"2026-12-14","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"},{"id":"mo2","state":"MO","label":"Missouri Learning Standards"},{"id":"mo3","state":"MO","label":"Missouri Learning Standards"}],"item":[{"fw":"fl","code":"MU.68.H.2.2","role":"teach"},{"fw":"fl","code":"MU.68.S.1.8","role":"practice"}],"blocks":{"a-recording-studio-on-a-laptop":{"hash":"09fb6411d5fd","tags":[{"fw":"fl","code":"MU.68.H.2.2","role":"teach"}]},"tour-the-daw":{"hash":"1425d4e86995","tags":[{"fw":"fl","code":"MU.68.H.2.2","role":"practice"}]},"midi":{"hash":"547ecdab1635","tags":[{"fw":"fl","code":"MU.68.H.2.2","role":"teach"}]},"midi-edit-lab-fix-the-tune":{"hash":"cd5d10aaa8bd","tags":[{"fw":"fl","code":"MU.68.S.1.8","role":"practice"}]}}}</script>
+</body></html>

@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 3 · Interval Ears, Your Own Melody, and the Check</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.stfbar{margin:2px 0 8px}
+.stf{margin:10px 0}
+.hearrow{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.pill{display:inline-block;border:2px solid var(--navy);border-radius:999px;padding:6px 14px;font-weight:700;color:var(--navy);background:#fff}
+.panel{background:linear-gradient(135deg,#fff,#f1f3fb);border-radius:14px;padding:14px 16px;margin:10px 0}
+.msg{min-height:26px;font-size:16px;margin:6px 0;color:var(--navy);font-weight:600}
+.tbl{border-collapse:collapse;width:100%;margin:10px 0;background:#fff}
+.tbl th,.tbl td{border:1.5px solid var(--line);padding:8px 10px;text-align:left;font-size:16px}
+.tbl th{background:var(--navy-l,#e8edf7);color:var(--navy)}
+.opt{border:2px dashed var(--navy);border-radius:14px;padding:12px 16px;margin:16px 0;background:#fbfaf6}
+.opt>summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:17px}
+select{font:inherit;font-size:16px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);max-width:100%}
+input.nn{font:inherit;font-size:16px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;width:200px;max-width:100%}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:760px){.row2{grid-template-columns:1fr}}
+
+.ivref{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.ivref button{font:inherit;font-size:16px;border:2px solid var(--navy);border-radius:12px;background:#fff;color:var(--navy);padding:10px;cursor:pointer;text-align:left}
+.ivref button b{display:block;font-size:17px}
+.ivq{background:linear-gradient(135deg,#fff,#f1f3fb);border-radius:14px;padding:14px 16px;margin:12px 0}
+.ivq .opts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.ivq .opts button{font:600 16px inherit;font-family:inherit;border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:8px 16px;cursor:pointer}
+.ivq .opts button.bad{border-color:var(--red);color:var(--red)}
+.seqchips{display:flex;flex-wrap:wrap;gap:8px;min-height:40px;margin:8px 0}
+.seqchips span{border:2px solid var(--red);color:var(--red);border-radius:999px;padding:4px 14px;font-weight:700;font-size:18px}
+@media (max-width:760px){.ivref{grid-template-columns:1fr}}
+</style></head>
+<body data-lesson="mt1-w19-l3" data-hero="img/w19-musikprobe-1854.jpg" data-hero-credit="Reinhard Sebastian Zimmermann, Die Musikprobe, 1854. Public domain, via Wikimedia Commons.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · M/J MUSIC THEORY 1</div><h1><a href="index.html" title="Back to the semester map">Lesson 3 · Interval Ears, Your Own Melody, and the Check</a></h1><div class="meta">Week 19 · Sight-Singing and Solfege · Lesson 3 of 3 · 10 points · about 45 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Start Here">
+
+  <h2>Week 19: test your ear, then write your own</h2>
+  <div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to hear and name the intervals between do and the other notes of the scale.</li><li>I will be able to write and sing a short melody in solfege.</li><li>I will be able to show what I know about solfege and sight-singing in a ten-question check.</li></ul></div>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Singing in tune starts in the ear. Today you train it with interval drills, then you write four to eight syllables of your own melody and sing them back. Finally, a ten-question check pulls the week together. Headphones on.</div></div>
+<p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p>
+  <div class="act"><span class="num">1</span><h3>Your name</h3>
+<input type="text" data-save="name" placeholder="First and last name">
+</div>
+
+<div class="next"><button class="btn">Continue to Interval Ears →</button></div>
+</section>
+<section class="tab" data-title="Interval Ears">
+
+  <h2>Hear the distance between two notes</h2>
+  <p>An <b>interval</b> is the distance between two notes. Every solfege jump is an interval, so knowing how each one sounds helps you hear the next note before you sing it. Press each card to hear its interval from do. The solfege pair is a sound you can hold on to.</p>
+  <div class="ivref" id="ivref"></div>
+  <div class="act g" data-done="ivDone"><span class="num">2</span><h3>Name that interval</h3>
+<p>Eight rounds. Press the speaker, listen to the two notes (low note first), and pick the interval. You may listen as many times as you like. Each round moves on when you get it right.</p>
+    <div class="ivq"><b id="ivn">Round 1 of 8</b>
+      <div><button class="btn" id="ivhear">🔊 Hear it</button></div>
+      <div class="opts" id="ivopts"></div>
+      <div class="msg" id="ivmsg" aria-live="polite"></div></div>
+</div>
+  <details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="It is seven half steps. In solfege it is do up to sol. Many songs start with that leap.">What is a perfect fifth?</button><button data-a="A major third (do up to mi) sounds bright. A minor third (do up to me) sounds darker. Compare them one after the other.">How can I tell a major third from a minor third?</button><button data-a="Yes. Sing the low note, then the high note. Matching your voice to the notes trains your ear.">Can I sing along with the intervals?</button></div><div class="ans"></div></details>
+
+<div class="next"><button class="btn">Continue to Write and Sing →</button></div>
+</section>
+<section class="tab" data-title="Write and Sing">
+
+  <h2>Solfege in action</h2>
+  <p>Now you are the composer. Choose <b>four to eight</b> syllables to make a short melody in C major, where do is C. Press the syllable buttons, then hear it and sing it back. It does not have to be perfect. Make a real attempt.</p>
+  <div class="act g" data-done="syDone"><span class="num">3</span><h3>Build and sing your melody</h3>
+<div class="hearrow" id="syBtns"></div>
+    <div class="seqchips" id="syChips" aria-live="polite"></div>
+    <div id="syStaff"></div>
+    <p><button class="btn" id="syHear">▶ Hear it</button> <button class="btn green" id="sySing">🎤 Sing along (four clicks first)</button> <button class="btn ghost" id="syUndo">Undo</button> <button class="btn ghost" id="syClear">Clear</button></p>
+    <div class="msg" id="syMsg" aria-live="polite"></div>
+</div>
+  <div class="act g"><span class="num">4</span><h3>Reflect</h3>
+<p>What felt natural when you sang your syllables? What was the hardest part?</p>
+    <textarea id="ans-nat" data-save="natural" data-label="What felt natural and what was hardest when I sang" placeholder="What felt natural was... The hardest part was..."></textarea>
+    <p>Write one tip that helped you, or one question you still have, as if you were telling a classmate.</p>
+    <textarea id="ans-tip" data-save="tip" data-label="A tip for another singer, or a question" placeholder="A tip that helped me..."></textarea>
+</div>
+
+<div class="next"><button class="btn">Continue to Check →</button></div>
+</section>
+<section class="tab" data-title="Check">
+
+  <h2>Ten-question check</h2>
+  <p>Ten graded questions. Your first answer counts the most, but you can keep trying until you get each one. Press play on the staves to hear them.</p>
+  <div class="act g"><span class="num">5</span><h3>Solfege and sight-singing check</h3>
+<p class="q"><b>1. Sight-singing means performing music</b></p>
+<div class="choice" data-q="c1" data-label="1. Sight-singing means performing music" data-ans="at first reading, without prior rehearsal" data-ok="Right: at first reading." data-no="Think about the word sight: reading it for the first time."><button>after hearing it played first</button><button>from memory without the score</button><button>at first reading, without prior rehearsal</button><button>only with a partner</button></div><p class="q"><b>2. In movable-do solfege, do always represents</b></p>
+<div class="choice" data-q="c2" data-label="2. In movable-do solfege, do always represents" data-ans="the tonic of the current key" data-ok="Yes. do moves to whatever the home note is." data-no="do is not always C. It moves with the key."><button>the note C</button><button>the highest note in the melody</button><button>scale degree 5</button><button>the tonic of the current key</button></div><p class="q"><b>3. Audiation means</b></p>
+<div class="choice" data-q="c3" data-label="3. Audiation means" data-ans="mentally hearing music before producing it" data-ok="Right: hearing it in your head first." data-no="The term is about the inner ear."><button>recording music</button><button>mentally hearing music before producing it</button><button>transcribing a melody</button><button>clapping along to a beat</button></div><p>Do is D. Here is D natural minor going up. Press play, then look at the red note.</p><div class="stf" data-notes="D4 E4 F4 G4 A4 Bb4" data-clef="treble" data-bpm="80" data-voice="voice" data-color="5" ></div><p class="q"><b>4. In D minor with do on D, the red note B-flat is sung as</b></p>
+<div class="choice" data-q="c4" data-label="4. In D minor with do on D, the red note B-flat is sung as" data-ans="le" data-ok="Yes: the sixth note, lowered, is le." data-no="Count the notes: do re me fa sol, then the sixth, lowered a half step."><button>la</button><button>le</button><button>te</button><button>me</button></div><p class="q"><b>5. Which step comes first when preparing to sight-sing?</b></p>
+<div class="choice" data-q="c5" data-label="5. Which step comes first when preparing to sight-sing?" data-ans="Find do: identify the key and mode" data-ok="Right: find do first." data-no="Which step do all the others depend on?"><button>Scan for hard passages</button><button>Identify patterns</button><button>Find do: identify the key and mode</button><button>Feel the beat</button></div><p class="q"><b>6. Curwen hand signs add which dimension to learning pitch?</b></p>
+<div class="choice" data-q="c6" data-label="6. Curwen hand signs add which dimension to learning pitch?" data-ans="kinesthetic (movement)" data-ok="Yes: they add movement to what you see and hear." data-no="The signs are made with your hand, so they add a way of learning by..."><button>kinesthetic (movement)</button><button>harmonic</button><button>dynamic</button><button>rhythmic</button></div><p class="q"><b>7. The syllable le tells you the scale degree is</b></p>
+<div class="choice" data-q="c7" data-label="7. The syllable le tells you the scale degree is" data-ans="lowered a half step compared with major" data-ok="Yes: le is the lowered la." data-no="The vowel e marks a lowered syllable in this system."><button>unchanged from major</button><button>raised a half step</button><button>the leading tone</button><button>lowered a half step compared with major</button></div><p>Do is D. Here is D major going up. The last note is red.</p><div class="stf" data-notes="D4 E4 F#4 A4" data-clef="treble" data-bpm="80" data-voice="voice" data-color="3" ></div><p class="q"><b>8. In D major with do on D, which syllable is the red note A?</b></p>
+<div class="choice" data-q="c8" data-label="8. In D major with do on D, which syllable is the red note A?" data-ans="sol" data-ok="Right: A is the fifth note up from D." data-no="Count up from D: D E F-sharp G A. Which number is A?"><button>sol</button><button>la</button><button>mi</button><button>ti</button></div><p class="q"><b>9. The most important rule when sight-singing is to</b></p>
+<div class="choice" data-q="c9" data-label="9. The most important rule when sight-singing is to" data-ans="keep a steady tempo and keep going" data-ok="Yes: keep the beat going." data-no="Think about what a choir does when one singer slips."><button>stop and fix every wrong note</button><button>sing only the notes you are sure of</button><button>keep a steady tempo and keep going</button><button>study the rhythm before the pitches</button></div><p>Natural minor going up is: do, re, ___, fa, sol, ___, ___, do. Here it is in A minor. Press play.</p><div class="stf" data-notes="A4 B4 C5 D5 E5 F5 G5 A5" data-clef="treble" data-bpm="96" data-voice="voice" ></div><p class="q"><b>10. The three blanks are</b></p>
+<div class="choice" data-q="c10" data-label="10. The three blanks are" data-ans="me, le, te" data-ok="Yes: me, le, te." data-no="All three lowered syllables end in the letter e."><button>mi, la, ti</button><button>me, le, te</button><button>mi, le, ti</button><button>me, la, te</button></div>
+</div>
+
+<div class="next"><button class="btn">Continue to Look Back →</button></div>
+</section>
+<section class="tab" data-title="Look Back">
+
+  <h2>Look back at your first instinct</h2>
+  <div class="act g"><span class="num">6</span><h3>Then and now</h3>
+<p>At the start of the week you wrote how you thought a musician can hear music before singing a note. Here is what you wrote:</p>
+    <div class="key" id="firstGuess"><b class="k">MY FIRST INSTINCT</b><span></span></div>
+<textarea id="ans-firstmem" data-save="firstmem" data-label="My first answer, written from memory" placeholder="At the start I thought..." style="display:none"></textarea>
+    <h3>How would you answer now?</h3>
+    <textarea id="ans-revisit" data-save="revisit" data-label="My answer now: how a musician hears music before singing" placeholder="Now I think..."></textarea>
+    <h3>Which solfege syllable or hand sign is still hardest to remember?</h3>
+    <input type="text" data-save="hardest" data-label="The syllable or hand sign that is still hardest" placeholder="For example: re, because...">
+    <p>How confident do you feel using solfege syllables now?</p>
+    <select data-save="conf2" data-label="Confidence at the end (1 to 5)"><option value="">Choose 1 to 5</option><option>1 · not yet</option><option>2</option><option>3</option><option>4</option><option>5 · very confident</option></select>
+</div>
+  <div class="act g"><span class="num">7</span><h3>Keep going</h3>
+<p>Sight-singing takes perseverance: you keep going even when you make a mistake. Describe one other part of your life where continuing through mistakes helps you grow.</p>
+    <textarea id="ans-persev" data-save="persev" data-label="Another place where continuing through mistakes helps me grow" placeholder="Another place I do this is..."></textarea>
+</div>
+  <div class="act"><span class="num">8</span><h3>Before you turn in</h3>
+<div class="checklist"><label><input type="checkbox"> I scored all eight interval rounds.</label><label><input type="checkbox"> I built, heard, and sang a melody of four to eight syllables.</label><label><input type="checkbox"> I answered all ten checks and wrote my reflections.</label></div>
+<p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p>
+<button class="btn green" id="pdfBtn">📄 Save my PDF</button>
+</div>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>You can now read a melody the way a singer does: find do, feel the beat, scan, spot the patterns, and keep going. A little practice every day builds the skill faster than one long session.</div></div>
+
+</section>
+</main>
+<footer>M/J Music Theory 1 · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="theory.js"></script>
+<script src="deco.js"></script>
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RED='#c8462b';
+function parseSeq(str){const items=[],seq=[],bars=[];str.trim().split(/\s+/).forEach(tok=>{if(tok==='|'){bars.push(items.length-1);return;}
+  const p=tok.split(':'),b=p[1]?+p[1]:1,n=p[0]==='r'?null:(p[0].includes('+')?p[0].split('+'):p[0]);seq.push([n,b]);if(n!==null)items.push({n,beats:b,open:b>=2&&b<4,whole:b>=4});else items.push(null);});
+  return{items,seq,bars};}
+function plainPlay(str,o){const s=parseSeq(str);return T.play(s.seq,o||{});}
+function barsOf(str){const bars=[];let k=-1;str.trim().split(/\s+/).forEach(t=>{if(t==='|')bars.push(k);else if(t.split(':')[0]!=='r')k++;});return bars;}
+function initStaves(root){(root||document).querySelectorAll('.stf:not(.done)').forEach(el=>{el.classList.add('done');
+  const s=parseSeq(el.dataset.notes);const items=[],map=[];const labs=el.dataset.labels?el.dataset.labels.split(/\s+/):null;const hl=el.dataset.color?el.dataset.color.split(',').map(Number):[];
+  let li=0;
+  s.seq.forEach(([n,b],i)=>{if(n===null)return;const it={n,beats:b,open:b>=2&&b<4,whole:b>=4};if(labs){const l=labs[li];it.label=(l==null||l==='_')?'':l.replace(/\./g,' ');}if(hl.includes(li))it.color=RED;items.push(it);map.push(i);li++;});
+  const bars=barsOf(el.dataset.notes);
+  el.api=T.staff(el,items,{clef:el.dataset.clef||'treble',bars});
+  const row=document.createElement('div');row.className='stfbar';
+  const b=document.createElement('button');b.className='btn ghost';b.type='button';b.textContent='▶ Hear it';
+  b.onclick=()=>{const o={bpm:+el.dataset.bpm||80,count:+el.dataset.count||0};if(el.dataset.voice)o.voice=el.dataset.voice;
+    el.api.clear();T.play(s.seq,Object.assign(o,{onnote:i=>{el.api.clear();const j=map.indexOf(i);if(j>=0)el.api.hi(j);},onend:()=>el.api.clear()}));};
+  row.appendChild(b);el.appendChild(row);});}
+function initHear(root){(root||document).querySelectorAll('button.hear:not(.hdone)').forEach(b=>{b.classList.add('hdone');b.onclick=()=>{const o={bpm:+b.dataset.bpm||80,count:+b.dataset.count||0};if(b.dataset.voice)o.voice=b.dataset.voice;plainPlay(b.dataset.play,o);};});}
+function stopAll(){try{T.play([],{})}catch(e){}}
+document.addEventListener('tabshow',stopAll);
+
+const P=LID+':';
+const IV=[['major second',2,'do up to re'],['minor third',3,'do up to me'],['major third',4,'do up to mi'],['perfect fourth',5,'do up to fa'],['perfect fifth',7,'do up to sol'],['octave',12,'do up to the next do']];
+const ref=$('#ivref');IV.forEach(([n,s,sol])=>{const b=document.createElement('button');b.type='button';b.innerHTML='<b>'+n+'</b>'+sol;b.onclick=()=>T.play([['C4',1],[T.name(60+s),1]],{bpm:70});ref.appendChild(b);});
+const ROOTS=[60,62,64,65,67];let rd=0,cur=null,rights=0,firstTry=0,tried=false;
+function newRound(){const root=ROOTS[Math.floor(Math.random()*ROOTS.length)];const ans=IV[Math.floor(Math.random()*IV.length)];
+  const wrong=IV.filter(x=>x!==ans).sort(()=>Math.random()-.5).slice(0,3);const opts=[ans].concat(wrong).sort(()=>Math.random()-.5);
+  cur={root,ans,opts};tried=false;$('#ivn').textContent='Round '+(rd+1)+' of 8';$('#ivmsg').textContent='';
+  const o=$('#ivopts');o.innerHTML='';opts.forEach(x=>{const b=document.createElement('button');b.textContent=x[0];b.onclick=()=>{
+    if(x===cur.ans){b.classList.remove('bad');if(!tried)firstTry++;rights++;rd++;$('#ivmsg').textContent='✓ '+x[0]+' ('+x[2]+').';if(rd<8)setTimeout(newRound,1100);else{$('#ivn').textContent='All 8 rounds done: '+firstTry+' right on the first try.';o.innerHTML='';}}
+    else{tried=true;b.classList.add('bad');$('#ivmsg').textContent='Not yet. Press Hear it again and compare with the cards above.';}};o.appendChild(b);});
+  playIv();}
+function playIv(){if(!cur)return;T.play([[T.name(cur.root),1],[T.name(cur.root+cur.ans[1]),1.5]],{bpm:70});}
+$('#ivhear').onclick=playIv;newRound();
+window.ivDone=()=>rd>=8;
+/* solfege composer */
+const SYL=['do','re','mi','fa','sol','la','ti',"do'"],NT=['C4','D4','E4','F4','G4','A4','B4','C5'];let seq=JSON.parse(localStorage.getItem(P+'seq')||'[]'),heard=false,syApi=null;
+const sb=$('#syBtns');SYL.forEach((s,i)=>{const b=document.createElement('button');b.className='btn ghost';b.textContent=s;b.onclick=()=>{if(seq.length>=8){$('#syMsg').textContent='That is eight notes. Press Undo to change one.';return;}seq.push(i);T.note(NT[i],0,.8,.25,null,'voice');draw();};sb.appendChild(b);});
+function draw(){localStorage.setItem(P+'seq',JSON.stringify(seq));$('#syChips').innerHTML=seq.map(i=>'<span>'+SYL[i]+'</span>').join('')||'<i>Press the syllable buttons to build your melody.</i>';
+  if(seq.length){syApi=T.staff('#syStaff',seq.map(i=>({n:NT[i],label:SYL[i]})),{});}else{$('#syStaff').innerHTML='';syApi=null;}
+  $('#syMsg').textContent=seq.length+' of 4 to 8 notes'+(seq.length>=4&&!heard?'. Now press Hear it.':'.');}
+$('#syUndo').onclick=()=>{seq.pop();draw();};$('#syClear').onclick=()=>{seq=[];heard=false;draw();};
+$('#syHear').onclick=()=>{if(!syApi)return;heard=true;syApi.play({bpm:84,voice:'voice',onend:()=>{$('#syMsg').textContent='Heard. Now sing it with the singing button.';}});};
+$('#sySing').onclick=()=>{if(!syApi)return;heard=true;syApi.play({bpm:84,voice:'voice',count:4});};
+draw();
+window.syDone=()=>seq.length>=4&&seq.length<=8&&heard;
+const fg=localStorage.getItem('mt1-w19-l1:instinct');$('#firstGuess span').textContent=fg&&fg.trim()?fg:'(Nothing saved on this device. Write your first answer from memory in the box below.)';{const fm=document.getElementById('ans-firstmem');if(fm){if(fg&&fg.trim())fm.remove();else fm.style.display='';}}
+window.pdfExtra=()=>{const e=x=>(x||'').replace(/</g,'&lt;');return '<h3>My melody in solfege</h3><p>'+seq.map(i=>SYL[i]).join(' ')+'</p><h3>Interval rounds</h3><p>'+rd+' of 8 done, '+firstTry+' right on the first try</p><h3>My first instinct (Lesson 1)</h3><p>'+e(fg||'')+'</p>';};
+
+initStaves();initHear();})();
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300000-w19-l3", "title": "Lesson 3 \u00b7 Interval Ears, Your Own Melody, and the Check", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false, "selector": "textarea[data-save]"}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300000","tagged":"2026-12-14","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"},{"id":"mo2","state":"MO","label":"Missouri Learning Standards"},{"id":"mo3","state":"MO","label":"Missouri Learning Standards"}],"item":[{"fw":"fl","code":"MU.68.S.1.6","role":"practice"},{"fw":"tx","code":"117.208(c)(2)(C)","role":"practice"},{"fw":"al","code":"1","role":"practice"},{"fw":"ar","code":"CR.1","role":"practice"},{"fw":"mo","code":"MU:Cr1A.6a","role":"practice"},{"fw":"mo2","code":"MU:Cr1A.7a","role":"practice"},{"fw":"mo3","code":"MU:Cr1A.8a","role":"practice"},{"fw":"fl","code":"MU.68.S.3.3","role":"assess"},{"fw":"tx","code":"117.208(c)(2)(D)","role":"assess"},{"fw":"al","code":"9","role":"assess"},{"fw":"ar","code":"PR.5","role":"assess"},{"fw":"mo","code":"MU:Pr4B.6b","role":"assess"},{"fw":"mo2","code":"MU:Pr4B.7b","role":"assess"},{"fw":"mo3","code":"MU:Pr4B.8b","role":"assess"}],"blocks":{"your-name":{"hash":"f7477a10bd2c","tags":[{"fw":"tx","code":"117.208(c)(1)(B)","role":"teach"}]},"name-that-interval":{"hash":"b3f844621d77","tags":[{"fw":"tx","code":"117.208(c)(1)(B)","role":"practice"}]},"ask-dr-cadence":{"hash":"aae788b0ab37","tags":[{"fw":"fl","code":"MU.68.S.1.6","role":"practice"},{"fw":"tx","code":"117.208(c)(2)(C)","role":"practice"},{"fw":"al","code":"1","role":"practice"},{"fw":"ar","code":"CR.1","role":"practice"},{"fw":"mo","code":"MU:Cr1A.6a","role":"practice"},{"fw":"mo2","code":"MU:Cr1A.7a","role":"practice"},{"fw":"mo3","code":"MU:Cr1A.8a","role":"practice"}]},"solfege-and-sight-singing-check":{"hash":"90eacc1144f5","tags":[{"fw":"fl","code":"MU.68.S.3.3","role":"assess"},{"fw":"tx","code":"117.208(c)(2)(D)","role":"assess"},{"fw":"al","code":"9","role":"assess"},{"fw":"ar","code":"PR.5","role":"assess"},{"fw":"mo","code":"MU:Pr4B.6b","role":"assess"},{"fw":"mo2","code":"MU:Pr4B.7b","role":"assess"},{"fw":"mo3","code":"MU:Pr4B.8b","role":"assess"},{"fw":"fl","code":"MU.68.O.2.2","role":"assess"},{"fw":"tx","code":"117.208(c)(1)(B)","role":"assess"}]}}}</script>
+</body></html>
