@@ -24,8 +24,10 @@ function actKey(a) { return tabs.indexOf(a.closest('section.tab')) + ':' + [...a
 function inked(x) { try { return !!(window.OBL && OBL.pad && x.tagName === 'TEXTAREA' && OBL.pad.has('w-' + OBL.boxKey(x))); } catch (e) { return false; } }
 function actDone(a) {
   if (a.dataset.done && window[a.dataset.done]) return !!window[a.dataset.done]();
+  const rc = [...a.querySelectorAll('.rec:not([data-optional])')];
+  if (rc.length && !rc.every(r => localStorage.getItem(LID + ':rec:' + r.dataset.rec))) return false;
   const ch = [...a.querySelectorAll('.choice[data-q]')], tx = [...a.querySelectorAll('textarea, input[type="text"]')];
-  if (!ch.length && !tx.length) return !!touched[actKey(a)];
+  if (!ch.length && !tx.length) return rc.length ? true : !!touched[actKey(a)];
   return ch.every(c => localStorage.getItem(LID + ':q:' + c.dataset.q)) && tx.every(x => x.hasAttribute('data-optional') || x.value.trim() || inked(x));
 }
 function stepDone(s) { return s.acts.every(actDone); }
@@ -189,7 +191,7 @@ function buildPDF() {
     const r = JSON.parse(localStorage.getItem(LID + ':q:' + box.dataset.q) || '{}');
     checks += `<li>${box.dataset.label || box.dataset.q}: ${r.got ? '✓ ' + r.got + ' (' + r.first + ')' : 'not tried'}</li>`;
   });
-  const extra = (window.pdfExtra ? window.pdfExtra() : '');
+  const extra = (window.pdfExtra ? window.pdfExtra() : '') + (window.REC ? REC.pdf() : '');
   const G = gradeNow();
   const gradeBox = `<div class="grade"><div class="gt">Grade to enter: <b>${G.total} / 10</b></div><div class="gd">Graded checks: ${G.quiz} of ${G.quizMax} points (${G.first} right on the first try, ${G.later} right after another try, ${G.missed} not answered correctly, out of ${G.n}). Lesson work finished: ${G.work} of ${G.workMax} points (${G.stepsDone} of ${G.steps} steps).</div></div>`;
   const w = window.open('', '_blank');
@@ -246,4 +248,43 @@ window.LISTEN = (function () {
     return d;
   }
   return { state, link, panel };
+})();
+
+
+/* ---------- Recorder: the student records on the page, saves the file, and uploads it with the PDF ----------
+   Markup: <div class="rec" data-rec="key" data-label="What is recorded" [data-optional]></div> inside an .act
+   The recording is kept in this browser (IndexedDB) until the student saves it as a file. */
+window.REC = (function () {
+  const DB = 'optima-rec'; let dbp = null;
+  const db = () => dbp || (dbp = new Promise((res, rej) => { const r = indexedDB.open(DB, 1); r.onupgradeneeded = () => r.result.createObjectStore('r'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }));
+  const put = (k, v) => db().then(d => new Promise(res => { const t = d.transaction('r', 'readwrite'); t.objectStore('r').put(v, k); t.oncomplete = res; }));
+  const get = k => db().then(d => new Promise(res => { const q = d.transaction('r').objectStore('r').get(k); q.onsuccess = () => res(q.result); q.onerror = () => res(null); }));
+  const mime = () => { const c = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm', 'audio/ogg']; for (const m of c) if (window.MediaRecorder && MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) return m; return ''; };
+  const ext = t => /mp4/.test(t) ? 'm4a' : /ogg/.test(t) ? 'ogg' : 'webm';
+  const fmt = s => Math.floor(s / 60) + ':' + String(Math.round(s % 60)).padStart(2, '0');
+  const short = (LID || 'lesson').replace(/^mt2-/, '');
+  function init(box) {
+    const key = box.dataset.rec, id = LID + ':rec:' + key;
+    box.innerHTML = '<div class="rec-ui" style="border:2px solid #14284b;border-radius:14px;padding:14px 16px;background:#f6f8fc"><div class="btnrow"><button class="btn" data-r="go">● Record</button> <button class="btn ghost" data-r="stop" disabled>■ Stop</button> <span class="rec-t" style="font-weight:700;margin-left:8px"></span></div><audio controls style="width:100%;margin-top:10px;display:none"></audio><div class="btnrow" style="margin-top:8px"><button class="btn green" data-r="save" disabled>⬇ Save my recording</button></div><p class="small rec-msg" aria-live="polite" style="margin:8px 0 0"></p><p class="small" style="margin:6px 0 0">Upload the saved file to this lesson\'s assignment together with your PDF. You may instead record straight into the assignment in Canvas, or upload a recording from a phone voice-memo app.</p></div>';
+    const $b = n => box.querySelector('[data-r="' + n + '"]'), au = box.querySelector('audio'), t = box.querySelector('.rec-t'), msg = box.querySelector('.rec-msg');
+    let rec = null, chunks = [], t0 = 0, tick = null, blob = null, secs = 0;
+    const show = (b, s) => { blob = b; secs = s; au.src = URL.createObjectURL(b); au.style.display = 'block'; $b('save').disabled = false; t.textContent = 'Recorded ' + fmt(s); };
+    get(id).then(v => { if (v && v.blob) { show(v.blob, v.secs || 0); if (localStorage.getItem(id)) msg.textContent = 'Saved as a file. Remember to upload it.'; } });
+    $b('go').onclick = async () => {
+      if (!navigator.mediaDevices || !window.MediaRecorder) { msg.textContent = 'This browser cannot record here. Record on a phone voice-memo app and upload that file to the assignment.'; return; }
+      let st; try { st = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch (e) { msg.textContent = 'The microphone is blocked or missing. Allow the microphone and try again, or record on a phone and upload that file.'; return; }
+      const m = mime(); rec = new MediaRecorder(st, m ? { mimeType: m } : undefined); chunks = [];
+      rec.ondataavailable = e => e.data.size && chunks.push(e.data);
+      rec.onstop = () => { st.getTracks().forEach(x => x.stop()); clearInterval(tick); const b = new Blob(chunks, { type: rec.mimeType || m || 'audio/webm' }); const s = (Date.now() - t0) / 1000; show(b, s); localStorage.removeItem(id); put(id, { blob: b, secs: s }); msg.textContent = 'Listen back. Record again if you want, then save it.'; $b('go').disabled = false; $b('stop').disabled = true; $b('go').textContent = '● Record again'; };
+      rec.start(); t0 = Date.now(); $b('go').disabled = true; $b('stop').disabled = false; msg.textContent = 'Recording...'; tick = setInterval(() => t.textContent = '● ' + fmt((Date.now() - t0) / 1000), 250);
+    };
+    $b('stop').onclick = () => rec && rec.state !== 'inactive' && rec.stop();
+    $b('save').onclick = () => { if (!blob) return; const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = short + '-' + key + '.' + ext(blob.type); document.body.appendChild(a); a.click(); a.remove(); localStorage.setItem(id, JSON.stringify({ file: a.download, secs: Math.round(secs) })); msg.textContent = 'Saved as ' + a.download + '. Upload it to the assignment with your PDF.'; document.dispatchEvent(new Event('input')); };
+  }
+  function pdf() {
+    const boxes = [...document.querySelectorAll('.rec')]; if (!boxes.length) return '';
+    return '<h3>My recordings</h3><ul>' + boxes.map(b => { const v = JSON.parse(localStorage.getItem(LID + ':rec:' + b.dataset.rec) || 'null'); return '<li>' + (b.dataset.label || b.dataset.rec) + ': ' + (v ? 'saved as <b>' + v.file + '</b> (' + fmt(v.secs) + '), uploaded with this PDF' : (b.hasAttribute('data-optional') ? 'not recorded (optional)' : 'not recorded')) + '</li>'; }).join('') + '</ul><p class="small">Teacher: the recording is a separate file in this submission. Open it in SpeedGrader to listen.</p>';
+  }
+  document.querySelectorAll('.rec[data-rec]').forEach(init);
+  return { pdf };
 })();
