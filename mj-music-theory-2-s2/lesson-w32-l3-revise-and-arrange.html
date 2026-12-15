@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 3 · Revise and Arrange</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.btn{font-size:16px}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+.btnrow label{font-weight:600}
+select,input[type=text]{font:inherit;font-size:17px;padding:6px 8px;border:2px solid var(--line);border-radius:8px;background:#fff}
+.msg{min-height:28px;font-weight:600;color:var(--navy);margin:8px 0}.msg.bad{color:var(--no)}.msg.good{color:var(--ok)}
+.res{background:var(--navy-l);border-radius:10px;padding:10px 14px;margin:8px 0;font-size:17px;min-height:26px}
+table.t2{border-collapse:collapse;width:100%;margin:10px 0;background:#fff}
+table.t2 th,table.t2 td{border:1.5px solid var(--line);padding:8px 10px;text-align:left;font-size:16px;vertical-align:top}
+table.t2 th{background:var(--navy-l);color:var(--navy)}
+table.t2 tr.hl td{background:var(--red-l)}
+.tw{overflow-x:auto}
+select,input[type=text],textarea{max-width:100%}
+.tab svg,.tab img{max-width:100%}
+.pill{display:inline-block;border:2px solid var(--navy);border-radius:999px;padding:6px 14px;font-weight:700;color:var(--navy);background:#fff;font-size:16px}
+.pill.red{border-color:var(--red);color:var(--red)}
+details.card2{border:2px solid var(--line);border-radius:12px;background:#fff;margin:8px 0;padding:8px 14px}
+details.card2 summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:17px}
+.sbtn{font:600 16px/1 inherit;font-family:inherit;padding:10px 14px;border-radius:999px;border:2px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer;margin:3px}
+.sbtn.on{background:var(--navy);color:#fff}
+.sbtn.go{border-color:var(--red);color:var(--red)}
+.sbtn.go.on{background:var(--red);color:#fff}
+.sbtn:disabled{opacity:.45;cursor:not-allowed}
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin:12px 0}
+.flow .st{flex:1 1 180px;border:2px solid var(--navy);border-radius:12px;background:#fff;padding:10px 12px;font-size:16px}
+.flow .st b{display:block;color:var(--red);font-size:16px;letter-spacing:1px}
+.modes7{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.modes7 div{border:2px solid var(--line);border-radius:12px;background:#fff;padding:8px 10px;font-size:16px}
+.modes7 div b{display:block;color:var(--navy);font-size:18px}
+.modes7 div.r{border-color:var(--red);background:var(--red-l)}
+.rubric td,.rubric th{font-size:16px}
+.cset{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:10px 0}
+.cset label{display:block;font-weight:600;margin-bottom:4px}
+.pages{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.gridwrap{overflow-x:auto;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:8px}
+.pg{display:grid;grid-template-columns:70px repeat(16,minmax(34px,1fr));gap:2px;min-width:720px;align-items:stretch}
+.pg .rl{font-weight:700;color:var(--navy);font-size:16px;display:flex;align-items:center;padding-left:2px}
+.pg .rl.tonic{color:var(--red)}
+.pg .bh{grid-column:span 4;text-align:center;font-weight:700;color:var(--navy);border-bottom:3px solid var(--navy);font-size:16px;padding:2px}
+.pg .c{height:30px;border:1px solid var(--line);background:#fbf8f1;border-radius:4px;cursor:pointer;padding:0}
+.pg .c.b0{border-left:3px solid var(--navy)}
+.pg .c.on{background:var(--red);border-color:var(--red)}
+.pg .c.hd.on{background:var(--navy);border-color:var(--navy)}
+.pg .c.hold-cell{background:#e8edf6}
+.pg .c.now{outline:3px solid #f0a43a;outline-offset:-2px}
+.chrow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0}
+.chrow label{display:block;font-weight:600;font-size:16px}
+.chrow select{width:100%}
+@media(max-width:760px){.chrow{grid-template-columns:1fr 1fr}}
+.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:10px 0}
+.slots>div{border:2px solid var(--line);border-radius:12px;background:#fff;padding:8px 12px}
+.slots label{display:block;font-weight:600;font-size:16px;margin:4px 0 2px}
+.slots select{width:100%}
+.reqs{list-style:none;padding:0;margin:8px 0}.reqs li{padding:5px 8px 5px 34px;position:relative;font-size:17px}
+.reqs li::before{content:"○";position:absolute;left:8px;color:var(--muted)}
+.reqs li.ok::before{content:"✓";color:var(--ok);font-weight:700}.reqs li.no::before{content:"✗";color:var(--no);font-weight:700}
+
+</style></head>
+<body data-lesson="mt2-w32-l3" data-hero="img/w32-beethoven-autograph.jpg" data-hero-credit="Image: Ludwig van Beethoven, handwritten score of Symphony No. 5, via Wikimedia Commons. Public domain.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · M/J MUSIC THEORY 2</div><h1><a href="index.html" title="Back to the semester map">Lesson 3 · Revise and Arrange</a></h1><div class="meta">Week 32 · Multi-Section Composition · Lesson 3 of 4 · 10 points · about 40 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Revise">
+<h2>Revision: from draft to finished piece</h2><div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to revise my sections by checking voice leading, rhythm, shape and formal clarity.</li><li>I will be able to arrange my sections into a form of 32 to 48 measures with a varied return.</li><li>I will be able to hear my whole form and check that its contrast and cadences meet the requirements.</li></ul></div><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Revision is the step most students skip, and it is the step that separates a draft from a finished piece. When you finish the first complete draft, stop. Then return to it and listen, or play it through, with fresh ears. Here is what to check.</div></div><p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p><div class="modes7"><div><b>Voice leading</b>Each voice line sounds musical alone. No parallel octaves or fifths in outer voices. No large awkward leaps without resolution.</div><div><b>Rhythmic clarity</b>The meter is clear throughout. Syncopation and complex rhythms are intentional, not accidental. Holds are placed where you meant them.</div><div><b>Climax and shape</b>The piece builds somewhere. There is a highest pitch, a loudest moment, or a harmonic peak. It does not stay at the same intensity from beginning to end.</div><div><b>Formal clarity</b>A listener can hear where Section A ends and Section B begins. The boundary is a real musical moment, not just a blank measure.</div></div><div class="act g" data-done="revDone"><span class="num">1</span><h3>Revise with the studio</h3><p>Your sections from Lesson 2 are here. Listen to each one, change what you want to change, and keep playing it back. Each section is 8 measures.</p><div class="btnrow" id="secTabs" aria-label="Sections"></div>
+<div class="cset"><div><label for="c-key">Key</label><select id="c-key"></select></div><div><label for="c-mode">Scale or mode</label><select id="c-mode"></select></div><div><label for="c-tempo">Tempo</label><select id="c-tempo"><option value="slow">Slow</option><option value="medium">Medium</option><option value="fast">Fast</option></select></div><div><label for="c-tex">Texture</label><select id="c-tex"><option value="both">Melody and chords</option><option value="mel">Melody alone</option><option value="chd">Chords alone</option></select></div></div>
+<p id="clrBox" role="alert" hidden><b id="clrMsg">This will clear your melody.</b> <button class="btn" id="clrYes">Clear it</button> <button class="btn ghost" id="clrNo">Keep my melody</button></p>
+<div class="res" id="scaleinfo" aria-live="polite"></div>
+<div class="pages" id="pages"></div>
+<div class="gridwrap"><div class="pg" id="pg"></div></div>
+<div class="chrow" id="chrow"></div>
+<div class="ctl"><button class="sbtn go" id="bPlay">▶ Play this section</button><button class="sbtn" id="bPhrase">▶ Play these 4 bars</button><button class="sbtn" id="bMel">▶ Melody alone</button><button class="sbtn" id="bChd">▶ Chords alone</button><button class="sbtn" id="bStop">■ Stop</button><button class="sbtn" id="bClear">Clear these 4 bars</button></div>
+<div class="ctl"><button class="sbtn" id="bCheck">Check melody against chords</button><button class="sbtn" id="bCad">Check my cadence</button></div>
+<div class="res" id="status" aria-live="polite">Place notes, then press Play.</div><div class="res" id="checkout" aria-live="polite">The melody check will appear here.</div><div class="res" id="cadout" aria-live="polite">The cadence check will appear here.</div></div><div class="act g"><span class="num">2</span><h3>What you listen for first</h3><p>When you revise a composition, what are the first things you listen for? Choose the approach that fits you best.</p><select id="rvpick" data-save="revpick" data-label="What I listen for first when I revise"><option value="">Choose one</option><option>I listen for awkward voice leading first: lines that feel uncomfortable to sing.</option><option>I listen for cadences: do they land in the right place and with the right weight?</option><option>I listen for whether the two sections actually sound different: whether contrast is audible.</option><option>I listen for shape: whether the piece builds somewhere and then resolves.</option></select><h3>One specific revision</h3><p>Describe one change you made during drafting and explain why you made it. Give the section and the measures.</p><textarea id="ans-revlog" data-save="revlog" data-label="One specific revision I made and why" placeholder="In Section ..., measures ..., I changed ... because..."></textarea><h3>Write it in notation (optional)</h3><p>If you like, write your melody on a staff by hand. Choose <b>Write by hand</b> to draw with a stylus or your finger, or <b>Add a photo</b> of staff paper. Typing your note names works too.</p><textarea id="ans-notation" data-save="notation" data-optional data-label="My piece in notation (optional)" placeholder="Optional: note names, bar by bar. Or choose Write by hand."></textarea></div><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="Use Melody alone and Chords alone under the grid. Each plays only that part of the section.">How do I hear one line alone?</button><button data-a="Change some notes so the line moves, and check that it still lands on chord tones on strong beats.">How do I fix a boring line?</button><button data-a="Yes. Use the Section C button. You do not have to use it.">Can I add Section C?</button></div><div class="ans"></div></details><div class="next"><button class="btn">Continue to Arrange the Form →</button></div>
+</section>
+<section class="tab" data-title="Arrange the Form">
+<h2>Arrange the form</h2><p>Now put your sections in order. Each slot below plays one 8-measure section. Repeats count toward the length. At least one return must be varied: change the register, the tempo or the sound the second time.</p><p>Your piece must meet all of the following:</p><ul><li>At least two contrasting sections; each section must have a clear tonal center</li><li>The contrasting section differs from Section A in at least two parameters (key/mode, texture, tempo, register, or harmonic language)</li><li>Each voice line has been sung or played individually to check for awkward leaps or parallel motion problems</li><li>Each section ends with an appropriate cadence (half cadence, authentic cadence, or plagal cadence); the final cadence is the strongest in the piece</li></ul><div class="act g" data-done="arrDone"><span class="num">3</span><h3>Build your form</h3><div class="slots" id="slots"></div><div class="res" id="formline">Form: (empty). Measures: 0.</div><ul class="reqs" id="reqs"><li id="q1">The form is 32 to 48 measures long.</li><li id="q2">At least two different sections are used.</li><li id="q3">A section returns and the return is varied.</li><li id="q4">Two sections differ in at least two parameters.</li><li id="q5">Every section ends with a cadence, and the last one is the strongest.</li><li id="q6">Every section used has notes in at least 6 of its 8 measures.</li></ul><div class="btnrow"><button class="btn green" id="fPlay">▶ Play the whole form</button><button class="btn ghost" id="fStop">■ Stop</button></div><div class="res" id="fnow" aria-live="polite">Press play to hear your whole form.</div></div><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="The same section played again with a change: an octave higher or lower, faster or slower, or with a different sound for the melody.">What counts as a varied return?</button><button data-a="The check compares the first two different sections you used. It counts key or mode, tempo, texture, register and harmonic language. Change at least two of them.">Why does it say my contrast is not enough?</button><button data-a="The last cadence should be at least as strong as the others. An authentic cadence is the strongest, then plagal, then half.">What does the last cadence have to be?</button></div><div class="ans"></div></details><div class="next"><button class="btn">Continue to Check →</button></div>
+</section>
+<section class="tab" data-title="Check">
+<h2>Check your understanding</h2><div class="act g"><span class="num">4</span><h3>Graded checks</h3><p>A listener can hear where Section A ends and Section B begins. Which revision check is this?</p><div class="choice" data-q="r1" data-label="Which revision check" data-ans="Formal clarity" data-ok="Yes. Formal clarity means the boundary between sections is a real musical moment." data-no="Which check is about hearing the sections as separate?"><button>Voice leading</button><button>Formal clarity</button><button>Rhythmic clarity</button><button>Climax and shape</button></div><p>Which description fits a good revision?</p><div class="choice" data-q="r2" data-label="What revision means" data-ans="An intentional change, such as strengthening the climax or fixing an awkward line" data-ok="Yes. A revision should be intentional, not random change." data-no="A revision has a reason. Which choice has one?"><button>An intentional change, such as strengthening the climax or fixing an awkward line</button><button>Random changes until it sounds different</button><button>Deleting the cadences to make it simpler</button><button>Making the whole piece louder</button></div><p>A form is A, A, B, A with every section 8 measures long. How many measures is it in all?</p><div class="choice" data-q="r3" data-label="Length of a form" data-ans="32" data-ok="Yes. Four sections of 8 measures is 32, and repeats count." data-no="Count the sections, then multiply by 8."><button>24</button><button>28</button><button>32</button><button>40</button></div><p>In the form A, B, A with every section 8 measures long, in which measure does the return of A begin?</p><div class="choice" data-q="r4" data-label="Where the return begins" data-ans="Measure 17" data-ok="Yes. A takes measures 1 to 8, B takes 9 to 16, and the return starts at 17." data-no="A uses 1 to 8 and B uses the next 8. What is the next measure?"><button>Measure 9</button><button>Measure 16</button><button>Measure 24</button><button>Measure 17</button></div></div><div class="act"><span class="num">5</span><h3>Before you turn in</h3><div class="checklist"><label><input type="checkbox"> I revised my sections and wrote one specific change.</label><label><input type="checkbox"> I arranged my form and it meets the checklist.</label><label><input type="checkbox"> I heard my whole form.</label><label><input type="checkbox"> I answered every graded check.</label></div><p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p><p><label><b>Your name</b> <input type="text" data-save="name" placeholder="First and last name"></label></p>
+    <button class="btn green" id="pdfBtn">📄 Save my PDF</button></div>
+</section>
+</main>
+<footer>M/J Music Theory 2 · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="theory.js"></script>
+<script src="deco.js"></script>
+<script>
+(function(){
+  const P='mt2-w32-l3:';
+  /* ===== shared helpers: spelling, modes, chords, player ===== */
+  const LET='CDEFGAB', PCV={C:0,D:2,E:4,F:5,G:7,A:9,B:11}, MAJ=[0,2,4,5,7,9,11];
+  const MODES={ionian:{n:'Ionian',alt:{}},dorian:{n:'Dorian',alt:{3:-1,7:-1}},phrygian:{n:'Phrygian',alt:{2:-1,3:-1,6:-1,7:-1}},lydian:{n:'Lydian',alt:{4:1}},mixolydian:{n:'Mixolydian',alt:{7:-1}},aeolian:{n:'Aeolian',alt:{3:-1,6:-1,7:-1}},locrian:{n:'Locrian',alt:{2:-1,3:-1,5:-1,6:-1,7:-1}}};
+  const semis=(mode,i)=>{ const d=((i%7)+7)%7, o=Math.floor(i/7); return MAJ[d]+(MODES[mode].alt[d+1]||0)+12*o; };
+  function spell(li,midi){ const l=((li%7)+7)%7; let acc=(((midi-PCV[LET[l]])%12)+12)%12; if(acc>6) acc-=12; const a={1:'#',2:'##',0:'','-1':'b','-2':'bb'}[acc]; if(a===undefined) throw new Error('cannot spell '+midi); return LET[l]+a+(Math.floor((midi-acc)/12)-1); }
+  const tonicMidi=t=>60+PCV[t[0]]+(t[1]==='#'?1:t[1]==='b'?-1:0);
+  function degNote(tonic,mode,i,oct){ oct=oct||0; const li=LET.indexOf(tonic[0])+i, m=tonicMidi(tonic)+semis(mode,i)+12*oct; return {name:spell(li,m),midi:m}; }
+  function scaleOf(tonic,mode){ return [0,1,2,3,4,5,6,7].map(i=>degNote(tonic,mode,i)); }
+  const pretty=n=>n.replace(/-?\d+$/,'').replace(/##/,'𝄪').replace(/#/,'♯').replace(/^([A-G])bb$/,'$1♭♭').replace(/^([A-G])b$/,'$1♭');
+  const BASE=['I','II','III','IV','V','VI','VII'];
+  function roman(mode,deg,q,sev){ let s=BASE[deg-1]; if(q==='min'||q==='dim') s=s.toLowerCase(); if(q==='dim') s+='°'; if((mode==='mixolydian'||mode==='dorian')&&(MODES[mode].alt[deg]||0)<0) s='♭'+s; if(sev) s+='7'; return s; }
+  function chordOf(tonic,mode,spec,oct){ const s=typeof spec==='number'?{deg:spec}:spec, i0=s.deg-1, ks=[0,2,4].concat(s.seventh?[6]:[]); oct=(oct===undefined?-1:oct);
+    const ns=ks.map(k=>{ let m=tonicMidi(tonic)+semis(mode,i0+k)+12*oct; if(s.harm&&k===2) m+=1; return {name:spell(LET.indexOf(tonic[0])+i0+k,m),midi:m}; });
+    const d1=ns[1].midi-ns[0].midi, d2=ns[2].midi-ns[1].midi, q=d1===4&&d2===3?'maj':d1===3&&d2===4?'min':d1===3&&d2===3?'dim':'aug';
+    const root=pretty(ns[0].name), suf=(s.seventh?(q==='maj'?'7':q==='min'?'m7':'?'):(q==='maj'?'':q==='min'?'m':q)), q2=s.harm?'maj':q;
+    return {notes:ns.map(x=>x.name),midis:ns.map(x=>x.midi),sym:root+suf,rom:roman(mode,s.deg,q2,s.seventh),q:q2,deg:s.deg,seventh:!!s.seventh,harm:!!s.harm}; }
+  /* ===== player: events [beat, kind, what, beats, vol, voice] kinds n note, c chord, x clap, k click ===== */
+  let CUR=null;
+  function halt(){ if(CUR){ CUR.stop(); CUR=null; } try{ T.play([],{}).stop(); }catch(e){} }
+  function go(evs,bpm,o){ o=o||{}; halt(); const c=ac(), sec=60/bpm, t0=c.currentTime+.12, m=c.createGain(); m.gain.value=1; m.connect(c.destination); const timers=[]; let end=0;
+    evs.forEach(e=>{ const b=e[0],k=e[1],w=e[2],d=e[3]||1,v=e[4],vo=e[5], t=t0+b*sec; end=Math.max(end,b+d);
+      if(k==='n') T.note(w,t,d*sec*.95,v||.22,m,vo||'piano'); else if(k==='c') T.chord(w,t,d*sec*.95,v||.2,m,vo||'organ'); else if(k==='x') T.clap(t,v||.5,m); else if(k==='k') T.click(t,!!w,m);
+      if(o.on) timers.push(setTimeout(()=>o.on(b,e),Math.max(0,(t-c.currentTime)*1000))); });
+    const h={dur:end*sec, stop(){ try{ m.gain.cancelScheduledValues(c.currentTime); m.gain.setValueAtTime(0,c.currentTime); }catch(e){} timers.forEach(clearTimeout); if(CUR===h) CUR=null; }};
+    timers.push(setTimeout(()=>{ if(CUR===h) CUR=null; if(o.end) o.end(); },Math.max(0,(t0+end*sec-c.currentTime)*1000)+90));
+    return CUR=h; }
+  const seqEv=(notes,bpm,per)=>notes.map((n,i)=>[i*(per||1),'n',n,per||1,.24,'piano']);
+  const $=id=>document.getElementById(id);
+  const lsRead=k=>{ try{ return localStorage.getItem(k); }catch(e){ return null; } };
+  document.addEventListener('tabshow',halt);
+  function scaleItems(tonic,mode){ return scaleOf(tonic,mode).map((x,i)=>{ const d=i%7+1, a=i<7?(MODES[mode].alt[d]||0):0; return {n:x.name,label:(a<0?'♭':a>0?'♯':'')+d,color:a?'#c8462b':undefined}; }); }
+  const chordBox=(c,i)=>'<span class="lbx" data-i="'+i+'"><b>'+c.rom+'</b><small>'+c.sym+'</small></span>';
+
+  const SEEDKEY='mt2-w32-l2:comp';
+  /* ===== multi-section composing studio ===== */
+  const SECS=['A','B','C'], MODEOPT=[['ionian','Major'],['aeolian','Natural minor'],['dorian','Dorian'],['mixolydian','Mixolydian']], KEYOPT=['C','D','E','F','G','A'];
+  const CSPEC={ionian:[1,2,4,5,{deg:5,seventh:true},6],aeolian:[1,3,4,5,{deg:5,harm:true},6,7],dorian:[1,3,4,5,7],mixolydian:[1,2,4,5,7]};
+  const TEMPOS={slow:72,medium:96,fast:120}, TEXN={both:'Melody and chords',mel:'Melody alone',chd:'Chords alone'};
+  const ROWIDX=[7,6,5,4,3,2,1,0,-1,-2];
+  function defSec(k,m,t,x){ return {key:k,mode:m,tempo:t,tex:x||'both',cells:Array(32).fill(-1),ch:Array(8).fill(0)}; }
+  let D=null; const CK=P+'comp';
+  function seedFrom(k){ const v=lsRead(k); try{ return v?JSON.parse(v):null; }catch(e){ return null; } }
+  function loadD(){ D=seedFrom(CK); if(!D&&typeof SEEDKEY!=='undefined') D=seedFrom(SEEDKEY);
+    if(!D){ const ak=lsRead('mt2-w32-l1:ak')||'C', am=lsRead('mt2-w32-l1:am')||'ionian', bk=lsRead('mt2-w32-l1:bk')||ak, bm=lsRead('mt2-w32-l1:bm')||'aeolian';
+      D={sec:{A:defSec(ak,am,'medium'),B:defSec(bk,bm,'slow'),C:defSec(ak,am,'medium')},cur:'A',solo:{mel:0,chd:0},played:{A:0,B:0,C:0}}; if(bk===ak&&bm===am) D.sec.B.tempo='slow'; }
+    D.sec.A&&0; }
+  loadD();
+  let page=0, rows=[], chords=[];
+  const S=()=>D.sec[D.cur];
+  function rebuild(){ const s=S(); rows=ROWIDX.map(i=>{ const n=degNote(s.key,s.mode,i); return {i:i,name:n.name,midi:n.midi}; });
+    chords=CSPEC[s.mode].map(sp=>chordOf(s.key,s.mode,sp)); if(s.ch.some(i=>i>=chords.length)) s.ch=s.ch.map(i=>i>=chords.length?0:i);
+    $('scaleinfo').innerHTML='<b>Section '+D.cur+': '+s.key+' '+MODES[s.mode].n+'</b>: '+scaleOf(s.key,s.mode).slice(0,7).map(x=>pretty(x.name)).join(' ');
+    $('c-key').value=s.key; $('c-mode').value=s.mode; $('c-tempo').value=s.tempo; $('c-tex').value=s.tex;
+    document.querySelectorAll('#secTabs .sbtn').forEach(b=>b.classList.toggle('on',b.dataset.s===D.cur)); draw(); }
+  const sv=()=>{ localStorage.setItem(CK,JSON.stringify(D)); localStorage.setItem(P+'play',JSON.stringify(playData())); };
+  function isHeld(cell,ri){ const s=S(); let j=cell; while(j>=0&&s.cells[j]===-2) j--; return j>=0&&s.cells[j]===ri; }
+  function draw(){ const pg=$('pg'), s=S(); pg.innerHTML=''; const base=page*16;
+    pg.insertAdjacentHTML('beforeend','<div></div>'); for(let b=0;b<4;b++) pg.insertAdjacentHTML('beforeend','<div class="bh">Bar '+(page*4+b+1)+'</div>');
+    const mk=(label,cls,ri)=>{ const l=document.createElement('div'); l.className='rl '+cls; l.textContent=label; pg.appendChild(l);
+      for(let i=0;i<16;i++){ const c=document.createElement('button'); const cell=base+i, v=s.cells[cell]; c.className='c b'+(i%4===0?'0':'')+(ri==='hold'?' hd':''); c.dataset.i=i;
+        c.setAttribute('aria-label',(ri==='hold'?'Hold':rows[ri].name)+', bar '+(Math.floor(cell/4)+1)+' beat '+(cell%4+1));
+        if((ri==='hold'&&v===-2)||(ri!=='hold'&&v===ri)) c.classList.add('on'); else if(ri!=='hold'&&v===-2&&isHeld(cell,ri)) c.classList.add('hold-cell');
+        c.onclick=()=>{ if(ri==='hold') s.cells[cell]=(v===-2?-1:-2); else { s.cells[cell]=(v===ri?-1:ri); T.note(rows[ri].midi,0,.8,.25); } sv(); draw(); status(); }; pg.appendChild(c); } };
+    rows.forEach((r,ri)=>mk(pretty(r.name)+r.name.match(/\d+$/)[0],r.i%7===0?'tonic':'',ri)); mk('hold','hold','hold');
+    const cr=$('chrow'); cr.innerHTML=''; for(let b=0;b<4;b++){ const bar=page*4+b, d=document.createElement('div'); d.innerHTML='<label for="ch'+bar+'">Chord, bar '+(bar+1)+'</label>';
+      const sl=document.createElement('select'); sl.id='ch'+bar; chords.forEach((c,i)=>{ const o=document.createElement('option'); o.value=i; o.textContent=c.rom+' ('+c.sym+')'+(c.harm?' (raised 7th, from harmonic minor)':''); sl.appendChild(o); }); sl.value=s.ch[bar]; sl.onchange=()=>{ s.ch[bar]=+sl.value; sv(); T.chord(chords[+sl.value].midis,0,1.4,.22); status(); }; d.appendChild(sl); cr.appendChild(d); }
+    document.querySelectorAll('#pages button').forEach((b,i)=>b.classList.toggle('on',i===page)); }
+  for(let i=0;i<2;i++){ const b=document.createElement('button'); b.className='sbtn'; b.textContent='Bars '+(i*4+1)+' to '+(i*4+4); b.onclick=()=>{ page=i; draw(); }; $('pages').appendChild(b); }
+  SECS.forEach(k=>{ const b=document.createElement('button'); b.className='sbtn go'; b.dataset.s=k; b.textContent='Section '+k+(k==='C'?' (optional)':''); b.onclick=()=>{ D.cur=k; sv(); page=0; rebuild(); status(); }; $('secTabs').appendChild(b); });
+  function mel(sec){ const out=[]; const rw=ROWIDX.map(i=>degNote(sec.key,sec.mode,i)); for(let i=0;i<32;i++){ const v=sec.cells[i]; if(v>=0) out.push({beat:i,name:rw[v].name,midi:rw[v].midi,len:1}); else if(v===-2&&out.length&&out[out.length-1].beat+out[out.length-1].len===i) out[out.length-1].len++; } return out; }
+  function barsFilled(sec){ let n=0; for(let b=0;b<8;b++) if(sec.cells.slice(b*4,b*4+4).some(v=>v>=0)) n++; return n; }
+  function chordsOf(sec){ return CSPEC[sec.mode].map(sp=>chordOf(sec.key,sec.mode,sp)); }
+  /* events in seconds (bpm 60 = 1 beat per second); returns {evs,dur} */
+  function secEvents(sec,t0,o){ o=o||{}; const bs=60/((TEMPOS[sec.tempo])*(o.mult||1)), evs=[], cs=chordsOf(sec), tex=o.tex||sec.tex, wantM=o.only?o.only==='mel':tex!=='chd', wantC=o.only?o.only==='chd':tex!=='mel', sh=o.shift||0;
+    if(wantM) mel(sec).forEach(n=>evs.push([t0+n.beat*bs,'n',n.midi+sh,n.len*bs,.22*(o.mv||1),o.mvoice||'piano']));
+    if(wantC) for(let b=0;b<8;b++){ const c=cs[sec.ch[b]]; evs.push([t0+b*4*bs,'c',c.midis,3.9*bs,.16*(o.cv||1),'organ']); evs.push([t0+b*4*bs,'n',c.midis[0]-12,3.9*bs,.16*(o.cv||1),'piano']); }
+    return {evs:evs,dur:32*bs,bs:bs}; }
+  function stopUI(){ document.querySelectorAll('.pg .c.now').forEach(c=>c.classList.remove('now')); }
+  function playSec(from,to,only){ const s=S(), r=secEvents(s,4*(60/TEMPOS[s.tempo]),{only:only}); const bs=r.bs, evs=r.evs.filter(e=>e[0]>=4*bs+from*4*bs-1e-6&&e[0]<4*bs+to*4*bs-1e-6).map(e=>[e[0]-from*4*bs,e[1],e[2],e[3],e[4],e[5]]);
+    for(let k=0;k<4;k++) evs.push([k*bs,'k',k===0,.1]); for(let i=from*4;i<to*4;i++) evs.push([4*bs+(i-from*4)*bs,'m',i]);
+    D.played[D.cur]=1; sv(); status();
+    go(evs,60,{on:(t,e)=>{ if(e[1]!=='m') return; const i=e[2], pgn=Math.floor(i/16); if(pgn!==page){ page=pgn; draw(); } stopUI(); document.querySelectorAll('.pg .c[data-i="'+(i%16)+'"]').forEach(x=>x.classList.add('now')); },end:stopUI}); }
+  $('bPlay').onclick=()=>{ page=0; draw(); playSec(0,8); };
+  $('bPhrase').onclick=()=>playSec(page*4,page*4+4);
+  $('bMel').onclick=()=>{ D.solo.mel=1; sv(); playSec(0,8,'mel'); }; $('bChd').onclick=()=>{ D.solo.chd=1; sv(); playSec(0,8,'chd'); };
+  $('bStop').onclick=()=>{ halt(); stopUI(); };
+  $('bClear').onclick=()=>{ const s=S(); for(let i=page*16;i<page*16+16;i++) s.cells[i]=-1; sv(); draw(); status(); };
+  function guard(msg,apply){ return e=>{ const nv=e.target.value, box=$('clrBox'), s=S(); if(!s.cells.some(x=>x!==-1)){ box.hidden=true; apply(nv); return; } $('clrMsg').textContent=msg; box.hidden=false; $('clrYes').onclick=()=>{ box.hidden=true; apply(nv); rebuild(); }; $('clrNo').onclick=()=>{ box.hidden=true; rebuild(); }; }; }
+  $('c-key').onchange=guard('Changing the key will clear this section\'s melody.',v=>{ const s=S(); s.key=v; s.cells=Array(32).fill(-1); sv(); rebuild(); status(); });
+  $('c-mode').onchange=guard('Changing the mode will clear this section\'s melody and chords.',v=>{ const s=S(); s.mode=v; s.cells=Array(32).fill(-1); s.ch=Array(8).fill(0); sv(); rebuild(); status(); });
+  $('c-tempo').onchange=e=>{ S().tempo=e.target.value; sv(); }; $('c-tex').onchange=e=>{ S().tex=e.target.value; sv(); };
+  function status(){ const s=S(); $('status').textContent='Section '+D.cur+': '+barsFilled(s)+' of 8 measures have notes. '+(D.played[D.cur]?'You have played it.':'Press Play to hear it.'); if(window.cadHook) window.cadHook(); }
+  /* cadence and melody checks */
+  function cadRank(sec){ const cs=chordsOf(sec), last=cs[sec.ch[7]], prev=cs[sec.ch[6]], isV=c=>c.deg===5&&c.q==='maj';
+    if(isV(prev)&&last.deg===1) return {r:3,n:'authentic cadence (V to '+(last.q==='min'?'i':'I')+')'}; if((s0=>s0==='dorian'||s0==='mixolydian')(sec.mode)&&prev.deg===7&&last.deg===1) return {r:2,n:'modal cadence (♭VII to '+(last.q==='min'?'i':'I')+')'}; if(prev.deg===4&&last.deg===1) return {r:2,n:'plagal cadence (IV to I)'}; if(isV(last)) return {r:1,n:'half cadence (ends on V)'}; return {r:0,n:'ending '+prev.rom+' to '+last.rom+', which is not an authentic, half, plagal or modal cadence'}; }
+  $('bCad').onclick=()=>{ const s=S(), c=cadRank(s); $('cadout').textContent=c.r?'Section '+D.cur+' ends with '+(/^[aeiou]/.test(c.n)?'an ':'a ')+c.n+'.':'Section '+D.cur+' has an '+c.n+'. Change the last two chords if you want an authentic, half, plagal or modal cadence.'; };
+  $('bCheck').onclick=()=>{ const s=S(), cs=chordsOf(s), m=mel(s), bad=[]; for(let b=0;b<8;b++){ const n=m.find(x=>x.beat===b*4); if(n){ const pcs=cs[s.ch[b]].midis.map(x=>((x%12)+12)%12); if(!pcs.includes(n.midi%12)) bad.push(b+1); } }
+    const last=m[m.length-1], tonic=tonicMidi(s.key)%12; $('checkout').textContent=(bad.length?'Beat 1 is not a chord tone in bar'+(bad.length>1?'s':'')+' '+bad.join(', ')+'. That can be fine, but listen to it. ':'Beat 1 of every bar with a note is a chord tone. ')+(last?'The last note is '+pretty(last.name)+(last.midi%12===tonic?', which is the tonic.':', which is not the tonic. Try landing on '+s.key+' for a strong ending.'):'There are no notes yet.'); };
+  function playData(){ const o={}; SECS.forEach(k=>{ const s=D.sec[k], cs=chordsOf(s), ms=mel(s), arr=Array(32).fill(null); ms.forEach(n=>{ arr[n.beat]=n.midi; for(let j=1;j<n.len;j++) arr[n.beat+j]='-'; });
+      const avg=ms.length?ms.reduce((a,n)=>a+n.midi,0)/ms.length:0; o[k]={key:s.key,mode:s.mode,tempo:s.tempo,tex:s.tex,mel:arr,chords:s.ch.map(i=>cs[i].midis),rom:s.ch.map(i=>cs[i].rom),sym:s.ch.map(i=>cs[i].sym),avg:avg,usesV:s.ch.some(i=>cs[i].deg===5&&cs[i].q==='maj'),bars:barsFilled(s),cad:cadRank(s)}; }); return o; }
+  $('c-key').innerHTML=KEYOPT.map(k=>'<option>'+k+'</option>').join(''); $('c-mode').innerHTML=MODEOPT.map(m=>'<option value="'+m[0]+'">'+m[1]+'</option>').join('');
+  rebuild(); status(); sv();
+  /* ===== teacher listening link: piece state, playback from state only ===== */
+  const PNOTE='<p>Your PDF includes a link your teacher can use to hear your piece.</p>';
+  function pieceState(pd,arr,set){ const o={s:{}}; ['A','B','C'].forEach(k=>{ const s=pd[k]; if(!s||!s.bars) return; o.s[k]={k:s.key,m:s.mode,t:s.tempo,x:s.tex,l:s.mel,c:s.chords,y:s.sym}; }); if(arr) o.a={s:arr.slots,v:arr.vars}; if(set) o.z=set; return o; }
+  function pieceOrder(st){ if(st.a){ const out=[]; st.a.s.forEach((x,i)=>{ if(x&&st.s[x]) out.push({s:x,v:st.a.v[i]}); }); return out; } return Object.keys(st.s).map(k=>({s:k,v:'same'})); }
+  function pieceEvents(st){ const z=st.z||{}, tm=z.t||1, bal=z.b||'b', mv=bal==='m'?1.5:bal==='c'?.6:1, cv=bal==='c'?1.6:bal==='m'?.6:1, voice=z.v||'piano'; let t=0, evs=[]; const seen=new Set(); const order=pieceOrder(st);
+    order.forEach((x,i)=>{ const sd=st.s[x.s], ret=seen.has(x.s); seen.add(x.s); let mult=tm, shift=0, vo=voice; if(ret){ if(x.v==='up') shift=12; if(x.v==='down') shift=-12; if(x.v==='fast') mult=tm*1.3; if(x.v==='slow') mult=tm*.77; if(x.v==='organ') vo='organ'; }
+      const bs=60/(TEMPOS[sd.t]*mult), m=sd.x; if(m!=='chd'){ let j=0; while(j<32){ const v=sd.l[j]; if(typeof v==='number'){ let len=1; while(j+len<32&&sd.l[j+len]==='-') len++; evs.push([t+j*bs,'n',v+shift,len*bs,.22*mv,vo]); j+=len; } else j++; } }
+      if(m!=='mel') for(let b=0;b<8;b++){ const c=sd.c[b]; evs.push([t+b*4*bs,'c',c,3.9*bs,.16*cv,'organ']); evs.push([t+b*4*bs,'n',c[0]-12,3.9*bs,.16*cv,'piano']); }
+      evs.push([t,'m',i,x.s]); t+=32*bs; }); return evs; }
+  function pieceBody(st){ const order=pieceOrder(st), z=st.z||{}; let h='<p><b>Form:</b> '+order.map(x=>x.s).join(' ')+' ('+order.length*8+' measures)</p>'; Object.keys(st.s).forEach(k=>{ const s=st.s[k]; h+='<p><b>Section '+k+':</b> '+s.k+' '+MODES[s.m].n+', tempo '+s.t+', '+TEXN[s.x]+'.<br>Chords by bar: '+s.y.join(' | ')+'<br>Melody (notes by beat, - = hold): '+s.l.map(x=>x===null?'rest':x==='-'?'-':T.name(x)).join(' ')+'</p>'; }); if(st.z) h+='<p><b>Playback settings:</b> tempo '+({'1':'as composed','0.8':'slower','1.25':'faster'}[String(z.t)]||'as composed')+', melody sound '+(z.v||'piano')+', balance '+({b:'balanced',m:'melody louder',c:'chords louder'}[z.b||'b'])+'.</p>'; return h; }
+  function pieceListen(title){ const st=LISTEN.state(); if(!st||!st.s) return; LISTEN.panel(title,pieceBody(st),()=>{ halt(); go(pieceEvents(st),60,{}); },()=>halt()); }
+  function pieceLink(st){ return LISTEN.link(st,'Open the listening page'); }
+  if($('pdfBtn')) $('pdfBtn').insertAdjacentHTML('afterend',PNOTE);
+
+  window.revDone=()=>!!($('ans-revlog').value||'').trim()&&!!$('rvpick').value&&D.played.A&&D.played.B;
+  /* arranger */
+  const AKEY=P+'arr', VARS=[['same','Same as before'],['up','An octave higher'],['down','An octave lower'],['fast','Faster'],['slow','Slower'],['organ','Melody on organ sound']];
+  let ARR={slots:Array(6).fill(''),vars:Array(6).fill('same')}; try{ ARR=JSON.parse(lsRead(AKEY))||ARR; }catch(e){}
+  for(let i=0;i<6;i++){ const d=document.createElement('div'); d.innerHTML='<b>Slot '+(i+1)+'</b><label for="sl'+i+'">Section</label><select id="sl'+i+'"><option value="">(empty)</option><option>A</option><option>B</option><option>C</option></select><label for="sv'+i+'">If it comes back</label><select id="sv'+i+'">'+VARS.map(v=>'<option value="'+v[0]+'">'+v[1]+'</option>').join('')+'</select>'; $('slots').appendChild(d); $('sl'+i).value=ARR.slots[i]; $('sv'+i).value=ARR.vars[i];
+    $('sl'+i).onchange=$('sv'+i).onchange=()=>{ ARR.slots[i]=$('sl'+i).value; ARR.vars[i]=$('sv'+i).value; localStorage.setItem(AKEY,JSON.stringify(ARR)); sv(); evalForm(); }; }
+  let wholePlayed=!!lsRead(P+'wp'); let REQ={};
+  function evalForm(){ const used=ARR.slots.map((s,i)=>({s:s,v:ARR.vars[i],i:i})).filter(x=>x.s), tot=used.length*8, pd=playData(), distinct=[...new Set(used.map(x=>x.s))];
+    $('formline').textContent='Form: '+(used.map(x=>x.s).join(' ')||'(empty)')+'. Measures: '+tot+'.';
+    REQ.q1=tot>=32&&tot<=48; REQ.q2=distinct.length>=2; const seen=new Set(); let varied=false; used.forEach(x=>{ if(seen.has(x.s)&&x.v!=='same') varied=true; seen.add(x.s); }); REQ.q3=varied;
+    let c=0; if(distinct.length>=2){ const a=pd[distinct[0]], b=pd[distinct[1]]; if(a.key!==b.key||a.mode!==b.mode) c++; if(a.tempo!==b.tempo) c++; if(a.tex!==b.tex) c++; if(Math.abs(a.avg-b.avg)>=4) c++; if(a.usesV!==b.usesV) c++; } REQ.q4=c>=2; REQ.c=c;
+    const ranks=distinct.map(s=>pd[s].cad.r), lastR=used.length?pd[used[used.length-1].s].cad.r:0; REQ.q5=distinct.length>0&&ranks.every(r=>r>0)&&lastR>=Math.max(...ranks);
+    REQ.q6=distinct.length>0&&distinct.every(s=>pd[s].bars>=6); localStorage.setItem(P+'req',JSON.stringify({q1:REQ.q1,q2:REQ.q2,q3:REQ.q3,q4:REQ.q4,q5:REQ.q5,q6:REQ.q6,tot:tot,form:used.map(x=>x.s).join(' ')}));
+    ['q1','q2','q3','q4','q5','q6'].forEach(k=>{ $(k).className=REQ[k]?'ok':(used.length?'no':''); });
+    $('q4').textContent='Two sections differ in at least two parameters'+(distinct.length>=2?' (found '+c+': key or mode, tempo, texture, register, or whether a V chord is used).':'.');
+    $('q5').textContent='Every section ends with a cadence, and the last one is the strongest'+(REQ.q5||!distinct.length?'.':' (authentic is strongest, then plagal, then half; use the cadence check in the studio).'); }
+  window.cadHook=()=>{ if(typeof evalForm==='function') try{ evalForm(); }catch(e){} };
+  $('fPlay').onclick=()=>{ const used=ARR.slots.map((s,i)=>({s:s,v:ARR.vars[i]})).filter(x=>x.s); if(!used.length){ $('fnow').textContent='Choose a section for slot 1 first.'; return; }
+    let t=0, evs=[]; const marks=[]; used.forEach((x,i)=>{ const o={}; if(x.v==='up'&&used.slice(0,i).some(y=>y.s===x.s)) o.shift=12; if(x.v==='down'&&used.slice(0,i).some(y=>y.s===x.s)) o.shift=-12; if(x.v==='fast'&&used.slice(0,i).some(y=>y.s===x.s)) o.mult=1.3; if(x.v==='slow'&&used.slice(0,i).some(y=>y.s===x.s)) o.mult=.77; if(x.v==='organ'&&used.slice(0,i).some(y=>y.s===x.s)) o.mvoice='organ';
+      const r=secEvents(D.sec[x.s],t,o); evs=evs.concat(r.evs); for(let b=0;b<8;b++) evs.push([t+b*4*r.bs,'m',i*8+b,x.s]); t+=r.dur; });
+    go(evs,60,{on:(b,e)=>{ if(e[1]==='m') $('fnow').textContent='Playing Section '+e[3]+', measure '+(e[2]+1)+' of '+used.length*8; },end:()=>{ $('fnow').textContent='Finished. Listen for the contrast and for the varied return.'; wholePlayed=true; localStorage.setItem(P+'wp','1'); sv(); } }); };
+  $('fStop').onclick=()=>halt();
+  window.arrDone=()=>{ evalForm(); return REQ.q1&&REQ.q2&&REQ.q3&&REQ.q4&&REQ.q5&&REQ.q6&&wholePlayed; };
+  evalForm();
+  window.pdfExtra=()=>{ const pd=playData(), used=ARR.slots.filter(Boolean); const LK=pieceLink(pieceState(pd,ARR,null)); let h='<h3>My form</h3><p>'+(used.join(' ')||'(empty)')+' ('+used.length*8+' measures)</p>'; ['A','B','C'].forEach(k=>{ const s=pd[k]; if(k==='C'&&!s.bars) return; h+='<p><b>Section '+k+':</b> '+s.key+' '+MODES[s.mode].n+', tempo '+s.tempo+', '+TEXN[s.tex]+'. Chords by bar: '+s.sym.join(' | ')+'<br>Melody (notes by beat, - = hold): '+s.mel.map(x=>x===null?'rest':x==='-'?'-':T.name(x)).join(' ')+'</p>'; }); return h+LK; };
+  pieceListen('Student composition: form');
+
+})();
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300010-w32-l3", "title": "Lesson 3 \u00b7 Revise and Arrange", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false, "selector": "textarea[data-save]"}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300010","tagged":"2026-12-14","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"},{"id":"mo2","state":"MO","label":"Missouri Learning Standards"},{"id":"mo3","state":"MO","label":"Missouri Learning Standards"}],"item":[{"fw":"fl","code":"MU.68.S.1.3","role":"assess"},{"fw":"al","code":"2","role":"assess"},{"fw":"mo","code":"MU:Cr2A.6a","role":"assess"},{"fw":"mo2","code":"MU:Cr2A.7a","role":"assess"},{"fw":"fl","code":"MU.68.C.2.3","role":"assess"},{"fw":"al","code":"5","role":"assess"},{"fw":"mo","code":"MU:Cr3A.6b","role":"assess"},{"fw":"mo2","code":"MU:Cr3A.7b","role":"assess"},{"fw":"mo3","code":"MU:Cr3A.8b","role":"assess"}],"blocks":{"one-specific-revision":{"hash":"493718fca6e2","tags":[{"fw":"fl","code":"MU.68.C.2.3","role":"assess"},{"fw":"al","code":"5","role":"assess"},{"fw":"mo","code":"MU:Cr3A.6b","role":"assess"},{"fw":"mo2","code":"MU:Cr3A.7b","role":"assess"},{"fw":"mo3","code":"MU:Cr3A.8b","role":"assess"}]},"ask-dr-cadence":{"hash":"8cb153ee3007","tags":[{"fw":"fl","code":"MU.68.S.1.3","role":"assess"},{"fw":"al","code":"2","role":"assess"},{"fw":"mo","code":"MU:Cr2A.6a","role":"assess"},{"fw":"mo2","code":"MU:Cr2A.7a","role":"assess"}]}}}</script>
+</body></html>

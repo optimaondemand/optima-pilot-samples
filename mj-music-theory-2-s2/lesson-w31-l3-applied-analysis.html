@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 3 · Applied Analysis</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.btn{font-size:16px}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+.btnrow label{font-weight:600}
+select,input[type=text]{font:inherit;font-size:17px;padding:6px 8px;border:2px solid var(--line);border-radius:8px;background:#fff}
+.msg{min-height:28px;font-weight:600;color:var(--navy);margin:8px 0}.msg.bad{color:var(--no)}.msg.good{color:var(--ok)}
+.res{background:var(--navy-l);border-radius:10px;padding:10px 14px;margin:8px 0;font-size:17px;min-height:26px}
+table.t2{border-collapse:collapse;width:100%;margin:10px 0;background:#fff}
+table.t2 th,table.t2 td{border:1.5px solid var(--line);padding:8px 10px;text-align:left;font-size:16px;vertical-align:top}
+table.t2 th{background:var(--navy-l);color:var(--navy)}
+table.t2 tr.hl td{background:var(--red-l)}
+.tw{overflow-x:auto}
+select,input[type=text],textarea{max-width:100%}
+.tab svg,.tab img{max-width:100%}
+.pill{display:inline-block;border:2px solid var(--navy);border-radius:999px;padding:6px 14px;font-weight:700;color:var(--navy);background:#fff;font-size:16px}
+.pill.red{border-color:var(--red);color:var(--red)}
+details.card2{border:2px solid var(--line);border-radius:12px;background:#fff;margin:8px 0;padding:8px 14px}
+details.card2 summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:17px}
+.sbtn{font:600 16px/1 inherit;font-family:inherit;padding:10px 14px;border-radius:999px;border:2px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer;margin:3px}
+.sbtn.on{background:var(--navy);color:#fff}
+.sbtn.go{border-color:var(--red);color:var(--red)}
+.sbtn.go.on{background:var(--red);color:#fff}
+.sbtn:disabled{opacity:.45;cursor:not-allowed}
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin:12px 0}
+.flow .st{flex:1 1 180px;border:2px solid var(--navy);border-radius:12px;background:#fff;padding:10px 12px;font-size:16px}
+.flow .st b{display:block;color:var(--red);font-size:16px;letter-spacing:1px}
+.modes7{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.modes7 div{border:2px solid var(--line);border-radius:12px;background:#fff;padding:8px 10px;font-size:16px}
+.modes7 div b{display:block;color:var(--navy);font-size:18px}
+.modes7 div.r{border-color:var(--red);background:var(--red-l)}
+.rubric td,.rubric th{font-size:16px}
+.mt td{vertical-align:middle}
+.mt textarea{width:100%;min-height:44px;height:44px;font-size:17px}
+.mt select{max-width:260px;width:100%}
+.mt .ok{background:var(--ok-l)}.mt .no{background:var(--red-l)}
+.exb{border:2px solid var(--line);border-radius:12px;background:#fff;padding:10px 14px;margin:12px 0}
+.exb h4{margin:0 0 4px;color:var(--navy);font-size:18px}
+
+</style></head>
+<body data-lesson="mt2-w31-l3" data-hero="img/w31-bar-musicians-hero.jpg" data-hero-credit="Photo: Edwin Rosskam, Farm Security Administration, Library of Congress, 1937. Public domain.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · M/J MUSIC THEORY 2</div><h1><a href="index.html" title="Back to the semester map">Lesson 3 · Applied Analysis</a></h1><div class="meta">Week 31 · Mode Identification · Lesson 3 of 3 · 10 points · about 40 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Mode Table">
+<h2>Your mode table</h2><div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to build and label the seven modes on one tonal center.</li><li>I will be able to analyze a modal folk or rock piece for its mode and identify its characteristic harmonic loop.</li><li>I will be able to explain how modal analysis differs from functional Roman numeral analysis.</li></ul></div><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Now you put the method to work. First you build the table: all seven modes on C, then the three loops. After that you analyze real-sounding examples and hear unknown tunes.</div></div><p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p><div class="act g" data-done="p1Done"><span class="num">1</span><h3>Part 1: the seven modes on C</h3><p>For each of the seven diatonic modes, list the scale built on C as the tonal center (C Ionian, C Dorian, C Phrygian, C Lydian, C Mixolydian, C Aeolian, C Locrian). Type the note names with spaces, such as C D E♭ F. Then label the characteristic note for each mode. Press the play button to check your ear.</p><div class="tw"><table class="t2 mt"><tr><th>Mode</th><th>Scale built on C</th><th>Characteristic note</th><th>Hear it</th></tr><tr id="r1-ionian"><td><b>C Ionian</b></td><td><textarea rows="1" id="s1-ionian" data-save="scale-ionian" data-label="C Ionian scale" placeholder="C D ..."></textarea></td><td><select id="k1-ionian" data-save="char-ionian" data-label="Characteristic note of C Ionian"><option value="">Choose</option><option>No alteration (major)</option><option>Raised 6th (♯6)</option><option>Lowered 2nd (♭2)</option><option>Raised 4th (♯4)</option><option>Lowered 7th (♭7)</option><option>No alteration (natural minor)</option><option>Lowered 2nd and lowered 5th (♭2 and ♭5)</option></select></td><td><button class="sbtn" data-h1="ionian">▶</button></td></tr><tr id="r1-dorian"><td><b>C Dorian</b></td><td><textarea rows="1" id="s1-dorian" data-save="scale-dorian" data-label="C Dorian scale" placeholder="C D ..."></textarea></td><td><select id="k1-dorian" data-save="char-dorian" data-label="Characteristic note of C Dorian"><option value="">Choose</option><option>No alteration (major)</option><option>Raised 6th (♯6)</option><option>Lowered 2nd (♭2)</option><option>Raised 4th (♯4)</option><option>Lowered 7th (♭7)</option><option>No alteration (natural minor)</option><option>Lowered 2nd and lowered 5th (♭2 and ♭5)</option></select></td><td><button class="sbtn" data-h1="dorian">▶</button></td></tr><tr id="r1-phrygian"><td><b>C Phrygian</b></td><td><textarea rows="1" id="s1-phrygian" data-save="scale-phrygian" data-label="C Phrygian scale" placeholder="C D ..."></textarea></td><td><select id="k1-phrygian" data-save="char-phrygian" data-label="Characteristic note of C Phrygian"><option value="">Choose</option><option>No alteration (major)</option><option>Raised 6th (♯6)</option><option>Lowered 2nd (♭2)</option><option>Raised 4th (♯4)</option><option>Lowered 7th (♭7)</option><option>No alteration (natural minor)</option><option>Lowered 2nd and lowered 5th (♭2 and ♭5)</option></select></td><td><button class="sbtn" data-h1="phrygian">▶</button></td></tr><tr id="r1-lydian"><td><b>C Lydian</b></td><td><textarea rows="1" id="s1-lydian" data-save="scale-lydian" data-label="C Lydian scale" placeholder="C D ..."></textarea></td><td><select id="k1-lydian" data-save="char-lydian" data-label="Characteristic note of C Lydian"><option value="">Choose</option><option>No alteration (major)</option><option>Raised 6th (♯6)</option><option>Lowered 2nd (♭2)</option><option>Raised 4th (♯4)</option><option>Lowered 7th (♭7)</option><option>No alteration (natural minor)</option><option>Lowered 2nd and lowered 5th (♭2 and ♭5)</option></select></td><td><button class="sbtn" data-h1="lydian">▶</button></td></tr><tr id="r1-mixolydian"><td><b>C Mixolydian</b></td><td><textarea rows="1" id="s1-mixolydian" data-save="scale-mixolydian" data-label="C Mixolydian scale" placeholder="C D ..."></textarea></td><td><select id="k1-mixolydian" data-save="char-mixolydian" data-label="Characteristic note of C Mixolydian"><option value="">Choose</option><option>No alteration (major)</option><option>Raised 6th (♯6)</option><option>Lowered 2nd (♭2)</option><option>Raised 4th (♯4)</option><option>Lowered 7th (♭7)</option><option>No alteration (natural minor)</option><option>Lowered 2nd and lowered 5th (♭2 and ♭5)</option></select></td><td><button class="sbtn" data-h1="mixolydian">▶</button></td></tr><tr id="r1-aeolian"><td><b>C Aeolian</b></td><td><textarea rows="1" id="s1-aeolian" data-save="scale-aeolian" data-label="C Aeolian scale" placeholder="C D ..."></textarea></td><td><select id="k1-aeolian" data-save="char-aeolian" data-label="Characteristic note of C Aeolian"><option value="">Choose</option><option>No alteration (major)</option><option>Raised 6th (♯6)</option><option>Lowered 2nd (♭2)</option><option>Raised 4th (♯4)</option><option>Lowered 7th (♭7)</option><option>No alteration (natural minor)</option><option>Lowered 2nd and lowered 5th (♭2 and ♭5)</option></select></td><td><button class="sbtn" data-h1="aeolian">▶</button></td></tr><tr id="r1-locrian"><td><b>C Locrian</b></td><td><textarea rows="1" id="s1-locrian" data-save="scale-locrian" data-label="C Locrian scale" placeholder="C D ..."></textarea></td><td><select id="k1-locrian" data-save="char-locrian" data-label="Characteristic note of C Locrian"><option value="">Choose</option><option>No alteration (major)</option><option>Raised 6th (♯6)</option><option>Lowered 2nd (♭2)</option><option>Raised 4th (♯4)</option><option>Lowered 7th (♭7)</option><option>No alteration (natural minor)</option><option>Lowered 2nd and lowered 5th (♭2 and ♭5)</option></select></td><td><button class="sbtn" data-h1="locrian">▶</button></td></tr></table></div><div class="btnrow"><button class="btn green" id="chk1">Check my table</button></div><div class="msg" id="m1" aria-live="polite"></div></div><div class="act g" data-done="p2Done"><span class="num">2</span><h3>Part 2: the three schemas</h3><p>For the three schemas described in the lesson (Dorian loop, Mixolydian loop, Aeolian progression), write the Roman numeral pattern and identify one example tonal center for each. Separate the numerals with spaces or hyphens. You may type ♭ as a lowercase b.</p><div class="tw"><table class="t2 mt"><tr><th>Schema</th><th>Roman numeral pattern</th><th>One example tonal center</th></tr><tr id="r2-dor"><td><b>Dorian loop</b></td><td><textarea rows="1" id="s2-dor" data-save="pat-dor" data-label="Roman numeral pattern of the dorian loop" placeholder="i - ..."></textarea></td><td><textarea rows="1" id="c2-dor" data-save="tc-dor" data-label="Example tonal center of the dorian loop" placeholder="Tonal center..."></textarea></td></tr><tr id="r2-mix"><td><b>Mixolydian loop</b></td><td><textarea rows="1" id="s2-mix" data-save="pat-mix" data-label="Roman numeral pattern of the mixolydian loop" placeholder="i - ..."></textarea></td><td><textarea rows="1" id="c2-mix" data-save="tc-mix" data-label="Example tonal center of the mixolydian loop" placeholder="Tonal center..."></textarea></td></tr><tr id="r2-aeo"><td><b>Aeolian progression</b></td><td><textarea rows="1" id="s2-aeo" data-save="pat-aeo" data-label="Roman numeral pattern of the aeolian progression" placeholder="i - ..."></textarea></td><td><textarea rows="1" id="c2-aeo" data-save="tc-aeo" data-label="Example tonal center of the aeolian progression" placeholder="Tonal center..."></textarea></td></tr></table></div><div class="btnrow"><button class="btn green" id="chk2">Check my schemas</button></div><div class="msg" id="m2" aria-live="polite"></div></div><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="Type b after the letter, like Eb or Bb. You can also copy the ♭ symbol.">How do I type a flat?</button><button data-a="Check the row that is marked. Press the play button for that row and compare it with the major scale on C: which degrees are raised or lowered?">What if my table says it is not right?</button><button data-a="Name one home note where that loop could be played, such as D for a Dorian loop.">What does "example tonal center" mean?</button></div><div class="ans"></div></details><div class="next"><button class="btn">Continue to Three Examples →</button></div>
+</section>
+<section class="tab" data-title="Three Examples">
+<h2>Three examples to analyze</h2><p>Folk and rock music often puts a simple tune over a looping chord pattern. Here are three short examples played by the page. The mode is not named. Choose one, listen, and analyze it.</p><figure class="fig"><img src="img/w31-bar-musicians.jpg" alt="Three men seated in a room, one shaking a pair of maracas, one in a suit looking on, one playing a guitar, with glasses and bottles on a table" loading="lazy" data-zoom="3"><figcaption>Musicians in a bar in Rio Piedras, Puerto Rico, December 1937. A guitar and a rhythm instrument are enough to keep a loop going. Move the magnifying glass over their hands.<span class="cr">Image: Edwin Rosskam, Farm Security Administration, Library of Congress, 1937. Public domain. <a href="https://www.loc.gov/pictures/item/2017764570/" target="_blank" rel="noopener">Source</a></span></figcaption></figure><div class="act g"><span class="num">3</span><h3>Look closely</h3><p>What is the man on the right playing?</p><div class="choice" data-q="p1" data-label="Photo: the guitar" data-ans="A guitar" data-ok="Yes, a guitar." data-no="Look at the man on the right. Use the magnifying glass on his hands and the long neck in front of him."><button>A violin</button><button>A guitar</button><button>A trumpet</button><button>A drum</button></div><p>What is the man on the left holding in both hands?</p><div class="choice" data-q="p2" data-label="Photo: the maracas" data-ans="A pair of maracas" data-ok="Yes, a pair of maracas." data-no="Look at the two round objects in the left man&#x27;s hands."><button>A pair of drumsticks</button><button>A tambourine</button><button>A pair of maracas</button><button>A harmonica</button></div></div><div id="exs"></div><div class="act g" data-done="anaDone"><span class="num">4</span><h3>Analyze one example</h3><p>Choose the example you want to analyze.</p><select id="exPick" data-save="expick" data-label="The example I chose"><option value="">Choose one</option><option>Example 1</option><option>Example 2</option><option>Example 3</option></select><p>Write 3 to 5 sentences describing its mode, characteristic note or chord, and the type of analysis that fits it best (modal loop pattern or functional Roman numerals).</p><textarea id="ans-analysis" data-save="analysis" data-label="My analysis of the example (mode, characteristic note or chord, type of analysis)" placeholder="The tonal center is... The mode is... The characteristic note or chord is... The best analysis is..."></textarea><div class="res" id="anaMsg" aria-live="polite"></div></div><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="Build the scale from the home note, then compare it with major or natural minor on the same note. The raised or lowered degree is your characteristic note.">Where do I find the characteristic note?</button><button data-a="Ask whether the chords lead somewhere with directed tension, or circle around a home chord without a dominant pull.">How do I know whether to use loop labels or functional labels?</button></div><div class="ans"></div></details><div class="next"><button class="btn">Continue to Hear It, Name It →</button></div>
+</section>
+<section class="tab" data-title="Hear It, Name It">
+<h2>Hear it, name it</h2><p>Try each question below. Press the play button first, then think about the characteristic note or chord before you choose.</p><div class="act g"><span class="num">5</span><h3>Mode identification</h3><p>Five questions on modes.</p><div class="btnrow"><button class="sbtn" data-sc="D:dorian">▶ Hear question 1</button></div><p>A passage centers on D. The scale is D-E-F-G-A-B-C. Which mode is it?</p><div class="choice" data-q="q1" data-label="Passage on D" data-ans="D Dorian" data-ok="Yes. D Dorian has a raised 6th (B natural) compared with D natural minor." data-no="Compare the scale with D natural minor, D-E-F-G-A-B♭-C. What is different?"><button>D Phrygian</button><button>D Aeolian</button><button>D Dorian</button><button>D Mixolydian</button></div><div class="btnrow"><button class="sbtn" data-sc="G:mixolydian">▶ Hear question 2</button></div><p>A passage centers on G. The scale matches G major except the 7th degree is lowered to F-natural. This is…</p><div class="choice" data-q="q2" data-label="Passage on G with F natural" data-ans="G Mixolydian" data-ok="Yes. A lowered 7th compared with major is Mixolydian." data-no="Compare with G major. Only one degree changes. Which one, and which mode lowers it?"><button>G Lydian</button><button>G Mixolydian</button><button>G Aeolian</button><button>G Phrygian</button></div><div class="btnrow"><button class="sbtn" data-sc="E:phrygian">▶ Hear question 3</button></div><p>A passage centers on E. The note right above the tonal center is F-natural (a half step up). The characteristic chord is F major, and the fifth above E is B natural. This is…</p><div class="choice" data-q="q3" data-label="Passage on E with F natural" data-ans="E Phrygian" data-ok="Yes. A lowered 2nd with a ♭II chord is the Phrygian signature." data-no="Which mode is identified by a lowered 2nd?"><button>E Phrygian</button><button>E Dorian</button><button>E Aeolian</button><button>E Locrian</button></div><div class="btnrow"><button class="sbtn" data-sc="F:lydian">▶ Hear question 4</button></div><p>A passage centers on F. It sounds major but the 4th degree is raised to B-natural. This is…</p><div class="choice" data-q="q4" data-label="Passage on F with B natural" data-ans="F Lydian" data-ok="Yes. A raised 4th compared with major is Lydian." data-no="Compare with F major, which has B♭. Which mode raises the 4th?"><button>F Mixolydian</button><button>F Ionian</button><button>F Dorian</button><button>F Lydian</button></div><div class="btnrow"><button class="sbtn" data-loop5="1">▶ Hear question 5</button></div><p>A piece centered on G, using F natural, repeats the pattern G - F - C - G over and over. What modal schema is this?</p><div class="choice" data-q="q5" data-label="G, F, C, G pattern" data-ans="Mixolydian loop (I - ♭VII - IV - I)" data-ok="Yes. The F major chord is the ♭VII, the characteristic chord of the Mixolydian loop." data-no="Find the chord a whole step below G. What is its Roman numeral in the Mixolydian loop?"><button>Dorian loop (i - IV)</button><button>Mixolydian loop (I - ♭VII - IV - I)</button><button>Aeolian progression (i - VII - VI - VII)</button><button>Functional cadence (I - IV - V - I)</button></div></div><div class="act g"><span class="num">6</span><h3>Name the unknown tune</h3><p>Press play. This tune centers on E. Look at the notes on the staff, find the home note, and name the mode.</p><div id="stU"></div><div class="btnrow"><button class="btn green" id="hU">▶ Play the tune</button></div><p>Which mode is it?</p><div class="choice" data-q="a7" data-label="Mode of the unknown tune" data-ans="E Phrygian" data-ok="Yes. The tune uses F natural right above home and a B natural a perfect fifth above E, so only the 2nd is lowered here: Phrygian." data-no="Compare the tune with E natural minor, which has F♯. Then check for a B natural above E: is the fifth perfect or diminished?"><button>E Phrygian</button><button>E Aeolian</button><button>E Dorian</button><button>E Locrian</button></div></div><div class="next"><button class="btn">Continue to Think It Over →</button></div>
+</section>
+<section class="tab" data-title="Think It Over">
+<h2>Think it over</h2><p>If two pieces both use the same seven notes but one is in C major and one is in A natural minor (Aeolian), what makes them sound different? What determines the tonal center?</p><div class="act g" data-done="heardBoth"><span class="num">7</span><h3>Same notes, two homes</h3><p>Both tunes below use only the notes C, D, E, F, G, A and B. Play each one and listen to where it rests.</p><div id="stH1"></div><div class="btnrow"><button class="btn green" data-h="h1">▶ Tune 1</button></div><div id="stH2"></div><div class="btnrow"><button class="btn green" data-h="h2">▶ Tune 2</button></div></div><div class="act g"><span class="num">8</span><h3>Think it over</h3><p>Write your response here. Your response should explain what you think creates the tonal center and whether you believe the notes alone or something else (like repetition, emphasis, rhythm) is what matters most.</p><textarea id="ans-think" data-save="think" data-label="Think it over: what creates the tonal center" placeholder="I think the tonal center comes from..."></textarea></div><div class="act g"><span class="num">9</span><h3>Written response: modes in context</h3><p>Two pieces draw from the same notes. One piece is in C major (Ionian) and one is in A natural minor (Aeolian). The notes are C, D, E, F, G, A, and B, but each piece uses only some of them. What makes one sound like C major and the other sound like A minor? What determines the tonal center?</p><p>Write a response of at least 4 to 6 sentences that:</p><ul><li>Answers what you think creates the tonal center (not just what note is most common)</li><li>Explains whether the notes alone determine the mode, or whether something else (such as repetition, emphasis, rhythm, harmony, or the ending pitch) plays a role</li><li>Connects your thinking to at least one thing from this week: the four-step identification method, a characteristic note, or a modal schema</li></ul><textarea id="ans-disc" data-save="disc" data-label="Written response: what determines the tonal center" placeholder="Write 4 to 6 sentences..."></textarea></div><div class="key"><b class="k">WORTH KNOWING · AI AND MODE IDENTIFICATION</b>AI flashcard generators can drill mode names and definitions quickly. What they do not build is the step-by-step listening process this lesson's flowchart teaches: finding the tonal center, building the scale, and locating the characteristic note or chord to identify an unfamiliar mode by ear. That reasoning only develops with practice, not with faster recall.</div><div class="next"><button class="btn">Continue to Look Back →</button></div>
+</section>
+<section class="tab" data-title="Look Back">
+<h2>Look back at your first instinct</h2><div class="act g"><span class="num">10</span><p>At the start of this week you answered what tells your ear which note is home. Here is what you wrote:</p><div class="key" id="firstGuess"><b class="k">MY FIRST INSTINCT</b><span></span></div><h3>Now that you have worked through mode identification, modal loops, and the comparison to tonal analysis, how would you revise or add to your earlier answer?</h3><textarea id="ans-revisit" data-save="revisit" data-label="My answer now: what tells my ear which note is home" placeholder="Now I think..."></textarea><h3>Roman numerals in tonal and modal music</h3><p>Describe in 2 to 3 sentences the difference between using Roman numerals in tonal analysis versus modal analysis. Use a specific example (any mode, any chord).</p><textarea id="ans-numerals" data-save="numerals" data-label="Roman numerals in tonal analysis versus modal analysis" placeholder="In tonal analysis... In modal analysis..."></textarea><h3>Music you know</h3><p>Modes appear constantly in the music you listen to every day, even if nobody labels them. Name one song, game soundtrack, or piece of music you know that sounds unusual or slightly "off" compared to standard major or minor. What do you think might make it sound that way? You do not have to know the exact mode. Just describe what you notice.</p><textarea id="ans-world" data-save="world" data-label="Music I know that sounds unusual, and why" placeholder="One piece I know is... It sounds that way because..."></textarea><p>Rate your confidence with mode identification now that you have completed this week.</p><select data-save="conf2" data-label="Confidence at the end: mode identification (1 to 5)"><option value="">Choose 1 to 5</option><option>1 · still not sure</option><option>2</option><option>3 · getting it</option><option>4</option><option>5 · I can identify and explain modes confidently</option></select></div><div class="act"><span class="num">11</span><h3>Before you turn in</h3><div class="checklist"><label><input type="checkbox"> I built the mode table and the schema table.</label><label><input type="checkbox"> I analyzed one example and wrote my sentences.</label><label><input type="checkbox"> I answered every graded check.</label><label><input type="checkbox"> I wrote my response and revisited my first instinct.</label></div><p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p><p><label><b>Your name</b> <input type="text" data-save="name" placeholder="First and last name"></label></p>
+    <button class="btn green" id="pdfBtn">📄 Save my PDF</button></div><div class="key"><b class="k">REMEMBER</b>Find the tonal center, build the scale, find the characteristic note or chord, name the mode.<br>Dorian = ♯6, Phrygian = ♭2, Lydian = ♯4, Mixolydian = ♭7, Locrian = ♭2 plus ♭5.<br>Modal analysis describes color and loop patterns; tonal analysis describes functional roles. Both use Roman numerals, but they answer different questions.</div>
+</section>
+</main>
+<footer>M/J Music Theory 2 · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="theory.js"></script>
+<script src="deco.js"></script>
+<script>
+(function(){
+  const P='mt2-w31-l3:';
+  /* ===== shared helpers: spelling, modes, chords, player ===== */
+  const LET='CDEFGAB', PCV={C:0,D:2,E:4,F:5,G:7,A:9,B:11}, MAJ=[0,2,4,5,7,9,11];
+  const MODES={ionian:{n:'Ionian',alt:{}},dorian:{n:'Dorian',alt:{3:-1,7:-1}},phrygian:{n:'Phrygian',alt:{2:-1,3:-1,6:-1,7:-1}},lydian:{n:'Lydian',alt:{4:1}},mixolydian:{n:'Mixolydian',alt:{7:-1}},aeolian:{n:'Aeolian',alt:{3:-1,6:-1,7:-1}},locrian:{n:'Locrian',alt:{2:-1,3:-1,5:-1,6:-1,7:-1}}};
+  const semis=(mode,i)=>{ const d=((i%7)+7)%7, o=Math.floor(i/7); return MAJ[d]+(MODES[mode].alt[d+1]||0)+12*o; };
+  function spell(li,midi){ const l=((li%7)+7)%7; let acc=(((midi-PCV[LET[l]])%12)+12)%12; if(acc>6) acc-=12; const a={1:'#',2:'##',0:'','-1':'b','-2':'bb'}[acc]; if(a===undefined) throw new Error('cannot spell '+midi); return LET[l]+a+(Math.floor((midi-acc)/12)-1); }
+  const tonicMidi=t=>60+PCV[t[0]]+(t[1]==='#'?1:t[1]==='b'?-1:0);
+  function degNote(tonic,mode,i,oct){ oct=oct||0; const li=LET.indexOf(tonic[0])+i, m=tonicMidi(tonic)+semis(mode,i)+12*oct; return {name:spell(li,m),midi:m}; }
+  function scaleOf(tonic,mode){ return [0,1,2,3,4,5,6,7].map(i=>degNote(tonic,mode,i)); }
+  const pretty=n=>n.replace(/-?\d+$/,'').replace(/##/,'𝄪').replace(/#/,'♯').replace(/^([A-G])bb$/,'$1♭♭').replace(/^([A-G])b$/,'$1♭');
+  const BASE=['I','II','III','IV','V','VI','VII'];
+  function roman(mode,deg,q,sev){ let s=BASE[deg-1]; if(q==='min'||q==='dim') s=s.toLowerCase(); if(q==='dim') s+='°'; if((mode==='mixolydian'||mode==='dorian')&&(MODES[mode].alt[deg]||0)<0) s='♭'+s; if(sev) s+='7'; return s; }
+  function chordOf(tonic,mode,spec,oct){ const s=typeof spec==='number'?{deg:spec}:spec, i0=s.deg-1, ks=[0,2,4].concat(s.seventh?[6]:[]); oct=(oct===undefined?-1:oct);
+    const ns=ks.map(k=>{ let m=tonicMidi(tonic)+semis(mode,i0+k)+12*oct; if(s.harm&&k===2) m+=1; return {name:spell(LET.indexOf(tonic[0])+i0+k,m),midi:m}; });
+    const d1=ns[1].midi-ns[0].midi, d2=ns[2].midi-ns[1].midi, q=d1===4&&d2===3?'maj':d1===3&&d2===4?'min':d1===3&&d2===3?'dim':'aug';
+    const root=pretty(ns[0].name), suf=(s.seventh?(q==='maj'?'7':q==='min'?'m7':'?'):(q==='maj'?'':q==='min'?'m':q)), q2=s.harm?'maj':q;
+    return {notes:ns.map(x=>x.name),midis:ns.map(x=>x.midi),sym:root+suf,rom:roman(mode,s.deg,q2,s.seventh),q:q2,deg:s.deg,seventh:!!s.seventh,harm:!!s.harm}; }
+  /* ===== player: events [beat, kind, what, beats, vol, voice] kinds n note, c chord, x clap, k click ===== */
+  let CUR=null;
+  function halt(){ if(CUR){ CUR.stop(); CUR=null; } try{ T.play([],{}).stop(); }catch(e){} }
+  function go(evs,bpm,o){ o=o||{}; halt(); const c=ac(), sec=60/bpm, t0=c.currentTime+.12, m=c.createGain(); m.gain.value=1; m.connect(c.destination); const timers=[]; let end=0;
+    evs.forEach(e=>{ const b=e[0],k=e[1],w=e[2],d=e[3]||1,v=e[4],vo=e[5], t=t0+b*sec; end=Math.max(end,b+d);
+      if(k==='n') T.note(w,t,d*sec*.95,v||.22,m,vo||'piano'); else if(k==='c') T.chord(w,t,d*sec*.95,v||.2,m,vo||'organ'); else if(k==='x') T.clap(t,v||.5,m); else if(k==='k') T.click(t,!!w,m);
+      if(o.on) timers.push(setTimeout(()=>o.on(b,e),Math.max(0,(t-c.currentTime)*1000))); });
+    const h={dur:end*sec, stop(){ try{ m.gain.cancelScheduledValues(c.currentTime); m.gain.setValueAtTime(0,c.currentTime); }catch(e){} timers.forEach(clearTimeout); if(CUR===h) CUR=null; }};
+    timers.push(setTimeout(()=>{ if(CUR===h) CUR=null; if(o.end) o.end(); },Math.max(0,(t0+end*sec-c.currentTime)*1000)+90));
+    return CUR=h; }
+  const seqEv=(notes,bpm,per)=>notes.map((n,i)=>[i*(per||1),'n',n,per||1,.24,'piano']);
+  const $=id=>document.getElementById(id);
+  const lsRead=k=>{ try{ return localStorage.getItem(k); }catch(e){ return null; } };
+  document.addEventListener('tabshow',halt);
+  function scaleItems(tonic,mode){ return scaleOf(tonic,mode).map((x,i)=>{ const d=i%7+1, a=i<7?(MODES[mode].alt[d]||0):0; return {n:x.name,label:(a<0?'♭':a>0?'♯':'')+d,color:a?'#c8462b':undefined}; }); }
+  const chordBox=(c,i)=>'<span class="lbx" data-i="'+i+'"><b>'+c.rom+'</b><small>'+c.sym+'</small></span>';
+
+
+  /* ---- part 1 and 2 tables ---- */
+  const MO=['ionian','dorian','phrygian','lydian','mixolydian','aeolian','locrian'], COPT=["No alteration (major)", "Raised 6th (♯6)", "Lowered 2nd (♭2)", "Raised 4th (♯4)", "Lowered 7th (♭7)", "No alteration (natural minor)", "Lowered 2nd and lowered 5th (♭2 and ♭5)"];
+  const norm=n=>n.replace(/[♭]/g,'b').replace(/[♯]/g,'#');
+  const toks=s=>(norm(s).match(/[A-Ga-g](?:#|b)?/g)||[]).map(x=>x[0].toUpperCase()+x.slice(1));
+  const want=m=>scaleOf('C',m).slice(0,7).map(x=>x.name.replace(/\d+$/,''));
+  document.querySelectorAll('[data-h1]').forEach(b=>b.onclick=()=>go(scaleOf('C',b.dataset.h1).map((x,i)=>[i,'n',x.name,1,.24]),116));
+  let p1ok=false, p2ok=false;
+  $('chk1').onclick=()=>{ let bad=[]; MO.forEach((m,i)=>{ let t=toks($('s1-'+m).value); if(t.length===8&&t[7]==='C') t=t.slice(0,7); const w=want(m), good=t.length===7&&t.every((x,k)=>x===w[k]), cg=$('k1-'+m).value===COPT[i]; $('r1-'+m).className=(good&&cg)?'ok':'no'; if(!(good&&cg)) bad.push(MODES_N[i]+(good?' (characteristic note)':' (scale)')); });
+    p1ok=!bad.length; $('m1').className='msg '+(p1ok?'good':'bad'); $('m1').textContent=p1ok?'Every row is right. Compare each scale with the major scale on C to see which degrees changed.':'Check these rows: '+bad.join(', ')+'. Use the play buttons and compare with the major scale on C.'; if(p1ok) chime(); };
+  const MODES_N=MO.map(m=>MODES[m].n);
+  const PAT={dor:[['i','IV'],['i','IV','i','IV']],mix:[['I','bVII','IV','I'],['I','bVII','I','bVII']],aeo:[['i','VII','VI','VII'],['i','bVII','bVI','bVII']]};
+  $('chk2').onclick=()=>{ let bad=[]; Object.keys(PAT).forEach(k=>{ const t=norm($('s2-'+k).value).split(/[\s,\-–—→>]+/).filter(Boolean), good=PAT[k].some(P=>t.length===P.length&&t.every((x,i)=>x===P[i])), tc=($('c2-'+k).value||'').trim().length>0; $('r2-'+k).className=(good&&tc)?'ok':'no'; if(!(good&&tc)) bad.push({dor:'Dorian loop',mix:'Mixolydian loop',aeo:'Aeolian progression'}[k]+(good?' (add a tonal center)':'')); });
+    p2ok=!bad.length; $('m2').className='msg '+(p2ok?'good':'bad'); $('m2').textContent=p2ok?'All three schemas are right.':'Check: '+bad.join(', ')+'. Remember that case matters: capital numerals are major chords and lowercase are minor.'; if(p2ok) chime(); };
+  window.p1Done=()=>p1ok; window.p2Done=()=>p2ok;
+  /* ---- three examples ---- */
+  const EX=[{t:'D',m:'dorian',d:[1,4,1,4],mel:[0,2,4,2,3,5,4,3,2,4,7,4,3,5,4,0]},{t:'G',m:'mixolydian',d:[1,7,4,1],mel:[0,2,4,2,1,3,1,-1,-2,0,3,0,4,2,0,0]},{t:'A',m:'aeolian',d:[1,7,6,7],mel:[0,2,4,2,3,1,-1,1,0,2,5,2,1,3,1,0]}];
+  EX.forEach((e,k)=>{ e.cs=e.d.map(d=>chordOf(e.t,e.m,d)); e.notes=e.mel.map(i=>degNote(e.t,e.m,i).name); });
+  EX.forEach((e,k)=>{ const d=document.createElement('div'); d.className='exb'; d.innerHTML='<h4>Example '+(k+1)+'</h4><div id="exs'+k+'"></div><div class="btnrow"><button class="btn green" data-ex="'+k+'">▶ Play example '+(k+1)+'</button></div>'; $('exs').appendChild(d);
+    e.st=T.staff('#exs'+k,e.notes.map((n,i)=>({n:n,label:i%4===0?e.cs[i/4].sym:''})),{dx:44,bars:[3,7,11]}); });
+  document.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>{ const k=+b.dataset.ex, e=EX[k], evs=[]; e.notes.forEach((n,i)=>evs.push([i,'n',n,1,.24,'piano'])); e.cs.forEach((c,i)=>{ evs.push([i*4,'c',c.notes,4,.13,'organ']); evs.push([i*4,'n',c.midis[0]-12,4,.16,'piano']); });
+    EX.forEach(x=>x.st.clear()); go(evs,96,{on:(bt,ev)=>{ if(ev[1]==='n'&&ev[3]===1){ e.st.clear(); e.st.hi(bt); } },end:()=>e.st.clear()}); });
+  window.anaDone=()=>{ const v=($('ans-analysis').value||'').trim(), n=(v.match(/[.!?]/g)||[]).length; return !!$('exPick').value&&n>=3; };
+  /* ---- hear it ---- */
+  document.querySelectorAll('[data-sc]').forEach(b=>b.onclick=()=>{ const [t,m]=b.dataset.sc.split(':'); go(scaleOf(t,m).map((x,i)=>[i,'n',x.name,1,.24]),116); });
+  document.querySelector('[data-loop5]').onclick=()=>{ const evs=[]; [1,7,4,1,1,7,4,1].forEach((d,i)=>{ const c=chordOf('G','mixolydian',d); evs.push([i*3,'c',c.notes,3,.2,'organ']); evs.push([i*3,'n',c.midis[0]-12,3,.2,'piano']); }); go(evs,84); };
+  const U=[0,1,0,2,1,0,4,3,2,1,0].map(i=>degNote('E','phrygian',i).name); T.staff('#stU',U.map(n=>({n})),{dx:46});
+  $('hU').onclick=()=>go(U.map((n,i)=>[i,'n',n,1,.24]),100);
+  /* ---- same notes, two homes ---- */
+  const H={h1:['C4','E4','G4','E4','D4','F4','E4','D4','C4'],h2:['A3','C4','E4','C4','B3','D4','C4','B3','A3']}; let heard={};
+  T.staff('#stH1',H.h1.map(n=>({n})),{dx:46}); T.staff('#stH2',H.h2.map(n=>({n})),{dx:46});
+  document.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{ heard[b.dataset.h]=1; go(H[b.dataset.h].map((n,i)=>[i,'n',n,1,.24]),104); });
+  window.heardBoth=()=>heard.h1&&heard.h2;
+  /* ---- look back ---- */
+  const fg=lsRead('mt2-w31-l1:instinct'); document.querySelector('#firstGuess span').textContent=fg&&fg.trim()?fg:'(Nothing saved on this device. Write your first answer from memory in the box below.)';
+
+})();
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300010-w31-l3", "title": "Lesson 3 \u00b7 Applied Analysis", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false, "selector": "textarea[data-save]"}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300010","tagged":"2026-12-14","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"},{"id":"mo2","state":"MO","label":"Missouri Learning Standards"},{"id":"mo3","state":"MO","label":"Missouri Learning Standards"}],"item":[{"fw":"tx","code":"117.209(c)(1)(B)","role":"assess"},{"fw":"fl","code":"MU.68.C.1.1","role":"practice"},{"fw":"al","code":"9","role":"assess"},{"fw":"mo","code":"MU:Pr4B.6b","role":"assess"},{"fw":"mo2","code":"MU:Pr4B.7b","role":"assess"},{"fw":"al","code":"15","role":"assess"},{"fw":"ar","code":"RE.7","role":"assess"},{"fw":"mo","code":"MU:Re7B.6a","role":"assess"},{"fw":"mo2","code":"MU:Re7B.7a","role":"assess"}],"blocks":{"part-1-the-seven-modes-on-c":{"hash":"89489bb0b530","tags":[{"fw":"tx","code":"117.209(c)(1)(B)","role":"assess"}]},"part-2-the-three-schemas":{"hash":"9b1e6785950b","tags":[{"fw":"al","code":"9","role":"assess"},{"fw":"mo","code":"MU:Pr4B.6b","role":"assess"},{"fw":"mo2","code":"MU:Pr4B.7b","role":"assess"}]},"look-closely":{"hash":"f55b4944ed96","tags":[{"fw":"al","code":"15","role":"assess"},{"fw":"ar","code":"RE.7","role":"assess"},{"fw":"mo","code":"MU:Re7B.6a","role":"assess"},{"fw":"mo2","code":"MU:Re7B.7a","role":"assess"}]},"name-the-unknown-tune":{"hash":"82fca88dff23","tags":[{"fw":"fl","code":"MU.68.C.1.1","role":"practice"}]}}}</script>
+</body></html>

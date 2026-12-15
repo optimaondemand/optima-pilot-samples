@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 2 · The Tresillo and Syncopation</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.btn{font-size:16px}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+.msg{min-height:28px;font-weight:600;color:var(--navy);margin:8px 0}.msg.bad{color:var(--no)}
+select.sm,.btnrow select{font:inherit;font-size:16px;padding:6px;border-radius:8px;border:2px solid var(--line)}
+.g12{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.g12 .bar{border:2px solid var(--navy);border-radius:10px;padding:8px 4px;text-align:center;background:#fff;min-height:84px}
+.g12 .bar small{display:block;font-size:16px;color:var(--muted)}
+.g12 .bar b{display:block;font-size:22px;color:var(--navy)}
+.g12 .bar.I{background:var(--navy-l)}
+.g12 .bar.IV{background:var(--red-l);border-color:var(--red)}.g12 .bar.IV b{color:var(--red)}
+.g12 .bar.V{background:var(--red);border-color:var(--red)}.g12 .bar.V b,.g12 .bar.V small{color:#fff}
+.g12 .bar.ii{background:#fff;border-color:var(--red);border-style:dashed}
+.g12 .bar.sub{outline:4px solid var(--red);outline-offset:1px}
+.g12 .bar.now{box-shadow:0 0 0 5px #f0a43a}
+@media(max-width:600px){.g12{grid-template-columns:repeat(2,1fr)}}
+
+.lane8{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin:6px 0;max-width:640px}
+.lane8 span{border:2px solid var(--line);border-radius:8px;text-align:center;padding:6px 0;font-weight:700;background:#fff;font-size:18px}
+.lane8 span.beat{border-color:var(--navy);color:var(--navy)}
+.lane8 span.now{background:#f0a43a;border-color:#f0a43a;color:#14284b}
+.egrid{display:grid;grid-template-columns:90px repeat(8,1fr);gap:4px;align-items:center;max-width:680px;margin:10px 0}
+.egrid .eh{text-align:center;font-size:18px;color:var(--muted)}.egrid .eh.beat{color:var(--navy)}
+.egrid .eh.ring{outline:3px solid var(--red);border-radius:50%}
+.egrid .el{font-weight:700;color:var(--navy)}
+.egrid .eb{height:42px;border:2px solid var(--navy);border-radius:8px;background:#fff;cursor:pointer}
+.egrid .eb.on{background:var(--red);border-color:var(--red)}
+.egrid .eb.now{box-shadow:0 0 0 4px #f0a43a}
+.egrid .eb.bad{outline:3px dashed var(--no)}
+.beatrow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:640px;margin:8px 0}
+.beatrow div{border:2px solid var(--line);border-radius:12px;padding:10px 4px;text-align:center;font-size:20px;font-weight:700;background:#fff}
+.beatrow div.acc{background:var(--red);border-color:var(--red);color:#fff}
+.beatrow div small{display:block;font-size:16px;font-weight:600;opacity:.85}
+.tres{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;max-width:680px;margin:10px 0}
+.tres div{border:2px solid var(--navy);border-radius:10px;text-align:center;padding:8px 0;background:#fff;font-weight:700}
+.tres div.hit{background:var(--red);border-color:var(--red);color:#fff}
+.tres div small{display:block;font-size:16px;font-weight:600}
+.tres div.now{box-shadow:0 0 0 4px #f0a43a}
+.tres .grp{grid-column:span 3;text-align:center;background:var(--navy-l);border-radius:8px;padding:4px;font-weight:700;color:var(--navy);border:0}
+.tres .grp2{grid-column:span 2;text-align:center;background:var(--navy-l);border-radius:8px;padding:4px;font-weight:700;color:var(--navy);border:0}
+.tapbtn{font:inherit;font-size:28px;font-weight:800;padding:26px 60px;border-radius:20px;border:0;background:var(--grad);color:#fff;cursor:pointer;margin:8px 0;box-shadow:0 8px 20px rgba(200,70,43,.35)}
+.tapbtn:active{transform:scale(.97)}
+.stage{position:relative;overflow:hidden;border-radius:16px;padding:18px;background:#14161c;color:#f1ede3;margin:12px 0}
+.stage>*{position:relative}.stage h3{color:#f0a43a;margin-top:0}
+.stage .lane8 span{background:#1d2029;border-color:#4a4f5c;color:#f1ede3}
+.stage .lane8 span.tgt{border-color:#f0a43a}
+.stage .lane8 span.hit{background:#2e7d4f;border-color:#2e7d4f}
+.stage .lane8 span.now{background:#f0a43a;color:#14284b}
+.stage .msg{color:#f0a43a}.stage .msg.bad{color:#ffb4a2}
+.stage .btn.ghost{color:#f1ede3}
+.meter{display:flex;gap:18px;flex-wrap:wrap;font-size:18px}.meter b{color:#f0a43a;font-size:24px}
+.syn{border:2px solid var(--line);border-radius:12px;padding:10px 14px;margin:10px 0;background:#fff}
+.syn>button.rv{font:inherit;font-size:18px;font-weight:700;background:none;border:0;color:var(--navy);cursor:pointer;padding:0;text-align:left}
+.syn .body{margin-top:8px}
+.mix{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0}
+.mix label{border:2px solid var(--navy);border-radius:999px;padding:6px 14px;cursor:pointer;font-size:16px}
+.mix input{margin-right:6px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.opts button{font:inherit;font-size:16px;padding:8px 14px;border-radius:999px;border:2px solid var(--line);background:#fff;cursor:pointer}
+.opts button.on{border-color:var(--red);background:var(--red-l);font-weight:700}
+.sel2{font:inherit;font-size:16px;padding:6px;border-radius:8px;border:2px solid var(--line);max-width:100%}
+@media(max-width:600px){.egrid{grid-template-columns:70px repeat(8,1fr)}}
+</style></head>
+<body data-lesson="mt2-w20-l2" data-hero="img/w20-hero-drums.jpg" data-hero-credit="Photo: William P. Gottlieb, Library of Congress, about 1947. Public domain, via Wikimedia Commons.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · M/J MUSIC THEORY 2</div><h1><a href="index.html" title="Back to the semester map">Lesson 2 · The Tresillo and Syncopation</a></h1><div class="meta">Week 20 · Rhythm and Meter in Popular Music · Lesson 2 of 3 · 10 points · about 40 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="The Tresillo">
+<h2>The tresillo: 3+3+2</h2><div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to notate and clap the tresillo (3+3+2) pattern over eight eighth notes.</li><li>I will be able to say which of its three hits fall on a beat and which do not.</li><li>I will be able to identify at least two types of syncopation common in pop music (anticipation, off-beat repeat) in a given example.</li></ul></div><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>The tresillo is a pattern that does not line up with the regular beats. That is exactly why it grooves. Count it, hear it, then tap it in time.</div></div><p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p><p>The tresillo is a syncopated rhythmic pattern that groups 8 eighth notes as 3+3+2. You hear it constantly in reggaeton, hip-hop, and many current pop songs. The tresillo came to the Americas through Afro-Cuban music and has roots in West and Central Africa. It traveled into R&B, funk, and eventually mainstream pop.</p><div class="tres" id="tres"></div><p>Accents (hits) land on eighth notes 1, 4, and 7. The +signs show where each group ends.</p><div class="btnrow"><button class="btn green" id="hTres">▶ Hear the tresillo</button><button class="btn" id="hEven">▶ Hear eight even eighths</button><button class="btn ghost" id="sTres">■ Stop</button></div><p>Try it now: count eight eighth notes (1-2-3-4-5-6-7-8 at a steady pace). Clap or tap on numbers 1, 4, and 7 only. That is the tresillo. Notice how it creates a forward-pulling, slightly unsteady feeling because it does not line up with the regular beats. That instability is what makes it groove.</p><p>Eighth note 1 arrives on beat 1. The hit on eighth note 4 arrives on the "and" of beat 2 in 4/4 meter, and the hit on eighth note 7 arrives on beat 4. Only the hit on eighth note 4 is off the beat. That is what makes the tresillo feel syncopated.</p><div class="key"><b class="k">WATCH FOR THIS</b>The tresillo feels like it is in "the wrong place" at first. That is exactly right. The last group is only 2 eighth notes wide instead of 3, which compresses the end of the pattern and creates forward momentum. The ear hears it as rushing forward into the next bar or the next repetition.</div><div class="act g"><span class="num">1</span><h3>Check it: the tresillo</h3><p>In the tresillo (3+3+2) pattern, the accents (hits) land on which eighth notes?</p><div class="choice" data-q="q2" data-label="Tresillo hits" data-ans="1, 4, and 7" data-ok="Yes: eighth notes 1, 4 and 7." data-no="Count eight eighths and look at the red boxes."><button>1, 3, and 6</button><button>1, 2, and 8</button><button>2, 5, and 8</button><button>1, 4, and 7</button></div><p>In the tresillo (3+3+2) pattern, the three accented eighth notes are:</p><div class="choice" data-q="q5" data-label="Tresillo accents" data-ans="1, 4, and 7" data-ok="Yes: 1, 4 and 7." data-no="Count the groups 3+3+2 on the boxes."><button>1, 3, and 5</button><button>2, 5, and 7</button><button>1, 4, and 7</button><button>1, 5, and 7</button></div><p>The tresillo groups eight eighth notes as:</p><div class="choice" data-q="q4" data-label="Tresillo grouping" data-ans="3+3+2" data-ok="Yes: 3+3+2." data-no="Look at the brackets under the boxes."><button>3+3+2</button><button>2+3+3</button><button>4+4</button><button>2+2+2+2</button></div><p>Which hit of the tresillo falls off the beat?</p><div class="choice" data-q="a1" data-label="Off-beat hit" data-ans="the second hit, on the &quot;and&quot; of beat 2" data-ok="Yes: eighth 4, the &quot;and&quot; of beat 2. The other two fall on beats 1 and 4." data-no="Match eighths 1, 4 and 7 to beats using the words under the boxes."><button>the first hit, on beat 1</button><button>the second hit, on the "and" of beat 2</button><button>the third hit, on beat 4</button><button>all three hits</button></div><p>The tresillo pattern came to the Americas through:</p><div class="choice" data-q="q6" data-label="Where the tresillo came from" data-ans="Afro-Cuban music, with roots in West and Central Africa" data-ok="Yes: Afro-Cuban music, with roots in West and Central Africa." data-no="Reread the first paragraph on this tab."><button>European classical music</button><button>Indian classical music</button><button>Afro-Cuban music, with roots in West and Central Africa</button><button>Norwegian folk music</button></div></div><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="An eighth note lasts half a beat. Two eighth notes fit in one beat, counted &quot;1 and&quot;.">What is an eighth note?</button><button data-a="Three groups of three would need nine eighths. The last group has only two, so the pattern lands early and rushes into the next repeat.">Why does 3+3+2 feel unsteady?</button></div><div class="ans"></div></details><div class="next"><button class="btn">Continue to Tap the Tresillo →</button></div>
+</section>
+<section class="tab" data-title="Tap the Tresillo">
+<h2>Tap the tresillo in time</h2><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>First listen. The claps play the tresillo with a click. Then it is your turn: after a count-in of four clicks, tap the big button on eighths 1, 4 and 7 of each bar. You can also press the space bar.</div></div><div class="act g" data-done="tapDone"><span class="num">2</span><h3>Tap it against the click</h3><div class="stage" data-obl-immersive="a tresillo rhythm you tap in time against a click"><h3>TAP THE TRESILLO</h3><div class="btnrow"><button class="btn" id="tListen">▶ Listen first</button><button class="btn green" id="tGo">▶ Count me in</button><button class="btn ghost" id="tStop">■ Stop</button></div><div id="tLane"></div><p>Orange outlines are where the tresillo hits go. The count-in is four clicks, then four bars.</p><button class="tapbtn" id="tTap" type="button">TAP</button><div class="meter"><span>Hits caught: <b id="tHit">0</b> of 12</span><span>Extra taps: <b id="tExtra">0</b></span></div><div class="msg" id="tMsg" aria-live="polite">Press Count me in, then tap.</div></div><p>Goal: catch at least 9 of the 12 hits with no more than 4 extra taps. You can try as many times as you like. Then write what happened.</p><p>Which hit was hardest to place, and why?</p><textarea id="ans-tap" data-save="tap" data-label="Which tresillo hit was hardest to tap and why" placeholder="The hardest hit was..."></textarea></div><div class="key"><b class="k">WORTH KNOWING · AI BEAT DETECTION AND FEELING RHYTHM</b>Many AI-powered apps can analyze an audio file and label its time signature or backbeat almost instantly. That kind of automated beat detection cannot give you the feel of the tresillo pattern in your own body, which is what the clapping exercise in this lesson is built to develop. The physical sense of syncopation has to be practiced, not looked up.</div><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="Tap a little earlier than you think. Sound takes a moment to leave your speakers, so aim for the click, not after it.">My taps are late. What do I do?</button><button data-a="Yes. Press the space bar when the page is not in a typing box.">Can I use the space bar?</button><button data-a="Any tap that is not close to one of the twelve hits. Tapping on every eighth would give many extras.">What counts as an extra tap?</button></div><div class="ans"></div></details><div class="next"><button class="btn">Continue to Three Syncopations →</button></div>
+</section>
+<section class="tab" data-title="Three Syncopations">
+<h2>Three kinds of syncopation</h2><p>Syncopation means placing an accent or note onset where the beat is not expected. Pop and R&B use three main types.</p><p>TAP EACH CARD to see how the syncopation type works: open each card, then hear the plain version and the syncopated version.</p><div class="act g"><span class="num">3</span><h3>Open each card and listen</h3><div class="syn"><button class="rv" type="button" aria-expanded="false">Anticipation (tap to reveal)</button><div class="body" hidden><p>A note arrives one eighth note early, before the beat it harmonically belongs to. Very common in pop melody (the lyric lands on the "and" before a new chord). Creates urgency.</p><div class="btnrow"><button class="btn" id="sa0">▶ Chord change on the beat</button><button class="btn green" id="sa1">▶ Chord change one eighth early</button></div></div></div><div class="syn"><button class="rv" type="button" aria-expanded="false">Off-Beat Repeat (tap to reveal)</button><div class="body" hidden><p>A short rhythmic figure is repeated consistently on the "and" of the beat rather than on the beat itself. Common in hi-hat patterns and in repeated melodic riffs. Creates a floating, lifted feel.</p><div class="btnrow"><button class="btn" id="so0">▶ Hi-hat on the beats</button><button class="btn green" id="so1">▶ Hi-hat on the "ands"</button></div></div></div><div class="syn"><button class="rv" type="button" aria-expanded="false">Metric Displacement (tap to reveal)</button><div class="body" hidden><p>A melodic or rhythmic phrase begins on an unexpected beat, creating the impression that the meter shifted temporarily. The meter did not change. The phrase just starts in a surprising place. Common in longer melodic phrases in pop and R&B.</p><div class="btnrow"><button class="btn" id="sm0">▶ Phrase starts on beat 1</button><button class="btn green" id="sm1">▶ Same phrase, starts on beat 3</button></div></div></div></div><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="No. The notes are placed off the expected beat on purpose, and listeners enjoy the surprise.">Is syncopation the same as a mistake?</button><button data-a="The tresillo has one hit on the off-beat &quot;and&quot; of beat 2, so it is syncopated. The three types on this tab describe other ways pop music places accents off the beat.">Which type does the tresillo use?</button></div><div class="ans"></div></details><div class="next"><button class="btn">Continue to Check →</button></div>
+</section>
+<section class="tab" data-title="Check">
+<h2>Check what you know</h2><div class="act g"><span class="num">4</span><h3>Check it: syncopation</h3><p>An "anticipation" in pop syncopation means a note arrives:</p><div class="choice" data-q="q7" data-label="Anticipation" data-ans="one eighth note early, before the beat it harmonically belongs to" data-ok="Yes: one eighth note early." data-no="Hear the two chord-change buttons again."><button>on the wrong beat entirely</button><button>on beat 4 instead of beat 1</button><button>one eighth note early, before the beat it harmonically belongs to</button><button>two beats late</button></div><p>An "anticipation" in pop syncopation means:</p><div class="choice" data-q="q7L" data-label="Anticipation (second wording)" data-ans="a note that arrives one eighth note early, before the beat it belongs to" data-ok="Yes: early by one eighth note." data-no="Which card talked about a new chord arriving early?"><button>a note that arrives one eighth note early, before the beat it belongs to</button><button>a note that repeats consistently on the off-beat</button><button>a phrase that begins on an unexpected beat, creating the impression of a shifted meter</button><button>a rest that appears on beat 1</button></div><p>"Metric displacement" in pop syncopation means:</p><div class="choice" data-q="q8" data-label="Metric displacement" data-ans="a phrase begins on an unexpected beat, creating the impression the meter shifted" data-ok="Yes. The meter did not change. The phrase just starts in a surprising place." data-no="Compare the two phrase buttons on the card."><button>the time signature changes</button><button>a phrase begins on an unexpected beat, creating the impression the meter shifted</button><button>a note arrives one eighth note early</button><button>a note repeats on the off-beat</button></div><p>Press play on Clip 1. Which type of syncopation is the hi-hat using?</p><div class="btnrow"><button class="btn" id="k1">▶ Clip 1</button></div><div class="choice" data-q="a2" data-label="Clip 1: syncopation type" data-ans="Off-beat repeat" data-ok="Yes. The hi-hat repeats on every &quot;and&quot;." data-no="Listen for where the hi-hat sits: on the numbers or between them?"><button>Anticipation</button><button>Metric displacement</button><button>No syncopation</button><button>Off-beat repeat</button></div><p>Press play on Clip 2. Which type of syncopation is the melody using?</p><div class="btnrow"><button class="btn" id="k2">▶ Clip 2</button></div><div class="choice" data-q="a3" data-label="Clip 2: syncopation type" data-ans="Metric displacement" data-ok="Yes. The same phrase starts on beat 3 instead of beat 1, so the meter seems to shift." data-no="Listen for where the phrase begins compared with the steady drum beat."><button>Metric displacement</button><button>Off-beat repeat</button><button>Anticipation</button><button>No syncopation</button></div><p>Press play on each pattern. Which one is the tresillo?</p><div class="btnrow"><button class="btn" id="pa">▶ Pattern A</button><button class="btn" id="pb">▶ Pattern B</button><button class="btn" id="pc">▶ Pattern C</button><button class="btn" id="pd">▶ Pattern D</button></div><div class="choice" data-q="a4" data-label="Which pattern is the tresillo" data-ans="Pattern B" data-ok="Yes: Pattern B claps on eighths 1, 4 and 7, which is 3+3+2." data-no="The tresillo groups eight eighths as 3+3+2. Count the gaps between the claps."><button>Pattern A</button><button>Pattern B</button><button>Pattern C</button><button>Pattern D</button></div></div><div class="act"><span class="num">5</span><h3>Before you turn in</h3><div class="checklist"><label><input type="checkbox"> I heard the tresillo and tapped it.</label><label><input type="checkbox"> I opened all three syncopation cards and listened.</label><label><input type="checkbox"> I answered every check.</label><label><input type="checkbox"> I wrote about the hardest hit.</label></div><p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p><p><label><b>Your name</b> <input type="text" data-save="name" placeholder="First and last name"></label></p>
+    <button class="btn green" id="pdfBtn">📄 Save my PDF</button></div><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Three claps in the wrong place, and the whole song leans forward. Now you can hear it.</div></div>
+</section>
+</main>
+<footer>M/J Music Theory 2 · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="theory.js"></script>
+<script src="deco.js"></script>
+<script>
+(function(){
+const P=LID+':ui:';
+const lsj=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(P+k));return v==null?d:v}catch(e){return d}};
+const sav=(k,v)=>localStorage.setItem(P+k,JSON.stringify(v));
+const $=id=>document.getElementById(id);
+const HEAD=['1','&','2','&','3','&','4','&'];
+/* run a list of {s:eighth-step, f:(time,dest)=>...}; count = clicks of count-in; returns {t0,E,stop(),onend} */
+function runEvents(evs,bpm,count,onstep,nsteps){
+  const c=ac(),E=60/bpm/2,master=c.createGain(); master.connect(c.destination);
+  const start=c.currentTime+.1, t0=start+(count||0)*60/bpm, tm=[];
+  for(let k=0;k<(count||0);k++) T.click(start+k*60/bpm,k===0,master);
+  evs.forEach(e=>e.f(t0+e.s*E,master));
+  if(onstep) for(let s=0;s<nsteps;s++) tm.push(setTimeout(()=>onstep(s),Math.max(0,(t0+s*E-c.currentTime)*1000)));
+  const api={t0,E,stop(){ tm.forEach(clearTimeout); clearTimeout(end); master.gain.setValueAtTime(0,ac().currentTime); onstep&&onstep(-1); }};
+  const end=setTimeout(()=>{ onstep&&onstep(-1); api.onend&&api.onend(); },(t0+nsteps*E-c.currentTime)*1000+120);
+  return api;
+}
+const INS={kick:(t,d)=>kick(t,.9,d),snare:(t,d)=>snare(t,.55,d),hat:(t,d)=>hat(t,.16,d)};
+function grooveEv(g,bars,mute){
+  mute=mute||{}; const ev=[];
+  for(let b=0;b<bars;b++){ const bi=b%g.len, o=b*8;
+    ['kick','snare','hat'].forEach(k=>{ if(mute[k]||!g[k]) return; (g[k][bi%g[k].length]||[]).forEach(s=>ev.push({s:o+s,f:(t,d)=>INS[k](t,d)})); });
+    if(!mute.bass&&g.bass) (g.bass[bi%g.bass.length]||[]).forEach(([s,n])=>ev.push({s:o+s,f:(t,d)=>T.note(n,t,.3,.3,d)}));
+    if(!mute.chord&&g.chord) (g.chord[bi%g.chord.length]||[]).forEach(([s,ns])=>ev.push({s:o+s,f:(t,d)=>T.chord(ns,t,.28,.16,d)}));
+    if(!mute.mel&&g.mel) (g.mel[bi%g.mel.length]||[]).forEach(([s,n,l])=>ev.push({s:o+s,f:(t,d)=>T.note(n,t,l*.27,.22,d,'voice')}));
+  }
+  return ev;
+}
+function allSteps(){ return [0,1,2,3,4,5,6,7]; }
+/* simple loops used in lesson 1 */
+function loop(kickS,snareS,hatS,bassS){ return {len:1,kick:[kickS],snare:[snareS],hat:[hatS],bass:[bassS.map(s=>[s,s===0?'C2':'G2'])]}; }
+const L_ON=loop([0,4],[0,4],allSteps(),[0,4]);          /* accents on beats 1 and 3 */
+const L_BACK=loop([0,4],[2,6],allSteps(),[0,4]);   /* snare on beats 2 and 4 */
+const G1={len:2,kick:[[0,4,5]],snare:[[2,6]],hat:[allSteps()],
+  bass:[[[0,'E2'],[4,'E2'],[5,'G2']],[[0,'C2'],[4,'C2'],[5,'E2']]],
+  chord:[[[0,['E3','G3','B3']],[4,['E3','G3','B3']],[7,['C3','E3','G3']]],[[0,['C3','E3','G3']],[4,['C3','E3','G3']]]],
+  mel:[[[0,'E4',2],[2,'G4',2],[4,'B4',2],[7,'C5',1]],[[0,'C5',3],[4,'B4',2],[6,'G4',2]]]};
+const G2={len:2,kick:[[0,4]],snare:[[2,6]],hat:[[1,3,5,7]],
+  bass:[[[0,'A2'],[3,'A2'],[6,'C3']],[[0,'F2'],[3,'F2'],[6,'A2']]],
+  chord:[[[0,['A3','C4','E4']],[4,['A3','C4','E4']]],[[0,['F3','A3','C4']],[4,['F3','A3','C4']]]],
+  mel:[[[0,'E4',2],[2,'A4',2],[4,'C5',2],[6,'A4',2]],[[0,'C5',2],[2,'A4',2],[4,'F4',2],[6,'A4',2]]]};
+/* a lane of eight boxes per bar that lights as it plays */
+function lane(el,bars){ el.innerHTML=''; const out=[]; for(let b=0;b<bars;b++){ const r=document.createElement('div'); r.className='lane8'; HEAD.forEach((h,i)=>{ const s=document.createElement('span'); s.textContent=h; if(i%2===0) s.className='beat'; r.appendChild(s); out.push(s); }); el.appendChild(r); } return out; }
+function lit(cells,s){ cells.forEach((c,i)=>c.classList.toggle('now',i===s)); }
+/* an editable grid: rows [{k,label}] ; state {k:[bool x8]} */
+function editGrid(el,rows,state,onchange){
+  el.innerHTML=''; const t=document.createElement('div'); t.className='egrid';
+  t.appendChild(document.createElement('span'));
+  HEAD.forEach((h,i)=>{ const s=document.createElement('b'); s.textContent=h; s.className='eh'+(i%2===0?' beat':''); s.dataset.i=i; t.appendChild(s); });
+  rows.forEach(r=>{ const l=document.createElement('span'); l.className='el'; l.textContent=r.label; t.appendChild(l);
+    for(let i=0;i<8;i++){ const b=document.createElement('button'); b.type='button'; b.className='eb'+(state[r.k][i]?' on':''); b.setAttribute('aria-label',r.label+' on '+HEAD[i]+' of beat '+(Math.floor(i/2)+1)); b.dataset.r=r.k; b.dataset.i=i;
+      b.onclick=()=>{ state[r.k][i]=!state[r.k][i]; b.classList.toggle('on'); onchange&&onchange(); }; t.appendChild(b); } });
+  el.appendChild(t); return t;
+}
+
+  let cur=null; const stopAll=()=>{ if(cur){ cur.stop(); cur=null; } };
+  const clapEv=(steps,bars)=>{ const ev=[]; for(let b=0;b<bars;b++) steps.forEach(s=>ev.push({s:b*8+s,f:(t,d)=>T.clap(t,.8,d)})); return ev; };
+  const pulse=bars=>{ const ev=[]; for(let s=0;s<bars*8;s+=2) ev.push({s,f:(t,d)=>T.click(t,s%8===0,d)}); return ev; };
+  const tr=$('tres'); const TRH=[0,3,6]; const cells=[];
+  const POS=['beat 1','and','beat 2','and','beat 3','and','beat 4','and'];
+  for(let i=0;i<8;i++){ const d=document.createElement('div'); d.className=TRH.includes(i)?'hit':''; d.innerHTML=(i+1)+'<small>'+POS[i]+'</small>'; tr.appendChild(d); cells.push(d); }
+  [['grp','3'],['grp','+ 3'],['grp2','+ 2']].forEach(([c,t])=>{ const g=document.createElement('div'); g.className=c; g.textContent=t; tr.appendChild(g); });
+  const lightT=s=>cells.forEach((c,i)=>c.classList.toggle('now',i===s));
+  $('hTres').onclick=()=>{ stopAll(); cur=runEvents(clapEv(TRH,4).concat(pulse(4)),84,0,s=>lightT(s>=0?s%8:-1),32); };
+  $('hEven').onclick=()=>{ stopAll(); const ev=[]; for(let s=0;s<32;s++) ev.push({s,f:(t,d)=>T.clap(t,.5,d)}); cur=runEvents(ev.concat(pulse(4)),84,0,s=>lightT(s>=0?s%8:-1),32); };
+  $('sTres').onclick=stopAll;
+  const BPM=80, BARS=4, tl=lane($('tLane'),BARS); let run=null,taps=[],pass=lsj('tapPass',false),running=false;
+  tl.forEach((c,i)=>{ if(TRH.includes(i%8)) c.classList.add('tgt'); });
+  const tmsg=$('tMsg');
+  const onstep=s=>{ lit(tl,s); };
+  $('tListen').onclick=()=>{ stopAll(); running=false; cur=runEvents(clapEv(TRH,BARS).concat(pulse(BARS)),BPM,2,onstep,BARS*8); tmsg.className='msg'; tmsg.textContent='Listen to the claps. They are on the orange boxes.'; };
+  $('tGo').onclick=()=>{ stopAll(); taps=[]; tl.forEach(c=>c.classList.remove('hit')); $('tHit').textContent='0'; $('tExtra').textContent='0';
+    run=runEvents(pulse(BARS).concat(Array.from({length:BARS*8},(_,s)=>({s,f:(t,d)=>hat(t,.05,d)}))),BPM,4,onstep,BARS*8); cur=run; window.__run=run; running=true;
+    tmsg.className='msg'; tmsg.textContent='Count-in, then tap on the orange boxes.'; run.onend=evaluate; };
+  $('tStop').onclick=()=>{ stopAll(); running=false; };
+  function doTap(){ if(!running) return; taps.push(ac().currentTime); T.clap(0,.6); }
+  window.__tap=doTap;
+  $('tTap').onpointerdown=e=>{ e.preventDefault(); doTap(); };
+  document.addEventListener('keydown',e=>{ if(e.code==='Space'&&running&&!/TEXTAREA|INPUT|SELECT/.test((document.activeElement||{}).tagName||'')){ e.preventDefault(); doTap(); } });
+  function evaluate(){ running=false; const tgt=[]; for(let b=0;b<BARS;b++) TRH.forEach(s=>tgt.push(run.t0+(b*8+s)*run.E)); const tol=.18, used=new Set(); let hits=0;
+    tgt.forEach((t,k)=>{ let best=-1,bd=9; taps.forEach((x,i)=>{ if(used.has(i)) return; const d=Math.abs(x-t); if(d<tol&&d<bd){ bd=d; best=i; } }); if(best>=0){ used.add(best); hits++; tl[Math.floor(k/3)*8+TRH[k%3]].classList.add('hit'); } });
+    const extra=taps.length-used.size; $('tHit').textContent=hits; $('tExtra').textContent=extra;
+    if(hits>=9&&extra<=4){ pass=true; sav('tapPass',true); tmsg.className='msg'; tmsg.textContent='You caught '+hits+' of 12 hits. That is the tresillo in your hands.'; chime(); }
+    else { tmsg.className='msg bad'; tmsg.textContent=hits<9?'You caught '+hits+' of 12. Press Listen first, then try again. Tap on the orange boxes only.':'You caught '+hits+' hits but added '+extra+' extra taps. Try tapping only on the orange boxes.'; } }
+  window.tapDone=()=>pass&&$('ans-tap').value.trim().length>0;
+  document.querySelectorAll('.syn>button.rv').forEach(b=>b.onclick=()=>{ const bd=b.nextElementSibling; bd.hidden=!bd.hidden; b.setAttribute('aria-expanded',!bd.hidden); });
+  const antic=early=>{ const ev=[]; for(let s=0;s<16;s+=2) ev.push({s,f:(t,d)=>hat(t,.1,d)});
+    ev.push({s:0,f:(t,d)=>kick(t,.8,d)},{s:8,f:(t,d)=>kick(t,.8,d)},{s:0,f:(t,d)=>T.chord(['C4','E4','G4'],t,.5,.2,d)},{s:4,f:(t,d)=>T.chord(['C4','E4','G4'],t,.4,.2,d)});
+    ev.push({s:early?7:8,f:(t,d)=>T.chord(['C4','F4','A4'],t,.6,.22,d)},{s:12,f:(t,d)=>T.chord(['C4','F4','A4'],t,.4,.2,d)}); return ev; };
+  const offhat=off=>{ const ev=[]; for(let s=0;s<16;s+=2){ ev.push({s:s+(off?1:0),f:(t,d)=>hat(t,.18,d)}); if(s%4===0) ev.push({s,f:(t,d)=>kick(t,.8,d)}); if(s%8===2||s%8===6) ev.push({s,f:(t,d)=>snare(t,.4,d)}); } return ev; };
+  const MOT=['E4','G4','A4','G4'];
+  const disp=start=>{ const ev=[]; for(let s=0;s<32;s+=2){ if(s%8===0||s%8===4) ev.push({s,f:(t,d)=>kick(t,.8,d)}); if(s%8===2||s%8===6) ev.push({s,f:(t,d)=>snare(t,.45,d)}); }
+    for(let b=0;b<4;b++) MOT.forEach((n,i)=>{ const s=b*8+start+i*2; if(s<32) ev.push({s,f:(t,d)=>T.note(n,t,.5,.26,d,'voice')}); }); return ev; };
+  const go=(ev,bars)=>{ stopAll(); cur=runEvents(ev,96,0,null,bars*8); };
+  $('sa0').onclick=()=>go(antic(false),2); $('sa1').onclick=()=>go(antic(true),2);
+  $('so0').onclick=()=>go(offhat(false),2); $('so1').onclick=()=>go(offhat(true),2);
+  $('sm0').onclick=()=>go(disp(0),4); $('sm1').onclick=()=>go(disp(4),4);
+  $('k1').onclick=()=>go(offhat(true),2); $('k2').onclick=()=>go(disp(4),4);
+  const PAT={pa:[0,2,4,6],pb:[0,3,6],pc:[0,4],pd:[0,2,5]};
+  Object.keys(PAT).forEach(k=>{ $(k).onclick=()=>{ stopAll(); cur=runEvents(clapEv(PAT[k],4).concat(pulse(4)),84,0,null,32); }; });
+  document.addEventListener('tabshow',()=>{ stopAll(); running=false; });
+})();
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300010-w20-l2", "title": "Lesson 2 \u00b7 The Tresillo and Syncopation", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false, "selector": "textarea[data-save]"}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300010","tagged":"2026-12-14","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"},{"id":"mo2","state":"MO","label":"Missouri Learning Standards"},{"id":"mo3","state":"MO","label":"Missouri Learning Standards"}],"item":[{"fw":"tx","code":"117.209(c)(1)(C)","role":"practice"}],"blocks":{"the-tresillo-3-3-2":{"hash":"e30be6305395","tags":[{"fw":"tx","code":"117.209(c)(1)(C)","role":"teach"}]},"tap-it-against-the-click":{"hash":"90fc8c59c33b","tags":[{"fw":"tx","code":"117.209(c)(1)(C)","role":"practice"}]},"ask-dr-cadence-2":{"hash":"0c553c938cb6","tags":[{"fw":"tx","code":"117.209(c)(1)(C)","role":"teach"}]}}}</script>
+</body></html>

@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 1 · The Chromatic Solfege Ladder</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.btn{font-size:16px}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+.msg{min-height:28px;font-weight:600;color:var(--navy);margin:8px 0}.msg.bad{color:var(--no)}
+.res{background:var(--navy-l);border-radius:10px;padding:10px 14px;margin:8px 0;font-size:17px;min-height:26px}
+.hear{font-size:16px;font-weight:600;line-height:1;font-family:inherit;padding:9px 14px;border-radius:999px;border:2px solid var(--red);background:#fff;color:var(--red);cursor:pointer}
+.hear:hover{background:var(--red-l)}
+.hear.stop{border-color:var(--navy);color:var(--navy)}
+table.t2{border-collapse:collapse;width:100%;margin:8px 0}
+table.t2 th,table.t2 td{border:1.5px solid var(--line);padding:6px 8px;text-align:left;font-size:16px;vertical-align:top}
+table.t2 th{background:var(--navy-l);color:var(--navy)}
+.tw{overflow-x:auto}
+select,input[type=text]{font:inherit;font-size:16px}
+
+.lad{display:flex;flex-direction:column;gap:5px;max-width:640px;margin:12px 0}
+.rung{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:8px;align-items:center;font-size:18px;font-weight:700;font-family:inherit;border:2px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;cursor:pointer;text-align:center;color:var(--navy)}
+.rung:hover{border-color:var(--navy)}
+.rung .mid{font-size:20px}
+.rung.dia{background:var(--navy-l);border-color:var(--navy)}
+.rung.chr{background:var(--red-l);border-color:var(--red);color:var(--red)}
+.rung.chr .mid{font-size:16px;font-weight:600;color:var(--muted)}
+.rung.now{outline:4px solid #f0a43a;outline-offset:2px}
+.rung small{font-weight:600;font-size:16px;color:var(--muted)}
+.lh{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:8px;max-width:640px;font-weight:700;color:var(--navy);text-align:center;font-size:16px}
+.fcards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}
+.fc{background:#fff;border:2px solid var(--navy);border-radius:12px;padding:12px;text-align:left;cursor:pointer;font-family:inherit;font-size:16px;color:var(--ink);min-height:120px;line-height:1.4}
+.fc b{display:block;font-size:19px;color:var(--navy)}
+.fc.open{background:var(--red-l);border-color:var(--red)}
+.fc .hint{color:var(--muted)}
+.fillrow{display:grid;grid-template-columns:1.1fr 1fr 1fr 60px;gap:8px;align-items:center;margin:5px 0;max-width:720px}
+.fillrow select{width:100%;padding:6px}
+.fillrow .dn{font-weight:700;font-size:18px;color:var(--navy)}
+.fillrow select.bad{border:2px solid var(--no);background:var(--red-l)}.fillrow select.good{border:2px solid var(--ok)}
+.kbname{font-size:20px;font-weight:700;color:var(--navy);min-height:34px}
+@media(max-width:760px){.fcards{grid-template-columns:repeat(2,1fr)}}
+</style></head>
+<body data-lesson="mt2-w26-l1" data-hero="img/w26-hero-kenya-choir.jpg" data-hero-credit="Children singing choruses, Kenya, hand-colored lantern slide, ca. 1905 to 1940 (detail). Public domain, via Wikimedia Commons.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · M/J MUSIC THEORY 2</div><h1><a href="index.html" title="Back to the semester map">Lesson 1 · The Chromatic Solfege Ladder</a></h1><div class="meta">Week 26 · Sight-Singing and Ear Training · Lesson 1 of 3 · 10 points · about 40 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Start Here">
+<h2>Advanced Sight-Singing and Ear Training</h2><p><b>Today's focus.</b> When a melody steps outside the scale, how do you name, hear, and write those chromatic pitches?</p><div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to name the chromatic solfege syllable for every raised and lowered pitch in the moveable-Do system.</li><li>I will be able to place all ten chromatic syllables on the ladder in the right spots.</li></ul></div><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Most melodies stay inside the key. The interesting ones step outside for a moment and then come back. Solfege gives every one of those outside notes a name. Today you learn the names, and you hear each one.</div></div><p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p><div class="act"><span class="num">1</span><h3>Your name</h3><input type="text" data-save="name" placeholder="First and last name"></div><div class="act g"><span class="num">2</span><h3>First instinct</h3><p>When a melody uses pitches outside the scale, how do you figure out what to sing? Write 2 or 3 sentences of your first instinct. There is no wrong answer yet.</p><textarea id="ans-instinct" data-save="instinct" data-label="My first instinct: how to figure out what to sing when a melody uses pitches outside the scale" placeholder="I think..."></textarea><p>How comfortable are you sight-singing a diatonic melody right now (no accidentals)?</p><select data-save="conf1" data-label="Confidence at the start: sight-singing a diatonic melody (1 to 5)"><option value="">Choose 1 to 5</option><option>1 = I need to review</option><option>2</option><option>3 = Somewhat comfortable</option><option>4</option><option>5 = Very comfortable</option></select></div><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="A chromatic pitch is a note a half step above or below a note in the scale. On a staff it shows up with a sharp or a flat that is not in the key signature.">What is a chromatic pitch?</button><button data-a="Do is always the tonic of the key you are in. In C major Do is C. In G major Do is G. The syllables move with the key.">What does moveable Do mean?</button><button data-a="No. You use your voice to hear the pitch, and you can hum. The page plays every note so you can match it.">Do I have to be a good singer?</button></div><div class="ans"></div></details><div class="next"><button class="btn">Continue to The Ladder →</button></div>
+</section>
+<section class="tab" data-title="The Ladder">
+<h2>The chromatic solfege ladder</h2><p>Diatonic melodies use only the notes of the key. Advanced melodies add chromatic pitches: notes a half step above or below a diatonic note. The moveable-Do solfege system has a syllable for every chromatic pitch. Once you know those syllables, you can name any note you hear, sing any note you see, and write down melodies that wander far from home.</p><p>Moveable-Do solfege names every pitch relative to Do (the tonic). For the seven diatonic degrees you already know: Do Re Mi Fa Sol La Ti Do. Chromatic pitches sit between those rungs. The rule is simple: raise a pitch by adding the vowel sound "ee" (Di, Ri, Fi, Si, Li); lower a pitch by changing the vowel to "e" or "a" (Ra, Me, Se, Le, Te).</p><p>You will listen to chromatic melodies and match what you hear to syllables on the ladder below.</p><p>Click any rung to hear it in C major. Then press Climb to hear all thirteen rungs go up one half step at a time.</p><div class="lh" aria-hidden="true"><span>RAISED (♯)</span><span>DIATONIC</span><span>LOWERED (♭)</span></div><div class="lad" id="lad"><button type="button" class="rung dia" data-n="C5" aria-label="Do (octave), click to hear"><span></span><span class="mid">Do (octave)</span><span></span></button><button type="button" class="rung dia" data-n="B4" aria-label="Ti, click to hear"><span></span><span class="mid">Ti</span><span></span></button><button type="button" class="rung chr" data-n="A#4" aria-label="Li (♯La) and Te (♭Ti), click to hear"><span>Li (♯La)</span><span class="mid">same pitch</span><span>Te (♭Ti)</span></button><button type="button" class="rung dia" data-n="A4" aria-label="La, click to hear"><span></span><span class="mid">La</span><span></span></button><button type="button" class="rung chr" data-n="G#4" aria-label="Si (♯Sol) and Le (♭La), click to hear"><span>Si (♯Sol)</span><span class="mid">same pitch</span><span>Le (♭La)</span></button><button type="button" class="rung dia" data-n="G4" aria-label="Sol, click to hear"><span></span><span class="mid">Sol</span><span></span></button><button type="button" class="rung chr" data-n="F#4" aria-label="Fi (♯Fa) and Se (♭Sol), click to hear"><span>Fi (♯Fa)</span><span class="mid">same pitch</span><span>Se (♭Sol)</span></button><button type="button" class="rung dia" data-n="F4" aria-label="Fa, click to hear"><span></span><span class="mid">Fa</span><span></span></button><button type="button" class="rung dia" data-n="E4" aria-label="Mi, click to hear"><span></span><span class="mid">Mi</span><span></span></button><button type="button" class="rung chr" data-n="D#4" aria-label="Ri (♯Re) and Me (♭Mi), click to hear"><span>Ri (♯Re)</span><span class="mid">same pitch</span><span>Me (♭Mi)</span></button><button type="button" class="rung dia" data-n="D4" aria-label="Re, click to hear"><span></span><span class="mid">Re</span><span></span></button><button type="button" class="rung chr" data-n="C#4" aria-label="Di (♯Do) and Ra (♭Re), click to hear"><span>Di (♯Do)</span><span class="mid">same pitch</span><span>Ra (♭Re)</span></button><button type="button" class="rung dia" data-n="C4" aria-label="Do (tonic), click to hear"><span></span><span class="mid">Do (tonic)</span><span></span></button></div><div class="btnrow"><button class="hear" id="climb">▶ Climb the ladder</button><button class="hear" id="descend">▶ Come back down</button><button class="hear stop" id="lstop">■ Stop</button></div><div class="key"><b class="k">THE PATTERN</b>Raised syllables add an "ee" sound to the vowel: Di, Ri, Fi, Si, Li. Lowered syllables change the vowel: Ra, Me, Se, Le, Te. There is no "raised Mi" (a raised Mi would be Fa) and no "raised Ti" (that would be Do). There is also no "lowered Fa": a lowered Fa would equal Mi, so it is not used.</div><div class="key"><b class="k">QUICK REFERENCE: C MAJOR AS MOVEABLE DO</b>Do=C, Di=C♯, Re=D, Ri=D♯, Mi=E, Fa=F, Fi=F♯, Sol=G, Si=G♯, La=A, Li=A♯, Ti=B.<br>Ra=D♭, Me=E♭, Se=G♭, Le=A♭, Te=B♭.<br>Note: Fi and Di share the same pitch as Se and Ra when enharmonic, but the solfege name follows the melodic direction.</div><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="On a piano C♯ and D♭ are the same key. A rising line calls it Di because it leans up toward Re. A falling line calls it Ra because it leans down toward Do.">Why do two names share one pitch?</button><button data-a="Mi and Fa are already a half step apart, and so are Ti and Do. There is no pitch between them.">Why is there no rung between Mi and Fa?</button><button data-a="A sharp raises a note by a half step. A flat lowers it by a half step.">What is ♯ and ♭?</button></div><div class="ans"></div></details><div class="next"><button class="btn">Continue to Name the Notes →</button></div>
+</section>
+<section class="tab" data-title="Name the Notes">
+<h2>Meet each chromatic note</h2><p>Tap each card to see the chromatic solfege syllable. Then press Hear it: the page plays Do first, then the note, so you can match it.</p><div class="act g" data-done="cardsDone"><span class="num">3</span><h3>Six chromatic notes in C major</h3><div class="fcards" id="fcards"></div></div><div class="act g"><span class="num">4</span><h3>Find them on the keyboard</h3><p>Click a key. You will hear it and see its solfege name or names in C major.</p><div id="kb"></div><div class="kbname" id="kbn" aria-live="polite">Click a key.</div></div><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="A chromatic note leans toward a neighbor and then lands on it. Di leans up to Re. Te leans down to La. The lean is what makes the note feel tense.">What does resolve mean here?</button><button data-a="Fi is the leading tone of Sol. It is F♯ in C major, a half step below G, so it points to Sol.">Is Fi a secondary leading tone?</button></div><div class="ans"></div></details><div class="next"><button class="btn">Continue to Fill the Ladder →</button></div>
+</section>
+<section class="tab" data-title="Fill the Ladder">
+<h2>Fill in the ladder</h2><p>Here is the C major scale from Do to Do. Then add the five raised chromatic syllables (Di, Ri, Fi, Si, Li) between the correct degrees, and the five lowered chromatic syllables (Ra, Me, Se, Le, Te) between the correct degrees. Each empty place is one pitch with two names. Choose the raised syllable and the lowered syllable for each place. You should end up with a 13-rung chromatic ladder.</p><div class="act g" data-done="ladderDone"><span class="num">5</span><h3>My 13-rung ladder</h3><div id="fill"></div><div class="btnrow"><button class="btn" id="fchk">Check my ladder</button><button class="btn ghost" id="fclr">Clear</button></div><div class="res" id="fout" aria-live="polite">Choose a syllable in every box, then press check.</div></div><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="Ra is the lowered Re. It sits between Do and Re, on the same rung as Di.">Where does Ra go?</button><button data-a="There is no rung between Mi and Fa, and none between Ti and Do.">Which rungs have no chromatic note?</button></div><div class="ans"></div></details><div class="next"><button class="btn">Continue to Check It →</button></div>
+</section>
+<section class="tab" data-title="Check It">
+<h2>Check your solfege</h2><p>Think through each question before you tap. Use the chromatic solfege ladder above as your reference.</p><div class="act g"><span class="num">6</span><h3>Graded checks</h3><p>Which set of syllables correctly names all five raised chromatic pitches?</p><div class="choice" data-q="q1" data-label="The five raised syllables" data-ans="Di, Ri, Fi, Si, Li" data-ok="Yes: raised syllables add an &quot;ee&quot; sound." data-no="Raised syllables add the sound &quot;ee&quot; to the vowel."><button>Ra, Me, Se, Le, Te</button><button>Da, Ra, Fi, Se, La</button><button>Di, Ri, Fi, Si, Li</button><button>Di, Re, Fe, Si, Lo</button></div><p>In the moveable-Do system, F♯ in C major is called:</p><div class="choice" data-q="q2" data-label="F sharp in C major" data-ans="Fi" data-ok="Yes. F♯ is raised Fa, so it is Fi." data-no="F is Fa. Raise it."><button>Se</button><button>Fi</button><button>Le</button><button>Ra</button></div><p>In the key of C major, what is the chromatic solfege name for B♭?</p><div class="choice" data-q="q3" data-label="B flat in C major" data-ans="Te" data-ok="Yes. B♭ is lowered Ti, so it is Te." data-no="B is Ti. Lower it."><button>Te</button><button>Le</button><button>Se</button><button>Ra</button></div><p>G♯ in C major is called:</p><div class="choice" data-q="q4" data-label="G sharp in C major" data-ans="Si" data-ok="Yes. G♯ is raised Sol, so it is Si." data-no="G is Sol. Raise it."><button>Li</button><button>Fi</button><button>Di</button><button>Si</button></div><p>E♭ in C major is called:</p><div class="choice" data-q="q5" data-label="E flat in C major" data-ans="Me" data-ok="Yes. E♭ is lowered Mi, so it is Me." data-no="E is Mi. Lower it."><button>Le</button><button>Te</button><button>Me</button><button>Ra</button></div><p>A♭ in C major is called:</p><div class="choice" data-q="q6" data-label="A flat in C major" data-ans="Le" data-ok="Yes. A♭ is lowered La, so it is Le." data-no="A is La. Lower it."><button>Le</button><button>Se</button><button>Te</button><button>Me</button></div><p>Now the key is G major, so Do is G. The note F natural is a half step below Ti. What is its chromatic solfege name?</p><div class="choice" data-q="q7" data-label="F natural in G major" data-ans="Te" data-ok="Yes. In G major Ti is F♯, so F natural is lowered Ti: Te." data-no="Count from G: G Do, A Re, B Mi, C Fa, D Sol, E La, F♯ Ti. Then lower Ti."><button>Ti</button><button>Te</button><button>Fa</button><button>Fi</button></div><p>Press the button. You will hear Do, then a note a half step higher, then Re. The line is going up. Which syllable names the middle note?</p><button class="hear" id="hearDi">▶ Hear it</button><div class="choice" data-q="q8" data-label="Middle note of Do, a half step up, Re" data-ans="Di" data-ok="Yes. The note leans up toward Re, so it is raised Do: Di." data-no="The middle note is just above Do. Which raised syllable belongs to Do?"><button>Ri</button><button>Fi</button><button>Di</button><button>Si</button></div></div><div class="key"><b class="k">THE ONE THING TO REMEMBER</b>Chromatic solfege gives every pitch a name: raised pitches add "ee" (Di, Ri, Fi, Si, Li); lowered pitches change the vowel (Ra, Me, Se, Le, Te). Before you sing a chromatic melody, name every accidental with its solfege syllable. Name before you sing. That is the whole system.</div><div class="act"><span class="num">7</span><h3>Before you turn in</h3><div class="checklist"><label><input type="checkbox"> I answered every check.</label><label><input type="checkbox"> I found each chromatic note on the ladder and the keyboard.</label><label><input type="checkbox"> I filled the ladder and checked it.</label></div><p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p><button class="btn green" id="pdfBtn">📄 Save my PDF</button></div><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Ten names, thirteen rungs, and you know where each one lives. Next you use them to sing.</div></div>
+</section>
+</main>
+<footer>M/J Music Theory 2 · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="theory.js"></script>
+<script src="deco.js"></script>
+<script>
+(function(){
+  const P=LID+':';
+  const $=id=>document.getElementById(id);
+  const lsj=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(P+k));return v==null?d:v}catch(e){return d}};
+  const sav=(k,v)=>localStorage.setItem(P+k,JSON.stringify(v));
+  document.addEventListener('tabshow',()=>{ T.play([],{}); });
+  /* ladder: C major, Do = C4. Names by letter: C C# D D# E F F# G G# A A# B C */
+  const RUNG=['C4','C#4','D4','D#4','E4','F4','F#4','G4','G#4','A4','A#4','B4','C5'];
+  const rungs=[...document.querySelectorAll('#lad .rung')].reverse();   /* bottom to top */
+  rungs.forEach((r,i)=>{ if(r.dataset.n!==RUNG[i].replace('#','#')) throw new Error('ladder order '+i); r.onclick=()=>{ T.note(r.dataset.n,0,.9,.28); rungs.forEach(x=>x.classList.remove('now')); r.classList.add('now'); }; });
+  const lit=(i)=>{ rungs.forEach(x=>x.classList.remove('now')); if(rungs[i]) rungs[i].classList.add('now'); };
+  $('climb').onclick=()=>T.play(RUNG.map(n=>[n,.5]),{bpm:120,onnote:lit,onend:()=>lit(-1)});
+  $('descend').onclick=()=>{ const d=RUNG.slice().reverse(); T.play(d.map(n=>[n,.5]),{bpm:120,onnote:i=>lit(12-i),onend:()=>lit(-1)}); };
+  $('lstop').onclick=()=>{ T.play([],{}); lit(-1); };
+  /* tab 3 cards: pitch names written with their letter */
+  const CARDS=[['C♯','C#4','Di','Raised Do. It typically resolves up by half step to Re.'],['B♭','Bb4','Te','Lowered Ti. It typically resolves down by half step to La.'],
+    ['F♯','F#4','Fi','Raised Fa. Strong pull upward to Sol. Common secondary leading tone.'],['E♭','Eb4','Me','Lowered Mi. Creates a minor-mode color in a major context.'],
+    ['G♯','G#4','Si','Raised Sol. Pulls upward to La.'],['A♭','Ab4','Le','Lowered La. Common in minor color and borrowed chords.']];
+  let seen=lsj('cards',[]);
+  const host=$('fcards');
+  CARDS.forEach(([lab,note,syl,txt],i)=>{ const b=document.createElement('div'); b.style.display='flex'; b.style.flexDirection='column'; b.style.gap='6px';
+    const c=document.createElement('button'); c.type='button'; c.className='fc'; const show=()=>{ c.classList.add('open'); c.innerHTML='<b>'+syl+'</b>'+lab+' = '+syl+'. '+txt; };
+    c.innerHTML='<b>'+lab+' in C major</b><span class="hint">(tap to reveal)</span>'; if(seen.includes(i)) show();
+    c.onclick=()=>{ show(); if(!seen.includes(i)){ seen.push(i); sav('cards',seen); } };
+    const h=document.createElement('button'); h.type='button'; h.className='hear'; h.textContent='▶ Hear it';
+    h.onclick=()=>T.play([['C4',1],[note,2]],{bpm:80});
+    b.append(c,h); host.appendChild(b); });
+  window.cardsDone=()=>lsj('cards',[]).length>=6;
+  const NM={0:'Do',1:'Di or Ra',2:'Re',3:'Ri or Me',4:'Mi',5:'Fa',6:'Fi or Se',7:'Sol',8:'Si or Le',9:'La',10:'Li or Te',11:'Ti'};
+  const kb=T.keyboard($('kb'),{from:'C4',to:'C5',onkey:(n,m)=>{ const d=(m-60); $('kbn').textContent=n.replace(/\d$/,'').replace('#','♯')+' = '+(d===12?'Do (octave)':NM[d]); }});
+  /* tab 4: fill the ladder. Between the diatonic rungs: [lower neighbor, raised name, lowered name, pitch] */
+  const GAPS=[['Do','Di','Ra','C#4'],['Re','Ri','Me','D#4'],['Fa','Fi','Se','F#4'],['Sol','Si','Le','G#4'],['La','Li','Te','A#4']];
+  const TEN=['Di','Ri','Fi','Si','Li','Ra','Me','Se','Le','Te'];
+  let fillv=lsj('fill',GAPS.map(()=>['','']));
+  const fh=$('fill'); const sels=[];
+  const dia=['Do','Re','Mi','Fa','Sol','La','Ti','Do (octave)'];
+  fh.innerHTML='<div class="fillrow"><b>Between</b><b>Raised name</b><b>Lowered name</b><b></b></div>';
+  GAPS.forEach((g,i)=>{ const upper={Do:'Re',Re:'Mi',Fa:'Sol',Sol:'La',La:'Ti'}[g[0]]; const r=document.createElement('div'); r.className='fillrow';
+    r.innerHTML='<span class="dn">'+g[0]+' and '+upper+'</span>'+[0,1].map(k=>'<select aria-label="'+(k?'Lowered':'Raised')+' syllable between '+g[0]+' and '+upper+'"><option value="">(choose)</option>'+TEN.map(t=>'<option'+(fillv[i][k]===t?' selected':'')+'>'+t+'</option>').join('')+'</select>').join('')+'<button type="button" class="hear" aria-label="Hear this rung">▶</button>';
+    const ss=r.querySelectorAll('select'); ss.forEach((s,k)=>s.onchange=()=>{ fillv[i][k]=s.value; sav('fill',fillv); s.className=''; });
+    r.querySelector('button').onclick=()=>T.note(g[3],0,.9,.28); fh.appendChild(r); sels.push(ss); });
+  let allOk=lsj('fillok',false);
+  $('fchk').onclick=()=>{ let bad=0,empty=0; GAPS.forEach((g,i)=>[1,2].forEach((c,k)=>{ const s=sels[i][k]; if(!s.value){ empty++; s.className=''; } else if(s.value===g[c]){ s.className='good'; } else { s.className='bad'; bad++; } }));
+    allOk=!bad&&!empty; sav('fillok',allOk);
+    $('fout').textContent=allOk?'Every syllable is in the right place. Press the small play buttons to hear each rung.':(empty?empty+' box'+(empty>1?'es are':' is')+' still empty. ':'')+(bad?bad+' syllable'+(bad>1?'s are':' is')+' in the wrong place (red). Raised names add "ee". Check the ladder on the earlier tab.':''); if(allOk) chime(); };
+  $('fclr').onclick=()=>{ fillv=GAPS.map(()=>['','']); sav('fill',fillv); sels.forEach(ss=>ss.forEach(s=>{ s.value=''; s.className=''; })); allOk=false; sav('fillok',false); $('fout').textContent='Choose a syllable in every box, then press check.'; };
+  window.ladderDone=()=>allOk;
+  /* tab 5 */
+  $('hearDi').onclick=()=>T.play([['C4',1],['C#4',1],['D4',1]],{bpm:70});
+  window.pdfExtra=()=>'<h3>My ladder</h3><p>'+GAPS.map((g,i)=>g[0]+' to next: raised '+(fillv[i][0]||'-')+', lowered '+(fillv[i][1]||'-')).join('; ')+'</p>';
+})();
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300010-w26-l1", "title": "Lesson 1 \u00b7 The Chromatic Solfege Ladder", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false, "selector": "textarea[data-save]"}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300010","tagged":"2026-12-14","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"},{"id":"mo2","state":"MO","label":"Missouri Learning Standards"},{"id":"mo3","state":"MO","label":"Missouri Learning Standards"}],"item":[{"fw":"tx","code":"117.209(c)(1)(B)","role":"teach"},{"fw":"al","code":"9","role":"teach"}],"blocks":{"ask-dr-cadence":{"hash":"e9d1e284f8f0","tags":[{"fw":"tx","code":"117.209(c)(1)(B)","role":"teach"},{"fw":"al","code":"9","role":"teach"}]},"my-13-rung-ladder":{"hash":"743a98bdf6f0","tags":[{"fw":"tx","code":"117.209(c)(1)(B)","role":"practice"}]},"graded-checks":{"hash":"d5ea165fb0f8","tags":[{"fw":"tx","code":"117.209(c)(1)(B)","role":"assess"}]}}}</script>
+</body></html>

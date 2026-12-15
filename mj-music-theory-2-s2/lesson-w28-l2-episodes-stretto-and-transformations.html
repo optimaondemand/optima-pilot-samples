@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 2 · Episodes, Stretto and Transformations</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.btn{font-size:16px}
+.stwrap,.t-staffwrap{max-width:100%;overflow-x:auto}
+.abpair>div,.modes>div,.sch>div{min-width:0}
+select{max-width:100%}
+.opt-grid>div,.cset>div,.chrow>div{min-width:0}
+table.tb,table.chart,table.tbl{display:block;overflow-x:auto;max-width:100%}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+.msg{min-height:28px;font-weight:600;color:var(--navy);margin:8px 0}.msg.bad{color:var(--no)}
+.res{background:var(--navy-l);border-radius:10px;padding:10px 14px;margin:8px 0;font-size:17px;min-height:26px}
+table.tb{border-collapse:collapse;width:100%;margin:8px 0}
+table.tb th,table.tb td{border:1.5px solid var(--line);padding:6px 8px;text-align:left;font-size:16px;vertical-align:middle}
+table.tb th{background:var(--navy-l);color:var(--navy)}
+select,input[type=number]{font:inherit;font-size:17px;padding:6px 8px;border-radius:8px;border:2px solid var(--line)}
+select.good{border-color:var(--ok)}select.bad{border-color:var(--no)}
+.lbl{font-weight:600;display:block;margin-bottom:4px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:10px 0}
+.roll{overflow-x:auto;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:8px;margin:10px 0}
+.rollin{position:relative;padding-top:24px}
+.rl-bar{position:absolute;top:0;bottom:0;border-left:2px solid var(--line)}
+.rl-bar b{white-space:nowrap;position:absolute;top:0;left:4px;font-size:16px;color:var(--navy)}
+.rl-lane{position:relative;height:92px;border-top:1px solid var(--line);background:linear-gradient(#fbf8f1,#fff)}
+.rl-lane .nm{position:absolute;left:6px;top:2px;font-size:16px;font-weight:700;color:var(--muted);z-index:3;background:rgba(255,255,255,.85);padding:0 4px;border-radius:4px}
+.rl-n{position:absolute;height:9px;border-radius:5px;background:var(--navy);opacity:.85}
+.rl-n.ent{background:var(--red);opacity:1}
+.rl-n.dim{opacity:.25}
+.rl-ph{position:absolute;top:0;bottom:0;width:3px;background:#f0a43a;z-index:5;display:none;pointer-events:none}
+.vrow{display:flex;flex-wrap:wrap;gap:16px;margin:8px 0;align-items:center}
+.vrow label{font-size:17px;font-weight:600;display:flex;gap:6px;align-items:center}
+.vrow input{width:20px;height:20px}
+.stwrap{margin:8px 0}
+.abpair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.abpair{grid-template-columns:1fr}}
+details.term{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:8px 14px;margin:8px 0}
+details.term summary{font-weight:700;cursor:pointer;color:var(--navy);font-size:17px}
+.lane2{display:grid;grid-template-columns:90px 1fr;gap:6px;align-items:center;margin:6px 0}
+.lane2 .bx{height:34px;border-radius:8px;background:var(--navy);color:#fff;display:flex;align-items:center;padding-left:8px;font-size:16px;white-space:nowrap}
+.lane2 .bx.late{background:var(--red)}
+.lane2 .tr{position:relative;height:34px;background:#fbf8f1;border-radius:8px}
+.lane2 .tr .bx{position:absolute;top:0}
+
+</style></head>
+<body data-lesson="mt2-w28-l2" data-hero="img/w28-bach-hero.jpg" data-hero-credit="Portrait by Elias Gottlob Haussmann (1748 version of his 1746 portrait), detail. Public domain, via Wikimedia Commons.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · M/J MUSIC THEORY 2</div><h1><a href="index.html" title="Back to the semester map">Lesson 2 · Episodes, Stretto and Transformations</a></h1><div class="meta">Week 28 · Extended Counterpoint and Fugue · Lesson 2 of 3 · 10 points · about 40 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Episodes">
+<h2>After the exposition: episodes</h2><div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to describe the structural sections of a complete fugue: exposition, episodes, stretto, and coda.</li><li>I will be able to hear an episode and say what it does with the subject.</li></ul></div><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>The exposition is only the start. Once every voice has entered, the fugue needs somewhere to go. That is the job of an episode. Listen for the moment the full subject goes away and only a small piece of it is left.</div></div><p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p><div class="key"><b class="k">COMPLETE FUGUE STRUCTURE</b>Exposition: all voices enter with subject and answer. Episode 1: fragments, sequence. Middle entries: the subject returns in a new key. Episode 2: modulates back. Stretto: overlapping entries. Coda: close in the home key.</div>
+<p>After the exposition, fugues typically alternate between episodes and middle entries. An episode does not state the full subject. Instead, it takes fragments of the subject and sequences them, passing them between voices and moving through different key areas. Episodes release tension between subject entries and create forward momentum.</p>
+<p>Below are bars 9 to 14 of Bach's Fugue No. 2 in C minor. The red notes are a complete entry of the subject, now in E-flat major. The notes around it are not a complete entry.</p><div class="act g" data-done="epDone" data-obl-immersive="an episode listening desk: three voices of Bach's Fugue No. 2 shown as a piano roll, with the episode bars to find, hear and describe"><span class="num">1</span><h3>Listen to the episode</h3><div id="roll2"></div>
+<div class="vrow"><label><input type="checkbox" id="vs" checked> Soprano</label><label><input type="checkbox" id="va" checked> Alto</label><label><input type="checkbox" id="vb" checked> Bass</label><button class="btn green" id="rPlay">▶ Play bars 9 to 14</button><button class="btn ghost" id="rStop">■ Stop</button></div>
+<p>Now the episode is yours to name. Play bars 9 to 14. Then fill in the two boxes.</p>
+<div class="row"><div><span class="lbl">An episode starts in bar</span><input type="number" id="e1" min="9" max="14" style="width:80px"></div><div><span class="lbl">and ends in bar</span><input type="number" id="e2" min="9" max="14" style="width:80px"></div><button class="btn green" id="eChk">Check</button></div>
+<div class="msg" id="eMsg" aria-live="polite"></div>
+<p>Describe what subject fragment you hear repeated or sequenced during the episode.</p><textarea id="ans-frag" data-save="frag" data-label="The subject fragment I hear repeated or sequenced in the episode" placeholder="The fragment is..."></textarea></div><div class="act g"><span class="num">2</span><h3>Check the idea</h3><p>An episode in a fugue...</p><div class="choice" data-q="q4" data-label="What an episode does" data-ans="Does not state the subject; uses fragments in sequence; modulates between key areas" data-ok="Yes. An episode uses pieces of the subject, not the whole thing." data-no="An episode is the part of the fugue where the full subject takes a rest."><button>States the subject in a new key</button><button>Does not state the subject; uses fragments in sequence; modulates between key areas</button><button>Is the same as the exposition</button><button>Introduces a new theme</button></div></div><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="A sequence is a short pattern that repeats again and again, each time starting on a different note, usually a step higher or lower.">What is a sequence?</button><button data-a="Listen for the whole subject. In an entry you hear all of it, from the opening notes to the end. In an episode you hear only a piece, and it keeps moving to a new pitch.">How do I know it is an episode and not an entry?</button><button data-a="A complete entry of the subject begins in the soprano in bar 11. It is the subject moved up a minor third, into E-flat major.">Why are the notes in bars 11 and 12 red?</button></div><div class="ans"></div></details><div class="next"><button class="btn">Continue to Stretto →</button></div>
+</section>
+<section class="tab" data-title="Stretto">
+<h2>Part 2: episode, stretto, and subject transformations</h2><h3>Entries that crowd together</h3>
+<p>Stretto appears near the end of many fugues. Voices enter with the subject so quickly that each new entry begins before the previous one has finished. The effect is crowding, excitement, and a sense that the music is rushing toward a conclusion. Stretto is one of the most recognizable signs that a fugue is approaching its close.</p>
+<div class="key"><b class="k">STRETTO: OVERLAPPING SUBJECT ENTRIES</b>Each voice enters with the subject before the previous voice has finished it. Result: intensification and climax. The subject crowds in on itself, driving toward the close.</div>
+<p>Here is a short subject, with a second voice coming in on the answer a fifth higher. Press each button and listen to when the second voice starts.</p><div class="act g"><span class="num">3</span><h3>Hear two ways to enter</h3><div class="btnrow"><button class="btn green" id="pA">▶ Example A</button><button class="btn green" id="pB">▶ Example B</button><button class="btn ghost" id="pStop">■ Stop</button></div>
+<p>Which example is a stretto?</p><div class="choice" data-q="s1" data-label="Which example is a stretto" data-ans="Example B only" data-ok="Yes. In Example B the second voice enters while the first is still playing its subject." data-no="Listen for the moment the second voice starts. Has the first voice finished?"><button>Example A only</button><button>Both examples</button><button>Example B only</button><button>Neither example</button></div></div><div class="act g"><span class="num">4</span><h3>Check the idea</h3><p>Stretto is defined as...</p><div class="choice" data-q="q5" data-label="What stretto is" data-ans="Subject entries that overlap: a new voice enters before the previous entry finishes" data-ok="Yes. Overlapping entries." data-no="Stretto crowds the entries together."><button>Subject entries that overlap: a new voice enters before the previous entry finishes</button><button>A slow, lyrical section</button><button>Subject fragments in sequence</button><button>Doubling the note values of the subject</button></div><p>Stretto typically appears...</p><div class="choice" data-q="q9" data-label="Where stretto appears" data-ans="Near the end, where overlapping entries create climax" data-ok="Yes. It builds excitement as the fugue closes." data-no="Stretto is a sign that the fugue is heading toward its close."><button>Near the end, where overlapping entries create climax</button><button>In the exposition</button><button>At the very beginning</button><button>In the first episode</button></div></div><div class="act g"><span class="num">5</span><h3>Stretto in this fugue</h3><p>Where does stretto typically appear in a fugue?</p><div class="choice" data-q="l3" data-label="Where stretto typically appears" data-ans="Near the end, creating climax through overlapping entries." data-ok="Yes: near the end, overlapping entries build the climax." data-no="Stretto crowds the entries together as the fugue heads for its close."><button>Only in the exposition.</button><button>In the first episode.</button><button>At the very opening before the exposition.</button><button>Near the end, creating climax through overlapping entries.</button></div><p>If you can find a passage where subject entries overlap before the previous entry finishes, mark those measure numbers and label it as stretto. If you cannot find one in this fugue, write a sentence explaining what you would expect to hear. In Bach's Fugue No. 2 in C minor, each entry of the subject finishes before the next one begins, so there is no stretto to mark. Write one sentence about what you would expect to hear if Bach had added a stretto near the end.</p><textarea id="ans-stretto" data-save="stretto" data-label="What I would expect to hear in a stretto near the end" placeholder="I would expect..."></textarea></div><div class="next"><button class="btn">Continue to Transformations →</button></div>
+</section>
+<section class="tab" data-title="Transformations">
+<h2>The same subject, changed</h2><p>Which subject transformation doubles all note values?</p><div class="choice" data-q="l4" data-label="Which transformation doubles all note values" data-ans="Augmentation" data-ok="Yes: augmentation doubles every note value." data-no="Doubling the note values slows the subject down."><button>Augmentation</button><button>Inversion</button><button>Diminution</button><button>Retrograde</button></div>
+<p>Two transformations keep the subject recognizable while changing how it sounds. Here is a short practice subject first, then each transformation.</p>
+<div class="key"><b class="k">AUGMENTATION</b>All note values are doubled. A quarter note becomes a half note, a half note becomes a whole note. The subject slows down and sounds grander, more monumental.</div>
+<div class="key"><b class="k">INVERSION</b>Every interval is reversed in direction. A rising third becomes a falling third; a falling fourth becomes a rising fourth. The subject moves in the opposite direction at every step, yet its rhythmic identity makes it recognizable. These transformations add variety while keeping motivic unity intact throughout a long work.</div>
+<div class="abpair"><div><b>Subject</b><div id="stO" class="stwrap"></div><button class="btn" id="pO">▶ Subject</button></div><div><b>Augmentation</b> (note values doubled)<div id="stG" class="stwrap"></div><button class="btn" id="pG">▶ Augmentation</button></div></div>
+<div class="abpair"><div><b>Inversion</b> (by scale steps, from the same first note)<div id="stI" class="stwrap"></div><button class="btn" id="pI">▶ Inversion</button></div></div><div class="act g"><span class="num">6</span><h3>Check the idea</h3><p>Augmentation of a fugue subject means...</p><div class="choice" data-q="q6" data-label="What augmentation means" data-ans="Doubling all note values" data-ok="Yes. Slower and grander." data-no="Look at the staff labeled Augmentation. What happened to each note?"><button>Playing it backward</button><button>Flipping its intervals</button><button>Cutting all note values in half</button><button>Doubling all note values</button></div><p>Inversion of a fugue subject means...</p><div class="choice" data-q="q7" data-label="What inversion means" data-ans="Reversing all intervals: rising becomes falling, falling becomes rising" data-ok="Yes. Every step goes the opposite way." data-no="Compare the direction of the first leap in the subject and in the inversion."><button>Stating it in a different key</button><button>Playing it backward</button><button>Reversing all intervals: rising becomes falling, falling becomes rising</button><button>Stating it twice as fast</button></div><p>A subject rises from C to E♭ to G. Which version is its inversion?</p><div class="choice" data-q="i1" data-label="Inversion of C, E-flat, G" data-ans="C, A♭, F" data-ok="Yes. The subject goes up by thirds, so the inversion goes down by thirds from the same first note." data-no="The inversion starts on the same note and moves the opposite way at every step."><button>C, A♭, F</button><button>G, E♭, C</button><button>C, E♭, G with every note value doubled</button><button>G, B♭, D</button></div></div><div class="act g"><span class="num">7</span><h3>Words to know</h3><p>Pick two of these words: fugal exposition, episode, stretto, augmentation, inversion. Write each in your own words. Then open the cards to compare.</p><textarea id="ans-words" data-save="words" data-label="Two fugue words in my own words" placeholder="Word: ... Meaning: ..."></textarea><details class="term"><summary>Fugal Exposition</summary>The opening section of a fugue. The subject is stated in each voice in succession, alternating between tonic (subject) and dominant (answer) keys. Every voice enters one by one until all have stated the subject.</details><details class="term"><summary>Episode</summary>A passage between fugal entries that does not state the full subject. Episodes use fragmented subject material in sequence and modulate between key areas, releasing tension between entries.</details><details class="term"><summary>Stretto</summary>A contrapuntal technique in which subject entries overlap: a new voice enters with the subject before the previous voice has finished it. Creates intensification and climax, typically used near the end of a fugue.</details><details class="term"><summary>Augmentation</summary>Presenting the subject with all note values doubled. A quarter note becomes a half note; a half note becomes a whole note. Augmentation slows the subject and increases its grandeur.</details><details class="term"><summary>Inversion</summary>Presenting the subject with all intervals reversed in direction: rising intervals become falling, and falling intervals become rising. The subject moves in the opposite direction at every step, yet its rhythmic character keeps it identifiable.</details></div><div class="key"><b class="k">WORTH KNOWING: AI AND FUGUE ANALYSIS</b>Some AI music tools can generate a fugue-like texture in moments, complete with entries that imitate each other. Producing that sound is not the same as being able to trace a real fugue's subject, answer, and episodes by ear and on the page, which is the skill this lesson builds. A generated imitation will not teach a student to hear that structure the way working through a real score, like Bach's Well-Tempered Clavier, does.</div><div class="act"><span class="num">8</span><h3>Before you turn in</h3><div class="checklist"><label><input type="checkbox"> I found an episode and described its fragment.</label><label><input type="checkbox"> I heard Example A and Example B.</label><label><input type="checkbox"> I heard the augmentation and the inversion.</label><label><input type="checkbox"> I wrote my two fugue words.</label></div><p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p><p><label><b>Your name</b> <input type="text" data-save="name" placeholder="First and last name"></label></p>
+    <button class="btn green" id="pdfBtn">📄 Save my PDF</button></div><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Episodes rest the subject, stretto crowds it, and augmentation and inversion change it. In every case the listener can still tell it is the same melody. That is the heart of a fugue.</div></div>
+</section>
+</main>
+<footer>M/J Music Theory 2 · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="theory.js"></script>
+<script src="deco.js"></script>
+<script>
+(function(){
+  const P='mt2-w28-l2:';
+  const lsj=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(P+k));return v==null?d:v}catch(e){return d}};
+  const sav=(k,v)=>localStorage.setItem(P+k,JSON.stringify(v));
+const FUG={s:[["G5",34,1],["F#5",35,1],["G5",36,2],["C5",38,2],["Eb5",40,2],["G5",42,1],["F#5",43,1],["G5",44,2],["A5",46,2],["D5",48,2],["G5",50,1],["F#5",51,1],["G5",52,2],["A5",54,2],["C5",56,1],["D5",57,1],["Eb5",58,4],["D5",62,1],["C5",63,1],["Bb4",64,2],["Eb5",66,1],["D5",67,1],["Eb5",68,2],["G4",70,2],["Ab4",72,2],["F5",74,1],["Eb5",75,1],["F5",76,2],["A4",78,2],["Bb4",80,2],["G5",82,1],["F5",83,1],["G5",84,2],["B4",86,2],["C5",88,2],["D5",90,1],["Eb5",91,1],["F5",92,6],["Eb5",98,1],["D5",99,1],["C5",100,1],["Bb4",101,1],["Ab4",102,1],["G4",103,1],["F4",104,2],["Ab5",106,2],["G5",108,2],["F5",110,2],["Eb5",112,2],["D5",114,2],["Eb5",116,2],["F5",118,2],["B4",120,2],["C5",122,2],["D5",124,2],["B4",126,2],["C5",128,2],["G5",130,1],["F#5",131,1],["G5",132,2],["D5",134,2],["Eb5",136,4],["E5",142,2],["F5",144,2],["F5",146,1],["E5",147,1],["F5",148,2],["C5",150,2],["D5",152,4],["D5",158,2],["Eb5",160,2],["Eb5",162,1],["D5",163,1],["Eb5",164,2],["Bb4",166,2],["C5",168,2],["Eb5",170,1],["D5",171,1],["Eb5",172,2],["F5",174,2],["Bb4",176,2],["Eb5",178,1],["D5",179,1],["Eb5",180,2],["F5",182,2],["Ab4",184,1],["Bb4",185,1],["C5",186,4],["Bb4",190,1],["Ab4",191,1],["G4",192,1],["Eb4",193,1],["F4",194,1],["G4",195,1],["Ab4",196,1],["Bb4",197,1],["C5",198,1],["D5",199,1],["Eb5",200,1],["D5",201,1],["C5",202,1],["D5",203,1],["Eb5",204,1],["F5",205,1],["G5",206,1],["A5",207,1],["Bb5",208,1],["F4",209,1],["G4",210,1],["Ab4",211,1],["Bb4",212,1],["C5",213,1],["D5",214,1],["E5",215,1],["F5",216,1],["Eb5",217,1],["D5",218,1],["Eb5",219,1],["F5",220,1],["G5",221,1],["A5",222,1],["B5",223,1],["C6",224,2],["B5",226,1],["A5",227,1],["G5",228,1],["F5",229,1],["Eb5",230,1],["D5",231,1],["C5",232,2],["Eb5",234,2],["D5",236,2],["C5",238,2],["Bb4",240,2],["A4",242,2],["Bb4",244,2],["C5",246,2],["F#4",248,2],["G4",250,2],["A4",252,2],["F#4",254,2]],a:[["C5",2,1],["B4",3,1],["C5",4,2],["G4",6,2],["Ab4",8,2],["C5",10,1],["B4",11,1],["C5",12,2],["D5",14,2],["G4",16,2],["C5",18,1],["B4",19,1],["C5",20,2],["D5",22,2],["F4",24,1],["G4",25,1],["Ab4",26,4],["G4",30,1],["F4",31,1],["Eb4",32,1],["C5",33,1],["B4",34,1],["A4",35,1],["G4",36,1],["F4",37,1],["Eb4",38,1],["D4",39,1],["C4",40,2],["Eb5",42,2],["D5",44,2],["C5",46,2],["Bb4",48,2],["A4",50,2],["Bb4",52,2],["C5",54,2],["F#4",56,2],["G4",58,2],["A4",60,2],["F#4",62,2],["G4",64,4],["C4",69,1],["D4",70,1],["Eb4",71,1],["F4",72,1],["G4",73,1],["Ab4",74,3],["D4",77,1],["Eb4",78,1],["F4",79,1],["G4",80,1],["A4",81,1],["Bb4",82,3],["Eb4",85,1],["F4",86,1],["G4",87,1],["Ab4",88,1],["G4",89,1],["F4",90,1],["Eb4",91,1],["D4",92,2],["C5",94,1],["B4",95,1],["C5",96,4],["F5",106,2],["Eb5",108,2],["D5",110,2],["Ab4",114,2],["G4",116,2],["F4",118,2],["G4",120,2],["F4",122,1],["Eb4",123,1],["F4",124,2],["D4",126,2],["G4",128,4],["B4",134,2],["C5",136,2],["C5",138,1],["B4",139,1],["C5",140,2],["G4",142,2],["Ab4",144,4],["A4",150,2],["Bb4",152,2],["Bb4",154,1],["A4",155,1],["Bb4",156,2],["F4",158,2],["G4",160,4],["G4",166,2],["Ab4",168,2],["Ab4",170,2],["G4",172,2],["F4",174,2],["Ab3",178,2],["Bb3",180,2],["C4",182,2],["Ab3",186,1],["G3",187,1],["Ab3",188,2],["F3",190,2],["Bb3",192,2],["C4",194,2],["Bb3",196,2],["Ab3",198,2],["Bb3",200,2],["G3",202,2],["F3",204,2],["Eb3",206,2],["F3",208,2],["Db4",210,2],["C4",212,2],["Bb3",214,2],["C4",216,2],["Ab3",218,2],["G3",220,2],["F3",222,2],["G3",224,2],["G4",226,1],["F#4",227,1],["G4",228,2],["C4",230,2],["Eb4",232,2],["G4",234,1],["F#4",235,1],["G4",236,2],["A4",238,2],["D4",240,2],["G4",242,1],["F#4",243,1],["G4",244,2],["A4",246,2],["C4",248,1],["D4",249,1],["Eb4",250,4],["D4",254,1],["C4",255,1]],b:[["C4",98,1],["B3",99,1],["C4",100,2],["G3",102,2],["Ab3",104,2],["C4",106,1],["B3",107,1],["C4",108,2],["D4",110,2],["G3",112,2],["C4",114,1],["B3",115,1],["C4",116,2],["D4",118,2],["F3",120,1],["G3",121,1],["Ab3",122,4],["G3",126,1],["F3",127,1],["Eb3",128,1],["C4",129,1],["B3",130,1],["A3",131,1],["G3",132,1],["F3",133,1],["Eb3",134,1],["D3",135,1],["C3",136,1],["D3",137,1],["Eb3",138,1],["D3",139,1],["C3",140,1],["Bb2",141,1],["Ab2",142,1],["G2",143,1],["F2",144,1],["Bb3",145,1],["Ab3",146,1],["G3",147,1],["F3",148,1],["Eb3",149,1],["D3",150,1],["C3",151,1],["Bb2",152,1],["C3",153,1],["D3",154,1],["C3",155,1],["Bb2",156,1],["Ab2",157,1],["G2",158,1],["F2",159,1],["Eb2",160,1],["Ab3",161,1],["G3",162,1],["F3",163,1],["Eb3",164,1],["Db3",165,1],["C3",166,1],["Bb2",167,1],["Ab2",168,2],["C4",170,2],["Bb3",172,2],["Ab3",174,2],["G3",176,2],["F3",178,2],["G3",180,2],["Ab3",182,2],["D3",184,2],["Eb3",186,2],["F3",188,2],["D3",190,2],["Eb3",192,2],["Ab3",194,2],["G3",196,2],["F3",198,2],["G3",200,2],["Eb3",202,2],["D3",204,2],["C3",206,2],["D3",208,2],["Bb3",210,2],["Ab3",212,2],["G3",214,2],["Ab3",216,2],["F3",218,2],["Eb3",220,2],["D3",222,2],["Eb3",224,2],["C3",234,2],["Bb2",236,2],["A2",238,2],["Eb3",242,2],["D3",244,2],["C3",246,2],["D3",248,2],["C3",250,1],["Bb2",251,1],["C3",252,2],["D3",254,2]]};
+const BPM=76, SIX=60/(BPM*4), VN={s:'Soprano (top voice)',a:'Alto (middle voice)',b:'Bass (low voice)'};
+function mkRoll(host,from,to,marks){
+  const W=(to-from+1)*16, off=(from-1)*16; host.innerHTML=''; host.classList.add('roll');
+  const wrap=document.createElement('div'); wrap.className='rollin'; wrap.style.minWidth=Math.max(760,(to-from+1)*104)+'px'; host.appendChild(wrap);
+  for(let b=from;b<=to;b++){ const d=document.createElement('div'); d.className='rl-bar'; d.style.left=((b-from)*16/W*100)+'%'; d.innerHTML='<b>Bar '+b+'</b>'; wrap.appendChild(d); }
+  const lanes={};
+  ['s','a','b'].forEach(v=>{ const L=document.createElement('div'); L.className='rl-lane'; L.innerHTML='<span class="nm">'+VN[v]+'</span>'; wrap.appendChild(L); lanes[v]=L;
+    const ns=FUG[v].filter(n=>n[1]>=off&&n[1]<off+W); if(!ns.length) return;
+    const ms=ns.map(n=>T.midi(n[0])), lo=Math.min(...ms), hi=Math.max(...ms), span=Math.max(12,hi-lo);
+    ns.forEach((n,i)=>{ const e=document.createElement('div'); e.className='rl-n'; const m=ms[i];
+      e.style.left=((n[1]-off)/W*100)+'%'; e.style.width=Math.max(.5,(n[2]/W*100)-.25)+'%'; e.style.top=(18+(hi-m)/span*58)+'px';
+      (marks||[]).forEach(k=>{ if(k.v===v&&n[1]>=k.from&&n[1]<k.to) e.classList.add('ent'); }); L.appendChild(e); }); });
+  const ph=document.createElement('div'); ph.className='rl-ph'; wrap.appendChild(ph);
+  return {W,off,ph,wrap,from,to};
+}
+let RSTOP=null;
+function rollPlay(R,voices,done){
+  if(RSTOP) RSTOP(); const c=ac(), m=c.createGain(); m.connect(c.destination); const t0=c.currentTime+.15; let raf=0, alive=true;
+  voices.forEach(v=>FUG[v].forEach(n=>{ if(n[1]>=R.off&&n[1]<R.off+R.W) T.note(n[0],t0+(n[1]-R.off)*SIX,Math.max(.12,n[2]*SIX*.96),.2,m,'piano'); }));
+  const total=R.W*SIX; R.ph.style.display='block';
+  (function step(){ if(!alive) return; const x=(ac().currentTime-t0)/total; if(x>=1){ stop(); done&&done(); return; } R.ph.style.left=(Math.max(0,x)*100)+'%'; raf=requestAnimationFrame(step); })();
+  function stop(){ alive=false; cancelAnimationFrame(raf); R.ph.style.display='none'; try{ m.gain.setValueAtTime(0,ac().currentTime); }catch(e){} if(RSTOP===stop) RSTOP=null; }
+  RSTOP=stop; return stop;
+}
+function stopAll(){ if(RSTOP) RSTOP(); }
+
+  const lab=n=>n.replace(/\d/,'').replace('b','\u266D').replace('#','\u266F');
+  const R2=mkRoll(document.getElementById('roll2'),9,14,[{v:'s',from:162,to:193}]);
+  const chk={s:document.getElementById('vs'),a:document.getElementById('va'),b:document.getElementById('vb')};
+  let playedEp=lsj('pe',false), epOK=lsj('epok',false);
+  document.getElementById('rPlay').onclick=()=>{ const vs=['s','a','b'].filter(v=>chk[v].checked); if(!vs.length) return; rollPlay(R2,vs,()=>{ playedEp=true; sav('pe',true); document.dispatchEvent(new Event('input')); }); };
+  document.getElementById('rStop').onclick=stopAll;
+  ['e1','e2'].forEach(id=>{ const e=document.getElementById(id); e.value=lsj(id,''); e.addEventListener('input',()=>{ sav(id,e.value); epOK=false; sav('epok',false); document.getElementById('eMsg').textContent=''; }); });
+  document.getElementById('eChk').onclick=()=>{ const a=+document.getElementById('e1').value, b=+document.getElementById('e2').value, m=document.getElementById('eMsg');
+    const ok=(a===9&&b===10)||(a===13&&b===14);
+    if(ok){ epOK=true; sav('epok',true); m.className='msg'; m.textContent='Yes. In bars '+a+' to '+b+' no complete entry of the subject is heard. In bars 9 and 10 the soprano repeats the small turning figure from the start of the subject: a note, the note a half step below, then the note again, each time a step lower.'; chime(); }
+    else { m.className='msg bad'; m.textContent='Not yet. Look for a stretch of bars with no complete red entry, and listen for only a small piece of the subject.'; }
+    document.dispatchEvent(new Event('input')); };
+  window.epDone=()=>epOK&&playedEp;
+  /* stretto demo: short subject, answer a fifth higher */
+  const S=[['C4',1],['Eb4',1],['G4',1],['F4',1],['Eb4',1],['D4',1],['C4',2]], A=[['G4',1],['Bb4',1],['D5',1],['C5',1],['Bb4',1],['A4',1],['G4',2]];
+  function demo(off){ stopAll(); const c=ac(), mg=c.createGain(); mg.connect(c.destination); const B=60/80, t0=c.currentTime+.15; let t=0;
+    S.forEach(([n,b])=>{ T.note(n,t0+t*B,b*B*.95,.22,mg,'piano'); t+=b; }); t=off; A.forEach(([n,b])=>{ T.note(n,t0+t*B,b*B*.95,.2,mg,'piano'); t+=b; });
+    RSTOP=()=>{ try{mg.gain.setValueAtTime(0,ac().currentTime);}catch(e){} RSTOP=null; }; }
+  document.getElementById('pA').onclick=()=>demo(8); document.getElementById('pB').onclick=()=>demo(1); document.getElementById('pStop').onclick=stopAll;
+  /* transformations */
+  const SU=[['C4',1],['Eb4',1],['G4',1],['F4',1],['Eb4',1],['D4',1],['C4',2]], AUG=SU.map(([n,b])=>[n,b*2]), INV=[['C4',1],['Ab3',1],['F3',1],['G3',1],['Ab3',1],['Bb3',1],['C4',2]];
+  const mk=(id,arr)=>T.staff(id,arr.map(([n,b])=>({n:n,beats:b,label:lab(n),open:b>=2,whole:b>=4})),{});
+  const sO=mk('#stO',SU), sG=mk('#stG',AUG), sI=mk('#stI',INV);
+  document.getElementById('pO').onclick=()=>{ stopAll(); sO.play({bpm:80}); };
+  document.getElementById('pG').onclick=()=>{ stopAll(); sG.play({bpm:80}); };
+  document.getElementById('pI').onclick=()=>{ stopAll(); sI.play({bpm:80}); };
+  document.addEventListener('tabshow',()=>stopAll());
+  window.pdfExtra=()=>'<h3>My episode</h3><p>Bars '+(document.getElementById('e1').value||'-')+' to '+(document.getElementById('e2').value||'-')+'</p>';
+})();
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300010-w28-l2", "title": "Lesson 2 \u00b7 Episodes, Stretto and Transformations", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false, "selector": "textarea[data-save]"}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300010","tagged":"2026-12-14","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"},{"id":"mo2","state":"MO","label":"Missouri Learning Standards"},{"id":"mo3","state":"MO","label":"Missouri Learning Standards"}],"item":[{"fw":"tx","code":"117.209(c)(1)(D)","role":"teach"},{"fw":"tx","code":"117.209(c)(1)(B)","role":"teach"},{"fw":"al","code":"15","role":"teach"},{"fw":"ar","code":"RE.7","role":"teach"},{"fw":"mo","code":"MU:Re7B.6a","role":"teach"},{"fw":"mo2","code":"MU:Re7B.7a","role":"teach"}],"blocks":{"after-the-exposition-episodes":{"hash":"e5fe83f68ce2","tags":[{"fw":"tx","code":"117.209(c)(1)(D)","role":"teach"},{"fw":"al","code":"15","role":"teach"},{"fw":"ar","code":"RE.7","role":"teach"},{"fw":"mo","code":"MU:Re7B.6a","role":"teach"},{"fw":"mo2","code":"MU:Re7B.7a","role":"teach"}]},"the-same-subject-changed":{"hash":"fa3d91e4ebd9","tags":[{"fw":"tx","code":"117.209(c)(1)(B)","role":"teach"}]},"check-the-idea-2":{"hash":"2de2329deda4","tags":[{"fw":"tx","code":"117.209(c)(1)(B)","role":"practice"}]}}}</script>
+</body></html>

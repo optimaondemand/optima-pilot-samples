@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 3 · Fugue Entries and Pop Form</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.btn{font-size:16px}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+.btnrow label{font-weight:600}
+select,input[type=text]{font:inherit;font-size:17px;padding:6px 8px;border:2px solid var(--line);border-radius:8px;background:#fff}
+.msg{min-height:28px;font-weight:600;color:var(--navy);margin:8px 0}.msg.bad{color:var(--no)}.msg.good{color:var(--ok)}
+.res{background:var(--navy-l);border-radius:10px;padding:10px 14px;margin:8px 0;font-size:17px;min-height:26px}
+table.t2{border-collapse:collapse;width:100%;margin:10px 0;background:#fff}
+table.t2 th,table.t2 td{border:1.5px solid var(--line);padding:8px 10px;text-align:left;font-size:16px;vertical-align:top}
+table.t2 th{background:var(--navy-l);color:var(--navy)}
+table.t2 tr.hl td{background:var(--red-l)}
+.tw{overflow-x:auto}
+select,input[type=text],textarea{max-width:100%}
+.tab svg,.tab img{max-width:100%}
+.pill{display:inline-block;border:2px solid var(--navy);border-radius:999px;padding:6px 14px;font-weight:700;color:var(--navy);background:#fff;font-size:16px}
+.pill.red{border-color:var(--red);color:var(--red)}
+details.card2{border:2px solid var(--line);border-radius:12px;background:#fff;margin:8px 0;padding:8px 14px}
+details.card2 summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:17px}
+.sbtn{font:600 16px/1 inherit;font-family:inherit;padding:10px 14px;border-radius:999px;border:2px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer;margin:3px}
+.sbtn.on{background:var(--navy);color:#fff}
+.sbtn.go{border-color:var(--red);color:var(--red)}
+.sbtn.go.on{background:var(--red);color:#fff}
+.sbtn:disabled{opacity:.45;cursor:not-allowed}
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin:12px 0}
+.flow .st{flex:1 1 180px;border:2px solid var(--navy);border-radius:12px;background:#fff;padding:10px 12px;font-size:16px}
+.flow .st b{display:block;color:var(--red);font-size:16px;letter-spacing:1px}
+.modes7{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.modes7 div{border:2px solid var(--line);border-radius:12px;background:#fff;padding:8px 10px;font-size:16px}
+.modes7 div b{display:block;color:var(--navy);font-size:18px}
+.modes7 div.r{border-color:var(--red);background:var(--red-l)}
+.rubric td,.rubric th{font-size:16px}
+.lanes{margin:12px 0;border:2px solid var(--line);border-radius:12px;background:#fff;padding:8px}
+.lane{display:flex;align-items:center;gap:8px;margin:4px 0}
+.lane b{width:84px;font-size:16px}
+.lane .bar{flex:1;height:26px;border-radius:8px;background:#eef1f6;position:relative;overflow:hidden}
+.lane .seg{position:absolute;top:0;bottom:0;border-radius:8px;background:var(--navy);opacity:0}
+.lane .seg.on{opacity:1}
+.entry{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:8px 0;border:2px solid var(--line);border-radius:12px;padding:8px 12px;background:#fff}
+.entry label{font-weight:600;display:block}.entry select{width:100%}
+.slotp{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:10px 0}
+.slotp>div{border:2px solid var(--line);border-radius:12px;background:#fff;padding:8px 12px}
+.slotp .now{outline:4px solid #f0a43a}
+.slotp select{width:100%}
+
+</style></head>
+<body data-lesson="mt2-w33-l3" data-hero="img/w33-bach-organ.jpg" data-hero-credit="Image: Johann Sebastian Bach at the organ, unknown artist, via Wikimedia Commons. Public domain.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · M/J MUSIC THEORY 2</div><h1><a href="index.html" title="Back to the semester map">Lesson 3 · Fugue Entries and Pop Form</a></h1><div class="meta">Week 33 · Capstone Exercise Set · Lesson 3 of 4 · 10 points · about 40 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Exercise 5: Fugue">
+<h2>Exercise 5: Fugue entries</h2><div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to hear and chart the entries of a three-voice fugue exposition: which voice enters, on which note, as subject or answer.</li><li>I will be able to label the sections of a pop song as verse, chorus or bridge by ear.</li><li>I will be able to explain what makes the answer different from the subject.</li></ul></div><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>A fugue begins with one voice alone stating the subject. Then a second voice enters with the answer, the same tune a fifth higher (here an exact copy, so this is a real answer), while the first voice goes on. A third voice enters with the subject again. That opening is the exposition. Your job is to listen and chart the entries.</div></div><p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p><p>Here is a fugue subject in C minor and its answer. Hear each, then hear the three-voice exposition. (The page plays only the entries so each one is easy to hear. In a real fugue, the earlier voices keep going with other music while a new voice enters.)</p><div id="stF"></div><div class="btnrow"><button class="btn green" data-fp="s">▶ Subject</button><button class="btn green" data-fp="a">▶ Answer, a fifth higher</button><button class="btn" id="fAll">▶ Hear the exposition</button><button class="btn ghost" id="fStop">■ Stop</button></div><div class="lanes" id="lanes"></div><div class="act g" data-done="fugDone" data-obl-immersive="a fugue exposition: hear the subject and answer, then chart each entry as it enters"><span class="num">1</span><h3>Chart the three entries</h3><p>Hear the exposition, then fill in each entry in the order it enters.</p><div id="entries"></div><div class="btnrow"><button class="btn green" id="eChk">Check my chart</button></div><div class="msg" id="eMsg" aria-live="polite"></div></div><div class="act g"><span class="num">2</span><h3>Look closely: the organist</h3><p>Many fugues were written for keyboard and organ. Zoom in on the picture, then answer.</p><img src="img/w33-bach-organ.jpg" alt="Bach seated at an organ with his hands on the keys and the pedalboard under the bench" data-zoom style="max-width:100%;border-radius:12px"><p>On a pipe organ, which part is played with the feet?</p><div class="choice" data-q="p1" data-label="Look closely at the organ" data-ans="The pedalboard" data-ok="Yes. The pedalboard plays the lowest voice, often a fugue entry." data-no="Look at the floor under the bench in the picture."><button>The pedalboard</button><button>The stops</button><button>The bench</button><button>The music desk</button></div></div><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="The answer states the subject again in another voice, a fifth higher. Listen for which voice is new and where it starts.">What is the answer?</button><button data-a="On the dominant. What is the dominant of C minor?">Where does the answer begin?</button></div><div class="ans"></div></details><div class="next"><button class="btn">Continue to Exercise 6: Pop Form →</button></div>
+</section>
+<section class="tab" data-title="Exercise 6: Pop Form">
+<h2>Exercise 6: Pop form</h2><p>Songs are built from sections. A <b>verse</b> carries the story, so the words change. The <b>chorus</b> carries the hook and returns unchanged, usually louder and fuller. The <b>bridge</b> brings something new, often late in the song, before a final chorus. Hear six clips of one made-up song, in order, and label each.</p><div class="act g" data-done="popDone"><span class="num">3</span><h3>Label the song map</h3><div class="slotp" id="slotp"></div><div class="btnrow"><button class="btn green" id="allPop">▶ Play the whole song</button><button class="btn" id="popChk">Check my labels</button><button class="btn ghost" id="popStop">■ Stop</button></div><div class="msg" id="popMsg" aria-live="polite"></div></div><div class="act g"><span class="num">4</span><h3>Graded checks</h3><p>Which section of a pop song most often returns with the same words and music?</p><div class="choice" data-q="s1" data-label="The section that returns" data-ans="The chorus" data-ok="Yes. The chorus carries the hook and comes back unchanged." data-no="Which section carries the hook?"><button>The verse</button><button>The chorus</button><button>The bridge</button><button>The intro</button></div><p>What is the job of a bridge in a pop song?</p><div class="choice" data-q="s2" data-label="The bridge" data-ans="It brings something new, often before the last chorus" data-ok="Yes. A bridge breaks the pattern, then the last chorus feels bigger." data-no="Think about what changes just before the final chorus."><button>It repeats the first verse</button><button>It is the loudest section every time</button><button>It brings something new, often before the last chorus</button><button>It replaces the chorus entirely</button></div><p>In a fugue exposition, which statement about the answer is correct?</p><div class="choice" data-q="f1" data-label="Subject versus answer" data-ans="It is the subject restated on the dominant, a fifth higher" data-ok="Yes. The answer states the subject again, a fifth higher." data-no="Think about where the second voice starts relative to the first."><button>It is the subject turned upside down</button><button>It is the subject played twice as fast</button><button>It is a different tune that starts the countersubject</button><button>It is the subject restated on the dominant, a fifth higher</button></div></div><div class="act"><span class="num">5</span><h3>Before you turn in</h3><div class="checklist"><label><input type="checkbox"> I charted all three fugue entries.</label><label><input type="checkbox"> I labeled all six sections of the song.</label><label><input type="checkbox"> I answered every graded check.</label></div><p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p><p><label><b>Your name</b> <input type="text" data-save="name" placeholder="First and last name"></label></p>
+    <button class="btn green" id="pdfBtn">📄 Save my PDF</button></div>
+</section>
+</main>
+<footer>M/J Music Theory 2 · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="theory.js"></script>
+<script src="deco.js"></script>
+<script>
+(function(){
+  const P='mt2-w33-l3:';
+  /* ===== shared helpers: spelling, modes, chords, player ===== */
+  const LET='CDEFGAB', PCV={C:0,D:2,E:4,F:5,G:7,A:9,B:11}, MAJ=[0,2,4,5,7,9,11];
+  const MODES={ionian:{n:'Ionian',alt:{}},dorian:{n:'Dorian',alt:{3:-1,7:-1}},phrygian:{n:'Phrygian',alt:{2:-1,3:-1,6:-1,7:-1}},lydian:{n:'Lydian',alt:{4:1}},mixolydian:{n:'Mixolydian',alt:{7:-1}},aeolian:{n:'Aeolian',alt:{3:-1,6:-1,7:-1}},locrian:{n:'Locrian',alt:{2:-1,3:-1,5:-1,6:-1,7:-1}}};
+  const semis=(mode,i)=>{ const d=((i%7)+7)%7, o=Math.floor(i/7); return MAJ[d]+(MODES[mode].alt[d+1]||0)+12*o; };
+  function spell(li,midi){ const l=((li%7)+7)%7; let acc=(((midi-PCV[LET[l]])%12)+12)%12; if(acc>6) acc-=12; const a={1:'#',2:'##',0:'','-1':'b','-2':'bb'}[acc]; if(a===undefined) throw new Error('cannot spell '+midi); return LET[l]+a+(Math.floor((midi-acc)/12)-1); }
+  const tonicMidi=t=>60+PCV[t[0]]+(t[1]==='#'?1:t[1]==='b'?-1:0);
+  function degNote(tonic,mode,i,oct){ oct=oct||0; const li=LET.indexOf(tonic[0])+i, m=tonicMidi(tonic)+semis(mode,i)+12*oct; return {name:spell(li,m),midi:m}; }
+  function scaleOf(tonic,mode){ return [0,1,2,3,4,5,6,7].map(i=>degNote(tonic,mode,i)); }
+  const pretty=n=>n.replace(/-?\d+$/,'').replace(/##/,'𝄪').replace(/#/,'♯').replace(/^([A-G])bb$/,'$1♭♭').replace(/^([A-G])b$/,'$1♭');
+  const BASE=['I','II','III','IV','V','VI','VII'];
+  function roman(mode,deg,q,sev){ let s=BASE[deg-1]; if(q==='min'||q==='dim') s=s.toLowerCase(); if(q==='dim') s+='°'; if((mode==='mixolydian'||mode==='dorian')&&(MODES[mode].alt[deg]||0)<0) s='♭'+s; if(sev) s+='7'; return s; }
+  function chordOf(tonic,mode,spec,oct){ const s=typeof spec==='number'?{deg:spec}:spec, i0=s.deg-1, ks=[0,2,4].concat(s.seventh?[6]:[]); oct=(oct===undefined?-1:oct);
+    const ns=ks.map(k=>{ let m=tonicMidi(tonic)+semis(mode,i0+k)+12*oct; if(s.harm&&k===2) m+=1; return {name:spell(LET.indexOf(tonic[0])+i0+k,m),midi:m}; });
+    const d1=ns[1].midi-ns[0].midi, d2=ns[2].midi-ns[1].midi, q=d1===4&&d2===3?'maj':d1===3&&d2===4?'min':d1===3&&d2===3?'dim':'aug';
+    const root=pretty(ns[0].name), suf=(s.seventh?(q==='maj'?'7':q==='min'?'m7':'?'):(q==='maj'?'':q==='min'?'m':q)), q2=s.harm?'maj':q;
+    return {notes:ns.map(x=>x.name),midis:ns.map(x=>x.midi),sym:root+suf,rom:roman(mode,s.deg,q2,s.seventh),q:q2,deg:s.deg,seventh:!!s.seventh,harm:!!s.harm}; }
+  /* ===== player: events [beat, kind, what, beats, vol, voice] kinds n note, c chord, x clap, k click ===== */
+  let CUR=null;
+  function halt(){ if(CUR){ CUR.stop(); CUR=null; } try{ T.play([],{}).stop(); }catch(e){} }
+  function go(evs,bpm,o){ o=o||{}; halt(); const c=ac(), sec=60/bpm, t0=c.currentTime+.12, m=c.createGain(); m.gain.value=1; m.connect(c.destination); const timers=[]; let end=0;
+    evs.forEach(e=>{ const b=e[0],k=e[1],w=e[2],d=e[3]||1,v=e[4],vo=e[5], t=t0+b*sec; end=Math.max(end,b+d);
+      if(k==='n') T.note(w,t,d*sec*.95,v||.22,m,vo||'piano'); else if(k==='c') T.chord(w,t,d*sec*.95,v||.2,m,vo||'organ'); else if(k==='x') T.clap(t,v||.5,m); else if(k==='k') T.click(t,!!w,m);
+      if(o.on) timers.push(setTimeout(()=>o.on(b,e),Math.max(0,(t-c.currentTime)*1000))); });
+    const h={dur:end*sec, stop(){ try{ m.gain.cancelScheduledValues(c.currentTime); m.gain.setValueAtTime(0,c.currentTime); }catch(e){} timers.forEach(clearTimeout); if(CUR===h) CUR=null; }};
+    timers.push(setTimeout(()=>{ if(CUR===h) CUR=null; if(o.end) o.end(); },Math.max(0,(t0+end*sec-c.currentTime)*1000)+90));
+    return CUR=h; }
+  const seqEv=(notes,bpm,per)=>notes.map((n,i)=>[i*(per||1),'n',n,per||1,.24,'piano']);
+  const $=id=>document.getElementById(id);
+  const lsRead=k=>{ try{ return localStorage.getItem(k); }catch(e){ return null; } };
+  document.addEventListener('tabshow',halt);
+  function scaleItems(tonic,mode){ return scaleOf(tonic,mode).map((x,i)=>{ const d=i%7+1, a=i<7?(MODES[mode].alt[d]||0):0; return {n:x.name,label:(a<0?'♭':a>0?'♯':'')+d,color:a?'#c8462b':undefined}; }); }
+  const chordBox=(c,i)=>'<span class="lbx" data-i="'+i+'"><b>'+c.rom+'</b><small>'+c.sym+'</small></span>';
+
+
+  /* fugue */
+  const SUB=['C4','Eb4','G4','Ab4','G4','F4','D4','C4'], ANS=['G4','Bb4','D5','Eb5','D5','C5','A4','G4'], LOW=['C3','Eb3','G3','Ab3','G3','F3','D3','C3'];
+  [...SUB,...ANS,...LOW].forEach(n=>T.midi(n));
+  const sf=T.staff('#stF',SUB.map(n=>({n:n})),{dx:48});
+  const play1=(arr,v)=>go(arr.map((n,i)=>[i,'n',n,1,.26,v||'organ']),100,{on:b=>{ sf.clear(); sf.hi(b); },end:()=>sf.clear()});
+  document.querySelectorAll('[data-fp]').forEach(b=>b.onclick=()=>play1(b.dataset.fp==='s'?SUB:ANS));
+  const ORDER=[{v:'Alto',n:'C',role:'Subject',notes:SUB,at:0},{v:'Soprano',n:'G',role:'Answer',notes:ANS,at:8},{v:'Bass',n:'C',role:'Subject',notes:LOW,at:16}];
+  const lanes=$('lanes'); ['Soprano','Alto','Bass'].forEach(v=>{ const d=document.createElement('div'); d.className='lane'; d.innerHTML='<b>'+v+'</b><div class="bar"></div>'; lanes.appendChild(d); ORDER.filter(o=>o.v===v).forEach(o=>{ const s=document.createElement('div'); s.className='seg'; s.style.left=(o.at/24*100)+'%'; s.style.width=(8/24*100)+'%'; s.dataset.at=o.at; d.lastChild.appendChild(s); }); });
+  let heardF=false;
+  $('fAll').onclick=()=>{ const evs=[]; ORDER.forEach(o=>o.notes.forEach((n,i)=>evs.push([o.at+i,'n',n,1,.24,'organ']))); heardF=true;
+    go(evs,100,{on:b=>{ document.querySelectorAll('.seg').forEach(s=>s.classList.toggle('on',b>=+s.dataset.at&&b<+s.dataset.at+8)); },end:()=>document.querySelectorAll('.seg').forEach(s=>s.classList.remove('on'))}); };
+  $('fStop').onclick=()=>{ halt(); document.querySelectorAll('.seg').forEach(s=>s.classList.remove('on')); };
+  const ents=$('entries'); for(let i=0;i<3;i++){ const d=document.createElement('div'); d.className='entry'; d.innerHTML='<div><b>Entry '+(i+1)+'</b></div><div><label for="ev'+i+'">Voice</label><select id="ev'+i+'" data-save="entryvoice'+i+'" data-label="Entry '+(i+1)+' voice"><option value="">Choose</option><option>Soprano</option><option>Alto</option><option>Bass</option></select></div><div><label for="en'+i+'">Starting note</label><select id="en'+i+'" data-save="entrynote'+i+'" data-label="Entry '+(i+1)+' starting note"><option value="">Choose</option><option>C</option><option>G</option><option>E♭</option></select></div><div><label for="er'+i+'">Subject or answer</label><select id="er'+i+'" data-save="entryrole'+i+'" data-label="Entry '+(i+1)+' role"><option value="">Choose</option><option>Subject</option><option>Answer</option></select></div>'; ents.appendChild(d); }
+  let okF=false;
+  $('eChk').onclick=()=>{ const bad=[]; ORDER.forEach((o,i)=>{ if($('ev'+i).value!==o.v||$('en'+i).value!==o.n||$('er'+i).value!==o.role) bad.push(i+1); }); okF=!bad.length&&heardF; $('eMsg').className='msg '+(okF?'good':'bad'); $('eMsg').textContent=!heardF?'Press Hear the exposition first, then chart what you heard.':okF?'Correct. The subject enters alone, the answer enters a fifth higher, then the subject returns in the lowest voice.':'Check entr'+(bad.length>1?'ies ':'y ')+bad.join(', ')+'. Listen again for which voice is new and where it starts.'; if(okF) chime(); };
+  window.fugDone=()=>okF;
+  /* pop form */
+  const CH={Am:['A2','E3','A3','C4'],F:['F2','C3','F3','A3'],C:['C3','G3','C4','E4'],G:['G2','D3','G3','B3']}, MEL={C:['E4','G4','E5'],G:['D4','B4','G4'],Am:['C5','A4','E5'],F:['A4','C5','F5']};
+  Object.values(CH).forEach(a=>a.forEach(n=>T.midi(n))); Object.values(MEL).forEach(a=>a.forEach(n=>T.midi(n)));
+  const KIND={Verse:['Am','F','C','G'],Chorus:['C','G','Am','F'],Bridge:['F','Am','G','G']};
+  function clipEv(k,t0){ const evs=[], seq=KIND[k]; seq.forEach((c,i)=>{ const b=t0+i*4, ch=CH[c];
+    if(k==='Verse'){ for(let j=0;j<8;j++) evs.push([b+j*.5,'n',ch[j%4],.5,.14,'piano']); }
+    else if(k==='Chorus'){ evs.push([b,'c',ch,3.8,.2,'organ']); evs.push([b,'n',T.midi(ch[0])-12,3.8,.2,'piano']); MEL[c].forEach((n,j)=>evs.push([b+j*1.5,'n',n,1.4,.24,'piano'])); }
+    else { evs.push([b,'c',ch,3.9,.14,'organ']); evs.push([b+2,'n',MEL[c][1],2,.16,'voice']); } }); return evs; }
+  const SONG=['Verse','Chorus','Verse','Chorus','Bridge','Chorus'];
+  const sp=$('slotp'); SONG.forEach((k,i)=>{ const d=document.createElement('div'); d.innerHTML='<b>Clip '+(i+1)+'</b><div class="btnrow"><button class="btn green" data-c="'+i+'">▶ Play</button></div><label for="pp'+i+'">Section</label><select id="pp'+i+'" data-save="pop'+i+'" data-label="Clip '+(i+1)+' section"><option value="">Choose</option><option>Verse</option><option>Chorus</option><option>Bridge</option></select>'; sp.appendChild(d); });
+  document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>go(clipEv(SONG[+b.dataset.c],0),100,{}));
+  $('allPop').onclick=()=>{ let t=0, evs=[]; SONG.forEach((k,i)=>{ evs=evs.concat(clipEv(k,t)); evs.push([t,'m',i]); t+=16; }); go(evs,100,{on:(b,e)=>{ if(e[1]==='m') [...sp.children].forEach((d,i)=>d.classList.toggle('now',i===e[2])); },end:()=>[...sp.children].forEach(d=>d.classList.remove('now'))}); };
+  $('popStop').onclick=()=>{ halt(); [...sp.children].forEach(d=>d.classList.remove('now')); };
+  let okP=false;
+  $('popChk').onclick=()=>{ const bad=[]; SONG.forEach((k,i)=>{ if($('pp'+i).value!==k) bad.push(i+1); }); okP=!bad.length; $('popMsg').className='msg '+(okP?'good':'bad'); $('popMsg').textContent=okP?'Correct. Verse, chorus, verse, chorus, bridge, chorus: the bridge brings new chords before the last chorus.':'Check clip'+(bad.length>1?'s ':' ')+bad.join(', ')+'. The chorus is fuller and higher. The verse is quiet and moves in small notes. The bridge uses different chords.'; if(okP) chime(); };
+  window.popDone=()=>okP;
+
+})();
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300010-w33-l3", "title": "Lesson 3 \u00b7 Fugue Entries and Pop Form", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false, "selector": "textarea[data-save]"}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300010","tagged":"2026-12-14","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"},{"id":"mo2","state":"MO","label":"Missouri Learning Standards"},{"id":"mo3","state":"MO","label":"Missouri Learning Standards"}],"item":[{"fw":"tx","code":"117.209(c)(1)(D)","role":"practice"},{"fw":"tx","code":"117.209(c)(1)(B)","role":"teach"}],"blocks":{"exercise-5-fugue-entries":{"hash":"5b0116e268a6","tags":[{"fw":"tx","code":"117.209(c)(1)(B)","role":"teach"}]},"ask-dr-cadence":{"hash":"6765ac419b27","tags":[{"fw":"tx","code":"117.209(c)(1)(D)","role":"practice"}]}}}</script>
+</body></html>

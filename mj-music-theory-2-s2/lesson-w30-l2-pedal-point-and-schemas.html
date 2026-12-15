@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 2 · Pedal Point, Schemas and the Statement</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.btn{font-size:16px}
+.stwrap,.t-staffwrap{max-width:100%;overflow-x:auto}
+.abpair>div,.modes>div,.sch>div{min-width:0}
+select{max-width:100%}
+.opt-grid>div,.cset>div,.chrow>div{min-width:0}
+table.tb,table.chart,table.tbl{display:block;overflow-x:auto;max-width:100%}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+.msg{min-height:28px;font-weight:600;color:var(--navy);margin:8px 0}.msg.bad{color:var(--no)}
+.res{background:var(--navy-l);border-radius:10px;padding:10px 14px;margin:8px 0;font-size:17px;min-height:26px}
+table.tb{border-collapse:collapse;width:100%;margin:8px 0}
+table.tb th,table.tb td{border:1.5px solid var(--line);padding:6px 8px;text-align:left;font-size:16px;vertical-align:middle}
+table.tb th{background:var(--navy-l);color:var(--navy)}
+select,input[type=number]{font:inherit;font-size:17px;padding:6px 8px;border-radius:8px;border:2px solid var(--line)}
+select.good{border-color:var(--ok)}select.bad{border-color:var(--no)}
+.lbl{font-weight:600;display:block;margin-bottom:4px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:10px 0}
+
+.pdl{display:grid;grid-template-columns:110px repeat(8,1fr);gap:4px;margin:12px 0;min-width:640px}
+.pdlwrap{overflow-x:auto}
+.pdl div{border:2px solid var(--navy);border-radius:8px;padding:8px 4px;text-align:center;font-weight:700;font-size:18px;background:#fff;color:var(--navy)}
+.pdl .lab{border:none;background:none;text-align:left;font-size:16px}
+.pdl .bar{background:var(--navy-l);font-size:16px}
+.pdl .pedal{grid-column:2 / span 8;background:var(--red);color:#fff;border-color:var(--red)}
+.pdl .on{outline:4px solid #f0a43a}
+.sch{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:760px){.sch{grid-template-columns:1fr}}
+.sch .box{border:2px solid var(--navy);border-radius:12px;background:#fff;padding:10px 12px}
+.sch h4{margin:0 0 6px;color:var(--navy)}
+.sch .loop{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.sch .loop span{border:2px solid var(--navy);border-radius:8px;padding:4px 10px;font-weight:700;font-size:17px}
+.sch .loop span.ch{background:var(--red);border-color:var(--red);color:#fff}
+
+</style></head>
+<body data-lesson="mt2-w30-l2" data-hero="img/w30-gradual-hero.jpg" data-hero-credit="Sailko, Antiphonary gradual, 1257, Museo diocesano, Volterra (detail). CC BY 3.0, via Wikimedia Commons.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · M/J MUSIC THEORY 2</div><h1><a href="index.html" title="Back to the semester map">Lesson 2 · Pedal Point, Schemas and the Statement</a></h1><div class="meta">Week 30 · Modal Composition · Lesson 2 of 3 · 10 points · about 40 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Pedal Point">
+<h2>Pedal point and establishing the modal center</h2><div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to explain what a pedal point does for a mode.</li><li>I will be able to hear the difference a held bass note makes.</li></ul></div><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Without a V to I cadence, your ear still needs something to hold onto. A pedal point gives it that, one low note that never moves.</div></div><p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p><p>A pedal point is a sustained pitch, usually in the bass, held while harmonies move above it. In modal music, a pedal point on the tonic is powerful: it keeps anchoring your ear to the modal center without any V-I cadence. Even as the harmony moves from i to IV to ♭VII and back, the held bass D says "this is home." Use pedal points at the start and end of your composition to firmly establish the mode.</p>
+<h3>Pedal point in D Dorian (8 measures)</h3>
+<div class="pdlwrap"><div class="pdl" id="pdl"><div class="lab"></div><div class="bar">m.1</div><div class="bar">m.2</div><div class="bar">m.3</div><div class="bar">m.4</div><div class="bar">m.5</div><div class="bar">m.6</div><div class="bar">m.7</div><div class="bar">m.8</div><div class="lab">Chords</div><div data-i="0">Dm</div><div data-i="1">G</div><div data-i="2">Dm</div><div data-i="3">C</div><div data-i="4">Dm</div><div data-i="5">G</div><div data-i="6">C</div><div data-i="7">Dm</div><div class="lab">Pedal point (D)</div><div class="pedal">D, sustained throughout</div></div></div><p>The bass stays on D the whole time. The changing chords above create interest. The D pedal keeps telling your ear: "this is home."</p>
+<div class="btnrow"><button class="btn green" id="pP">▶ With the D pedal</button><button class="btn" id="pN">▶ Without it (each chord's own bass)</button></div><div class="act g"><span class="num">1</span><h3>Hear the difference</h3><p>Play both versions. Which one keeps the sound of D as home more strongly?</p><div class="choice" data-q="a1" data-label="Effect of the pedal point" data-ans="The version with the held D pedal" data-ok="Yes. The held D keeps the tonic in your ear while the chords move." data-no="Listen to the bass. In which version does the lowest note stay the same?"><button>The version with the held D pedal</button><button>The version without the pedal</button><button>Neither has any effect</button><button>They sound exactly alike</button></div><p>You compose in G Mixolydian and want a pedal point to anchor the mode. Which bass note do you hold?</p><div class="choice" data-q="a2" data-label="Choosing a pedal note" data-ans="G, the tonic" data-ok="Yes. A tonic pedal anchors the mode. In G Mixolydian that is G." data-no="A pedal on the tonic keeps telling your ear where home is. What is the tonic of G Mixolydian?"><button>D, the fifth</button><button>F, the ♭VII</button><button>C, the fourth</button><button>G, the tonic</button></div></div><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="For your piece it should last at least four measures, long enough for the ear to settle on the tonic as home.">How long should a pedal point last?</button><button data-a="No. The chords can change completely. Some will include the pedal note and some will clash with it for a moment. That tension is part of the effect.">Do the chords above have to contain the pedal note?</button></div><div class="ans"></div></details><div class="next"><button class="btn">Continue to Schemas →</button></div>
+</section>
+<section class="tab" data-title="Schemas">
+<h2>Four modal loops to build on</h2><p>A schema is a short, repeatable chord pattern you can use as the framework for your piece. Press each one to hear it. The chord shown in red is the characteristic chord.</p><div class="sch">
+<div class="box"><h4>Dorian loop (D Dorian)</h4><div class="loop"><span>i</span><span class="ch">IV</span><span>i</span><span class="ch">IV</span></div><p>Dm, G, Dm, G</p><button class="btn" data-s="d1">▶ Hear it</button></div>
+<div class="box"><h4>Dorian descent (D Dorian)</h4><div class="loop"><span>i</span><span>♭VII</span><span class="ch">IV</span><span>i</span></div><p>Dm, C, G, Dm</p><button class="btn" data-s="d2">▶ Hear it</button></div>
+<div class="box"><h4>Mixolydian loop (G Mixolydian)</h4><div class="loop"><span>I</span><span class="ch">♭VII</span><span>I</span><span class="ch">♭VII</span></div><p>G, F, G, F</p><button class="btn" data-s="m1">▶ Hear it</button></div>
+<div class="box"><h4>Mixolydian cycle (G Mixolydian)</h4><div class="loop"><span>I</span><span class="ch">♭VII</span><span>IV</span><span>I</span></div><p>G, F, C, G</p><button class="btn" data-s="m2">▶ Hear it</button></div></div><div class="act g"><span class="num">2</span><h3>Name the schema</h3><p>You hear the chords Dm, C, G, Dm. Which schema is it?</p><div class="choice" data-q="a3" data-label="Naming a schema" data-ans="Dorian descent: i, ♭VII, IV, i" data-ok="Yes: Dm is i, C is ♭VII, G is IV." data-no="Name each chord as a Roman numeral from D, and decide whether the mode is Dorian or Mixolydian."><button>Dorian loop: i, IV, i, IV</button><button>Mixolydian loop: I, ♭VII, I, ♭VII</button><button>Dorian descent: i, ♭VII, IV, i</button><button>Mixolydian cycle: I, ♭VII, IV, I</button></div></div><div class="next"><button class="btn">Continue to The Statement →</button></div>
+</section>
+<section class="tab" data-title="The Statement">
+<h2>Composer statement guide</h2><p>The requirements for your piece are:</p><ul><li><b>Length:</b> 16 measures.</li><li><b>Mode:</b> Dorian OR Mixolydian (choose one).</li><li><b>Characteristic chord:</b> The characteristic modal chord (major IV in Dorian; ♭VII in Mixolydian) must appear prominently, at least 3 times.</li><li><b>Schema:</b> Use at least one schema from the schema list as your harmonic framework. Name it in your composer statement.</li><li><b>Pedal point:</b> Use a pedal point in at least one section (minimum 4 measures).</li><li><b>Playback settings:</b> Adjust at least two of the following so your recording reflects your own interpretive choices: the relative volume balance between parts, the instrument sound/patch, or the tempo. Note in your composer statement which settings you changed and why.</li></ul><h3>What your composer statement must answer</h3><ol><li>Which mode did you choose (Dorian or Mixolydian) and why?</li><li>Which schema from the list on this page did you use as your harmonic framework? Name it (for example: "Dorian loop: i, IV, i, IV").</li><li>What expressive quality does your modal choice give the piece? (Example: "Dorian gave my piece a melancholy but not defeated feeling because...")</li><li>What specific harmonic or melodic choice did you make to establish the mode? (Example: "I used the major IV chord in measure 3 to mark the Dorian sound.")</li><li><b>Self-critique:</b> Using the requirements above as your criteria, which part of your composition are you least satisfied with, and what specific change would you make with one more revision pass?</li></ol><div class="key"><b class="k">KEY POINT</b>The composer statement is not a summary of what you did. It is an argument: explain why your modal choices create the specific sound and feeling you were going for.</div><div class="act g"><span class="num">3</span><h3>Modal Concept Check</h3><p>Modal Concept Check, select the best answer for each question.</p><p>Q1: Dorian mode differs from natural minor in that it has:</p><div class="choice" data-q="z1" data-label="Dorian versus natural minor" data-ans="A raised 6 (natural 6th instead of flat 6th)" data-ok="Yes: the raised 6, B♮ in D Dorian." data-no="Compare D Dorian with D natural minor. Which note changes?"><button>A ♭2</button><button>A ♯5</button><button>A ♯7 leading tone</button><button>A raised 6 (natural 6th instead of flat 6th)</button></div><p>Q2: The characteristic chord of Dorian mode is:</p><div class="choice" data-q="z2" data-label="Dorian characteristic chord" data-ans="The major IV" data-ok="Yes: the major IV." data-no="The raised 6 sits inside the IV chord, which is major in Dorian."><button>The minor iv</button><button>The ♭VII</button><button>The major IV</button><button>The diminished ii°</button></div><p>Q3: The characteristic chord of Mixolydian mode is:</p><div class="choice" data-q="z3" data-label="Mixolydian characteristic chord" data-ans="The major ♭VII" data-ok="Yes: the major ♭VII." data-no="The lowered seventh degree gives Mixolydian its sound."><button>The major I</button><button>The major ♭VII</button><button>The minor v</button><button>The diminished vii°</button></div><p>Q4: A pedal point is:</p><div class="choice" data-q="z4" data-label="Definition of pedal point" data-ans="A sustained pitch in the bass held while harmonies change above" data-ok="Yes: a held bass note under changing chords." data-no="Look at the diagram: what stays still?"><button>A sustained pitch in the bass held while harmonies change above</button><button>A type of cadence</button><button>A repeating melodic pattern</button><button>A chord built on scale degree 4</button></div><p>Q5: Modal music establishes a sense of "home" primarily through:</p><div class="choice" data-q="z5" data-label="Where modal &quot;home&quot; comes from" data-ans="Repetition of the tonic chord and the characteristic modal chord" data-ok="Yes: repetition of the tonic and the characteristic chord." data-no="Modal music does not lean on the leading tone."><button>Strong V-I cadences</button><button>Raised leading tones</button><button>Modulation to the dominant</button><button>Repetition of the tonic chord and the characteristic modal chord</button></div></div><div class="act"><span class="num">4</span><h3>Before you turn in</h3><div class="checklist"><label><input type="checkbox"> I heard a tonic pedal point and a version without one.</label><label><input type="checkbox"> I read the four schemas and named one by ear.</label><label><input type="checkbox"> I answered every graded check.</label></div><p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p><p><label><b>Your name</b> <input type="text" data-save="name" placeholder="First and last name"></label></p>
+    <button class="btn green" id="pdfBtn">📄 Save my PDF</button></div><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Next you compose your own piece on the grid. Keep the schema, the characteristic chord and the pedal point in mind.</div></div>
+</section>
+</main>
+<footer>M/J Music Theory 2 · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="theory.js"></script>
+<script src="deco.js"></script>
+<script>
+(function(){
+  const Dm=['D3','F3','A3'], G=['G3','B3','D4'], C=['C4','E4','G4'], F=['F3','A3','C4'], Gm=['G3','B3','D4'];
+  let timers=[];
+  const cells=[...document.querySelectorAll('#pdl [data-i]')];
+  const seq=[[Dm,'D2'],[G,'G2'],[Dm,'D2'],[C,'C2'],[Dm,'D2'],[G,'G2'],[C,'C2'],[Dm,'D2']];
+  function run(ped){ timers.forEach(clearTimeout); timers=[]; const c=ac(), t0=c.currentTime+.15, B=60/84, bar=2*B;
+    if(ped) T.note('D2',t0,8*bar,.3,undefined,'organ');
+    seq.forEach(([ch,bass],i)=>{ T.chord(ch,t0+i*bar,bar*.95,.26,undefined,'organ'); if(!ped) T.note(bass,t0+i*bar,bar*.95,.3,undefined,'organ');
+      timers.push(setTimeout(()=>cells.forEach((e,j)=>e.classList.toggle('on',j===i)),(.15+i*bar)*1000)); });
+    timers.push(setTimeout(()=>cells.forEach(e=>e.classList.remove('on')),(.15+8*bar)*1000)); }
+  document.getElementById('pP').onclick=()=>run(true); document.getElementById('pN').onclick=()=>run(false);
+  const SCH={d1:[Dm,G,Dm,G],d2:[Dm,C,G,Dm],m1:[G,F,G,F],m2:[G,F,['C4','E4','G4'],G]};
+  document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{ const c=ac(), t0=c.currentTime+.1, B=60/70; SCH[b.dataset.s].forEach((ns,i)=>T.chord(ns,t0+i*2*B,1.9*B,.28,undefined,'organ')); });
+})();
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300010-w30-l2", "title": "Lesson 2 \u00b7 Pedal Point, Schemas and the Statement", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false, "selector": "textarea[data-save]"}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300010","tagged":"2026-12-14","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"},{"id":"mo2","state":"MO","label":"Missouri Learning Standards"},{"id":"mo3","state":"MO","label":"Missouri Learning Standards"}],"item":[{"fw":"tx","code":"117.209(c)(1)(B)","role":"teach"},{"fw":"ar","code":"CR.3","role":"practice"}],"blocks":{"pedal-point-and-establishing-the-modal-c":{"hash":"e4674055a226","tags":[{"fw":"tx","code":"117.209(c)(1)(B)","role":"teach"}]},"hear-the-difference":{"hash":"d93d35b360aa","tags":[{"fw":"tx","code":"117.209(c)(1)(B)","role":"practice"}]},"what-your-composer-statement-must-answer":{"hash":"189c00c1b88c","tags":[{"fw":"ar","code":"CR.3","role":"practice"}]}}}</script>
+</body></html>

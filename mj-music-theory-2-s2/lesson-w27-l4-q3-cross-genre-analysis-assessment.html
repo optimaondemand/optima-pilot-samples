@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 4 · Q3 Cross-Genre Analysis and Composition Assessment</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.btn{font-size:16px}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+.msg{min-height:28px;font-weight:600;color:var(--navy);margin:8px 0}.msg.bad{color:var(--no)}
+.res{background:var(--navy-l);border-radius:10px;padding:10px 14px;margin:8px 0;font-size:17px;min-height:26px}
+.hear{font-size:16px;font-weight:600;line-height:1;font-family:inherit;padding:9px 14px;border-radius:999px;border:2px solid var(--red);background:#fff;color:var(--red);cursor:pointer}
+.hear:hover{background:var(--red-l)}
+.hear.stop{border-color:var(--navy);color:var(--navy)}
+table.t2{border-collapse:collapse;width:100%;margin:8px 0}
+table.t2 th,table.t2 td{border:1.5px solid var(--line);padding:6px 8px;text-align:left;font-size:16px;vertical-align:top}
+table.t2 th{background:var(--navy-l);color:var(--navy)}
+.tw{overflow-x:auto}
+select,input[type=text]{font:inherit;font-size:16px}
+
+.cbs{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;margin:10px 0}
+.cb{min-width:64px;text-align:center;border:2px solid var(--navy);border-radius:12px;background:#fff;padding:8px 8px 6px;transition:background .15s}
+.cb b{display:block;font-size:22px;color:var(--navy)}
+.cb .o,.cb .nw{display:block;font-size:16px;min-height:22px;font-weight:600}
+.cb .o{color:var(--navy)}.cb .nw{color:var(--red)}
+.cb.on{background:var(--red-l);border-color:var(--red)}
+.cb.piv{border:3px solid var(--red);background:var(--red-l)}
+.cb.gap{border:none;background:none;min-width:30px;font-size:30px;color:var(--red);padding:6px 0}
+.dgm{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+@media(max-width:760px){.dgm{grid-template-columns:1fr}}
+.dg{background:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 1px 2px rgba(20,40,75,.08),0 8px 24px rgba(20,40,75,.07);border-top:6px solid var(--navy)}
+.dg.r{border-top-color:var(--red)}
+.dg h4{margin:0 0 6px;color:var(--navy);font-size:19px}
+.sortrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+.sortrow .o button{font-size:16px;font-family:inherit;padding:8px 14px;border-radius:8px;border:1.5px solid var(--line);background:#fff;cursor:pointer}
+.sortrow .o button.right{border-color:var(--ok);background:var(--ok-l)}.sortrow .o button.wrong{border-color:var(--no);background:var(--red-l)}
+.pickgrid{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.pg{font-size:20px;font-weight:700;font-family:inherit;min-width:74px;padding:10px 12px;border-radius:12px;border:2px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer;text-align:center}
+.pg.sel{background:var(--navy);color:#fff}
+.pg.good{border-color:var(--ok);background:var(--ok-l);color:var(--navy)}.pg.bad{border-color:var(--no);background:var(--red-l);color:var(--navy)}
+.pg small{display:block;font-size:16px;font-weight:600}
+.flip{background:#fff;border:2px solid var(--navy);border-radius:14px;padding:12px 14px;cursor:pointer;text-align:left;font-family:inherit;font-size:16px;margin:6px 0;width:100%}
+.flip b{font-size:18px;color:var(--navy)}.flip span{display:none;margin-top:6px}.flip.open span{display:block}
+.flip .tap{color:var(--red);font-weight:600}
+
+.tick label{display:block;margin:6px 0}
+.bars{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+@media(max-width:700px){.bars{grid-template-columns:repeat(2,1fr)}}
+.bar{border:2px solid var(--navy);border-radius:12px;background:#fff;padding:6px 8px;cursor:pointer;font-family:inherit;text-align:left;font-size:16px}
+.bar small{display:block;font-size:16px;color:var(--red);font-weight:700}
+.bar b{font-size:22px;color:var(--navy)}
+.bar.on{background:var(--red-l);border-color:var(--red)}
+.bar.sel{outline:3px solid var(--red)}
+
+.rub{width:100%;border-collapse:collapse;margin:10px 0}
+.rub th,.rub td{border:1.5px solid var(--line);padding:8px 10px;font-size:16px;text-align:left;vertical-align:top}
+.rub th{background:var(--navy-l);color:var(--navy)}
+.rub td:first-child{font-weight:700;color:var(--navy);background:#fff;min-width:120px}
+.rec{background:#fff;border-radius:14px;padding:12px 14px;margin:10px 0;box-shadow:0 1px 2px rgba(20,40,75,.08),0 8px 24px rgba(20,40,75,.07)}
+.pc{font-weight:700;color:var(--navy)}
+.cset{display:flex;flex-wrap:wrap;gap:10px 16px;margin:8px 0}.cset label{font-weight:600;font-size:16px;display:flex;flex-direction:column;gap:3px}.cset select{font-size:16px;padding:6px}
+.crow{display:grid;grid-template-columns:110px 70px repeat(4,1fr);gap:6px;align-items:center;margin:5px 0}.crow select{width:100%;min-width:0;font-size:16px;padding:6px 2px}.cch{font-weight:700;color:var(--red)}
+@media(max-width:600px){.crow{grid-template-columns:repeat(4,1fr)}.crow b,.crow .cch{grid-column:span 2}}
+</style></head>
+<body data-lesson="mt2-w27-l4" data-hero="img/w27-hero-stravinsky.jpg" data-hero-credit="Igor Stravinsky, George Grantham Bain Collection, Library of Congress (detail). Public domain, via Wikimedia Commons.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · M/J MUSIC THEORY 2</div><h1><a href="index.html" title="Back to the semester map">Lesson 4 · Q3 Cross-Genre Analysis and Composition Assessment</a></h1><div class="meta">Week 27 · Modulation · Lesson 4 of 4 · 10 points · about 90 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Overview">
+<h2>Q3 Cross-Genre Analysis and Composition Assessment</h2><div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to identify the genre and framework of three recordings from evidence I can hear.</li><li>I will be able to analyze the form, harmony and rhythm of a popular song and compare it with a classical work.</li></ul></div><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>This assessment covers popular music, world music, and the analytical and compositional skills. Work on your own. Show your thinking clearly. Specific labels, complete sentences, and organized responses earn the most credit.</div></div><p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p><div class="key"><b class="k">ABOUT THE RECORDINGS</b>The three recordings on this page are synthesized examples built to show the markers of each style. They are not recordings of real performers. You can play each one as many times as you like.</div><h3>What you will do</h3><ol style="font-size:17px;line-height:1.6"><li><b>Part A, listening analysis.</b> Three recordings: a blues, a non-Western tradition, and a twentieth-century work. For EACH of the three recordings, listen at least twice and then write a response using this structure: the genre and its origin, the framework you hear with pitch or harmonic evidence, and two characteristic features.</li><li><b>Part B, popular song analysis.</b> Choose a song with verse-chorus form (or two distinct sections) that you have not analyzed before. Write the form labels, the chord progression and schema, the rhythm, and a comparison with a classical work.</li><li><b>Part C, original composition.</b> Compose 8 measures on the page that combine two things from this course, play them, and write a short composer statement.</li></ol><h3>How your work will be read</h3><p>Your teacher reads your work with four criteria. Each is scored from 1 to 4. Use this as a guide while you write.</p><div class="tw"><table class="rub"><tr><th>Criterion</th><th>4 · Distinguished</th><th>3 · Proficient</th><th>2 · Developing</th><th>1 · Beginning</th></tr><tr><td>Understanding: Accuracy of musical content (genre IDs, modal/post-tonal framework, feature descriptions, form labels, harmonic schema, rhythmic analysis, classical comparison, how the composition combines two styles or techniques)</td><td>All or nearly all items correct; minor errors only</td><td>Most items correct; 1 to 2 consistent errors</td><td>Several errors; some core concepts present</td><td>Significant errors throughout; core concepts unclear</td></tr><tr><td>Reasoning: Quality of explanations (evidence cited from the music, connections made between features and tradition or form, comparison uses specific musical vocabulary, the composer statement)</td><td>Explanations are specific, use correct terminology, and connect cause to effect</td><td>Explanations are correct but lack specificity or technical precision</td><td>Explanations are vague or partially correct</td><td>Little to no explanatory reasoning; conclusions unsupported</td></tr><tr><td>Clarity: Organization, labeling, and completeness of written responses and the composition</td><td>Work is clearly organized; all sections labeled and present; responses are complete</td><td>Mostly organized and labeled; minor gaps</td><td>Some organization; some sections missing or incomplete</td><td>Disorganized; difficult to follow; major sections missing</td></tr><tr><td>Intellectual Honesty: Independence and authenticity; submission reflects own understanding and genuine engagement with the music, including the composition being your own</td><td>All work is original and engaged; the specific song and recordings are clearly analyzed on their own terms</td><td>Work appears independent; minor questions arise</td><td>Some portions appear generic or not specifically grounded in the assigned recordings or chosen song</td><td>Clear evidence of copying, AI generation without engagement, or submission does not reflect the student's own listening</td></tr></table></div><div class="act g" data-done="ovDone"><span class="num">1</span><h3>Ready</h3><div class="tick"><label><input type="checkbox" id="ov1"> I read how my work will be read.</label><label><input type="checkbox" id="ov2"> I have headphones or speakers ready.</label></div></div><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="Name the notes you hear and how they move. For example, you can say which notes are lowered, which note the music keeps coming back to, or that no note acts as home.">What counts as pitch evidence?</button><button data-a="Listen for the markers you know: a drone, a twelve-bar pattern, a steady cycle, wide leaps. Name the genre from the markers, then explain how you know.">What if I am not sure of the genre?</button></div><div class="ans"></div></details><div class="next"><button class="btn">Continue to Recording 1 →</button></div>
+</section>
+<section class="tab" data-title="Recording 1">
+<h2>Recording 1: blues</h2><p>Press the button to hear Recording 1, a blues excerpt in C. It plays one full chorus.</p><div class="act g" data-done="recDone1"><span class="num">2</span><div class="btnrow"><button class="hear" id="r1play">▶ Hear recording 1</button><button class="hear stop" id="r1stop">■ Stop</button><span class="res" id="r1count" aria-live="polite">Plays so far: 0. Listen at least twice.</span></div><h3>1. Genre or tradition and its origin</h3><p>Identify the genre or musical tradition. In 1 to 2 sentences, name it and describe its geographic or historical origin.</p><textarea id="ans-r1genre" data-save="r1genre" data-label="Recording 1: the genre or tradition and its origin" placeholder="This is... It comes from..."></textarea><h3>2. Modal or post-tonal framework</h3><p>Does this excerpt sound like it uses a diatonic major or minor scale, a modal scale (Dorian, Mixolydian, Phrygian, etc.), a pentatonic scale, a blues scale, or a post-tonal approach (atonality, tone row, extended pitch collections)? Explain in 2 to 3 sentences using specific pitch or harmonic evidence you hear.</p><p>Which framework fits the melody?</p><div class="choice" data-q="r1q1" data-label="Recording 1: the framework" data-ans="Blues scale, with blue notes against seventh chords" data-ok="Yes. The melody bends between a flatted and a natural third over seventh chords." data-no="Listen to the third of the scale: it slides between a lowered and a natural pitch."><button>Natural minor scale with no major third</button><button>Blues scale, with blue notes against seventh chords</button><button>Major scale with no altered notes</button><button>Twelve-tone row</button></div><textarea id="ans-r1frame" data-save="r1frame" data-label="Recording 1: the framework, with pitch or harmonic evidence" placeholder="The pitches I hear are... so the framework is..."></textarea><h3>3. Two specific musical features</h3><p>Identify and describe two specific musical features that are characteristic of this genre or tradition, for example, a rhythmic pattern, a melodic ornamentation, a call-and-response structure, a drone, an unusual timbre, a specific harmonic gesture, or a structural convention. Name each feature, describe what you hear, and explain why it is characteristic of this tradition.</p><p>Which of these features can you hear in this recording?</p><div class="choice" data-q="r1q2" data-label="Recording 1: a feature you can hear" data-ans="A melody phrase answered by an instrumental lick (call and response)" data-ok="Yes. The voice sings a line and the piano answers it." data-no="Listen for who plays after the voice stops."><button>A melody phrase answered by an instrumental lick (call and response)</button><button>A drone sustained through the whole excerpt</button><button>Free rhythm with no steady beat</button><button>A row using all twelve pitches once</button></div><p><b>Feature one</b></p><textarea id="ans-r1f1" data-save="r1f1" data-label="Recording 1: feature one, named, described and explained" placeholder="Feature one: ... I hear... It is characteristic because..."></textarea><p><b>Feature two</b></p><textarea id="ans-r1f2" data-save="r1f2" data-label="Recording 1: feature two, named, described and explained" placeholder="Feature two: ... I hear... It is characteristic because..."></textarea></div><div class="next"><button class="btn">Continue to Recording 2 →</button></div>
+</section>
+<section class="tab" data-title="Recording 2">
+<h2>Recording 2: a non-Western tradition</h2><p>Press the button to hear Recording 2, a synthesized example in the style of North Indian classical music. It begins slowly, without a beat, and then settles into a steady cycle.</p><div class="act g" data-done="recDone2"><span class="num">3</span><div class="btnrow"><button class="hear" id="r2play">▶ Hear recording 2</button><button class="hear stop" id="r2stop">■ Stop</button><span class="res" id="r2count" aria-live="polite">Plays so far: 0. Listen at least twice.</span></div><h3>1. Genre or tradition and its origin</h3><p>Identify the genre or musical tradition. In 1 to 2 sentences, name it and describe its geographic or historical origin.</p><textarea id="ans-r2genre" data-save="r2genre" data-label="Recording 2: the genre or tradition and its origin" placeholder="This is... It comes from..."></textarea><h3>2. Modal or post-tonal framework</h3><p>Does this excerpt sound like it uses a diatonic major or minor scale, a modal scale (Dorian, Mixolydian, Phrygian, etc.), a pentatonic scale, a blues scale, or a post-tonal approach (atonality, tone row, extended pitch collections)? Explain in 2 to 3 sentences using specific pitch or harmonic evidence you hear.</p><p>Which framework fits the melody?</p><div class="choice" data-q="r2q1" data-label="Recording 2: the framework" data-ans="A fixed modal scale over a drone, with a lowered second and lowered sixth" data-ok="Yes. The melody draws on one scale above a held drone, and two of its notes sit lower than in a major scale." data-no="Listen under the melody: one pitch stays put the whole time. What scale does the melody use over it?"><button>Major scale</button><button>Blues scale</button><button>A fixed modal scale over a drone, with a lowered second and lowered sixth</button><button>Twelve-tone row</button></div><textarea id="ans-r2frame" data-save="r2frame" data-label="Recording 2: the framework, with pitch or harmonic evidence" placeholder="The pitches I hear are... so the framework is..."></textarea><h3>3. Two specific musical features</h3><p>Identify and describe two specific musical features that are characteristic of this genre or tradition, for example, a rhythmic pattern, a melodic ornamentation, a call-and-response structure, a drone, an unusual timbre, a specific harmonic gesture, or a structural convention. Name each feature, describe what you hear, and explain why it is characteristic of this tradition.</p><p>Which of these features can you hear in this recording?</p><div class="choice" data-q="r2q2" data-label="Recording 2: a feature you can hear" data-ans="A sustained drone, with a melody decorated by quick ornament notes around its main notes" data-ok="Yes. The drone never stops and quick ornament notes circle the main notes of the melody." data-no="Listen to what stays the same underneath the whole excerpt."><button>A twelve-bar chord pattern of I, IV and V</button><button>Call and response between a singer and a band</button><button>A twelve-tone row</button><button>A sustained drone, with a melody decorated by quick ornament notes around its main notes</button></div><p><b>Feature one</b></p><textarea id="ans-r2f1" data-save="r2f1" data-label="Recording 2: feature one, named, described and explained" placeholder="Feature one: ... I hear... It is characteristic because..."></textarea><p><b>Feature two</b></p><textarea id="ans-r2f2" data-save="r2f2" data-label="Recording 2: feature two, named, described and explained" placeholder="Feature two: ... I hear... It is characteristic because..."></textarea></div><div class="next"><button class="btn">Continue to Recording 3 →</button></div>
+</section>
+<section class="tab" data-title="Recording 3">
+<h2>Recording 3: a twentieth-century work</h2><p>Press the button to hear Recording 3, a synthesized example in the style of twentieth-century concert music for solo piano.</p><div class="act g" data-done="recDone3"><span class="num">4</span><div class="btnrow"><button class="hear" id="r3play">▶ Hear recording 3</button><button class="hear stop" id="r3stop">■ Stop</button><span class="res" id="r3count" aria-live="polite">Plays so far: 0. Listen at least twice.</span></div><h3>1. Genre or tradition and its origin</h3><p>Identify the genre or musical tradition. In 1 to 2 sentences, name it and describe its geographic or historical origin.</p><textarea id="ans-r3genre" data-save="r3genre" data-label="Recording 3: the genre or tradition and its origin" placeholder="This is... It comes from..."></textarea><h3>2. Modal or post-tonal framework</h3><p>Does this excerpt sound like it uses a diatonic major or minor scale, a modal scale (Dorian, Mixolydian, Phrygian, etc.), a pentatonic scale, a blues scale, or a post-tonal approach (atonality, tone row, extended pitch collections)? Explain in 2 to 3 sentences using specific pitch or harmonic evidence you hear.</p><p>Which framework fits the melody?</p><div class="choice" data-q="r3q1" data-label="Recording 3: the framework" data-ans="Post-tonal: a twelve-tone row with no tonal center" data-ok="Yes. Every pitch appears once before any repeats, and no note acts as home." data-no="Does any note sound like home? Listen to whether pitches repeat or whether each one is new."><button>Major scale</button><button>Pentatonic scale</button><button>Blues scale</button><button>Post-tonal: a twelve-tone row with no tonal center</button></div><textarea id="ans-r3frame" data-save="r3frame" data-label="Recording 3: the framework, with pitch or harmonic evidence" placeholder="The pitches I hear are... so the framework is..."></textarea><h3>3. Two specific musical features</h3><p>Identify and describe two specific musical features that are characteristic of this genre or tradition, for example, a rhythmic pattern, a melodic ornamentation, a call-and-response structure, a drone, an unusual timbre, a specific harmonic gesture, or a structural convention. Name each feature, describe what you hear, and explain why it is characteristic of this tradition.</p><p>Which of these features can you hear in this recording?</p><div class="choice" data-q="r3q2" data-label="Recording 3: a feature you can hear" data-ans="Wide leaps in the melody, with dissonances that do not resolve to a tonic" data-ok="Yes. The line jumps by large intervals and ends on dissonant notes." data-no="Listen to how far the notes jump and whether the music ever settles."><button>A steady shuffle rhythm with a walking bass</button><button>A drone with a steady drum cycle</button><button>Wide leaps in the melody, with dissonances that do not resolve to a tonic</button><button>A catchy hook that repeats in a chorus</button></div><p><b>Feature one</b></p><textarea id="ans-r3f1" data-save="r3f1" data-label="Recording 3: feature one, named, described and explained" placeholder="Feature one: ... I hear... It is characteristic because..."></textarea><p><b>Feature two</b></p><textarea id="ans-r3f2" data-save="r3f2" data-label="Recording 3: feature two, named, described and explained" placeholder="Feature two: ... I hear... It is characteristic because..."></textarea></div><div class="next"><button class="btn">Continue to Part B →</button></div>
+</section>
+<section class="tab" data-title="Part B">
+<h2>Part B: a popular song</h2><p>Choose a popular song you know well. The song must:</p><ul style="font-size:17px;line-height:1.6"><li>Have a clearly recognizable verse-chorus form (or at least two distinct formal sections)</li><li>Be a song you can hum or describe in detail (you should not need the recording in front of you to answer the questions, though you may use it)</li><li>Be a song you have not analyzed before</li></ul><h3>Three common pop schemas</h3><p>Hear them in C major, as a reminder.</p><div class="btnrow"><button class="hear" id="s1">▶ I V vi IV</button><button class="hear" id="s2">▶ I IV V I</button><button class="hear" id="s3">▶ vi IV I V</button></div><div class="act g"><span class="num">5</span><h3>Your song</h3><p>A brief title and artist name is sufficient.</p><input type="text" data-save="song" data-label="Part B: the song and artist" placeholder="Song and artist..."><p>Write your analysis using the following four sections:</p><h3>1. Form labels</h3><p>Describe the formal structure of the song. Label each section (Intro, Verse, Pre-Chorus, Chorus, Bridge, Outro, etc.) and estimate its approximate location in the song (beginning, 1:00 mark, 2:30 mark, etc.). A simple list or table is fine.</p><textarea id="ans-form" data-save="form" data-label="Part B: the form labels with approximate locations" placeholder="Intro at the beginning. Verse 1 at about..."></textarea><h3>2. The chord progression</h3><p>Identify the chord progression used in the verse and/or chorus. Write out the chords using Roman numerals or chord symbols (whatever you know). Does this progression match a common pop schema (I-V-vi-IV, I-IV-V-I, vi-IV-I-V, or another pattern)? Explain in 3 to 4 sentences.</p><textarea id="ans-chords" data-save="chords" data-label="Part B: the chord progression and whether it matches a common pop schema" placeholder="The verse chords are... The chorus chords are... This matches... because..."></textarea><h3>3. The rhythm</h3><p>Describe the rhythmic character of the song. Is the meter duple or triple? Where does the rhythmic emphasis fall, on the beat, off the beat (syncopated), or somewhere else? Is there a recurring rhythmic figure (a riff, a groove, an ostinato) that defines the song's feel? Describe it in your own words in 3 to 4 sentences.</p><textarea id="ans-rhythm" data-save="rhythm" data-label="Part B: meter, where the emphasis falls and any recurring riff or groove" placeholder="The meter is... The emphasis falls..."></textarea><h3>4. Comparison with a classical work</h3><p>In one paragraph (5 to 7 sentences), compare this pop song with one classical work you have analyzed. Focus on one meaningful point of similarity and one meaningful point of difference. Use specific musical vocabulary: form, mode, cadence, rhythm, texture, timbre, or any other term from this course. Do not compare based on personal preference, compare the music itself.</p><textarea id="ans-classical" data-save="classical" data-label="Part B: a comparison with a classical work, one similarity and one difference" placeholder="The classical work I chose is... One similarity is... One difference is..."></textarea></div><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="That is fine. Label the sections it does have. Two distinct sections are enough.">What if my song has no bridge?</button><button data-a="Use the chords you know from listening, or hum the bass line and match it to a schema. Name what you are sure of and say what you are guessing.">How do I find the chords?</button></div><div class="ans"></div></details><div class="next"><button class="btn">Continue to Part C →</button></div>
+</section>
+<section class="tab" data-title="Part C">
+<h2>Part C: an original cross-genre composition</h2><p>Compose 8 measures that combine two things from this course. For example, a blues-scale or modal melody over a tresillo or backbeat groove, or a pop chord loop that modulates. Choose your settings, put a note or a rest on each beat, press play, and change what you hear.</p><div class="act g" data-done="compDone"><span class="num">6</span><h3>Compose and play</h3><div class="cset"><label>Scale <select id="cScale"><option value="bl">C blues scale</option><option value="dor">C Dorian</option><option value="maj">C major</option><option value="pent">C minor pentatonic</option></select></label><label>Chords <select id="cChords"><option value="blu">Blues chords</option><option value="pop">Pop loop</option><option value="lift">Pop loop that lifts a whole step</option><option value="dor">Dorian vamp</option></select></label><label>Groove <select id="cGroove"><option value="bb">Backbeat</option><option value="tr">Tresillo</option><option value="sh">Swung shuffle</option><option value="no">No drums</option></select></label><label>Tempo <select id="cTempo"><option value="70">Slow (70)</option><option value="90" selected>Medium (90)</option><option value="112">Quick (112)</option></select></label><label>Melody sound <select id="cSound"><option value="piano">Piano</option><option value="organ">Organ</option><option value="voice">Voice</option></select></label></div><p>Each box is one beat. Choose a note number, or a rest. The chord for each measure is shown beside its label.</p><div class="cgrid"><div class="crow"><b>Measure 1</b><span class="cch" id="cch0"></span><select data-c="0" aria-label="Measure 1, beat 1"></select><select data-c="1" aria-label="Measure 1, beat 2"></select><select data-c="2" aria-label="Measure 1, beat 3"></select><select data-c="3" aria-label="Measure 1, beat 4"></select></div><div class="crow"><b>Measure 2</b><span class="cch" id="cch1"></span><select data-c="4" aria-label="Measure 2, beat 1"></select><select data-c="5" aria-label="Measure 2, beat 2"></select><select data-c="6" aria-label="Measure 2, beat 3"></select><select data-c="7" aria-label="Measure 2, beat 4"></select></div><div class="crow"><b>Measure 3</b><span class="cch" id="cch2"></span><select data-c="8" aria-label="Measure 3, beat 1"></select><select data-c="9" aria-label="Measure 3, beat 2"></select><select data-c="10" aria-label="Measure 3, beat 3"></select><select data-c="11" aria-label="Measure 3, beat 4"></select></div><div class="crow"><b>Measure 4</b><span class="cch" id="cch3"></span><select data-c="12" aria-label="Measure 4, beat 1"></select><select data-c="13" aria-label="Measure 4, beat 2"></select><select data-c="14" aria-label="Measure 4, beat 3"></select><select data-c="15" aria-label="Measure 4, beat 4"></select></div><div class="crow"><b>Measure 5</b><span class="cch" id="cch4"></span><select data-c="16" aria-label="Measure 5, beat 1"></select><select data-c="17" aria-label="Measure 5, beat 2"></select><select data-c="18" aria-label="Measure 5, beat 3"></select><select data-c="19" aria-label="Measure 5, beat 4"></select></div><div class="crow"><b>Measure 6</b><span class="cch" id="cch5"></span><select data-c="20" aria-label="Measure 6, beat 1"></select><select data-c="21" aria-label="Measure 6, beat 2"></select><select data-c="22" aria-label="Measure 6, beat 3"></select><select data-c="23" aria-label="Measure 6, beat 4"></select></div><div class="crow"><b>Measure 7</b><span class="cch" id="cch6"></span><select data-c="24" aria-label="Measure 7, beat 1"></select><select data-c="25" aria-label="Measure 7, beat 2"></select><select data-c="26" aria-label="Measure 7, beat 3"></select><select data-c="27" aria-label="Measure 7, beat 4"></select></div><div class="crow"><b>Measure 8</b><span class="cch" id="cch7"></span><select data-c="28" aria-label="Measure 8, beat 1"></select><select data-c="29" aria-label="Measure 8, beat 2"></select><select data-c="30" aria-label="Measure 8, beat 3"></select><select data-c="31" aria-label="Measure 8, beat 4"></select></div></div><div class="btnrow"><button class="hear" id="cPlay">▶ Play my piece</button><button class="hear stop" id="cStop">■ Stop</button><button class="btn ghost" id="cClear">Clear the melody</button></div><div class="res" id="cMsg" aria-live="polite">Put notes in at least 8 boxes, then press play.</div><h3>Composer statement</h3><p>Which two styles or techniques did you combine, and where? Write 2 to 3 sentences.</p><textarea id="ans-cstate" data-save="cstate" data-label="Part C: the two styles or techniques I combined and where" placeholder="I combined ... and ... In measures ..."></textarea></div><div class="optpad"><p><b>Optional: write it in notation.</b> If you like, write your melody on a staff by hand. Choose <b>Write by hand</b> to draw with a stylus or your finger, or <b>Add a photo</b> of staff paper. Typing your note names works too.</p><textarea id="ans-cnotation" data-save="cnotation" data-label="My piece in notation (optional)" data-optional placeholder="Optional: note names, bar by bar. Or choose Write by hand."></textarea></div><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="Pick two things you have met: a scale or mode (blues scale, Dorian), a groove (backbeat, tresillo, shuffle), or a harmonic idea (a pop loop, a lift up a step). Your piece uses one of each, and your statement says which.">What counts as combining two styles?</button><button data-a="In the lifted pop loop the last four measures move up a whole step, and your melody moves with them. That is a direct modulation, like the truck-driver change.">What does the lift do?</button></div><div class="ans"></div></details><div class="next"><button class="btn">Continue to Look Back →</button></div>
+</section>
+<section class="tab" data-title="Look Back">
+<h2>Look back at your first instinct</h2><div class="act g"><span class="num">7</span><p>At the start of this week you wrote how you thought a composer guides you from one key to another. Here is what you wrote:</p><div class="key" id="firstGuess"><b class="k">MY FIRST INSTINCT</b><span></span></div><h3>Visit or move</h3><p>Now that you understand modulation, how would you explain the difference between a piece that "visits" another key and one that actually "moves" to a new key? Write 2 to 3 sentences using the vocabulary from this lesson.</p><textarea id="ans-revisit" data-save="revisit" data-label="The difference between a piece that visits another key and one that moves to a new key" placeholder="A piece that visits... A piece that moves..."></textarea><h3>Label a pivot</h3><p>Write out the dual Roman numeral label for the pivot chord in a modulation from C major to F major. Which chord is the pivot, and what are its two functions?</p><textarea id="ans-dual" data-save="dual" data-label="The dual Roman numeral label for the pivot chord in a modulation from C major to F major" placeholder="The pivot chord is... In C it is... In F it is..."></textarea><h3>Attentiveness</h3><p>This lesson explored attentiveness, listening closely enough to hear when a key has genuinely changed versus when it is just visiting. Name one situation outside of music where the difference between "visiting" and "committing" matters.</p><textarea id="ans-attentive" data-save="attentive" data-label="A situation outside of music where the difference between visiting and committing matters" placeholder="Outside of music, the difference matters when..."></textarea><p>How confident are you now identifying the three types of modulation (pivot chord, common-tone, direct)?</p><select data-save="conf3" data-label="Confidence at the end: the three types of modulation (1 to 5)"><option value="">Choose 1 to 5</option><option>1 = Not yet confident</option><option>2</option><option>3 = Getting there</option><option>4</option><option>5 = Very confident</option></select></div><div class="act"><span class="num">8</span><h3>Before you turn in</h3><div class="checklist"><label><input type="checkbox"> I answered every check.</label><label><input type="checkbox"> I listened to each recording at least twice and wrote all three parts.</label><label><input type="checkbox"> I wrote all four sections of Part B.</label><label><input type="checkbox"> I composed eight measures, played them and wrote my composer statement.</label><label><input type="checkbox"> I looked back at my first instinct.</label></div><p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p><p><label><b>Your name</b> <input type="text" data-save="name" placeholder="First and last name"></label></p>
+    <button class="btn green" id="pdfBtn">📄 Save my PDF</button><p>Your PDF includes a link your teacher can use to hear your piece.</p></div><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>You have heard three traditions, analyzed a pop song, composed a piece, and shown what your ears and your theory can do together.</div></div>
+</section>
+</main>
+<footer>M/J Music Theory 2 · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="theory.js"></script>
+<script src="deco.js"></script>
+<script>
+const CH={ C:['C3','G3','C4','E4'], F:['F3','A3','C4','F4'], G:['G3','B3','D4','G4'], Am:['A2','E3','A3','C4'], Dm:['D3','A3','D4','F4'],
+    D7:['D3','A3','C4','F#4'], D:['D3','A3','D4','F#4'], A:['A2','E3','A3','C#4'], Bb:['Bb2','F3','Bb3','D4'], C7:['C3','G3','Bb3','E4'], Em:['E3','G3','B3','E4'],
+    Ab:['Ab2','Eb3','Ab3','C4'], Db:['Db3','Ab3','Db4','F4'], Eb:['Eb3','Bb3','Eb4','G4'], Fm:['F3','Ab3','C4','F4'], E:['E3','B3','E4','G#4'], B7:['B2','F#3','A3','D#4'], B:['B2','F#3','B3','D#4'], Gb:['Gb3','Bb3','Db4','Gb4'] };
+  function chordSeq(list,bpm,onc,onend){ T.play(list.map(x=>x==null?[null,1]:[CH[x[0]],x[1]]),{bpm:bpm,onnote:i=>onc&&onc(i),onend:onend}); }
+
+(function(){
+  const P=LID+':';
+  const $=id=>document.getElementById(id);
+  const lsj=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(P+k));return v==null?d:v}catch(e){return d}};
+  const sav=(k,v)=>localStorage.setItem(P+k,JSON.stringify(v));
+  let M=null, TM=[];
+  function halt(){ TM.forEach(clearTimeout); TM=[]; if(M){ try{ M.gain.setValueAtTime(0,ac().currentTime); }catch(e){} M=null; } try{ T.play([],{}); }catch(e){} }
+  document.addEventListener('tabshow',halt);
+  const fg=localStorage.getItem('mt2-w27-l1:instinct'); document.querySelector('#firstGuess span').textContent=fg&&fg.trim()?fg:'(Nothing saved on this device. Write your first answer from memory in the box below.)';
+  function lay(list,t0,B,voice,vol,want){ let b=0; list.forEach(([n,d])=>{ if(n){ if(Array.isArray(n)) T.chord(n,t0+b*B,Math.max(.1,d*B*.95),vol,M,voice); else T.note(n,t0+b*B,Math.max(.08,d*B*.95),vol,M,voice); } b+=d; }); if(want!=null&&Math.abs(b-want)>1e-6) throw new Error('part length '+b+' vs '+want); return b; }
+  function start(){ halt(); const c=ac(); M=c.createGain(); M.gain.value=1; M.connect(c.destination); return c.currentTime+.15; }
+  /* recording 1: twelve-bar blues in C, swung */
+  function blues(){ const t0=start(), B=60/84, ch={C:['C3','G3','Bb3','E4'],F:['F3','A3','C4','Eb4'],G:['G3','B3','D4','F4']};
+    const prog=['C','C','C','C','F','F','C','C','G','F','C','C'];
+    prog.forEach((s,i)=>{ const t=t0+i*4*B; [0,2].forEach(h=>T.chord(ch[s],t+h*B,B*1.3,.15,M,'piano'));
+      const bass={C:['C2','E2','G2','A2'],F:['F2','A2','C3','D3'],G:['G2','B2','D3','E3']}[s]; bass.forEach((n,k)=>T.note(n,t+k*B,B*.9,.24,M,'organ')); });
+    for(let b=0;b<48;b++){ const t=t0+b*B; hat(t,.1,M); hat(t+B*.667,.07,M); if(b%4===0) kick(t,.5,M); if(b%4===1||b%4===3) snare(t,.28,M); }
+    const V=[ [['G4',1],['G4',1],['Bb4',1],['G4',1],['Eb4',.667],['E4',.333],['C4',2],[null,1]],
+              [['C5',1],['C5',1],['Eb5',1],['C5',1],['Ab4',.667],['A4',.333],['F4',2],[null,1]],
+              [['D5',1],['D5',1],['F5',1],['D5',1],['Ab4',.667],['A4',.333],['F4',2],[null,1]] ];
+    const R=[ [[null,0],['C5',.667],['Bb4',.333],['G4',1],['F4',.667],['Gb4',.333],['G4',1],['Eb4',1],['C4',2],[null,1]],
+              [['G4',.667],['Eb4',.333],['C4',2],[null,0]] ];
+    lay(V[0],t0,B,'voice',.22,8); lay(R[0],t0+8*B,B,'piano',.26,8);
+    lay(V[1],t0+16*B,B,'voice',.22,8); lay(R[0],t0+24*B,B,'piano',.26,8);
+    lay(V[2],t0+32*B,B,'voice',.22,8); lay([['C5',.667],['Bb4',.333],['G4',1],['Eb4',.667],['E4',.333],['C4',3],[null,2]],t0+40*B,B,'piano',.26,8);
+    return 48*B+.5; }
+  /* recording 2: raga-style, drone plus ornamented melody, then a steady cycle */
+  function raga(){ const t0=start(), B=60/60;
+    T.chord(['C3','G3'],t0,28*B+.4,.1,M,'organ'); T.note('C2',t0,28*B+.4,.12,M,'organ');
+    const P1=[['G3',1],['Ab3',.25],['G3',.75],['C4',1.5],['Db4',.25],['C4',.25],['B3',1],['C4',1],['Db4',.5],['E4',.5],['Db4',.25],['C4',.25],['B3',.5],['C4',4]];
+    const P2=[['C4',.5],['Db4',.5],['E4',.5],['F4',.5],['G4',1],['F4',.5],['E4',.5],['Db4',1],['C4',1],['E4',.5],['F4',.5],['G4',.5],['Ab4',.5],['G4',1],['F4',.5],['E4',.5],['F4',1],['Db4',.5],['C4',.5],['B3',1],['C4',3]];
+    const FA=[1.3,.8,1.1,.7,1.4,.9,1.2,.75,1,1.25,.85,1.1,.8,1.5]; const S1=P1.reduce((a,x,i)=>a+x[1]*FA[i],0); P1.forEach((x,i)=>{ x[1]=x[1]*FA[i]*12/S1; }); lay(P1,t0,B,'voice',.2,12);
+    // P2 sums to 16 beats minus the stray check below
+    const tot2=P2.reduce((a,x)=>a+x[1],0); if(Math.abs(tot2-16)>1e-6) throw new Error('P2 '+tot2);
+    lay(P2,t0+12*B,B,'voice',.2,16);
+    for(let b=0;b<16;b++){ const t=t0+(12+b)*B; if(b%8===0||b%8===4) kick(t,.45,M); if(b%8===2||b%8===6) hat(t,.14,M); if(b%8===5) hat(t,.1,M); if(b%8===7) hat(t+B*.5,.1,M); if(b%8===3) snare(t,.14,M); }
+    return 28*B+.6; }
+  /* recording 3: a twelve-tone row, its retrograde, and dissonant dyads */
+  function row(){ halt(); const R=[['C4',1],['B4',.5],['Eb4',1.5],['E3',.5],['Ab4',2],['G3',.5],['A4',1],['F#3',1.5],['Db5',.5],['D4',1],['Bb3',2],['F5',3]];
+    const names=R.map(x=>x[0]); const pcs=names.map(n=>T.midi(n)%12); if(new Set(pcs).size!==12) throw new Error('row is not twelve pitch classes');
+    const retro=R.slice().reverse().map((x,i)=>[x[0],[.5,1,.5,2,1.5,.5,1,1,.5,2,.5,1.5][i]]);
+    const seq=R.concat([[null,1.5]]).concat(retro).concat([[null,1],[['C3','B3'],2],[['F#3','C4'],1.5],[['Eb3','D4'],3]]);
+    const h=T.play(seq,{bpm:58,voice:'piano',vol:.26}); return h.dur+.2; }
+  const FN={1:blues,2:raga,3:row};
+  const plays=lsj('plays',{1:0,2:0,3:0});
+  [1,2,3].forEach(n=>{ $('r'+n+'count').textContent='Plays so far: '+plays[n]+'. Listen at least twice.';
+    $('r'+n+'play').onclick=()=>{ const d=FN[n](); plays[n]++; sav('plays',plays); $('r'+n+'count').textContent='Plays so far: '+plays[n]+'.'+(plays[n]<2?' Listen at least twice.':''); };
+    $('r'+n+'stop').onclick=halt; });
+  const answered=n=>[...document.querySelectorAll('[data-q="r'+n+'q1"],[data-q="r'+n+'q2"]')].every(c=>localStorage.getItem(P+'q:'+c.dataset.q));
+  const filled=n=>['genre','frame','f1','f2'].every(k=>{ const e=$('ans-r'+n+k); return e&&e.value.trim().length>0; });
+  [1,2,3].forEach(n=>window['recDone'+n]=()=>plays[n]>=2&&filled(n)&&answered(n));
+  window.ovDone=()=>$('ov1').checked&&$('ov2').checked;
+  ['ov1','ov2'].forEach(id=>{ const c=$(id); c.checked=lsj(id,false); c.onchange=()=>sav(id,c.checked); });
+  $('s1').onclick=()=>{ halt(); chordSeq([['C',2],['G',2],['Am',2],['F',2]],80); };
+  $('s2').onclick=()=>{ halt(); chordSeq([['C',2],['F',2],['G',2],['C',2]],80); };
+  $('s3').onclick=()=>{ halt(); chordSeq([['Am',2],['F',2],['C',2],['G',2]],80); };
+
+  /* part C: the composer. state S = {s,c,g,t,v,n:[32 numbers],x:statement}. Playing never touches storage. */
+  const SC={bl:[0,3,5,6,7,10,12],dor:[0,2,3,5,7,9,10,12],maj:[0,2,4,5,7,9,11,12],pent:[0,3,5,7,10,12]};
+  const NN=['C','D♭','D','E♭','E','F','G♭','G','A♭','A','B♭','B'];
+  const CHS={blu:[[0,'7'],[0,'7'],[5,'7'],[0,'7'],[7,'7'],[5,'7'],[0,'7'],[7,'7']],
+             pop:[[0,'M'],[7,'M'],[9,'m'],[5,'M'],[0,'M'],[7,'M'],[9,'m'],[5,'M']],
+             lift:[[0,'M'],[7,'M'],[9,'m'],[5,'M'],[2,'M'],[9,'M'],[11,'m'],[7,'M']],
+             dor:[[0,'m'],[0,'m'],[5,'M'],[5,'M'],[0,'m'],[0,'m'],[5,'M'],[0,'m']]};
+  const QL={M:[0,4,7],m:[0,3,7],'7':[0,4,7,10]};
+  const CNAME=(r,q)=>NN[r]+(q==='m'?'m':q==='7'?'7':'');
+  const cells=[...document.querySelectorAll('select[data-c]')];
+  let CS=lsj('comp',{s:'bl',c:'blu',g:'bb',t:90,v:'piano',n:Array(32).fill(0),x:''}); if(!CS.n||CS.n.length!==32) CS.n=Array(32).fill(0);
+  let cplayed=lsj('cplayed',false);
+  function fillCells(){ const sc=SC[CS.s]; cells.forEach((el,i)=>{ el.innerHTML='<option value="0">rest</option>'+sc.map((x,k)=>'<option value="'+(k+1)+'">'+(k+1)+' · '+NN[x%12]+(x===12?' (high)':'')+'</option>').join(''); el.value=String(Math.min(CS.n[i],sc.length)); CS.n[i]=+el.value; }); }
+  function showCh(){ CHS[CS.c].forEach((c,m)=>{ $('cch'+m).textContent=CNAME(c[0],c[1]); }); }
+  function setCtl(){ $('cScale').value=CS.s; $('cChords').value=CS.c; $('cGroove').value=CS.g; $('cTempo').value=String(CS.t); $('cSound').value=CS.v; }
+  function csave(){ CS.x=''; sav('comp',CS); }
+  fillCells(); showCh(); setCtl();
+  cells.forEach((el,i)=>el.onchange=()=>{ CS.n[i]=+el.value; csave(); T.note(60+SC[CS.s][Math.max(0,CS.n[i]-1)],0,.5,.2); });
+  [['cScale','s'],['cChords','c'],['cGroove','g'],['cSound','v']].forEach(([id,k])=>$(id).onchange=e=>{ CS[k]=e.target.value; csave(); fillCells(); showCh(); });
+  $('cTempo').onchange=e=>{ CS.t=+e.target.value; csave(); };
+  $('cClear').onclick=()=>{ CS.n=Array(32).fill(0); csave(); fillCells(); };
+  function playComp(S){ const t0=start(), B=60/S.t, sc=SC[S.s], ch=CHS[S.c];
+    ch.forEach(([r,q],m)=>{ const t=t0+m*4*B, rr=r>6?r-12:r; const notes=QL[q].map(x=>60+rr+x-12); [0,2].forEach(h=>T.chord(notes,t+h*B,B*1.6,.16,M,S.v==='organ'?'organ':'piano')); T.note(36+rr+12,t,B*1.8,.22,M,'organ'); T.note(36+rr+12+7,t+2*B,B*1.8,.2,M,'organ'); });
+    const lift=S.c==='lift';
+    S.n.forEach((v,i)=>{ if(!v) return; const m=Math.floor(i/4); T.note(60+sc[v-1]+(lift&&m>=4?2:0),t0+i*B,B*.9,.26,M,S.v); });
+    for(let b=0;b<32;b++){ const t=t0+b*B; const k=b%4;
+      if(S.g==='bb'){ hat(t,.1,M); hat(t+B*.5,.07,M); if(k===0||k===2) kick(t,.5,M); if(k===1||k===3) snare(t,.3,M); }
+      else if(S.g==='tr'){ if(k===0){ kick(t,.5,M); kick(t+B*1.5,.45,M); kick(t+B*3,.45,M); snare(t+B*2,.3,M); } hat(t,.1,M); hat(t+B*.5,.07,M); }
+      else if(S.g==='sh'){ hat(t,.1,M); hat(t+B*.667,.07,M); if(k===0||k===2) kick(t,.5,M); if(k===1||k===3) snare(t,.28,M); } }
+    TM.push(setTimeout(()=>{ if(S===CS) $('cMsg').textContent='Done. Change a setting or a note and play again.'; },(32*B+.3)*1000)); }
+  $('cPlay').onclick=()=>{ const n=CS.n.filter(Boolean).length; if(n<8){ $('cMsg').textContent='Put notes in at least 8 boxes first.'; return; } playComp(CS); cplayed=true; sav('cplayed',true); $('cMsg').textContent='Playing 8 measures.'; };
+  $('cStop').onclick=halt;
+  window.compDone=()=>cplayed&&CS.n.filter(Boolean).length>=8&&($('ans-cstate').value||'').trim().length>0;
+  const stateNow=()=>{ const o=JSON.parse(JSON.stringify(CS)); o.x=($('ans-cstate').value||'').trim().slice(0,600); return o; };
+  const describe=S=>{ const sc=SC[S.s]; const nm={bl:'C blues scale',dor:'C Dorian',maj:'C major',pent:'C minor pentatonic'}[S.s], cn={blu:'Blues chords',pop:'Pop loop',lift:'Pop loop that lifts a whole step',dor:'Dorian vamp'}[S.c], gn={bb:'Backbeat',tr:'Tresillo',sh:'Swung shuffle',no:'No drums'}[S.g];
+    let h='<p><b>Settings:</b> '+nm+'; '+cn+'; '+gn+'; tempo '+S.t+'; melody sound '+S.v+'.</p><table border="1" cellpadding="4" style="border-collapse:collapse"><tr><th>Measure</th><th>Chord</th><th>Melody, beat by beat</th></tr>';
+    CHS[S.c].forEach((c,m)=>{ const nn=[0,1,2,3].map(b=>{ const v=S.n[m*4+b]; return v?NN[sc[v-1]%12]+(sc[v-1]===12?'(high)':''):'rest'; }); h+='<tr><td>'+(m+1)+'</td><td>'+CNAME(c[0],c[1])+'</td><td>'+nn.join(' ')+'</td></tr>'; });
+    return h+'</table><p><b>Composer statement:</b> '+(S.x?S.x.replace(/</g,'&lt;'):'(none)')+'</p>'; };
+  const LS=LISTEN.state(); if(LS&&LS.n&&LS.n.length===32) LISTEN.panel('Student composition, Part C',describe(LS),()=>playComp(LS),halt);
+  window.pdfExtra=()=>{ const S=stateNow(); return '<h3>Listening plays</h3><p>Recording 1: '+plays[1]+'. Recording 2: '+plays[2]+'. Recording 3: '+plays[3]+'.</p><h3>Part C: my composition</h3>'+describe(S)+LISTEN.link(S,'Hear this composition'); };
+})();
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300010-w27-l4", "title": "Lesson 4 \u00b7 Q3 Cross-Genre Analysis and Composition Assessment", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false, "selector": "textarea[data-save]"}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300010","tagged":"2026-12-14","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"},{"id":"mo2","state":"MO","label":"Missouri Learning Standards"},{"id":"mo3","state":"MO","label":"Missouri Learning Standards"}],"item":[{"fw":"fl","code":"MU.68.H.2.3","role":"assess"},{"fw":"tx","code":"117.209(c)(1)(A)","role":"assess"},{"fw":"tx","code":"117.209(c)(1)(B)","role":"assess"},{"fw":"tx","code":"117.209(c)(1)(D)","role":"assess"},{"fw":"tx","code":"117.209(c)(4)(B)","role":"assess"},{"fw":"al","code":"15","role":"assess"},{"fw":"al","code":"16","role":"assess"},{"fw":"ar","code":"RE.7","role":"assess"},{"fw":"mo","code":"MU:Re7B.6a","role":"assess"},{"fw":"mo","code":"MU:Re7B.6b","role":"assess"},{"fw":"mo2","code":"MU:Re7B.7a","role":"assess"},{"fw":"mo2","code":"MU:Re7B.7b","role":"assess"},{"fw":"fl","code":"MU.68.S.1.2","role":"assess"},{"fw":"fl","code":"MU.68.O.2.1","role":"assess"},{"fw":"tx","code":"117.209(c)(3)(G)","role":"assess"},{"fw":"al","code":"2","role":"assess"},{"fw":"ar","code":"CR.3","role":"assess"}],"blocks":{"what-you-will-do":{"hash":"83888a95f090","tags":[{"fw":"tx","code":"117.209(c)(4)(B)","role":"assess"},{"fw":"al","code":"15","role":"assess"},{"fw":"ar","code":"RE.7","role":"assess"},{"fw":"mo","code":"MU:Re7B.6a","role":"assess"},{"fw":"mo2","code":"MU:Re7B.7a","role":"assess"}]},"1-genre-or-tradition-and-its-origin":{"hash":"d85ee46a64e4","tags":[{"fw":"fl","code":"MU.68.H.2.3","role":"assess"},{"fw":"al","code":"16","role":"assess"},{"fw":"mo","code":"MU:Re7B.6b","role":"assess"},{"fw":"mo2","code":"MU:Re7B.7b","role":"assess"}]},"1-form-labels":{"hash":"828a7dbb1450","tags":[{"fw":"tx","code":"117.209(c)(1)(D)","role":"assess"}]},"2-the-chord-progression":{"hash":"0b4a7c681a7b","tags":[{"fw":"tx","code":"117.209(c)(1)(B)","role":"assess"}]},"3-the-rhythm":{"hash":"771a0c4db3bf","tags":[{"fw":"tx","code":"117.209(c)(1)(C)","role":"assess"}]},"4-comparison-with-a-classical-work":{"hash":"1e46dd82f25e","tags":[{"fw":"tx","code":"117.209(c)(1)(A)","role":"assess"}]},"label-a-pivot":{"hash":"566237ab97a2","tags":[{"fw":"tx","code":"117.209(c)(1)(B)","role":"assess"}]}}}</script>
+</body></html>

@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 2 · What Each Section Does</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.btn{font-size:16px}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+.msg{min-height:28px;font-weight:600;color:var(--navy);margin:8px 0}.msg.bad{color:var(--no)}
+.res{background:var(--navy-l);border-radius:10px;padding:10px 14px;margin:8px 0;font-size:17px;min-height:26px}
+.hear{font-size:16px;font-weight:600;line-height:1;font-family:inherit;padding:9px 14px;border-radius:999px;border:2px solid var(--red);background:#fff;color:var(--red);cursor:pointer}
+.hear:hover{background:var(--red-l)}
+.hear.stop{border-color:var(--navy);color:var(--navy)}
+table.t2{border-collapse:collapse;width:100%;margin:8px 0}
+table.t2 th,table.t2 td{border:1.5px solid var(--line);padding:6px 8px;text-align:left;font-size:16px;vertical-align:top}
+table.t2 th{background:var(--navy-l);color:var(--navy)}
+.tw{overflow-x:auto}
+select,input[type=text]{font:inherit;font-size:16px}
+
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:12px 0}
+.jc{background:#fff;border-radius:14px;padding:14px 16px;box-shadow:0 1px 2px rgba(20,40,75,.08),0 8px 24px rgba(20,40,75,.07);border-top:6px solid var(--navy)}
+.jc.ch{border-top-color:var(--red)}
+.jc h3{margin:0 0 4px}
+.jc p{margin:4px 0}
+.cmp{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:12px 0}
+.cmp .side{background:#fff;border-radius:14px;padding:14px;border-top:6px solid var(--navy);box-shadow:0 1px 2px rgba(20,40,75,.08),0 8px 24px rgba(20,40,75,.07)}
+.cmp .side.c{border-top-color:var(--red)}
+.cmp .side h3{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{display:inline-block;min-width:62px;text-align:center;border:2px solid var(--navy);border-radius:10px;background:var(--navy-l);padding:4px 8px;font-size:16px;line-height:1.25}
+.chip b{display:block;font-size:19px;color:var(--navy)}
+.chip.lp{border-color:var(--red);background:var(--red-l)}.chip.lp b{color:var(--red)}
+.pool{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.pool button,.mine span{font-size:16px;font-weight:600;font-family:inherit;padding:10px 14px;border-radius:999px;border:2px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer}
+.pool button.pre{border-color:var(--red);color:var(--red)}
+.mine{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0;min-height:48px;background:#fbf8f1;border:2px dashed var(--line);border-radius:12px;padding:8px}
+.mine span{cursor:default;border-color:var(--red);color:var(--red);background:#fff}
+.mine span.now{background:#f0a43a;color:#14284b;border-color:#f0a43a}
+@media(max-width:760px){.cards,.cmp{grid-template-columns:1fr}}
+</style></head>
+<body data-lesson="mt2-w25-l2" data-hero="img/w25-hero-parker-band.jpg" data-hero-credit="William P. Gottlieb, Charlie Parker, Tommy Potter, Miles Davis, Duke Jordan and Max Roach (detail). Public domain, via Wikimedia Commons.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · M/J MUSIC THEORY 2</div><h1><a href="index.html" title="Back to the semester map">Lesson 2 · What Each Section Does</a></h1><div class="meta">Week 25 · Pop Song Form · Lesson 2 of 3 · 10 points · about 40 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Section Jobs">
+<h2>Every section has a job</h2><div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to identify the function of each section: verse, chorus, pre-chorus and bridge.</li><li>I will be able to hear how harmony is used differently in a verse and in a chorus.</li></ul></div><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Think of a song as a small team. Each section is a player with one job. If you know the job, you know what to listen for. Press the Hear buttons to listen for the job each section does.</div></div><p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p><p>Each section earns its place by doing a specific job. Understanding the job tells you what to listen for, and it also tells you why verse and chorus often use different harmonic strategies.</p><div class="cards"><div class="jc"><h3>Intro</h3><p>Sets the sonic scene and prepares the listener for the first verse.</p><p><b>Harmonic:</b> often I or V pedal; may introduce the main chord loop without melody.</p><button class="hear" data-clip="intro">▶ Hear it</button></div><div class="jc"><h3>Verse</h3><p>Advances the narrative. Same melody each time; different lyrics each time.</p><p><b>Harmonic:</b> often more complex progressions; longer or less predictable sequences.</p><button class="hear" data-clip="verse">▶ Hear it</button></div><div class="jc"><h3>Pre-Chorus</h3><p>Builds energy and anticipation between verse and chorus. Optional, but very common.</p><p><b>Harmonic:</b> IV, ii, or V-area chords; harmonically unstable to create forward pull.</p><button class="hear" data-clip="pre">▶ Hear it</button></div><div class="jc ch"><h3>Chorus</h3><p>The hook. Fixed lyrics and fixed melody every time. Emotional peak of the song.</p><p><b>Harmonic:</b> often the simplest section; short repeating loop; typically louder with denser arrangement.</p><button class="hear" data-clip="chorus">▶ Hear it</button></div><div class="jc"><h3>Bridge</h3><p>Provides contrast before the final chorus. Usually appears only once. Different register, texture, or harmony.</p><p><b>Harmonic:</b> may shift to a new key area or use chords not heard elsewhere in the song.</p><button class="hear" data-clip="bridge">▶ Hear it</button></div><div class="jc"><h3>Outro (Coda)</h3><p>The ending. May fade out or end definitively. Often repeats the chorus or provides harmonic closure.</p><p><b>Harmonic:</b> returns to I or repeats the chorus loop; may strip down the arrangement for a sense of ending.</p><button class="hear" data-clip="outro">▶ Hear it</button></div></div><h3>Look at the band</h3><p>In a band, some players carry the tune while others keep the bass line and the chords going underneath. Tap the picture to look closely.</p><img src="img/w25-parker-band.jpg" alt="Black-and-white photograph of a jazz group on a small stage. A man at the far left plays a large upright bass. In front of him a man plays an alto saxophone, and beside him a man plays a trumpet. At the lower right, the back of a pianist and a microphone on a stand." loading="lazy" data-zoom="2.4" style="max-width:640px;width:100%;border-radius:12px;display:block;margin:10px auto"><p style="text-align:center">Photograph by William P. Gottlieb, public domain, via Wikimedia Commons.</p><div class="act g"><span class="num">1</span><h3>What can you see?</h3><p>Which instrument is the man at the far left playing?</p><div class="choice" data-q="pic1" data-label="The instrument at the far left" data-ans="Double bass" data-ok="Yes. It is a tall upright bass, played standing." data-no="Look at the size of the instrument and how he holds it."><button>Double bass</button><button>Cello</button><button>Trombone</button><button>Guitar</button></div><p>How many players in the picture are blowing into a horn?</p><div class="choice" data-q="pic2" data-label="Horn players in the picture" data-ans="Two: a saxophone and a trumpet" data-ok="Yes. The saxophone is in front and the trumpet is beside it." data-no="Look for the mouthpieces and the bells of the horns."><button>One</button><button>Two: a saxophone and a trumpet</button><button>Three</button><button>Four</button></div><p>What stands on a stand in the lower right corner, in front of the piano?</p><div class="choice" data-q="pic3" data-label="The object in the lower right" data-ans="A microphone" data-ok="Yes. It is a microphone on a stand." data-no="It has a rounded grille at the top."><button>A music stand</button><button>A lamp</button><button>A microphone</button><button>A drum</button></div></div><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="A pedal is one note held or repeated while the chords above it change or stay put. A pedal on I or V is common in an intro.">What is a pedal?</button><button data-a="A bridge exists to give contrast before the final chorus. If it came back again and again it would stop sounding like a contrast.">Why is the bridge heard only once?</button><button data-a="No. Your browser plays it from notes, so there is no singer. It follows a pop template so you can hear what each section does.">Is the music on this page a real song?</button></div><div class="ans"></div></details><div class="next"><button class="btn">Continue to Verse and Chorus Harmony →</button></div>
+</section>
+<section class="tab" data-title="Verse and Chorus Harmony">
+<h2>Two harmonic strategies</h2><p>Press the buttons under each side and listen. Then read the chords.</p><div class="cmp"><div class="side"><h3>VERSE</h3><b>Often more complex harmony</b><div class="chips"><span class="chip"><b>C</b>I</span><span class="chip"><b>G</b>V</span><span class="chip"><b>Am</b>vi</span><span class="chip"><b>F</b>IV</span><span class="chip"><b>Dm</b>ii</span><span class="chip"><b>G</b>V</span></div><p>Moves through more chords. The harmony wanders and explores, reflecting the narrative complexity of the lyrics.</p><button class="hear" data-clip="vchords">▶ Hear the verse chords</button> <button class="hear" data-clip="verse">▶ Hear the whole verse</button></div><div class="side c"><h3>CHORUS</h3><b>Often simpler, repeating harmony</b><div class="chips"><span class="chip lp"><b>C</b>I</span><span class="chip lp"><b>G</b>V</span><span class="chip lp"><b>Am</b>vi</span><span class="chip lp"><b>F</b>IV</span><span class="chip"><b>↻</b>loop</span></div><p>Repeats a short, stable loop. Harmonic clarity matches the emotional directness of the fixed hook lyric.</p><button class="hear" data-clip="cchords">▶ Hear the chorus chords</button> <button class="hear" data-clip="chorus">▶ Hear the whole chorus</button></div></div><p><b>Why the difference?</b> The verse needs to hold narrative complexity and move the story forward, so its harmony can afford to be less predictable. The chorus needs to be emotionally clear and immediately memorable, so simpler harmony often supports the hook. Both strategies serve the listener's experience.</p><div class="key"><b class="k">OFTEN, NOT ALWAYS</b>Often the chorus is the most harmonically simple section, and the verse is more harmonically complex. This reflects their different functions: the verse carries narrative complexity, while the chorus delivers emotional clarity. Simplicity at the chorus is a feature, not a limitation. Many songs use one loop under both. Then the verse and the chorus sound different because of other things: the melody, how high it sings, how many instruments play and how loud they are.</div><div class="act g"><span class="num">2</span><h3>One loop, two sections</h3><p>This song is slow and uses the same four chords, Am, F, C and G, in its verse and in its chorus. Press the buttons and listen. The chords do not change. What does?</p><div class="btnrow"><button class="hear" data-clip="bverse">▶ Verse</button><button class="hear" data-clip="bchorus">▶ Chorus</button></div><textarea id="ans-sameloop" data-save="sameloop" data-label="One loop, two sections: what changes between the verse and the chorus" placeholder="The chords stay the same, but I hear..."></textarea></div><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="Roman numerals name a chord by the scale degree it is built on. In C major, I is C, IV is F, V is G, vi is A minor and ii is D minor.">What do the numbers mean?</button><button data-a="The verse is where the story moves forward. Harmony that changes a little more keeps the ear following the lyrics. It is a tendency, not a rule.">Why does the verse wander?</button><button data-a="Many pop songs do. In those songs the singer, the melody, the loudness and the instruments make the chorus feel different from the verse.">Which songs use one loop for both?</button></div><div class="ans"></div></details><div class="next"><button class="btn">Continue to Pre-Chorus and Bridge →</button></div>
+</section>
+<section class="tab" data-title="Pre-Chorus and Bridge">
+<h2>Building up, then breaking away</h2><p>Notice that the pre-chorus builds toward the chorus through harmonic instability. Chords in the IV, ii, or V area feel unresolved until the chorus arrives and provides the tonic. The moment of resolution is one of the most satisfying moments in a pop song, and the pre-chorus is specifically designed to set it up.</p><div class="act g"><span class="num">3</span><h3>With and without a pre-chorus</h3><p>Both clips end in the same chorus. Listen to both, then say how the way into the chorus is different.</p><div class="btnrow"><button class="hear" data-clip="straight">▶ A: straight into the chorus</button><button class="hear" data-clip="withpre">▶ B: with a pre-chorus first</button></div><textarea id="ans-prefeel" data-save="prefeel" data-label="With and without a pre-chorus: what I hear in the way into the chorus" placeholder="In A the chorus feels... In B the chorus feels..."></textarea></div><p>The bridge works differently. By the time the bridge arrives, the listener has heard the verse-chorus pattern twice. The bridge provides a moment of genuine contrast: a different register, a different texture, sometimes a brief shift to a new harmony. That contrast makes the final chorus feel like a return and a culmination rather than just another repetition.</p><div class="act g" data-done="buildDone"><span class="num">4</span><h3>Build a song and hear it</h3><p>Tap the sections to put them in an order, left to right. Press play to hear a short taste of each. Try the standard template first. Then try changing one thing.</p><div class="pool" id="pool"></div><div class="mine" id="mine" aria-live="polite"></div><div class="btnrow"><button class="hear" id="bPlay">▶ Play my song</button><button class="hear stop" id="bStop">■ Stop</button><button class="btn ghost" id="bUndo">Undo</button><button class="btn ghost" id="bClear">Clear</button></div><div class="res" id="bMsg" aria-live="polite">Tap a section to start.</div><p>If you changed the standard order, what did you change, and what did it do to the song?</p><textarea id="ans-changed" data-save="changed" data-label="What I changed in the template and what it did" placeholder="I changed... and it made the song feel..."></textarea></div><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="It ends on a chord that wants to move, usually V. The music is holding its breath until the chorus brings the home chord.">Why does the pre-chorus feel unfinished?</button><button data-a="Yes. Some songs omit the bridge. The template is a baseline, and every departure from it carries meaning.">Can a song skip the bridge?</button></div><div class="ans"></div></details><div class="next"><button class="btn">Continue to Write It →</button></div>
+</section>
+<section class="tab" data-title="Write It">
+<h2>Why do verse and chorus sound different?</h2><p>Each section has a job. The verse advances the story. The chorus is the emotional peak and the hook. Write three short answers. Write at least three sentences in all.</p><div class="act g"><span class="num">5</span><h3>Say what is typical</h3><p>Why do you think the verse and the chorus use different harmonic strategies? What does each section need to do for the listener?</p><p>State what harmonic characteristic is often typical of the verse (more complex, more chords, more narrative movement) and of the chorus (simpler loop, stable, accessible).</p><textarea id="ans-typical" data-save="typical" data-label="Typical harmony of the verse and of the chorus" placeholder="The verse often... The chorus often..."></textarea></div><div class="act g"><span class="num">6</span><h3>Explain why</h3><p>Explain in your own words why this difference makes sense given each section's job: the verse advances the story; the chorus is the emotional peak and hook.</p><textarea id="ans-why" data-save="why" data-label="Why the verse and chorus use different harmonic strategies" placeholder="It makes sense because..."></textarea></div><div class="act g"><span class="num">7</span><h3>Give an example from a song you know</h3><p>Name the song and describe what the verse harmony does differently from the chorus harmony. If the song uses one loop in both, say so and say what else changes.</p><textarea id="ans-example" data-save="example" data-label="A song I know: verse harmony compared with chorus harmony" placeholder="The song is... In the verse... In the chorus..."></textarea></div><div class="next"><button class="btn">Continue to Check It →</button></div>
+</section>
+<section class="tab" data-title="Check It">
+<h2>Check what each section does</h2><div class="act g"><span class="num">8</span><h3>Graded checks</h3><p>The standard verse-chorus form template in pop music is:</p><div class="choice" data-q="p12" data-label="The standard template" data-ans="Intro, Verse 1, Chorus, Verse 2, Chorus, Bridge, Chorus, Outro" data-ok="Yes. That is the standard order." data-no="Check the order of the blocks on the template."><button>Chorus, Verse 1, Bridge, Chorus, Outro</button><button>Verse 1, Verse 2, Bridge, Outro</button><button>Intro, Verse 1, Chorus, Verse 2, Chorus, Bridge, Chorus, Outro</button><button>Intro, Bridge, Verse 1, Chorus, Verse 2</button></div><p>The chorus differs from the verse most importantly because the chorus:</p><div class="choice" data-q="p13" data-label="Chorus compared with verse" data-ans="Uses the same lyrics and melody every time it appears" data-ok="Yes. The chorus is the fixed hook." data-no="Which section stays the same each time so you can sing it back?"><button>Uses the same lyrics and melody every time it appears</button><button>Only appears once in the song</button><button>Is always shorter than the verse</button><button>Uses no harmony</button></div><p>The function of a pre-chorus is:</p><div class="choice" data-q="p14" data-label="Function of a pre-chorus" data-ans="To build energy and harmonic anticipation before the chorus arrives" data-ok="Yes. A pre-chorus builds toward the chorus." data-no="The name tells you where it sits: before the chorus."><button>To introduce the bridge</button><button>To provide the final emotional climax</button><button>To build energy and harmonic anticipation before the chorus arrives</button><button>To repeat the verse with different instrumentation</button></div><p>In pop song form, the verse's primary function is:</p><div class="choice" data-q="p15" data-label="Primary function of the verse" data-ans="To advance the narrative with changing lyrics each time" data-ok="Yes. The verse moves the story forward, so its lyrics change." data-no="Which section has new lyrics each time?"><button>To provide the emotional peak</button><button>To advance the narrative with changing lyrics each time</button><button>To create harmonic closure</button><button>To introduce the instruments</button></div><p>Often the chorus is more harmonically ___ than the verse.</p><div class="choice" data-q="p7" data-label="Harmony of the chorus compared with the verse" data-ans="Simple" data-ok="Yes. A short, stable loop is a common chorus choice." data-no="Think about which section needs to be easy to remember."><button>Complex</button><button>Chromatic</button><button>Simple</button><button>Dissonant</button></div><p>The bridge in a pop song typically:</p><div class="choice" data-q="p8" data-label="The bridge" data-ans="Provides contrast at a different register, texture, or harmony before the final chorus" data-ok="Yes. The bridge is the contrast." data-no="A bridge breaks away from what the listener has already heard twice."><button>Repeats the verse melody</button><button>Occurs multiple times throughout the song</button><button>Is identical to the intro</button><button>Provides contrast at a different register, texture, or harmony before the final chorus</button></div><p>What does a pre-chorus typically use harmonically to build toward the chorus?</p><div class="choice" data-q="p9" data-label="Pre-chorus harmony" data-ans="Harmonically unstable chords such as IV, ii, or V-area chords" data-ok="Yes. Unstable chords pull toward the chorus." data-no="The pre-chorus creates forward pull. Which chords feel unresolved?"><button>Harmonically unstable chords such as IV, ii, or V-area chords</button><button>The tonic chord (I) held for a long time</button><button>Silence or a rest</button><button>A deceptive cadence</button></div><p>Press play. The clips are a verse and a chorus from the same song. Which clip is the chorus?</p><div class="btnrow"><button class="hear" data-clip="ab1">▶ Clip 1</button><button class="hear" data-clip="ab2">▶ Clip 2</button></div><div class="choice" data-q="p10" data-label="Which clip is the chorus" data-ans="Clip 2 is the chorus; clip 1 is the verse" data-ok="Yes. Clip 2 has the full drums and the hook melody." data-no="Listen for the denser arrangement, the full drums and a melody that sits higher."><button>Clip 1 is the chorus; clip 2 is the verse</button><button>Clip 2 is the chorus; clip 1 is the verse</button><button>Both clips are verses</button><button>Both clips are choruses</button></div><p>A section moves from F to Dm to G, and then stops on G without settling. What is it most likely doing?</p><div class="choice" data-q="p11" data-label="F, Dm, G without settling" data-ans="Building toward the chorus as a pre-chorus" data-ok="Yes. In the key of C, F is IV, Dm is ii and G is V. That is a classic way to build toward a chorus." data-no="In C, F is IV, Dm is ii and G is V. What does a stop on V make you want?"><button>Ending the song as an outro</button><button>Setting the scene as an intro</button><button>Repeating the hook as a chorus</button><button>Building toward the chorus as a pre-chorus</button></div></div><div class="act"><span class="num">9</span><h3>Before you turn in</h3><div class="checklist"><label><input type="checkbox"> I answered every check.</label><label><input type="checkbox"> I built a song and heard it.</label><label><input type="checkbox"> I wrote my three answers about verse and chorus harmony.</label></div><p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p><p><label><b>Your name</b> <input type="text" data-save="name" placeholder="First and last name"></label></p>
+    <button class="btn green" id="pdfBtn">📄 Save my PDF</button><p>Your PDF includes a link your teacher can use to hear your piece.</p></div><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Each section has a job, and now you can hear it. Next you put two songs side by side and compare them.</div></div>
+</section>
+</main>
+<footer>M/J Music Theory 2 · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="theory.js"></script>
+<script src="deco.js"></script>
+<script>
+(function(){
+  const P=LID+':';
+
+  function SongPlay(def, o){ o=o||{}; halt();
+    const c=ac(), B=60/def.bpm, m=c.createGain(); m.gain.value=1; m.connect(c.destination); AUD.m=m;
+    let t=c.currentTime+.15; const t0=t, starts=[], secs=def.sections;
+    secs.forEach((s,si)=>{ starts.push(t-t0); const bars=s.bars, vol=s.vol||1;
+      let bt=0; s.ch.forEach(([sym,beats])=>{ const ch=def.CH[sym]; if(!ch) throw new Error('no chord '+sym);
+        const tt=t+bt*B;
+        if(s.comp==='organ'){ T.chord(ch.n,tt,beats*B*.97,.15*vol,m,'organ'); }
+        else { const hits=beats>=4?[0,2]:[0]; hits.forEach(h=>T.chord(ch.n,tt+h*B,(beats>=4?2:beats)*B*.95,.17*vol,m,'piano')); }
+        if(def.bass!==false && s.bass!==false) T.note(ch.b,tt,beats*B*.9,.2*vol,m,'piano');
+        bt+=beats; });
+      let mt=0; (s.mel||[]).forEach(([n,beats])=>{ if(n) T.note(n,t+mt*B,beats*B*.92,.2*vol,m,def.melVoice||'piano'); mt+=beats; });
+      const d=s.drums||'none';
+      for(let b=0;b<bars*4;b++){ const bb=t+b*B, beat=b%4;
+        if(d==='hat'){ hat(bb,.1,m); }
+        else if(d==='lite'){ if(beat===0||beat===2) kick(bb,.5,m); hat(bb,.1,m); hat(bb+B/2,.07,m); }
+        else if(d==='full'){ if(beat===0||beat===2) kick(bb,.7,m); if(beat===1||beat===3) snare(bb,.4,m); hat(bb,.12,m); hat(bb+B/2,.09,m); }
+        if(s.clap && (beat===1||beat===3)) T.clap(bb,.35,m); }
+      if(o.onsec) AUD.timers.push(setTimeout(()=>o.onsec(si,s),(t-c.currentTime)*1000));
+      t+=bars*4*B; });
+    const total=t-t0; AUD.total=total; AUD.t0=t0;
+    AUD.timers.push(setTimeout(()=>{ if(AUD.m===m){ AUD.m=null; } o.onend&&o.onend(); },total*1000+250));
+    return {total, starts, stop:halt, secs:()=>c.currentTime-t0}; }
+  const AUD={m:null,timers:[],total:0,t0:0};
+  function halt(){ AUD.timers.forEach(clearTimeout); AUD.timers=[]; if(AUD.m){ try{AUD.m.gain.setValueAtTime(0,ac().currentTime);}catch(e){} AUD.m=null; } try{ T.play([],{}); }catch(e){} }
+  const fmt=s=>{ s=Math.max(0,Math.round(s)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); };
+  const $=id=>document.getElementById(id);
+  const lsj=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(P+k));return v==null?d:v}catch(e){return d}};
+  const sav=(k,v)=>localStorage.setItem(P+k,JSON.stringify(v));
+  document.addEventListener('tabshow',()=>halt());
+
+  /* chord table: n = close-position voicing, b = bass note. Spelled by letter: C=C-E-G, G=G-B-D, Am=A-C-E, F=F-A-C, Dm=D-F-A, Em=E-G-B, E=E-G#-B */
+  const CH={
+    C:{n:['C4','E4','G4'],b:'C2'}, G:{n:['B3','D4','G4'],b:'G2'}, Am:{n:['A3','C4','E4'],b:'A2'},
+    F:{n:['A3','C4','F4'],b:'F2'}, Dm:{n:['A3','D4','F4'],b:'D2'}, Em:{n:['B3','E4','G4'],b:'E2'}, E:{n:['B3','E4','G#4'],b:'E2'} };
+  /* Song A: C major, 112 beats per minute, piano and drums. Verse is more active (I V vi IV ii V), chorus is a four-chord loop. */
+  const MV=[['E4',1],['G4',1],['G4',1],['E4',1],['D4',1],['G4',1],['A4',1],['E4',1],['F4',1],['A4',1],['F4',1],['D4',1],['D4',2],['B3',1],['D4',1]];
+  const MC=[['G4',1],['C5',1],['E5',1],['C5',1],['D5',1],['B4',1],['D5',1],['B4',1],['C5',1],['E5',1],['C5',1],['A4',1],['A4',1],['C5',1],['A4',1],['F4',1]];
+  const SONG_A={bpm:112,CH,sections:[
+    {id:'intro',name:'Intro',bars:2,ch:[['C',4],['C',4]],mel:[],drums:'hat',comp:'piano',vol:.8},
+    {id:'verse',name:'Verse',bars:4,ch:[['C',4],['G',2],['Am',2],['F',2],['Dm',2],['G',4]],mel:MV,drums:'lite',comp:'piano',vol:.9},
+    {id:'chorus',name:'Chorus',bars:4,ch:[['C',4],['G',4],['Am',4],['F',4]],mel:MC,drums:'full',comp:'piano',vol:1.15},
+    {id:'verse',name:'Verse',bars:4,ch:[['C',4],['G',2],['Am',2],['F',2],['Dm',2],['G',4]],mel:MV,drums:'lite',comp:'piano',vol:.9},
+    {id:'chorus',name:'Chorus',bars:4,ch:[['C',4],['G',4],['Am',4],['F',4]],mel:MC,drums:'full',comp:'piano',vol:1.15},
+    {id:'bridge',name:'Bridge',bars:4,ch:[['Em',4],['Am',4],['Dm',4],['G',4]],mel:[['B4',2],['G4',2],['A4',2],['E5',2],['D5',2],['A4',2],['B4',4]],drums:'none',comp:'organ',vol:.9},
+    {id:'chorus',name:'Chorus',bars:4,ch:[['C',4],['G',4],['Am',4],['F',4]],mel:MC,drums:'full',comp:'piano',vol:1.2},
+    {id:'outro',name:'Outro',bars:2,ch:[['F',4],['C',4]],mel:[['A4',2],['F4',2],['C5',4]],drums:'none',comp:'piano',vol:.8}]};
+  /* Song B: A minor, 80 beats per minute, organ and a sung-sounding melody. One loop (Am F C G) under both verse and chorus. */
+  const BV=[['A4',2],['C5',1],['B4',1],['A4',2],['C5',1],['A4',1],['G4',2],['E4',1],['G4',1],['B4',2],['D5',1],['B4',1]];
+  const BC=[['E5',2],['C5',1],['A4',1],['F5',2],['C5',1],['A4',1],['E5',2],['D5',1],['C5',1],['B4',2],['D5',1],['G4',1]];
+  const LOOPB=[['Am',4],['F',4],['C',4],['G',4]];
+  const SONG_B={bpm:80,CH,melVoice:'voice',sections:[
+    {id:'intro',name:'Intro',bars:2,ch:[['Am',4],['Am',4]],mel:[],drums:'none',comp:'organ',vol:.8},
+    {id:'verse',name:'Verse',bars:4,ch:LOOPB,mel:BV,drums:'none',comp:'organ',vol:.85},
+    {id:'chorus',name:'Chorus',bars:4,ch:LOOPB,mel:BC,drums:'lite',comp:'organ',clap:true,vol:1.15},
+    {id:'verse',name:'Verse',bars:4,ch:LOOPB,mel:BV,drums:'none',comp:'organ',vol:.85},
+    {id:'chorus',name:'Chorus',bars:4,ch:LOOPB,mel:BC,drums:'lite',comp:'organ',clap:true,vol:1.15},
+    {id:'bridge',name:'Bridge',bars:4,ch:[['Dm',4],['F',4],['G',4],['E',4]],mel:[['A4',4],['C5',4],['D5',4],['B4',2],['G#4',2]],drums:'none',comp:'organ',vol:.9},
+    {id:'chorus',name:'Chorus',bars:4,ch:LOOPB,mel:BC,drums:'lite',comp:'organ',clap:true,vol:1.2},
+    {id:'outro',name:'Outro',bars:2,ch:[['Am',4],['Am',4]],mel:[['C5',2],['B4',2],['A4',4]],drums:'none',comp:'organ',vol:.8}]};
+  function pick(def,ids,names){ return {bpm:def.bpm,CH:def.CH,melVoice:def.melVoice,sections:ids.map(i=>def.sections[i])}; }
+  function trunc(sec,bars){ const lim=bars*4; const cut=arr=>{ let acc=0,out=[]; for(const [x,b] of arr){ if(acc>=lim) break; const take=Math.min(b,lim-acc); out.push([x,take]); acc+=take; } return out; }; return Object.assign({},sec,{bars:Math.min(bars,sec.bars),ch:cut(sec.ch),mel:cut(sec.mel||[])}); }
+  const secStarts=def=>{ let b=0; return def.sections.map(s=>{ const t=b*60/def.bpm; b+=s.bars*4; return t; }); };
+
+  const VERSE=SONG_A.sections[1], CHORUS=SONG_A.sections[2];
+  const PRE={id:'pre',name:'Pre-Chorus',bars:2,ch:[['F',2],['Dm',2],['G',4]],mel:[['A4',1],['C5',1],['D5',1],['F5',1],['D5',1],['D5',1],['D5',2]],drums:'lite',comp:'piano',vol:1};
+  const vEnd=Object.assign({},VERSE,{bars:2,ch:[['F',2],['Dm',2],['G',4]],mel:[['F4',1],['A4',1],['F4',1],['D4',1],['D4',2],['B3',1],['D4',1]]});
+  const cTwo=trunc(CHORUS,2);
+  const bare=(s,bars)=>Object.assign({},s,{mel:[],drums:'none',bars:bars||s.bars});
+  const D=(secs,def)=>({bpm:(def||SONG_A).bpm,CH,melVoice:(def||SONG_A).melVoice,sections:secs});
+  const CLIPS={
+    intro:()=>D([SONG_A.sections[0]]), verse:()=>D([VERSE]), pre:()=>D([PRE,cTwo]), chorus:()=>D([CHORUS]), bridge:()=>D([SONG_A.sections[5]]), outro:()=>D([SONG_A.sections[7]]),
+    vchords:()=>D([bare(VERSE)]), cchords:()=>D([bare(CHORUS),bare(CHORUS)]),
+    bverse:()=>D([SONG_B.sections[1]],SONG_B), bchorus:()=>D([SONG_B.sections[2]],SONG_B),
+    straight:()=>D([vEnd,cTwo]), withpre:()=>D([vEnd,PRE,cTwo])
+  };
+  /* in the check, clip 1 is the verse and clip 2 is the chorus */
+  CLIPS.ab1=()=>D([VERSE]); CLIPS.ab2=()=>D([CHORUS]);
+  document.querySelectorAll('button[data-clip]').forEach(b=>b.onclick=()=>SongPlay(CLIPS[b.dataset.clip]()));
+  /* song builder */
+  const POOL=[['Intro',SONG_A.sections[0]],['Verse',VERSE],['Pre-Chorus',PRE],['Chorus',CHORUS],['Bridge',SONG_A.sections[5]],['Outro',SONG_A.sections[7]]];
+  const STD=['Intro','Verse','Chorus','Verse','Chorus','Bridge','Chorus','Outro'];
+  let mine=lsj('mine',[]), played=lsj('bplayed',false);
+  const pool=$('pool'); POOL.forEach(([n])=>{ const b=document.createElement('button'); b.type='button'; if(n==='Pre-Chorus') b.className='pre'; b.textContent='+ '+n; b.onclick=()=>{ if(mine.length>=12) return; mine.push(n); sav('mine',mine); draw(); }; pool.appendChild(b); });
+  function draw(){ $('mine').innerHTML=mine.map((n,i)=>'<span data-i="'+i+'">'+(i+1)+'. '+n+'</span>').join('');
+    const m=$('bMsg'); if(!mine.length){ m.textContent='Tap a section to start.'; return; }
+    const noPre=mine.filter(x=>x!=='Pre-Chorus'); const preOk=mine.every((x,i)=>x!=='Pre-Chorus'||mine[i+1]==='Chorus'); const same=preOk&&noPre.join()===STD.join();
+    if(mine.join()===STD.join()) m.textContent='That is the standard template, in order.';
+    else if(same) m.textContent='That is the standard template with a pre-chorus added. A very common choice.';
+    else m.textContent='This is not the standard order. That is allowed: every departure from the template carries meaning. Play it and listen to what it does.'; }
+  $('bUndo').onclick=()=>{ mine.pop(); sav('mine',mine); draw(); }; $('bClear').onclick=()=>{ mine=[]; sav('mine',mine); draw(); };
+  $('bStop').onclick=()=>{ halt(); document.querySelectorAll('#mine span').forEach(s=>s.classList.remove('now')); };
+  $('bPlay').onclick=()=>{ if(!mine.length){ $('bMsg').textContent='Tap at least one section first.'; return; } const defs=mine.map(n=>trunc(POOL.find(p=>p[0]===n)[1],2));
+    SongPlay(D(defs),{onsec:i=>{ document.querySelectorAll('#mine span').forEach((s,j)=>s.classList.toggle('now',i===j)); },onend:()=>document.querySelectorAll('#mine span').forEach(s=>s.classList.remove('now'))}); played=true; sav('bplayed',true); };
+  window.buildDone=()=>played&&mine.length>=3;
+  const playList=l=>SongPlay(D(l.map(n=>trunc(POOL.find(p=>p[0]===n)[1],2))));
+  window.pdfExtra=()=>'<h3>My song order</h3><p>'+(mine.length?mine.join(', '):'(none)')+'</p>'+(mine.length?LISTEN.link({m:mine},'Hear this song order'):'');
+  const LS=LISTEN.state(); if(LS&&Array.isArray(LS.m)&&LS.m.every(n=>POOL.some(p=>p[0]===n))) LISTEN.panel('Student song order',(LS.m.length?'<p>'+LS.m.join(', ')+'</p>':'<p>(empty)</p>'),()=>playList(LS.m),halt);
+  draw();
+})();
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300010-w25-l2", "title": "Lesson 2 \u00b7 What Each Section Does", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false, "selector": "textarea[data-save]"}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300010","tagged":"2026-12-14","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"},{"id":"mo2","state":"MO","label":"Missouri Learning Standards"},{"id":"mo3","state":"MO","label":"Missouri Learning Standards"}],"item":[{"fw":"tx","code":"117.209(c)(1)(D)","role":"teach"},{"fw":"al","code":"15","role":"teach"},{"fw":"ar","code":"RE.7","role":"teach"},{"fw":"ar","code":"RE.8","role":"practice"},{"fw":"mo","code":"MU:Re7B.6a","role":"teach"},{"fw":"mo","code":"MU:Re8A.6a","role":"practice"},{"fw":"mo2","code":"MU:Re7B.7a","role":"teach"}],"blocks":{"every-section-has-a-job":{"hash":"302d9fad8bd1","tags":[{"fw":"tx","code":"117.209(c)(1)(D)","role":"teach"}]},"chorus-2":{"hash":"efe441f285fa","tags":[{"fw":"al","code":"15","role":"teach"},{"fw":"ar","code":"RE.7","role":"teach"},{"fw":"mo","code":"MU:Re7B.6a","role":"teach"},{"fw":"mo2","code":"MU:Re7B.7a","role":"teach"}]},"build-a-song-and-hear-it":{"hash":"0b101fb8423e","tags":[{"fw":"tx","code":"117.209(c)(1)(D)","role":"practice"}]},"explain-why":{"hash":"b6430cd50aba","tags":[{"fw":"ar","code":"RE.8","role":"practice"},{"fw":"mo","code":"MU:Re8A.6a","role":"practice"}]},"check-what-each-section-does":{"hash":"aa3de0874963","tags":[{"fw":"tx","code":"117.209(c)(1)(D)","role":"assess"}]}}}</script>
+</body></html>

@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 3 · Compose Your Modal Piece</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.btn{font-size:16px}
+.stwrap,.t-staffwrap{max-width:100%;overflow-x:auto}
+.abpair>div,.modes>div,.sch>div{min-width:0}
+select{max-width:100%}
+.opt-grid>div,.cset>div,.chrow>div{min-width:0}
+table.tb,table.chart,table.tbl{display:block;overflow-x:auto;max-width:100%}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+.msg{min-height:28px;font-weight:600;color:var(--navy);margin:8px 0}.msg.bad{color:var(--no)}
+.res{background:var(--navy-l);border-radius:10px;padding:10px 14px;margin:8px 0;font-size:17px;min-height:26px}
+table.tb{border-collapse:collapse;width:100%;margin:8px 0}
+table.tb th,table.tb td{border:1.5px solid var(--line);padding:6px 8px;text-align:left;font-size:16px;vertical-align:middle}
+table.tb th{background:var(--navy-l);color:var(--navy)}
+select,input[type=number]{font:inherit;font-size:17px;padding:6px 8px;border-radius:8px;border:2px solid var(--line)}
+select.good{border-color:var(--ok)}select.bad{border-color:var(--no)}
+.lbl{font-weight:600;display:block;margin-bottom:4px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:10px 0}
+
+.cset{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:10px 0}
+.cset label{display:block;font-weight:600;margin-bottom:4px}
+.cset select{font:inherit;font-size:17px;padding:6px 8px}
+.pages{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.pages button,.ctl button{font:600 17px/1 inherit;font-family:inherit;padding:10px 14px;border-radius:999px;border:2px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer}
+.pages button.on{background:var(--navy);color:#fff}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.ctl button.go{border-color:var(--red);color:var(--red)}
+.gridwrap{overflow-x:auto;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:8px}
+.pg{display:grid;grid-template-columns:70px repeat(16,minmax(34px,1fr));gap:2px;min-width:720px;align-items:stretch}
+.pg .rl{font-weight:700;color:var(--navy);font-size:16px;display:flex;align-items:center;padding-left:2px}
+.pg .rl.tonic{color:var(--red)}
+.pg .bh{grid-column:span 4;text-align:center;font-weight:700;color:var(--navy);border-bottom:3px solid var(--navy);font-size:16px;padding:2px}
+.pg .c{height:30px;border:1px solid var(--line);background:#fbf8f1;border-radius:4px;cursor:pointer;padding:0}
+.pg .c.b0{border-left:3px solid var(--navy)}
+.pg .c.on{background:var(--red);border-color:var(--red)}
+.pg .c.hd.on{background:var(--navy);border-color:var(--navy)}
+.pg .c.hold-cell{background:#e8edf6}
+.pg .c.now{outline:3px solid #f0a43a;outline-offset:-2px}
+.chrow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0}
+.chrow label{display:block;font-weight:600;font-size:16px}
+.chrow select{font:inherit;font-size:17px;padding:6px;width:100%}
+.res{background:var(--navy-l);border-radius:10px;padding:10px 14px;margin:8px 0;font-size:17px;min-height:26px}
+.reqs{list-style:none;padding:0;margin:8px 0}
+.reqs li{padding:4px 0 4px 30px;position:relative;font-size:17px}
+.reqs li::before{content:"\25CB";position:absolute;left:4px;color:var(--muted)}
+.reqs li.ok::before{content:"\2713";color:var(--ok);font-weight:700}
+.opts2{display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin:10px 0}
+.opts2 label{display:block;font-weight:600;margin-bottom:4px}
+.opts2 select,.opts2 input[type=range]{font:inherit;font-size:17px}
+table.chart{border-collapse:collapse;width:100%;margin:8px 0}
+table.chart th,table.chart td{border:1.5px solid var(--line);padding:6px 8px;text-align:center;font-size:16px}
+table.chart th{background:var(--navy-l);color:var(--navy)}
+@media(max-width:760px){.chrow{grid-template-columns:1fr 1fr}}
+
+</style></head>
+<body data-lesson="mt2-w30-l3" data-hero="img/w30-gradual-hero.jpg" data-hero-credit="Sailko, Antiphonary gradual, 1257, Museo diocesano, Volterra (detail). CC BY 3.0, via Wikimedia Commons.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · M/J MUSIC THEORY 2</div><h1><a href="index.html" title="Back to the semester map">Lesson 3 · Compose Your Modal Piece</a></h1><div class="meta">Week 30 · Modal Composition · Lesson 3 of 3 · 10 points · about 40 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Choose Your Mode">
+<h2>Part 1: choose your mode</h2><div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to compose a 16 measure piece in Dorian or Mixolydian.</li><li>I will be able to use at least one characteristic modal schema.</li><li>I will be able to write a composer statement explaining my choices.</li></ul></div><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Today you compose. The grid on the next tab is your instrument: you place the notes, choose a chord for every bar, hold a pedal note under part of it, and listen back. Then you explain your choices.</div></div><p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p><div class="act g"><span class="num">1</span><h3>Choose your mode</h3><p>You are about to compose a short piece. Which sound do you want?</p><select data-save="mode" data-label="The sound I want for my piece" id="modeSel"><option value="">Choose one</option><option>Melancholy, ancient, or folk-like</option><option>Bright, open, or rock/pop-like</option><option>I want to try both and decide</option></select><p><b>The requirements for your piece</b></p><ul><li><b>Length:</b> 16 measures.</li><li><b>Mode:</b> Dorian OR Mixolydian (choose one).</li><li><b>Characteristic chord:</b> The characteristic modal chord (major IV in Dorian; ♭VII in Mixolydian) must appear prominently, at least 3 times.</li><li><b>Schema:</b> Use at least one schema from the schema list as your harmonic framework. Name it in your composer statement.</li><li><b>Pedal point:</b> Use a pedal point in at least one section (minimum 4 measures).</li><li><b>Playback settings:</b> Adjust at least two of the following so your recording reflects your own interpretive choices: the relative volume balance between parts, the instrument sound/patch, or the tempo. Note in your composer statement which settings you changed and why.</li></ul></div><div class="key"><b class="k">WORTH KNOWING: AI AND MODAL COMPOSITION</b>AI composition tools can generate a complete piece in a chosen mode within seconds. This lesson asks for something different: your own composing and a written self-critique measured against the piece's own criteria. That self-evaluation, judging whether the mode actually comes through in a piece you made, is not something a generator can do in a student's place.</div><div class="next"><button class="btn">Continue to Compose →</button></div>
+</section>
+<section class="tab" data-title="Compose">
+<h2>Part 2: compose on the grid</h2><div class="act g" data-done="compDone" data-obl-immersive="a modal composing grid: choose Dorian or Mixolydian, place one note per beat for 16 measures, choose chords, add a pedal point, change the playback settings and hear it played back"><span class="num">2</span><h3>Compose your piece</h3><div class="cset">
+<div><label for="c-mode">Mode</label><select id="c-mode"><option>Dorian</option><option>Mixolydian</option></select></div>
+<div><label for="c-key">Tonic</label><select id="c-key"><option>D</option><option>E</option><option>G</option><option>A</option></select></div>
+<div><label for="c-sch">Schema for chords</label><select id="c-sch"><option value="">Choose a schema</option></select></div>
+<div><label>&nbsp;</label><button class="btn" id="fillSch">Fill my 16 chords with it</button></div></div>
+<p id="clrBox" role="alert" hidden><b id="clrMsg">This will clear your melody.</b> <button class="btn" id="clrYes">Clear it</button> <button class="btn ghost" id="clrNo">Keep my melody</button></p>
+<div class="res" id="scaleinfo" aria-live="polite"></div>
+<div class="pages" id="pages"></div>
+<div class="gridwrap"><div class="pg" id="pg"></div></div>
+<div class="chrow" id="chrow"></div>
+<div class="opts2"><div><label for="p-on">Pedal point</label><select id="p-on"><option value="0">None</option><option value="1">On the tonic</option></select></div><div><label for="p-from">From bar</label><select id="p-from"></select></div><div><label for="p-to">To bar</label><select id="p-to"></select></div></div>
+<div class="opts2"><div><label for="c-bpm">Tempo</label><select id="c-bpm"><option value="72">Slow</option><option value="92" selected>Medium</option><option value="112">Fast</option></select></div><div><label for="c-inst">Melody sound</label><select id="c-inst"><option value="piano">Piano</option><option value="organ">Organ</option><option value="voice">Voice-like</option></select></div><div><label for="c-bal">Balance: chords &lt;&nbsp;&gt; melody</label><input type="range" id="c-bal" min="10" max="90" value="50"></div></div>
+<div class="ctl"><button class="go" id="bPlay">▶ Play bars 1 to 16</button><button id="bPhrase">▶ Play this phrase</button><button id="bStop">■ Stop</button><button id="bClear">Clear this phrase</button></div>
+<ul class="reqs" id="reqs"></ul>
+<div class="res" id="status" aria-live="polite"></div></div><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="Hold keeps the note from the beat before ringing through this beat. It lets you write longer notes, like a half note, with two beats.">What does hold mean?</button><button data-a="Leave the beat empty, or click the square again to remove its note.">How do I make a rest?</button><button data-a="Choose it in the chord box for a bar. In Dorian that is the major IV, in Mixolydian the ♭VII. Use it in at least three bars. Putting it at the start of a phrase makes it easy to hear.">Where do I put the characteristic chord?</button><button data-a="Yes. On strong beats the melody usually sits on a chord tone. Between those beats it can pass through other notes of the mode.">Can the melody use notes outside the chord?</button></div><div class="ans"></div></details><div class="next"><button class="btn">Continue to The Statement →</button></div>
+</section>
+<section class="tab" data-title="The Statement">
+<h2>Part 3: your composer statement</h2><p>The requirements for your piece:</p><ul><li><b>Length:</b> 16 measures.</li><li><b>Mode:</b> Dorian OR Mixolydian (choose one).</li><li><b>Characteristic chord:</b> The characteristic modal chord (major IV in Dorian; ♭VII in Mixolydian) must appear prominently, at least 3 times.</li><li><b>Schema:</b> Use at least one schema from the schema list as your harmonic framework. Name it in your composer statement.</li><li><b>Pedal point:</b> Use a pedal point in at least one section (minimum 4 measures).</li><li><b>Playback settings:</b> Adjust at least two of the following so your piece reflects your own interpretive choices: the relative volume balance between parts, the instrument sound, or the tempo. Note in your composer statement which settings you changed and why.</li></ul><p>The statement is not a summary. It is an argument: explain why your modal choices create the specific sound and feeling you were going for.</p><div id="chartWrap"></div><div class="act"><span class="num">3</span><h3>Write it in notation (optional)</h3><p>If you like, write your melody on a staff by hand. Choose <b>Write by hand</b> to draw with a stylus or your finger, or type your note names, bar by bar.</p><textarea id="ans-notation" data-save="notation" data-label="My piece in notation (optional)" data-optional placeholder="Optional: note names, bar by bar. Or choose Write by hand."></textarea></div><div class="act g"><span class="num">4</span><h3>Answer all five questions</h3><p><b>1.</b> Which mode did you choose (Dorian or Mixolydian) and why?</p><textarea id="ans-s1" data-save="s1" data-label="Statement 1: which mode and why" placeholder="I chose..."></textarea><p><b>2.</b> Which schema did you use as your harmonic framework? Name it (for example: "Dorian loop: i, IV, i, IV").</p><select data-save="schema" data-label="Statement 2: the schema I used"><option value="">Choose the schema</option><option>Dorian loop: i, IV, i, IV</option><option>Dorian descent: i, ♭VII, IV, i</option><option>Mixolydian loop: I, ♭VII, I, ♭VII</option><option>Mixolydian cycle: I, ♭VII, IV, I</option><option>My own pattern based on one of these</option></select><textarea id="ans-s2" data-save="s2" data-label="Statement 2: how I used the schema" placeholder="I used it in bars..."></textarea><p><b>3.</b> What expressive quality does your modal choice give the piece?</p><textarea id="ans-s3" data-save="s3" data-label="Statement 3: the expressive quality of my mode" placeholder="My piece sounds... because..."></textarea><p><b>4.</b> What specific harmonic or melodic choice did you make to establish the mode?</p><textarea id="ans-s4" data-save="s4" data-label="Statement 4: a choice that established the mode" placeholder="In measure ... I ..."></textarea><p><b>5.</b> Self-critique: Using the requirements above as your criteria, which part of your composition are you least satisfied with, and what specific change would you make with one more revision pass?</p><textarea id="ans-s5" data-save="s5" data-label="Statement 5: self-critique" placeholder="The part I am least satisfied with is..."></textarea><p><b>Playback settings.</b> Name at least two playback settings you changed (tempo, melody sound, or balance) and say why.</p><textarea id="ans-s6" data-save="s6" data-label="Playback settings I changed and why" placeholder="I changed... because..."></textarea></div><div class="act g"><span class="num">5</span><h3>Check what makes a statement strong</h3><p>Your characteristic chord count: in the progression Dm, G, Dm, G, Dm, C, G, Dm, how many times does the Dorian characteristic chord appear?</p><div class="choice" data-q="a5" data-label="Counting the characteristic chord" data-ans="3" data-ok="Yes: G major (IV) appears three times, in bars 2, 4 and 7." data-no="The Dorian characteristic chord is the major IV. Which chord is that in D Dorian, and how many times is it there?"><button>3</button><button>2</button><button>4</button><button>5</button></div><p>Which sentence from a composer statement is an argument, not just a summary?</p><div class="choice" data-q="a6" data-label="Argument versus summary" data-ans="The major IV chord in bars 3, 7 and 11 is G major, whose B natural separates my piece from natural minor and tells the listener it is Dorian" data-ok="Yes. It names the choice and explains why it creates the sound." data-no="Look for the sentence that gives a reason for the sound, not only what happened."><button>I wrote 16 measures and used some chords and a pedal point</button><button>First I did the melody, then I did the chords, then I recorded it</button><button>I like this piece because it sounds good to me</button><button>The major IV chord in bars 3, 7 and 11 is G major, whose B natural separates my piece from natural minor and tells the listener it is Dorian</button></div></div><div class="next"><button class="btn">Continue to Share and Look Back →</button></div>
+</section>
+<section class="tab" data-title="Share and Look Back">
+<h2>Modal resolution</h2><div class="act g"><span class="num">6</span><h3>In a mode, what replaces the V-I pull?</h3><p>"When you compose in a mode, what replaces the V-I pull as the force that makes the music feel resolved? What creates the sense of arrival or rest?" After writing (or thinking through) your modal composition, respond to both questions below:</p><p><b>1.</b> In your own composition, what creates the sense of "home"? Name one specific thing you did, a chord, a rhythm, a melody, a pedal point, that told the listener "we are back."</p><textarea id="ans-d1" data-save="d1" data-label="What created home in my composition" placeholder="In my piece, home is created by..."></textarea><p><b>2.</b> Listen to any Dorian or Mixolydian piece you know (folk, rock, jazz, Celtic, your choice). What does the composer do to create resolution without a V-I cadence? Name one specific moment.</p><textarea id="ans-d2" data-save="d2" data-label="A modal piece I know and how it resolves without V-I" placeholder="In ... the moment ... creates resolution because..."></textarea></div><div class="act g"><span class="num">7</span><h3>Look back at your first instinct</h3><p>At the start of this week you wrote your first instinct about what else can create a sense of "home" without the V-I pull. Here is what you wrote:</p><div class="key" id="firstGuess"><b class="k">MY FIRST INSTINCT</b><span></span></div><h3>What creates a sense of "home" in modal music? Revise your opening answer now that you have composed a piece.</h3><textarea id="ans-revisit" data-save="revisit" data-label="My answer now: what creates home in modal music" placeholder="What creates home in modal music is..."></textarea></div><div class="act g"><span class="num">8</span><h3>Your mode and your chord</h3><p>What is the characteristic chord of the mode you chose, and how did you use it in your composition? Write one or two sentences.</p><textarea id="ans-charuse" data-save="charuse" data-label="The characteristic chord of my mode and how I used it" placeholder="The characteristic chord is... I used it..."></textarea><p>This week practiced creative decision-making (choosing a sound and building toward it). Name one area of creative work outside music where you have to decide on a "home feeling" and build toward it consistently.</p><textarea id="ans-creative" data-save="creative" data-label="Creative work outside music with a &quot;home feeling&quot;" placeholder="For example..."></textarea><p>How confident are you composing in Dorian or Mixolydian?</p><select data-save="conf2" data-label="Confidence at the end: composing in Dorian or Mixolydian (1 to 5)"><option value="">Choose 1 to 5</option><option>1 · not yet</option><option>2</option><option>3</option><option>4</option><option>5 · very confident</option></select></div><div class="key"><b class="k">WRAP-UP</b>Dorian (raised 6, characteristic major IV) and Mixolydian (♭7, characteristic ♭VII) are two modes you can use for composition right now with the tools you already have. Neither uses V-I pull as its primary harmonic engine. Instead, repeat your tonic, feature your characteristic chord, and use a pedal point to lock in the modal center. Your composer statement explains why every choice you made serves the mode's expressive quality.</div><div class="act"><span class="num">9</span><h3>Before you turn in</h3><div class="checklist"><label><input type="checkbox"> My piece has 16 measures, the characteristic chord at least 3 times and a pedal point of at least 4 measures.</label><label><input type="checkbox"> I changed at least two playback settings and named them in my statement.</label><label><input type="checkbox"> My statement answers all five questions, including the self-critique.</label><label><input type="checkbox"> I wrote about home in modal music and revisited my first instinct.</label></div><p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p><p><label><b>Your name</b> <input type="text" data-save="name" placeholder="First and last name"></label></p>
+    <button class="btn green" id="pdfBtn">📄 Save my PDF</button><p>Your PDF includes a link your teacher can use to hear your piece.</p></div><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>You composed a piece that finds home without V to I, and you can say why it works. That is what composers do.</div></div>
+</section>
+</main>
+<footer>M/J Music Theory 2 · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="theory.js"></script>
+<script src="deco.js"></script>
+<script>
+(function(){
+  const LET='CDEFGAB', PC={C:0,D:2,E:4,F:5,G:7,A:9,B:11}, K='mt2-w30-l3:';
+  const KEYS={D:{l:1,m:62},E:{l:2,m:64},G:{l:4,m:55},A:{l:5,m:57}};
+  const PAT={Dorian:[0,2,3,5,7,9,10],Mixolydian:[0,2,4,5,7,9,10]}, MAJ=[0,2,4,5,7,9,11];
+  const DEG={Dorian:[0,1,2,3,4,6],Mixolydian:[0,1,3,4,5,6]}, CHARDEG={Dorian:3,Mixolydian:6};
+  const NUM=['I','II','III','IV','V','VI','VII'];
+  const SCH={'Dorian loop: i, IV, i, IV':{m:'Dorian',d:[0,3,0,3]},'Dorian descent: i, ♭VII, IV, i':{m:'Dorian',d:[0,6,3,0]},
+    'Mixolydian loop: I, ♭VII, I, ♭VII':{m:'Mixolydian',d:[0,6,0,6]},'Mixolydian cycle: I, ♭VII, IV, I':{m:'Mixolydian',d:[0,6,3,0]}};
+  const fl=s=>s.replace(/\d+$/,'').replace('#','♯').replace(/^([A-G])b/,'$1♭');
+  const pretty=fl;
+  function spell(li,midi){ const l=(li%7+7)%7; let acc=(((midi-PC[LET[l]])%12)+12)%12; if(acc>6) acc-=12; const a=acc===1?'#':acc===-1?'b':acc===0?'':'?'; return LET[l]+a+(Math.floor((midi-acc)/12)-1); }
+  const D=JSON.parse(localStorage.getItem(K+'comp')||'null')||{mode:'Dorian',key:'D',bpm:'92',inst:'piano',bal:50,sch:'',cells:Array(64).fill(-1),ch:Array(16).fill(0),ped:{on:0,from:1,to:4},played:0,ctl:{}};
+  const $=id=>document.getElementById(id); let LIS=false; const sv=()=>{ if(LIS) return; localStorage.setItem(K+'comp',JSON.stringify(D)); localStorage.setItem(K+'play',JSON.stringify(playData())); };
+  let page=0, rows=[], chords=[], charIdx=-1;
+  const degMidi=k=>{ const kk=KEYS[D.key], o=Math.floor(k/7), i=((k%7)+7)%7; return kk.m+12*o+PAT[D.mode][i]; };
+  const degName=k=>spell(KEYS[D.key].l+k,degMidi(k));
+  function rebuild(){ rows=[]; for(let k=8;k>=-2;k--) rows.push({k:k,midi:degMidi(k),name:degName(k)});
+    chords=DEG[D.mode].map(d=>{ const r=degMidi(d-7), t=degMidi(d-5)-r, f=degMidi(d-3)-r; const q=(t===4?'maj':'min'), dim=(f===6);
+      let rn=NUM[d]; if(q==='min') rn=rn.toLowerCase(); if(dim) rn+='°'; if(PAT[D.mode][d]<MAJ[d]) rn='♭'+rn;
+      const root=spell(KEYS[D.key].l+d,r).replace(/\d+$/,''); return {rom:rn,sym:pretty(root)+(q==='min'?'m':''),notes:[d-7,d-5,d-3].map(k=>degName(k)),deg:d}; });
+    charIdx=DEG[D.mode].indexOf(CHARDEG[D.mode]);
+    if(D.ch.some(i=>i>=chords.length)) D.ch=D.ch.map(i=>i>=chords.length?0:i);
+    $('scaleinfo').innerHTML='<b>'+D.key+' '+D.mode+'</b>: '+rows.filter(r=>r.k>=0&&r.k<=7).reverse().map(r=>pretty(r.name)).join(' ')+'. Characteristic chord: <b>'+chords[charIdx].rom+' ('+chords[charIdx].sym+')</b>.';
+    draw(); reqs(); }
+  function draw(){ const pg=$('pg'); pg.innerHTML=''; const base=page*16;
+    pg.insertAdjacentHTML('beforeend','<div></div>'); for(let b=0;b<4;b++) pg.insertAdjacentHTML('beforeend','<div class="bh">Bar '+(page*4+b+1)+'</div>');
+    const mk=(label,cls,ri)=>{ const l=document.createElement('div'); l.className='rl '+cls; l.textContent=label; pg.appendChild(l);
+      for(let i=0;i<16;i++){ const c=document.createElement('button'); const cell=base+i; c.className='c b'+(i%4===0?'0':'')+(ri==='hold'?' hd':''); c.setAttribute('aria-label',(ri==='hold'?'Hold':rows[ri].name)+', bar '+(Math.floor(cell/4)+1)+' beat '+(cell%4+1));
+        const v=D.cells[cell]; if((ri==='hold'&&v===-2)||(ri!=='hold'&&v===ri)) c.classList.add('on'); else if(ri!=='hold'&&v===-2&&isHeldRow(cell,ri)) c.classList.add('hold-cell');
+        c.onclick=()=>{ if(ri==='hold'){ D.cells[cell]=(v===-2?-1:-2); } else { D.cells[cell]=(v===ri?-1:ri); T.note(rows[ri].midi,0,.8,.25); } sv(); draw(); status(); }; c.dataset.i=i; pg.appendChild(c); } };
+    rows.forEach((r,ri)=>mk(pretty(r.name)+r.name.match(/\d+$/)[0],r.k%7===0?'tonic':'',ri)); mk('hold','hold','hold');
+    const cr=$('chrow'); cr.innerHTML=''; for(let b=0;b<4;b++){ const bar=page*4+b, d=document.createElement('div'); d.innerHTML='<label for="ch'+bar+'">Chord, bar '+(bar+1)+'</label>';
+      const s=document.createElement('select'); s.id='ch'+bar; chords.forEach((c,i)=>{ const o=document.createElement('option'); o.value=i; o.textContent=c.rom+' ('+c.sym+')'+(i===charIdx?' *':''); s.appendChild(o); }); s.value=D.ch[bar]; s.onchange=()=>{ D.ch[bar]=+s.value; sv(); T.chord(chords[+s.value].notes,0,1.4,.22,undefined,'organ'); reqs(); }; d.appendChild(s); cr.appendChild(d); }
+    document.querySelectorAll('#pages button').forEach((b,i)=>b.classList.toggle('on',i===page)); }
+  function isHeldRow(cell,ri){ let j=cell; while(j>=0&&D.cells[j]===-2) j--; return j>=0&&D.cells[j]===ri; }
+  for(let i=0;i<4;i++){ const b=document.createElement('button'); b.textContent='Bars '+(i*4+1)+' to '+(i*4+4); b.onclick=()=>{ page=i; draw(); }; $('pages').appendChild(b); }
+  for(let i=1;i<=16;i++){ ['p-from','p-to'].forEach(id=>{ const o=document.createElement('option'); o.value=i; o.textContent=i; $(id).appendChild(o); }); }
+  Object.keys(SCH).forEach(s=>{ const o=document.createElement('option'); o.value=s; o.textContent=s; $('c-sch').appendChild(o); });
+  function melody(){ const out=[]; for(let i=0;i<64;i++){ const v=D.cells[i]; if(v>=0) out.push({beat:i,name:rows[v].name,len:1}); else if(v===-2&&out.length&&out[out.length-1].beat+out[out.length-1].len===i) out[out.length-1].len++; } return out; }
+  function filled(){ let n=0; for(let b=0;b<16;b++) if(D.cells.slice(b*4,b*4+4).some(v=>v>=0)) n++; return n; }
+  const charCount=()=>D.ch.filter(i=>i===charIdx).length;
+  const pedBars=()=>D.ped.on?Math.max(0,D.ped.to-D.ped.from+1):0;
+  const ctlN=()=>Object.keys(D.ctl).filter(k=>D.ctl[k]).length;
+  function reqs(){ const items=[[filled()>=14,filled()+' of 16 measures have notes'],[charCount()>=3,'Characteristic chord ('+chords[charIdx].rom+') in '+charCount()+' bar'+(charCount()===1?'':'s')+' (need 3 or more)'],[pedBars()>=4,'Pedal point: '+pedBars()+' bar'+(pedBars()===1?'':'s')+' (need 4 or more)'],[ctlN()>=2,'Playback settings changed: '+ctlN()+' (need 2 or more)'],[!!D.played,D.played?'You have played it':'Press Play to hear it']];
+    $('reqs').innerHTML=items.map(x=>'<li class="'+(x[0]?'ok':'')+'">'+x[1]+'</li>').join(''); status(); }
+  function status(){ $('status').textContent=(D.sch?'Schema: '+D.sch+'. ':'No schema chosen yet. ')+'Tempo, sound and balance changed so far: '+(['bpm','inst','bal'].filter(k=>D.ctl[k]).map(k=>({bpm:'tempo',inst:'melody sound',bal:'balance'})[k]).join(', ')||'none')+'.'; chartHtml(); document.dispatchEvent(new Event('input')); }
+  let STOP=null;
+  function stop(){ if(STOP){ STOP(); STOP=null; } document.querySelectorAll('.pg .c.now').forEach(c=>c.classList.remove('now')); }
+  function pedalName(){ const kk=KEYS[D.key]; return spell(kk.l,(kk.m%12)+36); }
+  function play(from,to){ stop(); const c=ac(), m=c.createGain(); m.connect(c.destination); const sec=60/(+D.bpm), t0=c.currentTime+.2, timers=[]; const cnt=4;
+    for(let k=0;k<cnt;k++) T.click(t0+k*sec,k===0,m); const s0=t0+cnt*sec;
+    const mv=.24*(D.bal/50), cv=.2*((100-D.bal)/50);
+    melody().forEach(n=>{ if(n.beat>=from*4&&n.beat<to*4) T.note(n.name,s0+(n.beat-from*4)*sec,n.len*sec*.95,mv,m,D.inst); });
+    for(let b=from;b<to;b++) T.chord(chords[D.ch[b]].notes,s0+(b-from)*4*sec,3.9*sec,cv,m,'organ');
+    if(D.ped.on){ const a=Math.max(from,D.ped.from-1), z=Math.min(to,D.ped.to); if(z>a) T.note(pedalName(),s0+(a-from)*4*sec,(z-a)*4*sec*.99,.26,m,'organ'); }
+    for(let i=from*4;i<to*4;i++) timers.push(setTimeout(()=>{ const pgn=Math.floor(i/16); if(pgn!==page){ page=pgn; draw(); } document.querySelectorAll('.pg .c.now').forEach(x=>x.classList.remove('now')); document.querySelectorAll('.pg .c[data-i="'+(i%16)+'"]').forEach(x=>x.classList.add('now')); },(.2+cnt*sec+(i-from*4)*sec)*1000));
+    timers.push(setTimeout(()=>{ stop(); },(.2+cnt*sec+(to-from)*4*sec)*1000+100));
+    STOP=()=>{ try{m.gain.setValueAtTime(0,c.currentTime);}catch(e){} timers.forEach(clearTimeout); }; D.played=1; sv(); reqs(); }
+  $('bPlay').onclick=()=>{ page=0; draw(); play(0,16); };
+  $('bPhrase').onclick=()=>play(page*4,page*4+4);
+  $('bStop').onclick=stop;
+  $('bClear').onclick=()=>{ for(let i=page*16;i<page*16+16;i++) D.cells[i]=-1; sv(); draw(); reqs(); };
+  function pull(){ $('c-mode').value=D.mode; $('c-key').value=D.key; $('c-bpm').value=D.bpm; $('c-inst').value=D.inst; $('c-bal').value=D.bal; $('c-sch').value=D.sch||''; $('p-on').value=D.ped.on; $('p-from').value=D.ped.from; $('p-to').value=D.ped.to; }
+  function guard(msg,apply){ return e=>{ const nv=e.target.value, box=$('clrBox'); if(!D.cells.some(x=>x!==-1)){ box.hidden=true; apply(nv); return; } $('clrMsg').textContent=msg; box.hidden=false; $('clrYes').onclick=()=>{ box.hidden=true; apply(nv); pull(); }; $('clrNo').onclick=()=>{ box.hidden=true; pull(); }; }; }
+  $('c-mode').onchange=guard('This will clear your melody and chords.',v=>{ D.mode=v; D.ch=Array(16).fill(0); D.cells=Array(64).fill(-1); D.sch=''; pull(); sv(); rebuild(); });
+  $('c-key').onchange=guard('This will clear your melody.',v=>{ D.key=v; D.cells=Array(64).fill(-1); sv(); rebuild(); });
+  $('c-bpm').onchange=e=>{ D.bpm=e.target.value; D.ctl.bpm=(D.bpm!=='92'); sv(); reqs(); };
+  $('c-inst').onchange=e=>{ D.inst=e.target.value; D.ctl.inst=(D.inst!=='piano'); sv(); reqs(); };
+  $('c-bal').oninput=e=>{ D.bal=+e.target.value; D.ctl.bal=(D.bal!==50); sv(); reqs(); };
+  $('p-on').onchange=e=>{ D.ped.on=+e.target.value; sv(); reqs(); };
+  $('p-from').onchange=e=>{ D.ped.from=+e.target.value; if(D.ped.to<D.ped.from){ D.ped.to=D.ped.from; $('p-to').value=D.ped.to; } sv(); reqs(); };
+  $('p-to').onchange=e=>{ D.ped.to=+e.target.value; if(D.ped.to<D.ped.from){ D.ped.from=D.ped.to; $('p-from').value=D.ped.from; } sv(); reqs(); };
+  $('c-sch').onchange=e=>{ D.sch=e.target.value; localStorage.setItem(K+'schema',D.sch); sv(); status(); };
+  $('fillSch').onclick=()=>{ const s=SCH[D.sch]; const m=$('clrBox'); if(!s){ $('clrMsg').textContent='Choose a schema first.'; $('clrBox').hidden=false; $('clrYes').hidden=true; $('clrNo').textContent='OK'; $('clrNo').onclick=()=>{ $('clrBox').hidden=true; $('clrYes').hidden=false; $('clrNo').textContent='Keep my melody'; }; return; }
+    if(s.m!==D.mode){ D.mode=s.m; D.cells=Array(64).fill(-1); pull(); rebuild(); }
+    D.ch=Array(16).fill(0).map((x,i)=>{ const idx=DEG[D.mode].indexOf(s.d[i%4]); return idx; }); sv(); draw(); reqs(); };
+  /* default mode from the Choose Your Mode box */
+  if(!localStorage.getItem(K+'comp')){ const ms=localStorage.getItem(K+'mode'); if(ms&&/Bright/.test(ms)){ D.mode='Mixolydian'; D.key='G'; } }
+  pull(); rebuild();
+  function playData(){ const mel=Array(64).fill(null); try{ melody().forEach(n=>{ mel[n.beat]=n.name; for(let k=1;k<n.len;k++) mel[n.beat+k]='-'; }); }catch(e){}
+    return {mode:D.mode,key:D.key,sch:D.sch,mel:mel,rom:D.ch.map(i=>chords[i]?chords[i].rom:''),sym:D.ch.map(i=>chords[i]?chords[i].sym:'')}; }
+  function chartHtml(){ const w=$('chartWrap'); if(!w) return; const P=playData(); let h='<p><b>My piece: '+P.key+' '+P.mode+(D.ped.on?', pedal on '+pretty(pedalName())+' in bars '+D.ped.from+' to '+D.ped.to:', no pedal')+'</b></p><table class="chart"><tr><th>Bar</th><th>Chord</th><th>Melody notes, by beat</th></tr>';
+    for(let b=0;b<16;b++){ const ns=P.mel.slice(b*4,b*4+4).map(x=>x===null?'rest':x==='-'?'hold':pretty(x)).join(' · '); h+='<tr><td>'+(b+1)+'</td><td>'+P.rom[b]+' ('+P.sym[b]+')</td><td>'+ns+'</td></tr>'; } w.innerHTML=h+'</table>'; }
+  window.compDone=()=>filled()>=14&&!!D.played&&charCount()>=3&&pedBars()>=4;
+  document.addEventListener('tabshow',()=>stop());
+  const g=localStorage.getItem('mt2-w30-l1:instinct'); const box=document.querySelector('#firstGuess span');
+  if(box) box.textContent=g&&g.trim()?g:'(You did not write a first instinct. Write what you think now.)';
+  const stateNow=()=>({m:D.mode,k:D.key,b:D.bpm,i:D.inst,l:D.bal,c:D.ch,x:D.cells,p:[D.ped.on,D.ped.from,D.ped.to]});
+  function listenBody(){ const P=playData(); let h='<p><b>'+P.key+' '+P.mode+'</b>. Tempo '+D.bpm+', melody sound '+D.inst+', balance '+D.bal+'. '+(D.ped.on?'Pedal on '+pretty(pedalName())+' in bars '+D.ped.from+' to '+D.ped.to+'.':'No pedal point.')+'</p><table class="chart"><tr><th>Bar</th><th>Chord</th><th>Melody by beat</th></tr>';
+    for(let b=0;b<16;b++) h+='<tr><td>'+(b+1)+'</td><td>'+P.rom[b]+' ('+P.sym[b]+')</td><td>'+P.mel.slice(b*4,b*4+4).map(x=>x===null?'rest':x==='-'?'hold':pretty(x)).join(' \u00B7 ')+'</td></tr>'; return h+'</table>'; }
+  const LS=LISTEN.state();
+  if(LS){ LIS=true; Object.assign(D,{mode:LS.m,key:LS.k,bpm:String(LS.b),inst:LS.i,bal:LS.l,ch:LS.c,cells:LS.x,ped:{on:LS.p[0],from:LS.p[1],to:LS.p[2]},ctl:{}}); pull(); rebuild();
+    LISTEN.panel('Student modal composition',listenBody(),()=>{ page=0; draw(); play(0,16); },stop); }
+  window.pdfExtra=()=>{ const P=playData(); let r='<h3>My composition</h3><p>'+P.key+' '+P.mode+'. Schema: '+(D.sch||'none chosen')+'. '+(D.ped.on?'Pedal point on '+pretty(pedalName())+' in bars '+D.ped.from+' to '+D.ped.to+'.':'No pedal point.')+' Characteristic chord in '+charCount()+' bars. Playback settings changed: '+(ctlN()||'none')+'.</p><table border="1" cellpadding="4" style="border-collapse:collapse;width:100%"><tr><th>Bar</th><th>Chord</th><th>Melody by beat</th></tr>';
+    for(let b=0;b<16;b++){ r+='<tr><td>'+(b+1)+'</td><td>'+P.rom[b]+' ('+P.sym[b]+')</td><td>'+P.mel.slice(b*4,b*4+4).map(x=>x===null?'rest':x==='-'?'hold':pretty(x)).join(' · ')+'</td></tr>'; } return r+'</table>'+LISTEN.link(stateNow(),'Play this piece'); };
+})();
+
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300010-w30-l3", "title": "Lesson 3 \u00b7 Compose Your Modal Piece", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false, "selector": "textarea[data-save]"}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300010","tagged":"2026-12-14","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"},{"id":"mo2","state":"MO","label":"Missouri Learning Standards"},{"id":"mo3","state":"MO","label":"Missouri Learning Standards"}],"item":[{"fw":"fl","code":"MU.68.S.1.2","role":"assess"},{"fw":"fl","code":"MU.68.O.2.1","role":"assess"},{"fw":"fl","code":"MU.68.S.1.6","role":"assess"},{"fw":"fl","code":"MU.68.C.2.3","role":"assess"},{"fw":"tx","code":"117.209(c)(3)(G)","role":"assess"},{"fw":"al","code":"2","role":"assess"},{"fw":"ar","code":"CR.3","role":"assess"},{"fw":"mo","code":"MU:Cr3A.6a","role":"assess"},{"fw":"mo2","code":"MU:Cr3A.7a","role":"assess"},{"fw":"mo3","code":"MU:Cr3A.8a","role":"assess"}],"blocks":{"part-1-choose-your-mode":{"hash":"d5b3b14f0563","tags":[{"fw":"fl","code":"MU.68.S.1.2","role":"assess"},{"fw":"fl","code":"MU.68.O.2.1","role":"assess"},{"fw":"tx","code":"117.209(c)(3)(G)","role":"assess"},{"fw":"al","code":"2","role":"assess"}]},"choose-your-mode":{"hash":"b815660b07a3","tags":[{"fw":"fl","code":"MU.68.S.1.6","role":"assess"}]},"answer-all-five-questions":{"hash":"69ab78333dc2","tags":[{"fw":"fl","code":"MU.68.C.2.3","role":"assess"},{"fw":"mo","code":"MU:Cr3A.6a","role":"assess"},{"fw":"mo2","code":"MU:Cr3A.7a","role":"assess"},{"fw":"mo3","code":"MU:Cr3A.8a","role":"assess"},{"fw":"ar","code":"CR.3","role":"assess"}]}}}</script>
+</body></html>

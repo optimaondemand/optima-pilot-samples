@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 3 · Direct Modulation and Related Keys</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.btn{font-size:16px}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+.msg{min-height:28px;font-weight:600;color:var(--navy);margin:8px 0}.msg.bad{color:var(--no)}
+.res{background:var(--navy-l);border-radius:10px;padding:10px 14px;margin:8px 0;font-size:17px;min-height:26px}
+.hear{font-size:16px;font-weight:600;line-height:1;font-family:inherit;padding:9px 14px;border-radius:999px;border:2px solid var(--red);background:#fff;color:var(--red);cursor:pointer}
+.hear:hover{background:var(--red-l)}
+.hear.stop{border-color:var(--navy);color:var(--navy)}
+table.t2{border-collapse:collapse;width:100%;margin:8px 0}
+table.t2 th,table.t2 td{border:1.5px solid var(--line);padding:6px 8px;text-align:left;font-size:16px;vertical-align:top}
+table.t2 th{background:var(--navy-l);color:var(--navy)}
+.tw{overflow-x:auto}
+select,input[type=text]{font:inherit;font-size:16px}
+
+.cbs{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;margin:10px 0}
+.cb{min-width:64px;text-align:center;border:2px solid var(--navy);border-radius:12px;background:#fff;padding:8px 8px 6px;transition:background .15s}
+.cb b{display:block;font-size:22px;color:var(--navy)}
+.cb .o,.cb .nw{display:block;font-size:16px;min-height:22px;font-weight:600}
+.cb .o{color:var(--navy)}.cb .nw{color:var(--red)}
+.cb.on{background:var(--red-l);border-color:var(--red)}
+.cb.piv{border:3px solid var(--red);background:var(--red-l)}
+.cb.gap{border:none;background:none;min-width:30px;font-size:30px;color:var(--red);padding:6px 0}
+.dgm{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+@media(max-width:760px){.dgm{grid-template-columns:1fr}}
+.dg{background:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 1px 2px rgba(20,40,75,.08),0 8px 24px rgba(20,40,75,.07);border-top:6px solid var(--navy)}
+.dg.r{border-top-color:var(--red)}
+.dg h4{margin:0 0 6px;color:var(--navy);font-size:19px}
+.sortrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+.sortrow .o button{font-size:16px;font-family:inherit;padding:8px 14px;border-radius:8px;border:1.5px solid var(--line);background:#fff;cursor:pointer}
+.sortrow .o button.right{border-color:var(--ok);background:var(--ok-l)}.sortrow .o button.wrong{border-color:var(--no);background:var(--red-l)}
+.pickgrid{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.pg{font-size:20px;font-weight:700;font-family:inherit;min-width:74px;padding:10px 12px;border-radius:12px;border:2px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer;text-align:center}
+.pg.sel{background:var(--navy);color:#fff}
+.pg.good{border-color:var(--ok);background:var(--ok-l);color:var(--navy)}.pg.bad{border-color:var(--no);background:var(--red-l);color:var(--navy)}
+.pg small{display:block;font-size:16px;font-weight:600}
+.flip{background:#fff;border:2px solid var(--navy);border-radius:14px;padding:12px 14px;cursor:pointer;text-align:left;font-family:inherit;font-size:16px;margin:6px 0;width:100%}
+.flip b{font-size:18px;color:var(--navy)}.flip span{display:none;margin-top:6px}.flip.open span{display:block}
+.flip .tap{color:var(--red);font-weight:600}
+
+.tick label{display:block;margin:6px 0}
+.bars{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+@media(max-width:700px){.bars{grid-template-columns:repeat(2,1fr)}}
+.bar{border:2px solid var(--navy);border-radius:12px;background:#fff;padding:6px 8px;cursor:pointer;font-family:inherit;text-align:left;font-size:16px}
+.bar small{display:block;font-size:16px;color:var(--red);font-weight:700}
+.bar b{font-size:22px;color:var(--navy)}
+.bar.on{background:var(--red-l);border-color:var(--red)}
+.bar.sel{outline:3px solid var(--red)}
+
+.circ{max-width:100%;width:560px;height:auto;margin:10px auto;display:block;border-radius:14px;background:#fff;box-shadow:0 1px 2px rgba(20,40,75,.08),0 8px 24px rgba(20,40,75,.07)}
+</style></head>
+<body data-lesson="mt2-w27-l3" data-hero="img/w27-hero-debussy.jpg" data-hero-credit="Atelier Nadar, Claude Debussy; digitized by Adam Cuerden (detail). Public domain, via Wikimedia Commons.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · M/J MUSIC THEORY 2</div><h1><a href="index.html" title="Back to the semester map">Lesson 3 · Direct Modulation and Related Keys</a></h1><div class="meta">Week 27 · Modulation · Lesson 3 of 4 · 10 points · about 40 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Pivot or Direct">
+<h2>Which way did the key change?</h2><div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to identify a direct (phrase) modulation by the sudden change of key center and explain its expressive effect.</li><li>I will be able to read the circle of keys to find the keys most closely related to a home key.</li></ul></div><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>A direct modulation (also called phrase modulation) does not use a pivot chord. The key simply changes: one phrase ends in the old key, the next begins in the new key without preparation. The effect is abrupt, often energizing or dramatic. It is the most common modulation technique in pop and Romantic music.</div></div><p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p><p>If you see a sudden key change (new key signature or a cluster of accidentals pointing to a new center) without a preceding pivot chord, you have a direct modulation. Look for: (1) a clear cadence in the old key; (2) an immediate start in the new key on the next downbeat; (3) no chord that can be labeled in both keys. Often the new key is just a half step or whole step higher than the old one.</p><div class="act g" data-done="sortDone"><span class="num">1</span><h3>Listen and decide</h3><p>Hear each passage. Does the key change by a pivot chord or directly?</p><div id="sorter"></div><div class="res" id="sortOut" aria-live="polite">Answer all four passages.</div></div><h3>Lift the final chorus</h3><p>Choose a starting key and how far to lift it. The tool plays a four-chord chorus, then the same chorus again after a sudden key change.</p><div class="act g" data-done="liftDone"><span class="num">2</span><div class="pick" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><label for="lfK"><b>Chorus key</b></label><select id="lfK"><option>C</option><option>G</option><option>Ab</option><option>Eb</option></select><label for="lfS"><b>Lift</b></label><select id="lfS"><option value="1">a half step</option><option value="2">a whole step</option></select><button class="hear" id="lfPlay">▶ Play it</button><button class="hear stop" id="lfStop">■ Stop</button></div><div class="cbs" id="lfBox"></div><div class="res" id="lfOut" aria-live="polite"></div><p>Try at least three different settings. Then say what the lift does to the feeling of the last chorus.</p><textarea id="ans-lift" data-save="lift" data-label="What the lift does to the feeling of the final chorus" placeholder="The lift makes the last chorus feel..."></textarea></div><div class="key"><b class="k">WHY IT WORKS</b>The listener's ear expects repetition. The sudden shift upward breaks that expectation, the music feels more intense, more urgent. The key rising a half step or whole step for the final chorus is called the "truck-driver" modulation (or climax modulation). Very common in pop ballads.</div><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="Often yes. Film and Romantic music use direct key changes for a jolt of drama in the same way.">Is this the same as a key change in a movie score?</button><button data-a="A pivot makes the change smooth. A direct change is chosen when the composer wants the jolt, not the smoothness.">Why not always use a pivot?</button></div><div class="ans"></div></details><div class="next"><button class="btn">Continue to Circle of Keys →</button></div>
+</section>
+<section class="tab" data-title="Circle of Keys">
+<h2>Reading the circle of keys</h2><p>The circle puts the major keys in a ring, each one step of a fifth from its neighbor. Inside each major key sits its relative minor. The small label in the inner ring shows how many sharps or flats the key has. Keys that sit next to each other differ by only one sharp or flat. These are the closely related keys.</p><img class="circ" src="img/w27-circle-of-fifths.svg" alt="A circle of twelve major keys. C is at the top, with G to its right and F to its left. Inside each major key is its relative minor, and an inner ring shows the number of sharps or flats." loading="lazy" data-zoom="2.2"><p>Tap the picture to look closely. The outer ring is the major keys, the middle ring is the relative minor keys, and the inner ring gives the number of sharps or flats.</p><div class="act g"><span class="num">3</span><h3>Read the circle</h3><p>Which minor key is written directly inside C, at the top of the circle?</p><div class="choice" data-q="p1" data-label="The minor key inside the ring next to C" data-ans="A minor" data-ok="Yes. A minor is the relative minor of C major." data-no="Look at the middle ring, at the top of the circle."><button>E minor</button><button>D minor</button><button>A minor</button><button>F minor</button></div><p>Which two major keys sit on either side of C?</p><div class="choice" data-q="p2" data-label="The two keys beside C" data-ans="G and F" data-ok="Yes. Each is one sharp or flat away from C." data-no="Look at the outer ring on both sides of the top."><button>G and F</button><button>D and B♭</button><button>A and E♭</button><button>G and D</button></div><p>Moving one step clockwise from G, which major key comes next, and how many sharps does the inner ring show for it?</p><div class="choice" data-q="p3" data-label="The next key clockwise from G" data-ans="D major, with 2 sharps" data-ok="Yes. Each step clockwise adds one sharp." data-no="Follow the outer ring clockwise from G and read the inner ring."><button>C major, with no sharps</button><button>A major, with 3 sharps</button><button>F major, with 1 flat</button><button>D major, with 2 sharps</button></div><p>Use the circle to answer in your own words: the music is in C major and you want the smoothest possible modulation. Which keys would you choose, and why?</p><textarea id="ans-circle" data-save="circle" data-label="The smoothest keys to modulate to from C major, and why" placeholder="I would choose... because..."></textarea></div><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="A major key and its relative minor share the same key signature. C major and A minor both have no sharps or flats.">What does relative minor mean?</button><button data-a="Going clockwise adds a sharp each step. Going counterclockwise adds a flat each step. G has one sharp and F has one flat.">Why is G on the right and F on the left?</button></div><div class="ans"></div></details><div class="next"><button class="btn">Continue to A Song You Know →</button></div>
+</section>
+<section class="tab" data-title="A Song You Know">
+<h2>A key change you have heard</h2><p>Can you think of a pop song where the key suddenly goes up near the end? That sudden shift is a direct modulation. (If you cannot think of one, use one of these three synthesized examples and describe it instead.)</p><p>Choose a pop song you know that has a key change near the end (the final chorus goes up).</p><div class="btnrow"><button class="hear" id="ex1">▶ Example 1</button><button class="hear" id="ex2">▶ Example 2</button><button class="hear" id="ex3">▶ Example 3</button><button class="hear stop" id="exStop">■ Stop</button></div><div class="act g"><span class="num">4</span><h3>Your song</h3><p>Name the song and the artist. If you chose one of the examples, say which one.</p><input type="text" data-save="song" data-label="The song and artist, or the example chosen" placeholder="Song and artist..."><p>Describe where in the song the key change happens and what it feels like emotionally at that moment.</p><textarea id="ans-where" data-save="where" data-label="Where the key change happens and what it feels like" placeholder="The key change comes in the... and it feels..."></textarea><p>Describe in your own words where the key change happens (which part of the song, and approximately how many minutes in).</p><textarea id="ans-when" data-save="when" data-label="Which part of the song and about how many minutes in" placeholder="It comes in the... at about..."></textarea><p>Is it a direct modulation or does it use a pivot? How can you tell?</p><textarea id="ans-how" data-save="how" data-label="Direct or pivot, and how I can tell" placeholder="I think it is... because..."></textarea><p>What emotional effect does the key change create at that moment?</p><textarea id="ans-effect" data-save="effect" data-label="The emotional effect of the key change" placeholder="The key change makes me feel..."></textarea><p>Now think about the other end of the spectrum: imagine the same key change done with a smooth pivot chord instead of the abrupt shift. How would the emotional effect be different? Would the song be more or less effective?</p><textarea id="ans-pivotfeel" data-save="pivotfeel" data-label="How the effect would change with a pivot chord, and whether the song would be more or less effective" placeholder="With a pivot, the effect would..."></textarea></div><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="An estimate is fine. You can say &quot;near the end&quot; or &quot;after the second chorus&quot;.">What if I cannot name the minute?</button><button data-a="Yes. Any piece you can describe in detail works, as long as the key moves.">Can I describe a song from a movie or a game?</button></div><div class="ans"></div></details><div class="next"><button class="btn">Continue to Check It →</button></div>
+</section>
+<section class="tab" data-title="Check It">
+<h2>Check what you know about direct changes</h2><div class="act g"><span class="num">5</span><h3>Graded checks</h3><p>A direct (phrase) modulation is characterized by:</p><div class="choice" data-q="q6" data-label="What defines a direct modulation" data-ans="a sudden key change at a phrase boundary with no pivot chord" data-ok="Yes. The new key simply begins." data-no="Think about which type has no connecting chord."><button>a held pitch while the harmony shifts</button><button>a secondary dominant resolving to a new tonic</button><button>a sudden key change at a phrase boundary with no pivot chord</button><button>a gradual half-step shift over many measures</button></div><p>The "truck-driver" modulation in pop music typically:</p><div class="choice" data-q="q7" data-label="The truck-driver modulation" data-ans="raises the final chorus by a half step or whole step" data-ok="Yes. The lift is what gives the last chorus its surge." data-no="The name describes a rising effect at the end."><button>lowers the final chorus by a step</button><button>raises the final chorus by a half step or whole step</button><button>modulates to the relative minor</button><button>keeps the key and speeds up the tempo</button></div><p>Which keys are most closely related to C major?</p><div class="choice" data-q="q8" data-label="Keys most closely related to C major" data-ans="G major (dominant) and F major (subdominant) and A minor (relative)" data-ok="Yes. They differ from C by one sharp or flat, or not at all." data-no="Closely related keys differ by at most one sharp or flat."><button>G major (dominant) and F major (subdominant) and A minor (relative)</button><button>A major and E major</button><button>F minor and B minor</button><button>D major and B-flat major</button></div><p>Common-tone modulation creates what kind of effect?</p><div class="choice" data-q="q9" data-label="The effect of a common-tone modulation" data-ans="Dream-like and floating" data-ok="Yes. The held pitch keeps the sound floating." data-no="Remember what the held pitch does to the old tonic."><button>Jarring and abrupt</button><button>Energizing and triumphant</button><button>Calm and stately</button><button>Dream-like and floating</button></div><p>True/False: A single secondary dominant that resolves back to the original tonic is a modulation.</p><div class="choice" data-q="q10" data-label="A single secondary dominant that returns" data-ans="False: it is a tonicization, a brief visit" data-ok="Yes. The original key never left." data-no="A modulation needs a new key to settle in."><button>True: any secondary dominant changes the key</button><button>False: it is a tonicization, a brief visit</button><button>True, but only if it is a dominant seventh</button><button>False: it is a direct modulation</button></div><p>In a modulation from A minor to C major, the relative major (C major) is reached most smoothly by:</p><div class="choice" data-q="q11" data-label="A minor to C major" data-ans="A pivot chord that belongs to both A minor and C major" data-ok="Yes. The two keys share the same key signature and most of their chords, so a pivot is easy to find." data-no="The two keys have the same key signature. Which method uses a shared chord?"><button>A direct modulation</button><button>A common-tone modulation</button><button>A pivot chord that belongs to both A minor and C major</button><button>A secondary dominant without a pivot</button></div><p>A pop song ends each chorus in A-flat major, then for the final chorus the music suddenly shifts to B-flat major with no preparation. This is a…</p><div class="choice" data-q="q12" data-label="A-flat chorus, then B-flat" data-ans="direct (phrase) modulation" data-ok="Yes. A whole step up, with no pivot." data-no="Was there a chord shared by both keys?"><button>pivot chord modulation</button><button>common-tone modulation</button><button>tonicization only</button><button>direct (phrase) modulation</button></div><p>Play the clip. The music cadences in C major, and then the key changes. How far did the key move?</p><div class="btnrow"><button class="hear" id="q13h">▶ Hear the clip</button></div><div class="choice" data-q="q13" data-label="How far the key moved" data-ans="up a half step" data-ok="Yes. C major to D-flat major is a half step." data-no="Hear the first chord of the new key, then compare it to the C you left."><button>up a whole step</button><button>up a fifth</button><button>up a half step</button><button>it did not change key</button></div></div><div class="act"><span class="num">6</span><h3>Before you turn in</h3><div class="checklist"><label><input type="checkbox"> I answered every check.</label><label><input type="checkbox"> I sorted pivot from direct passages.</label><label><input type="checkbox"> I used the lift tool and wrote what it does.</label><label><input type="checkbox"> I read the circle of keys.</label><label><input type="checkbox"> I wrote about a key change I have heard.</label></div><p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p><p><label><b>Your name</b> <input type="text" data-save="name" placeholder="First and last name"></label></p>
+    <button class="btn green" id="pdfBtn">📄 Save my PDF</button></div><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>You can hear a direct modulation, name it, and say what it does to a song.</div></div>
+</section>
+</main>
+<footer>M/J Music Theory 2 · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="theory.js"></script>
+<script src="deco.js"></script>
+<script>
+const CH={ C:['C3','G3','C4','E4'], F:['F3','A3','C4','F4'], G:['G3','B3','D4','G4'], Am:['A2','E3','A3','C4'], Dm:['D3','A3','D4','F4'],
+    D7:['D3','A3','C4','F#4'], D:['D3','A3','D4','F#4'], A:['A2','E3','A3','C#4'], Bb:['Bb2','F3','Bb3','D4'], C7:['C3','G3','Bb3','E4'], Em:['E3','G3','B3','E4'],
+    Ab:['Ab2','Eb3','Ab3','C4'], Db:['Db3','Ab3','Db4','F4'], Eb:['Eb3','Bb3','Eb4','G4'], Fm:['F3','Ab3','C4','F4'], E:['E3','B3','E4','G#4'], B7:['B2','F#3','A3','D#4'], B:['B2','F#3','B3','D#4'], Gb:['Gb3','Bb3','Db4','Gb4'] };
+  function chordSeq(list,bpm,onc,onend){ T.play(list.map(x=>x==null?[null,1]:[CH[x[0]],x[1]]),{bpm:bpm,onnote:i=>onc&&onc(i),onend:onend}); }
+
+(function(){
+  const P=LID+':';
+  const $=id=>document.getElementById(id);
+  const lsj=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(P+k));return v==null?d:v}catch(e){return d}};
+  const sav=(k,v)=>localStorage.setItem(P+k,JSON.stringify(v));
+  document.addEventListener('tabshow',()=>{ T.play([],{}); });
+  function boxes(el,arr){ el.innerHTML=''; arr.forEach(b=>{ const d=document.createElement('div'); d.className='cb'+(b.cls?' '+b.cls:''); if(b.cls==='gap'){ d.textContent='‖'; d.setAttribute('aria-label','sudden key change'); } else d.innerHTML='<b>'+b.s+'</b><span class="o">'+(b.o||'')+'</span>'; el.appendChild(d); }); return [...el.children]; }
+  function hi(bx,i){ bx.forEach((x,k)=>x.classList.toggle('on',k===i)); }
+  function run(bx,list,bpm){ T.play([],{}); chordSeq(list,bpm,i=>hi(bx,i),()=>hi(bx,-1)); }
+  /* sorter */
+  const SP=[ {c:[['C',2],['F',2],['C',2],['D7',2],['G',4]], a:'pivot'},
+             {c:[['Eb',2],['Ab',2],['Bb',2],['Eb',2],null,['F',2],['Bb',2],['C',2],['F',4]], a:'direct'},
+             {c:[['C',2],['Am',2],['F',2],['C7',2],['F',4]], a:'pivot'},
+             {c:[['G',2],['C',2],['D',2],['G',2],null,['Ab',2],['Db',2],['Eb',2],['Ab',4]], a:'direct'} ];
+  let sans=lsj('sans',Array(4).fill('')); const sh=$('sorter');
+  SP.forEach((p,i)=>{ const r=document.createElement('div'); r.style.cssText='background:#fff;border-radius:12px;padding:10px 14px;margin:10px 0;box-shadow:0 1px 2px rgba(20,40,75,.08),0 6px 18px rgba(20,40,75,.06)';
+    r.innerHTML='<b>Passage '+(i+1)+'</b><div class="cbs"></div><div class="sortrow"><button class="hear" type="button">▶ Hear it</button><span class="o"><button type="button" data-v="pivot">Pivot chord</button> <button type="button" data-v="direct">Direct change</button></span></div>';
+    const bx=boxes(r.querySelector('.cbs'),p.c.map(x=>x==null?{cls:'gap'}:{s:x[0]}));
+    r.querySelector('.hear').onclick=()=>run(bx,p.c,72);
+    r.querySelectorAll('.o button').forEach(b=>{ if(sans[i]===b.dataset.v) b.classList.add(b.dataset.v===p.a?'right':'wrong'); b.onclick=()=>{ sans[i]=b.dataset.v; sav('sans',sans); r.querySelectorAll('.o button').forEach(x=>x.classList.remove('right','wrong')); b.classList.add(b.dataset.v===p.a?'right':'wrong'); sscore(); if(b.dataset.v===p.a) chime(); }; });
+    sh.appendChild(r); });
+  function sscore(){ const n=sans.filter(Boolean).length, ok=sans.filter((a,i)=>a===SP[i].a).length; $('sortOut').textContent=n<4?(n+' of 4 answered.'):(ok===4?'All four right. A direct change leaves a gap with no shared chord. A pivot carries a chord from one key into the other.':(ok+' of 4 right. Change the red ones: is there a chord that belongs to both keys right at the change?')); }
+  sscore(); window.sortDone=()=>sans.every((a,i)=>a===SP[i].a);
+  /* lift tool */
+  const CHR={C:['C','F','G'],G:['G','C','D'],Ab:['Ab','Db','Eb'],Eb:['Eb','Ab','Bb'],Db:['Db','Gb','Ab'],D:['D','G','A'],A:['A','D','E'],Bb:['Bb','Eb','F'],E:['E','A','B'],F:['F','Bb','C']};
+  const UP={C:{1:'Db',2:'D'},G:{1:'Ab',2:'A'},Ab:{1:'A',2:'Bb'},Eb:{1:'E',2:'F'}};
+  const NAMEL={Db:'D-flat',D:'D',Ab:'A-flat',A:'A',Bb:'B-flat',E:'E',F:'F',C:'C',G:'G',Eb:'E-flat'};
+  let tries=new Set(lsj('tries',[])); let lbx=null;
+  function lfDraw(){ const k=$('lfK').value, s=$('lfS').value, n=UP[k][s], a=CHR[k], b=CHR[n];
+    lbx=boxes($('lfBox'),[{s:a[0],o:'I'},{s:a[1],o:'IV'},{s:a[2],o:'V'},{s:a[0],o:'I'},{cls:'gap'},{s:b[0],o:'I'},{s:b[1],o:'IV'},{s:b[2],o:'V'},{s:b[0],o:'I'}]);
+    $('lfOut').textContent='First chorus in '+NAMEL[k]+' major, then the final chorus in '+NAMEL[n]+' major.'; return [a,b]; }
+  $('lfK').onchange=$('lfS').onchange=lfDraw; lfDraw();
+  $('lfPlay').onclick=()=>{ const [a,b]=lfDraw(); tries.add($('lfK').value+$('lfS').value); sav('tries',[...tries]); const q=(c)=>[[c[0],2],[c[1],2],[c[2],2],[c[0],2]]; run(lbx,q(a).concat([null],q(b)),84); };
+  $('lfStop').onclick=()=>{ T.play([],{}); hi(lbx,-1); };
+  window.liftDone=()=>tries.size>=3&&$('ans-lift').value.trim().length>0;
+  /* examples */
+  const EX=[ [['C',2],['F',2],['G',2],['C',2],null,['D',2],['G',2],['A',2],['D',4]],
+             [['G',2],['C',2],['D',2],['G',2],null,['Ab',2],['Db',2],['Eb',2],['Ab',4]],
+             [['C',2],['F',2],['C',2],['D7',2],['G',4]] ];
+  [1,2,3].forEach(n=>$('ex'+n).onclick=()=>{ T.play([],{}); chordSeq(EX[n-1],76); });
+  $('exStop').onclick=()=>T.play([],{});
+  $('q13h').onclick=()=>{ T.play([],{}); chordSeq([['C',2],['F',2],['G',2],['C',2],null,['Db',2],['Gb',2],['Ab',2],['Db',4]],76); };
+  window.pdfExtra=()=>'<h3>Lift tool settings tried</h3><p>'+tries.size+' of the 8 settings.</p>';
+})();
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300010-w27-l3", "title": "Lesson 3 \u00b7 Direct Modulation and Related Keys", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false, "selector": "textarea[data-save]"}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300010","tagged":"2026-12-14","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"},{"id":"mo2","state":"MO","label":"Missouri Learning Standards"},{"id":"mo3","state":"MO","label":"Missouri Learning Standards"}],"item":[{"fw":"tx","code":"117.209(c)(1)(B)","role":"teach"},{"fw":"fl","code":"MU.68.O.3.1","role":"practice"},{"fw":"ar","code":"RE.8","role":"practice"},{"fw":"mo","code":"MU:Re8A.6a","role":"practice"}],"blocks":{"which-way-did-the-key-change":{"hash":"acbe14018762","tags":[{"fw":"tx","code":"117.209(c)(1)(B)","role":"teach"}]},"ask-dr-cadence":{"hash":"51f69d0feeda","tags":[{"fw":"tx","code":"117.209(c)(1)(B)","role":"teach"}]},"your-song":{"hash":"4e5c72cdcd15","tags":[{"fw":"ar","code":"RE.8","role":"practice"},{"fw":"mo","code":"MU:Re8A.6a","role":"practice"},{"fw":"fl","code":"MU.68.O.3.1","role":"practice"}]}}}</script>
+</body></html>

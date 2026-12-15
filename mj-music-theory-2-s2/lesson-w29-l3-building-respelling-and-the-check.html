@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 3 · Build, Respell and Check</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.btn{font-size:16px}
+.stwrap,.t-staffwrap{max-width:100%;overflow-x:auto}
+.abpair>div,.modes>div,.sch>div{min-width:0}
+select{max-width:100%}
+.opt-grid>div,.cset>div,.chrow>div{min-width:0}
+table.tb,table.chart,table.tbl{display:block;overflow-x:auto;max-width:100%}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+.msg{min-height:28px;font-weight:600;color:var(--navy);margin:8px 0}.msg.bad{color:var(--no)}
+.res{background:var(--navy-l);border-radius:10px;padding:10px 14px;margin:8px 0;font-size:17px;min-height:26px}
+table.tb{border-collapse:collapse;width:100%;margin:8px 0}
+table.tb th,table.tb td{border:1.5px solid var(--line);padding:6px 8px;text-align:left;font-size:16px;vertical-align:middle}
+table.tb th{background:var(--navy-l);color:var(--navy)}
+select,input[type=number]{font:inherit;font-size:17px;padding:6px 8px;border-radius:8px;border:2px solid var(--line)}
+select.good{border-color:var(--ok)}select.bad{border-color:var(--no)}
+.lbl{font-weight:600;display:block;margin-bottom:4px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:10px 0}
+
+.stwrap{margin:8px 0}
+.abpair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.abpair{grid-template-columns:1fr}}
+.prog{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.prog .pc{border:2px solid var(--navy);border-radius:10px;padding:8px 4px;text-align:center;background:#fff}
+.prog .pc small{display:block;font-size:16px;color:var(--muted)}
+.prog .pc b{display:block;font-size:22px;color:var(--navy)}
+.prog .pc.now{outline:4px solid #f0a43a;outline-offset:2px}
+.prog .pc.mid{background:var(--red-l);border-color:var(--red)}
+.prog .pc.mid b{color:var(--red)}
+.moves{background:var(--navy-l);border-radius:10px;padding:10px 14px;margin:8px 0;font-size:17px;min-height:26px}
+.moves li{margin:3px 0}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.pick button{font:600 17px/1 inherit;font-family:inherit;padding:10px 14px;border-radius:999px;border:2px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer}
+.pick button.on{background:var(--navy);color:#fff}
+.pick button.tried::after{content:" \2713"}
+
+.bld{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.bld button{font:600 18px inherit;font-family:inherit;min-width:54px;padding:10px 14px;border-radius:12px;border:2px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer}
+.bld button.on{background:var(--navy);color:#fff}
+.bld button.done{border-color:var(--ok)}
+.bld.wide button{min-width:0;padding:10px 12px}
+.opt-grid{display:grid;grid-template-columns:repeat(3,minmax(140px,1fr));gap:10px;margin:10px 0}
+.opt-grid label{font-weight:600;display:block;margin-bottom:4px}
+@media(max-width:760px){.opt-grid{grid-template-columns:1fr}}
+
+</style></head>
+<body data-lesson="mt2-w29-l3" data-hero="img/w29-beethoven-hero.jpg" data-hero-credit="Joseph Karl Stieler, portrait of Ludwig van Beethoven, 1820 (detail). Public domain, via Wikimedia Commons.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · M/J MUSIC THEORY 2</div><h1><a href="index.html" title="Back to the semester map">Lesson 3 · Build, Respell and Check</a></h1><div class="meta">Week 29 · Chromatic Harmony · Lesson 3 of 3 · 10 points · about 40 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Build in Two Keys">
+<h2>Build the chords in D minor and G minor</h2><div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to build N6, It+6, Fr+6, and Ger+6 in D minor and G minor.</li><li>I will be able to resolve each chromatic chord correctly to V.</li><li>I will be able to respell the German augmented sixth chord and say where it can lead.</li></ul></div><p>Now do what you did in A minor in two new keys. In D minor, scale degree ♭6 is B♭, ♯4 is G♯ and ♭2 is E♭. The notes you need are written as note names. For each chord, choose its name and tap its notes.</p><div class="key"><b class="k">KEYS</b>The pattern is the same as in A minor: ♭6 in the bass, ♯4 above it, and the inner notes the type adds.</div><div class="act g" data-done="buildDone"><span class="num">1</span><h3>Build the chords</h3><p>(a) Write the ♭II chord in D minor in root position, then put it in first inversion and label it N6. (b) Write It+6, Fr+6, and Ger+6 in D minor. (d) In G minor, write the Ger+6 chord and respell it enharmonically as a dominant seventh chord. Choose the chord to build, then tap its notes. Press Check. Build all seven.</p><div class="bld wide" id="targets"></div><div class="bld wide" id="notes"></div><div class="btnrow"><button class="btn green" id="bChk">Check my chord</button><button class="btn" id="bPlay">▶ Hear it</button></div><div class="msg" id="bMsg" aria-live="polite"></div></div><div class="act g" data-done="resDone"><span class="num">2</span><h3>Draw the resolutions</h3><p>(c) For each chord in (b), draw an arrow showing how the outer voices (♭6 and ♯4) resolve to scale degree 5. Choose where each voice goes.</p><div class="opt-grid"><div><label for="r1">In Ger+6, the bass B♭ moves to</label><select id="r1"><option value="">(choose)</option><option value="A">A</option><option value="G#">G♯</option><option value="Bb">B♭</option><option value="E">E</option></select></div><div><label for="r2">In Ger+6, the upper voice G♯ moves to</label><select id="r2"><option value="">(choose)</option><option value="A">A</option><option value="G#">G♯</option><option value="Bb">B♭</option><option value="E">E</option></select></div><div><label for="r3">In the N6 the bass G moves to</label><select id="r3"><option value="">(choose)</option><option value="A">A</option><option value="F">F</option><option value="E">E</option><option value="Bb">B♭</option></select></div></div><div class="btnrow"><button class="btn green" id="rChk">Check my arrows</button></div><div class="msg" id="rMsg" aria-live="polite"></div></div><div class="next"><button class="btn">Continue to Respell and Pivot →</button></div>
+</section>
+<section class="tab" data-title="Respell and Pivot">
+<h2>One chord, two spellings</h2>
+<div class="key"><b class="k">KEY POINT</b>The Ger+6 = F, A, C, D♯ in A minor. Respell D♯ as E♭ and you get F, A, C, E♭ = an F dominant seventh chord. Composers use this enharmonic equivalence to pivot to distant keys.</div>
+<p>The two spellings sound exactly the same. What changes is where the chord goes next. Press each button.</p>
+<div class="abpair"><div><b>Spelled as Ger+6 in A minor</b><div id="stG" class="stwrap"></div><div class="btnrow"><button class="btn" id="pG">▶ Ger+6, then V, then i</button></div><p>D♯ rises to E. The chord resolves to E major, then A minor.</p></div>
+<div><b>Respelled as F7</b><div id="stF" class="stwrap"></div><div class="btnrow"><button class="btn green" id="pF">▶ F7, then B♭ major</button></div><p>E♭ falls to D. The chord resolves to B♭ major, a key far from A minor.</p></div></div><div class="act g"><span class="num">3</span><h3>Spell it in G minor</h3><p>In G minor, the Ger+6 is E♭, G, B♭, C♯. Respell C♯ as D♭ and you get another chord. Which one?</p><div class="choice" data-q="a1" data-label="Respelling the Ger+6 in G minor" data-ans="E♭7, a dominant seventh chord (E♭, G, B♭, D♭)" data-ok="Yes. C♯ becomes D♭, so the chord is E♭, G, B♭, D♭: an E♭ dominant seventh." data-no="Keep E♭, G and B♭. Replace C♯ with the same pitch spelled as a flat."><button>E♭7, a dominant seventh chord (E♭, G, B♭, D♭)</button><button>D7, a dominant seventh chord (D, F♯, A, C)</button><button>E♭ major seventh (E♭, G, B♭, D)</button><button>C♯ diminished seventh (C♯, E, G, B♭)</button></div><p>The German augmented sixth (Ger+6) is enharmonically equivalent to:</p><div class="choice" data-q="q9" data-label="What the German augmented sixth is equal to" data-ans="A dominant seventh chord" data-ok="Yes: respell the ♯4 as a flat and you have a dominant seventh." data-no="Think of F, A, C, E♭."><button>A dominant seventh chord</button><button>A minor seventh chord</button><button>A diminished seventh chord</button><button>A major triad</button></div><p>In A minor, the Ger+6 chord is spelled...</p><div class="choice" data-q="q10" data-label="Spelling of the German chord in A minor" data-ans="F, A, C, D♯" data-ok="Yes: ♭6, 1, ♭3, ♯4." data-no="The German chord has ♭6, 1, ♭3 and ♯4 above the bass."><button>F, A, B, D♯</button><button>F, A, C, D♯</button><button>F, G♯, B, D</button><button>E, G♯, B, D</button></div></div><div class="act g"><span class="num">4</span><h3>Think it through</h3><p>Which of these augmented-sixth chords is enharmonically equivalent to a dominant seventh chord?</p><div class="choice" data-q="l5" data-label="Which augmented sixth equals a dominant seventh" data-ans="German (Ger+6)" data-ok="Yes: the German chord respelled is a dominant seventh." data-no="Only one of the three has the right inner note to make a dominant seventh."><button>Italian (It+6)</button><button>German (Ger+6)</button><button>French (Fr+6)</button></div><p>The Ger+6 in A minor is enharmonically equivalent to:</p><div class="choice" data-q="l4" data-label="What the Ger+6 in A minor equals" data-ans="An F dominant seventh chord" data-ok="Yes: F, A, C, E♭ is an F dominant seventh." data-no="Respell D♯ as E♭."><button>An A minor triad</button><button>A B♭ dominant seventh chord</button><button>A D minor triad</button><button>An F dominant seventh chord</button></div></div><div class="key"><b class="k">WORTH KNOWING: AI AND CHROMATIC HARMONY</b>AI harmonic-analysis tools can mislabel rarer chromatic chords like the Neapolitan or the augmented sixths, sometimes reading them as more ordinary diatonic chords. The resolution rules covered in this lesson, N6 to V, augmented sixth outward to the dominant pitch, are exactly what let a student check a label like that, whether it came from their own work or from a tool. Knowing how these chords resolve is what makes the label trustworthy, not the label itself.</div><div class="next"><button class="btn">Continue to Listen and Respond →</button></div>
+</section>
+<section class="tab" data-title="Listen and Respond">
+<h2>The trick</h2><div class="act g"><span class="num">5</span><h3>Explain the trick</h3><p>The German augmented sixth chord is enharmonically equivalent to a dominant seventh chord. This means a composer can "trick" the listener, starting as if in one key and suddenly resolving to a completely unexpected new key.</p><p><b>1.</b> In your own words, explain how this trick works. If you were in A minor and used a Ger+6 (F-A-C-D♯), how could you respell that chord and resolve it somewhere surprising? What new key would you land in?</p><textarea id="ans-trick" data-save="trick" data-label="How the Ger+6 trick works and what new key it lands in" placeholder="Respell D♯ as..."></textarea><p><b>2.</b> Why do you think composers from the Romantic era loved this kind of harmonic surprise? What effect does a sudden, unexpected key change create for the listener?</p><textarea id="ans-effect" data-save="effect" data-label="Why composers liked the surprise and its effect on the listener" placeholder="The listener feels..."></textarea></div><div class="act g"><span class="num">6</span><h3>Check what you know</h3><p>Spelled as F7, a dominant seventh, where does the chord resolve?</p><div class="choice" data-q="a2" data-label="Resolution of the respelled chord" data-ans="B♭ major" data-ok="Yes: F7 is the dominant seventh of B♭." data-no="A dominant seventh resolves to the key a fifth below its root. Which note is a fifth below F?"><button>E major</button><button>D minor</button><button>G major</button><button>B♭ major</button></div></div><div class="next"><button class="btn">Continue to Look Back →</button></div>
+</section>
+<section class="tab" data-title="Look Back">
+<h2>Look back at your first instinct</h2><div class="act g"><span class="num">7</span><h3>Your first instinct</h3><p>At the start of this week you wrote your first instinct about what it means for a chord to be chromatic in a key. Here is what you wrote:</p><div class="key" id="firstGuess"><b class="k">MY FIRST INSTINCT</b><span></span></div><h3>Revise your opening answer using what you now know about Neapolitans and augmented sixth chords.</h3><textarea id="ans-revisit" data-save="revisit" data-label="My answer now: what it means for a chord to be chromatic in a key" placeholder="A chord is chromatic when..."></textarea></div><div class="act g"><span class="num">8</span><h3>French or German</h3><p>What is the difference between the French and German augmented sixth chords? Write one or two sentences.</p><textarea id="ans-frger" data-save="frger" data-label="The difference between the French and German augmented sixth chords" placeholder="The French chord adds... The German chord adds..."></textarea></div><div class="act g"><span class="num">9</span><h3>Precision</h3><p>This week practiced precision (writing chromatic chords with exactly the right accidentals). Name one area of life where getting the exact spelling or notation right can make or break the meaning of something.</p><textarea id="ans-precision" data-save="precision" data-label="One area of life where exact spelling or notation matters" placeholder="For example..."></textarea><p>How confident are you now building N6, It+6, Fr+6, and Ger+6 and resolving each correctly?</p><select data-save="conf2" data-label="Confidence at the end: building and resolving N6, It+6, Fr+6, Ger+6 (1 to 5)"><option value="">Choose 1 to 5</option><option>1 · not yet</option><option>2</option><option>3</option><option>4</option><option>5 · very confident</option></select></div><div class="key"><b class="k">THE ONE THING TO REMEMBER</b>The Neapolitan (N6) is a major triad on ♭2 in first inversion, resolving to V as a chromatic predominant. The three augmented sixth chords (It+6, Fr+6, Ger+6) share the outer interval of ♭6 to ♯4, which resolves outward by half step to the dominant pitch. The Ger+6 is enharmonically a dominant seventh chord, making it a pivot for chromatic modulation.</div><div class="act"><span class="num">10</span><h3>Before you turn in</h3><div class="checklist"><label><input type="checkbox"> Every chord in D minor and G minor is built.</label><label><input type="checkbox"> I chose where each voice resolves.</label><label><input type="checkbox"> I explained the trick and the effect on the listener.</label><label><input type="checkbox"> I wrote my reflection and revisited my first instinct.</label></div><p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p><p><label><b>Your name</b> <input type="text" data-save="name" placeholder="First and last name"></label></p>
+    <button class="btn green" id="pdfBtn">📄 Save my PDF</button></div><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>You can build five chromatic chords and say where they go. Notes outside the key are just notes that know where they want to go.</div></div>
+</section>
+</main>
+<footer>M/J Music Theory 2 · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="theory.js"></script>
+<script src="deco.js"></script>
+<script>
+(function(){
+  const P='mt2-w29-l3:';
+  const lsj=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(P+k));return v==null?d:v}catch(e){return d}};
+  const sav=(k,v)=>localStorage.setItem(P+k,JSON.stringify(v));
+  const g=localStorage.getItem('mt2-w29-l1:instinct'); const box=document.querySelector('#firstGuess span');
+  if(box) box.textContent=g&&g.trim()?g:'(You did not write a first instinct. Write what you think now.)';
+  const nice=n=>n.replace('b','\u266D').replace('#','\u266F');
+  const NOTES=['Eb','E','F','G','G#','Ab','A','Bb','B','C','C#','Db','D'];
+  const TG=[{id:'rp',t:'♭II in D minor, root position',need:['Eb','G','Bb'],play:['Eb3','G3','Bb3']},{id:'n6',t:'N6 in D minor, first inversion',need:['G','Bb','Eb'],play:['G3','Bb3','Eb4']},
+    {id:'it',t:'It+6 in D minor',need:['Bb','D','G#'],play:['Bb2','D3','G#3']},
+    {id:'fr',t:'Fr+6 in D minor',need:['Bb','D','E','G#'],play:['Bb2','D3','E3','G#3']},
+    {id:'ger',t:'Ger+6 in D minor',need:['Bb','D','F','G#'],play:['Bb2','D3','F3','G#3']},
+    {id:'gg',t:'Ger+6 in G minor',need:['Eb','G','Bb','C#'],play:['Eb3','G3','Bb3','C#4']},{id:'g7',t:'The respelling, a dominant seventh in G minor',need:['Eb','G','Bb','Db'],play:['Eb3','G3','Bb3','Db4']}];
+  let cur=null, sel=new Set(), got=lsj('got',[]);
+  const tw=document.getElementById('targets'), nw=document.getElementById('notes'), msg=document.getElementById('bMsg');
+  const tb=TG.map(x=>{ const b=document.createElement('button'); b.textContent=x.t; b.onclick=()=>{ cur=x; sel=new Set(); msg.textContent=''; paint(); }; tw.appendChild(b); return b; });
+  const nb=NOTES.map(n=>{ const b=document.createElement('button'); b.textContent=nice(n); b.onclick=()=>{ sel.has(n)?sel.delete(n):sel.add(n); paint(); }; nw.appendChild(b); return b; });
+  function paint(){ tb.forEach((b,i)=>{ b.classList.toggle('on',cur===TG[i]); b.classList.toggle('done',got.includes(TG[i].id)); }); nb.forEach((b,i)=>b.classList.toggle('on',sel.has(NOTES[i]))); }
+  document.getElementById('bChk').onclick=()=>{ if(!cur){ msg.className='msg bad'; msg.textContent='Choose a chord to build first.'; return; }
+    const ok=cur.need.length===sel.size&&cur.need.every(x=>sel.has(x));
+    if(ok){ if(!got.includes(cur.id)){ got.push(cur.id); sav('got',got); } msg.className='msg'; msg.textContent='Yes. '+cur.t+' is '+cur.need.map(nice).join(', ')+'.'; chime(); document.dispatchEvent(new Event('input')); }
+    else { msg.className='msg bad'; msg.textContent='Not yet. Find ♭6 for the bass and ♯4 for the top, then add the inner notes for this chord. For the N6, find ♭2 first.'; }
+    paint(); };
+  document.getElementById('bPlay').onclick=()=>{ if(!cur){ msg.className='msg bad'; msg.textContent='Choose a chord to build first.'; return; } T.chord(cur.play,0,2.2,.3,undefined,'organ'); };
+  paint(); window.buildDone=()=>got.length>=7;
+  const rs={r1:'A',r2:'A',r3:'A'}; let rok=lsj('rok',false);
+  Object.keys(rs).forEach(id=>{ const e=document.getElementById(id); e.value=lsj(id,''); e.addEventListener('change',()=>{ sav(id,e.value); e.className=''; rok=false; sav('rok',false); document.getElementById('rMsg').textContent=''; }); });
+  document.getElementById('rChk').onclick=()=>{ const m=document.getElementById('rMsg'); let empty=0,bad=0;
+    Object.keys(rs).forEach(id=>{ const e=document.getElementById(id); if(!e.value){ empty++; return; } const ok=e.value===rs[id]; e.className=ok?'good':'bad'; if(!ok) bad++; });
+    if(empty){ m.className='msg bad'; m.textContent='Choose an answer for each voice.'; return; }
+    if(bad){ m.className='msg bad'; m.textContent='Check the red ones. Each chromatic voice moves toward the dominant note of D minor.'; return; }
+    rok=true; sav('rok',true); m.className='msg'; m.textContent='Yes. B♭ falls to A, G♯ rises to A, and the N6 bass G rises to A.'; chime(); document.dispatchEvent(new Event('input')); };
+  window.resDone=()=>rok;
+  /* respell */
+  const stG=T.staff('#stG',[{n:['F3','A3','C4','D#4'],label:'Ger+6',beats:2},{n:['E3','G#3','B3','E4'],label:'V',beats:2},{n:['A2','A3','C4','E4'],label:'i',beats:3}],{clef:'bass'});
+  const stF=T.staff('#stF',[{n:['F3','A3','C4','Eb4'],label:'F7',beats:2},{n:['Bb2','Bb3','D4','F4'],label:'B\u266D',beats:3}],{clef:'bass'});
+  document.getElementById('pG').onclick=()=>stG.play({bpm:60,voice:'organ'}); document.getElementById('pF').onclick=()=>stF.play({bpm:60,voice:'organ'});
+})();
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300010-w29-l3", "title": "Lesson 3 \u00b7 Build, Respell and Check", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false, "selector": "textarea[data-save]"}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300010","tagged":"2026-12-14","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"},{"id":"mo2","state":"MO","label":"Missouri Learning Standards"},{"id":"mo3","state":"MO","label":"Missouri Learning Standards"}],"item":[{"fw":"tx","code":"117.209(c)(1)(B)","role":"assess"},{"fw":"al","code":"9","role":"practice"},{"fw":"mo","code":"MU:Pr4B.6b","role":"practice"},{"fw":"mo2","code":"MU:Pr4B.7b","role":"practice"},{"fw":"ar","code":"RE.8","role":"assess"},{"fw":"mo","code":"MU:Re8A.6a","role":"assess"}],"blocks":{"build-the-chords":{"hash":"baa3b7be65d9","tags":[{"fw":"tx","code":"117.209(c)(1)(B)","role":"assess"}]},"one-chord-two-spellings":{"hash":"95e90f710384","tags":[{"fw":"tx","code":"117.209(c)(1)(B)","role":"teach"}]},"the-trick":{"hash":"a45d127ca225","tags":[{"fw":"ar","code":"RE.8","role":"assess"},{"fw":"mo","code":"MU:Re8A.6a","role":"assess"}]}}}</script>
+</body></html>

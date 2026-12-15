@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 1 · Plan Your Form</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.btn{font-size:16px}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+.btnrow label{font-weight:600}
+select,input[type=text]{font:inherit;font-size:17px;padding:6px 8px;border:2px solid var(--line);border-radius:8px;background:#fff}
+.msg{min-height:28px;font-weight:600;color:var(--navy);margin:8px 0}.msg.bad{color:var(--no)}.msg.good{color:var(--ok)}
+.res{background:var(--navy-l);border-radius:10px;padding:10px 14px;margin:8px 0;font-size:17px;min-height:26px}
+table.t2{border-collapse:collapse;width:100%;margin:10px 0;background:#fff}
+table.t2 th,table.t2 td{border:1.5px solid var(--line);padding:8px 10px;text-align:left;font-size:16px;vertical-align:top}
+table.t2 th{background:var(--navy-l);color:var(--navy)}
+table.t2 tr.hl td{background:var(--red-l)}
+.tw{overflow-x:auto}
+select,input[type=text],textarea{max-width:100%}
+.tab svg,.tab img{max-width:100%}
+.pill{display:inline-block;border:2px solid var(--navy);border-radius:999px;padding:6px 14px;font-weight:700;color:var(--navy);background:#fff;font-size:16px}
+.pill.red{border-color:var(--red);color:var(--red)}
+details.card2{border:2px solid var(--line);border-radius:12px;background:#fff;margin:8px 0;padding:8px 14px}
+details.card2 summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:17px}
+.sbtn{font:600 16px/1 inherit;font-family:inherit;padding:10px 14px;border-radius:999px;border:2px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer;margin:3px}
+.sbtn.on{background:var(--navy);color:#fff}
+.sbtn.go{border-color:var(--red);color:var(--red)}
+.sbtn.go.on{background:var(--red);color:#fff}
+.sbtn:disabled{opacity:.45;cursor:not-allowed}
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin:12px 0}
+.flow .st{flex:1 1 180px;border:2px solid var(--navy);border-radius:12px;background:#fff;padding:10px 12px;font-size:16px}
+.flow .st b{display:block;color:var(--red);font-size:16px;letter-spacing:1px}
+.modes7{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.modes7 div{border:2px solid var(--line);border-radius:12px;background:#fff;padding:8px 10px;font-size:16px}
+.modes7 div b{display:block;color:var(--navy);font-size:18px}
+.modes7 div.r{border-color:var(--red);background:var(--red-l)}
+.rubric td,.rubric th{font-size:16px}
+.fm{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:12px 0}
+.fm>div{border:2px solid var(--navy);border-radius:12px;background:#fff;padding:10px 14px;font-size:16px}
+.fm h4{margin:0 0 6px;color:var(--navy);font-size:18px}
+.fm .sec{border-radius:8px;padding:6px 10px;margin:6px 0}
+.fm .sa{background:var(--navy-l)}.fm .sb{background:var(--red-l)}
+.plan label{display:block;font-weight:600;margin:10px 0 4px}
+.plan .row{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.plan .chk label{display:block;font-weight:400;margin:4px 0}
+
+</style></head>
+<body data-lesson="mt2-w32-l1" data-hero="img/w32-mozart-autograph.jpg" data-hero-credit="Image: Wolfgang Amadeus Mozart, Piano Sonata No. 6, K. 284, autograph manuscript, c. 1775, Jagiellonian Library, via Wikimedia Commons. Public domain.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · M/J MUSIC THEORY 2</div><h1><a href="index.html" title="Back to the semester map">Lesson 1 · Plan Your Form</a></h1><div class="meta">Week 32 · Multi-Section Composition · Lesson 1 of 4 · 10 points · about 40 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Start Here">
+<h2>Week 32: one piece, more than one section</h2><div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to plan and compose a multi-section work of 32 to 48 measures with at least two contrasting sections.</li><li>I will be able to apply harmonic, melodic, rhythmic, and formal concepts from Music Theory 2 within a single coherent work.</li><li>I will be able to write a reflective composer statement that connects specific musical choices to my expressive intent.</li></ul></div><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>What makes a multi-section piece feel like one unified work rather than separate ideas glued together? Every concept you have studied this year (harmony, melody, rhythm, voice leading, form, modal color) becomes a tool when you compose. You will plan a multi-section work, compose it section by section, and write a statement that connects your specific choices to an expressive goal.</div></div><p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p><p>This week you will plan and compose a multi-section work using the harmonic, melodic, and formal tools from Music Theory 2. Before you start the lesson, answer these three questions. There are no right or wrong answers, this check-in helps you begin thinking before you write.</p><div class="act g"><span class="num">1</span><h3>Your name</h3><input type="text" data-save="name" placeholder="First and last name"></div><div class="act g"><span class="num">2</span><h3>First instinct</h3><p>What makes a multi-section piece feel like one unified work rather than separate ideas glued together? Write one or two sentences. There is no wrong answer.</p><textarea id="ans-instinct" data-save="instinct" data-label="My first instinct: what makes a multi-section piece feel like one work" placeholder="I think..."></textarea><p>When you think about composing a multi-section piece, which step feels most uncertain right now?</p><select data-save="uncertain" data-label="The step that feels most uncertain"><option value="">Choose one</option><option>Choosing a form and committing to it before I start</option><option>Making the two sections actually sound different from each other</option><option>Checking my voice leading after drafting</option><option>Writing a composer statement that explains my choices</option></select><p>A "contrasting section" only requires that the melody be different from Section A.</p><select data-save="tf1" data-label="True or false: a contrasting section only requires a different melody"><option value="">Choose one</option><option>True</option><option>False</option></select><p>In one or two sentences, describe the expressive goal you have in mind for your composition this week. What mood, story, or feeling do you want the piece to convey?</p><textarea id="ans-goal0" data-save="goal0" data-label="The expressive goal I have in mind" placeholder="I want the piece to feel..."></textarea><p>How confident are you about composing right now?</p><select data-save="conf1" data-label="Confidence at the start: composing (1 to 5)"><option value="">Choose 1 to 5</option><option>1 · I have not composed much</option><option>2</option><option>3</option><option>4</option><option>5 · I am ready to compose</option></select></div><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="Between 32 and 48 measures, counting repeats. Each section you compose on the page is 8 measures. A section played twice counts as 16.">How long is the piece?</button><button data-a="No. You compose on the page grid and hear it. A notation box is there if you want to add your piece by hand or as note names.">Do I need to write notation?</button><button data-a="The page plays what you place on the grid. It is not a recording.">Is the music real?</button></div><div class="ans"></div></details><div class="next"><button class="btn">Continue to Choose a Form →</button></div>
+</section>
+<section class="tab" data-title="Choose a Form">
+<h2>Choosing and planning your form</h2><h3>Three forms you can use: choose one before you write a single note</h3><div class="fm"><div><h4>ABA Form</h4><div class="sec sa"><b>Section A</b><br>Home key / tonic<br>Main melodic idea</div><div class="sec sb"><b>Section B</b><br>Change 2+ parameters<br>Contrast + tension</div><div class="sec sa"><b>Section A (return)</b><br>Home key, strongest cadence</div></div><div><h4>Binary Form (||: A :||: B :||)</h4><div class="sec sa"><b>Section A</b> :||<br>Home key, main idea<br>Typically ends on V (or in the relative major, in a minor key)</div><div class="sec sb"><b>Section B</b> :||<br>Contrasting key or mode<br>Ends with authentic cadence</div><p style="margin:6px 0"><b>Binary tip:</b> Each half is repeated. A ends away from home; B returns and closes firmly.</p></div><div><h4>Verse-Chorus</h4><div class="sec sa"><b>Verse</b><br>Variable harmony, storyline</div><div class="sec sb"><b>Chorus</b><br>Stable tonic, repeated hook</div><div class="sec sa"><b>Verse</b> (new text)</div><div class="sec sb"><b>Chorus</b> (return + close)</div></div></div><p>Navy = home / familiar. Red = contrasting. All three forms require at least two distinct sections. Choose one and commit to it before you compose a note.</p><p>Planning is not optional. Composers who begin without a form plan often write several measures and then stop, unsure where the music is going. Before you compose, write your form plan on the planning sheet in this lesson. It only takes five minutes and it changes how the entire composition session goes.</p><div class="act g"><span class="num">3</span><h3>Hear a form</h3><p>This short piece has several sections. Press play and listen for where the music changes and where it comes back.</p><div class="btnrow"><button class="btn green" id="hMys">▶ Play the piece</button><button class="btn ghost" id="hStop">■ Stop</button></div><div class="res" id="mysNow">Press play.</div><p>Which description fits the piece you heard?</p><div class="choice" data-q="f3" data-label="Form of the mystery piece" data-ans="Three sections: A, then a contrasting B, then A returns" data-ok="Yes. That is an ABA shape: the opening music returns after the contrasting middle." data-no="Play it again and listen for the opening tune. Does it come back after the middle?"><button>Three sections: A, then a contrasting B, then A returns</button><button>Two sections that each repeat: A A B B</button><button>Three different sections: A B C</button><button>One section repeated three times</button></div><p>Compared with the opening section, what changed in the middle section?</p><div class="choice" data-q="f4" data-label="What changed in the middle section" data-ans="Key or mode, longer notes and register" data-ok="Yes. The middle section is in a minor key, has longer notes, sits lower, and uses a held bass note." data-no="Listen for more than the tune: is the middle higher or lower, made of shorter or longer notes, major or minor?"><button>Only the melody notes</button><button>Only the volume</button><button>Key or mode, longer notes and register</button><button>The texture, and nothing else</button></div></div><h3>Key vocabulary</h3><p>Review each term before you start composing. Tap a card to see the full definition.</p><details class="card2"><summary>Multi-Section Form</summary><p>A composition with at least two contrasting sections (ABA, verse-chorus, binary). Each section has distinct character and harmonic language. Sections are heard as separate but belong to the same work.</p></details><details class="card2"><summary>Formal Contrast</summary><p>Contrasting sections must differ in at least two dimensions: key, mode, tempo, texture, register, or harmonic language. Different notes alone are not sufficient contrast.</p></details><details class="card2"><summary>Compositional Revision</summary><p>Editing after the first draft: checking voice leading, adjusting rhythms, strengthening the climax, verifying that the form is audible. A revision should be intentional, not random change.</p></details><details class="card2"><summary>Expressive Intent</summary><p>The emotional or narrative goal of a composition. A composer should articulate this before writing and reflect on whether the finished piece achieves it after drafting. Expressive intent guides every choice.</p></details><div class="next"><button class="btn">Continue to Create Contrast →</button></div>
+</section>
+<section class="tab" data-title="Create Contrast">
+<h2>Creating formal contrast</h2><p>The definition of formal contrast in this lesson is precise: your contrasting section must differ from the opening section in at least two parameters. Different notes alone do not count as contrast. Different characters do. Here are the five parameters you can control:</p><h3>The Five Contrast Parameters: change at least two</h3><div class="tw"><table class="t2"><tr><th>Parameter</th><th>Section A</th><th>Section B options</th></tr><tr><td><b>Key / Mode</b></td><td>D major, bright tonic chord</td><td>D minor / D Dorian / relative minor (B minor)</td></tr><tr><td><b>Texture</b></td><td>Melody + chords (homophonic)</td><td>Unison melody / two voices / bare melody</td></tr><tr><td><b>Tempo</b></td><td>Allegro (fast, energetic)</td><td>Andante or Adagio (slower, reflective)</td></tr><tr><td><b>Register</b></td><td>Upper register (bright, thin)</td><td>Lower register (darker, fuller)</td></tr><tr><td><b>Harmonic language</b></td><td>Diatonic (I-IV-V-I)</td><td>Modal / chromatic / borrowed chords</td></tr></table></div><p>Pick at least two rows and flip them. Write your choices on your planning sheet before composing.</p><p>Good contrast is planned, not discovered by accident. A useful test: if you covered the notation and just listened to Section A alone, then Section B alone, would a listener instantly hear that they are different characters? If yes, your contrast is working. If you have to point out the differences, they are probably not strong enough yet.</p><div class="key"><b class="k">KEY POINT</b>Contrast does not mean chaos. The sections still share the same composer, the same general style, and often the same rhythmic energy or motif idea. Think of contrast as a change of scenery, not a change of planet.</div><div class="act g"><span class="num">4</span><h3>Hear two pairs</h3><p>Each pair is a Section A followed by a second section. Press play on both.</p><div class="btnrow"><button class="btn" data-pair="1">▶ Pair 1</button><button class="btn green" data-pair="2">▶ Pair 2</button></div><p>Which pair shows real formal contrast?</p><div class="choice" data-q="f5" data-label="Which pair shows formal contrast" data-ans="Pair 2: the second section changes key or mode, note lengths and register" data-ok="Yes. Pair 1 changes only the notes. Pair 2 changes several parameters, so you hear a different character." data-no="In each pair, listen to the key, note lengths and height of the second section, not only the tune."><button>Pair 1: the notes are different</button><button>Both pairs show equal contrast</button><button>Neither pair: contrast only comes from loudness</button><button>Pair 2: the second section changes key or mode, note lengths and register</button></div><p>Which statement about a contrasting section is true?</p><div class="choice" data-q="f1" data-label="Contrast definition" data-ans="It must differ from Section A in at least two parameters; different notes alone do not count" data-ok="Yes. Different notes alone are not sufficient contrast." data-no="Reread the definition above. How many parameters must change?"><button>It only needs a different melody from Section A</button><button>It must differ from Section A in at least two parameters; different notes alone do not count</button><button>It must be in a different key and nothing else</button><button>It must be played faster than Section A</button></div><p>Which of these is NOT one of the five contrast parameters?</p><div class="choice" data-q="f2" data-label="Not a contrast parameter" data-ans="Dynamics (loud versus soft)" data-ok="Right. The five are key or mode, texture, tempo, register and harmonic language." data-no="Check the table: which choice does not appear in it?"><button>Dynamics (loud versus soft)</button><button>Register</button><button>Texture</button><button>Harmonic language</button></div></div><figure class="fig"><img src="img/w32-mozart-autograph.jpg" alt="A page of handwritten music with several staves, and the word Allegro written at the left of the lower staves" loading="lazy" data-zoom="2.6"><figcaption>A page from Mozart's handwritten manuscript of a piano sonata. A tempo word at the start tells the player how fast and how energetic the music is. Move the magnifying glass along the left side of the lower staves.<span class="cr">Image: Wolfgang Amadeus Mozart, Piano Sonata No. 6, K. 284, autograph manuscript, c. 1775, Jagiellonian Library, via Wikimedia Commons. Public domain.</span></figcaption></figure><div class="act g"><span class="num">5</span><h3>Look closely</h3><p>Which tempo word is written at the left, beside the start of the lower staves?</p><div class="choice" data-q="p1" data-label="Mozart manuscript: tempo word" data-ans="Allegro" data-ok="Yes, Allegro: fast and energetic, like Section A in the table above." data-no="Look at the left edge of the lower staves, just above the curved bracket."><button>Adagio</button><button>Andante</button><button>Allegro</button><button>Presto</button></div></div><div class="next"><button class="btn">Continue to Planning Sheet →</button></div>
+</section>
+<section class="tab" data-title="Planning Sheet">
+<h2>Your composition planning sheet</h2><p>Complete your composition plan before you compose. Your plan does not have to be perfect. It is a working document that will guide your composing session. Answer all five items below.</p><div class="plan"><div class="act g"><span class="num">6</span><h3>1. Form choice</h3><label for="pf">Which form will your piece use?</label><select id="pf" data-save="form" data-label="Form choice"><option value="">Choose one</option><option>ABA</option><option>Binary (||: A :||: B :||)</option><option>Verse-Chorus</option><option>Modal loop or other</option></select><label for="pfo">If you chose modal loop or other, describe it briefly (optional)</label><textarea id="pfo" data-save="formother" data-optional data-label="Form described (if other)" placeholder="Optional"></textarea></div><div class="act g"><span class="num">7</span><h3>2. Keys and modes by section</h3><p>What key or mode does Section A use? What key or mode does Section B use?</p><div class="row"><div><label for="pak">Section A key</label><select id="pak" data-save="ak" data-label="Section A key"><option value="">Choose</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>A</option></select></div><div><label for="pam">Section A mode</label><select id="pam" data-save="am" data-label="Section A mode"><option value="">Choose</option><option value="ionian">Major</option><option value="aeolian">Natural minor</option><option value="dorian">Dorian</option><option value="mixolydian">Mixolydian</option></select></div><div><label for="pbk">Section B key</label><select id="pbk" data-save="bk" data-label="Section B key"><option value="">Choose</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>A</option></select></div><div><label for="pbm">Section B mode</label><select id="pbm" data-save="bm" data-label="Section B mode"><option value="">Choose</option><option value="ionian">Major</option><option value="aeolian">Natural minor</option><option value="dorian">Dorian</option><option value="mixolydian">Mixolydian</option></select></div></div><label for="pret">If ABA or verse-chorus, the return section is</label><select id="pret" data-save="ret" data-label="Return section"><option value="">Choose one</option><option>the same as Section A</option><option>modified (describe below)</option></select><textarea id="pretd" data-save="retd" data-optional data-label="How the return is modified (if modified)" placeholder="Optional: how will the return be different?"></textarea></div><div class="act g"><span class="num">8</span><h3>3. Two contrasting parameters</h3><p>Which two parameters will differ between Section A and Section B? Check two or more.</p><div class="chk" id="pparams"><label><input type="checkbox" value="Key or mode"> Key or mode</label><label><input type="checkbox" value="Texture"> Texture (melody and chords, melody alone, chords alone)</label><label><input type="checkbox" value="Tempo"> Tempo (faster or slower)</label><label><input type="checkbox" value="Register"> Register (higher or lower)</label><label><input type="checkbox" value="Harmonic language"> Harmonic language (diatonic / modal / chromatic / borrowed chords)</label></div><label for="pexp">Briefly explain how each chosen parameter will change</label><textarea id="pexp" data-save="paramexp" data-label="How each chosen parameter will change" placeholder="Key or mode: ... Tempo: ..."></textarea></div><div class="act g"><span class="num">9</span><h3>4. Expressive intent</h3><p>What is the expressive goal of the whole piece? In one sentence: what emotion, mood, or narrative do you want this piece to convey? (Write whatever comes to mind. You can revise this idea as you work.)</p><textarea id="pint" data-save="intent" data-label="Expressive intent" placeholder="I want this piece to feel..."></textarea></div><div class="act g" data-done="planDone"><span class="num">10</span><h3>5. Measure plan</h3><p>Each section you compose on the page is 8 measures. Repeats count: a section played twice counts as 16 measures. For binary, aim for two roughly equal halves. For verse-chorus, you may have shorter units (8-bar verse, 8-bar chorus) that repeat. The exact numbers matter less than whether each section has a clear musical identity.</p><div class="row"><div><label for="pnA">Section A, total measures</label><select id="pnA" data-save="nA" data-label="Section A measures"><option>0</option><option>8</option><option>16</option><option>24</option></select></div><div><label for="pnB">Section B, total measures</label><select id="pnB" data-save="nB" data-label="Section B measures"><option>0</option><option>8</option><option>16</option><option>24</option></select></div><div><label for="pnR">Return or closing section, total measures</label><select id="pnR" data-save="nR" data-label="Return or closing measures"><option>0</option><option>8</option><option>16</option><option>24</option></select></div></div><div class="res" id="ptot" aria-live="polite">Total: 0 measures (must be 32 to 48).</div></div></div><div class="act"><span class="num">11</span><h3>Before you turn in</h3><div class="checklist"><label><input type="checkbox"> I chose a form and wrote my keys and modes.</label><label><input type="checkbox"> I picked at least two contrast parameters.</label><label><input type="checkbox"> I wrote my expressive intent and a measure plan of 32 to 48.</label><label><input type="checkbox"> I answered every graded check.</label></div><p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p><button class="btn green" id="pdfBtn">📄 Save my PDF</button></div>
+</section>
+</main>
+<footer>M/J Music Theory 2 · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="theory.js"></script>
+<script src="deco.js"></script>
+<script>
+(function(){
+  const P='mt2-w32-l1:';
+  /* ===== shared helpers: spelling, modes, chords, player ===== */
+  const LET='CDEFGAB', PCV={C:0,D:2,E:4,F:5,G:7,A:9,B:11}, MAJ=[0,2,4,5,7,9,11];
+  const MODES={ionian:{n:'Ionian',alt:{}},dorian:{n:'Dorian',alt:{3:-1,7:-1}},phrygian:{n:'Phrygian',alt:{2:-1,3:-1,6:-1,7:-1}},lydian:{n:'Lydian',alt:{4:1}},mixolydian:{n:'Mixolydian',alt:{7:-1}},aeolian:{n:'Aeolian',alt:{3:-1,6:-1,7:-1}},locrian:{n:'Locrian',alt:{2:-1,3:-1,5:-1,6:-1,7:-1}}};
+  const semis=(mode,i)=>{ const d=((i%7)+7)%7, o=Math.floor(i/7); return MAJ[d]+(MODES[mode].alt[d+1]||0)+12*o; };
+  function spell(li,midi){ const l=((li%7)+7)%7; let acc=(((midi-PCV[LET[l]])%12)+12)%12; if(acc>6) acc-=12; const a={1:'#',2:'##',0:'','-1':'b','-2':'bb'}[acc]; if(a===undefined) throw new Error('cannot spell '+midi); return LET[l]+a+(Math.floor((midi-acc)/12)-1); }
+  const tonicMidi=t=>60+PCV[t[0]]+(t[1]==='#'?1:t[1]==='b'?-1:0);
+  function degNote(tonic,mode,i,oct){ oct=oct||0; const li=LET.indexOf(tonic[0])+i, m=tonicMidi(tonic)+semis(mode,i)+12*oct; return {name:spell(li,m),midi:m}; }
+  function scaleOf(tonic,mode){ return [0,1,2,3,4,5,6,7].map(i=>degNote(tonic,mode,i)); }
+  const pretty=n=>n.replace(/-?\d+$/,'').replace(/##/,'𝄪').replace(/#/,'♯').replace(/^([A-G])bb$/,'$1♭♭').replace(/^([A-G])b$/,'$1♭');
+  const BASE=['I','II','III','IV','V','VI','VII'];
+  function roman(mode,deg,q,sev){ let s=BASE[deg-1]; if(q==='min'||q==='dim') s=s.toLowerCase(); if(q==='dim') s+='°'; if((mode==='mixolydian'||mode==='dorian')&&(MODES[mode].alt[deg]||0)<0) s='♭'+s; if(sev) s+='7'; return s; }
+  function chordOf(tonic,mode,spec,oct){ const s=typeof spec==='number'?{deg:spec}:spec, i0=s.deg-1, ks=[0,2,4].concat(s.seventh?[6]:[]); oct=(oct===undefined?-1:oct);
+    const ns=ks.map(k=>{ let m=tonicMidi(tonic)+semis(mode,i0+k)+12*oct; if(s.harm&&k===2) m+=1; return {name:spell(LET.indexOf(tonic[0])+i0+k,m),midi:m}; });
+    const d1=ns[1].midi-ns[0].midi, d2=ns[2].midi-ns[1].midi, q=d1===4&&d2===3?'maj':d1===3&&d2===4?'min':d1===3&&d2===3?'dim':'aug';
+    const root=pretty(ns[0].name), suf=(s.seventh?(q==='maj'?'7':q==='min'?'m7':'?'):(q==='maj'?'':q==='min'?'m':q)), q2=s.harm?'maj':q;
+    return {notes:ns.map(x=>x.name),midis:ns.map(x=>x.midi),sym:root+suf,rom:roman(mode,s.deg,q2,s.seventh),q:q2,deg:s.deg,seventh:!!s.seventh,harm:!!s.harm}; }
+  /* ===== player: events [beat, kind, what, beats, vol, voice] kinds n note, c chord, x clap, k click ===== */
+  let CUR=null;
+  function halt(){ if(CUR){ CUR.stop(); CUR=null; } try{ T.play([],{}).stop(); }catch(e){} }
+  function go(evs,bpm,o){ o=o||{}; halt(); const c=ac(), sec=60/bpm, t0=c.currentTime+.12, m=c.createGain(); m.gain.value=1; m.connect(c.destination); const timers=[]; let end=0;
+    evs.forEach(e=>{ const b=e[0],k=e[1],w=e[2],d=e[3]||1,v=e[4],vo=e[5], t=t0+b*sec; end=Math.max(end,b+d);
+      if(k==='n') T.note(w,t,d*sec*.95,v||.22,m,vo||'piano'); else if(k==='c') T.chord(w,t,d*sec*.95,v||.2,m,vo||'organ'); else if(k==='x') T.clap(t,v||.5,m); else if(k==='k') T.click(t,!!w,m);
+      if(o.on) timers.push(setTimeout(()=>o.on(b,e),Math.max(0,(t-c.currentTime)*1000))); });
+    const h={dur:end*sec, stop(){ try{ m.gain.cancelScheduledValues(c.currentTime); m.gain.setValueAtTime(0,c.currentTime); }catch(e){} timers.forEach(clearTimeout); if(CUR===h) CUR=null; }};
+    timers.push(setTimeout(()=>{ if(CUR===h) CUR=null; if(o.end) o.end(); },Math.max(0,(t0+end*sec-c.currentTime)*1000)+90));
+    return CUR=h; }
+  const seqEv=(notes,bpm,per)=>notes.map((n,i)=>[i*(per||1),'n',n,per||1,.24,'piano']);
+  const $=id=>document.getElementById(id);
+  const lsRead=k=>{ try{ return localStorage.getItem(k); }catch(e){ return null; } };
+  document.addEventListener('tabshow',halt);
+  function scaleItems(tonic,mode){ return scaleOf(tonic,mode).map((x,i)=>{ const d=i%7+1, a=i<7?(MODES[mode].alt[d]||0):0; return {n:x.name,label:(a<0?'♭':a>0?'♯':'')+d,color:a?'#c8462b':undefined}; }); }
+  const chordBox=(c,i)=>'<span class="lbx" data-i="'+i+'"><b>'+c.rom+'</b><small>'+c.sym+'</small></span>';
+
+
+  /* mystery ABA piece */
+  const A1=['E4','G4','C5','G4','F4','A4','G4','E4'], B1=['A3','C4','E4','C4','B3','D4','C4','A3'], A2=['G4','E4','C5','E4','A4','F4','E4','G4'];
+  [A1,B1,A2].forEach(a=>a.forEach(n=>T.midi(n)));
+  function secA(t0,notes){ const e=[]; notes.forEach((n,i)=>e.push([t0+i,'n',n,1,.24,'piano'])); e.push([t0,'c',['C3','E3','G3'],4,.14,'organ']); e.push([t0+4,'c',['F3','A3','C4'],4,.14,'organ']); return e; }
+  function secB(t0,notes){ const e=[]; notes.forEach((n,i)=>e.push([t0+i*1.5,'n',n,1.5,.24,'piano'])); e.push([t0,'n','A2',12,.16,'organ']); return e; }
+  $('hMys').onclick=()=>{ const ev=secA(0,A1).concat(secB(8,B1),secA(20,A1)); const lab=[[0,'Section 1'],[8,'Section 2'],[20,'Section 3']]; ev.push([0,'m']);
+    go(ev,100,{on:(b,e)=>{ const l=lab.find(x=>x[0]===b&&(e[1]==='c'||e[2]==='A2')); if(l) $('mysNow').textContent='Now playing: '+l[1]; },end:()=>$('mysNow').textContent='Finished. What did you notice?'}); };
+  $('hStop').onclick=()=>halt();
+  document.querySelectorAll('[data-pair]').forEach(b=>b.onclick=()=>{ if(b.dataset.pair==='1') go(secA(0,A1).concat(secA(8,A2)),100); else go(secA(0,A1).concat(secB(8,B1)),100); });
+  /* planning sheet */
+  const pp=$('pparams'); let params=[]; try{ params=JSON.parse(localStorage.getItem(P+'params')||'[]'); }catch(e){}
+  pp.querySelectorAll('input').forEach(i=>{ i.checked=params.includes(i.value); i.onchange=()=>{ params=[...pp.querySelectorAll('input')].filter(x=>x.checked).map(x=>x.value); localStorage.setItem(P+'params',JSON.stringify(params)); }; });
+  const tot=()=>['pnA','pnB','pnR'].reduce((a,id)=>a+(+$(id).value||0),0);
+  function showTot(){ const t=tot(); $('ptot').textContent='Total: '+t+' measures. '+(t>=32&&t<=48?'That fits the 32 to 48 target.':'The target is 32 to 48 measures.'); }
+  document.addEventListener('change',showTot); setTimeout(showTot,60);
+  window.planDone=()=>{ const v=id=>($(id).value||'').trim(); return v('pf')&&v('pak')&&v('pam')&&v('pbk')&&v('pbm')&&v('pret')&&params.length>=2&&v('pexp')&&v('pint')&&tot()>=32&&tot()<=48; };
+  window.pdfExtra=()=>'<h3>Contrast parameters I chose</h3><p>'+(params.join(', ')||'(none)')+'</p><p><b>Total measures planned:</b> '+tot()+'</p>';
+
+})();
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300010-w32-l1", "title": "Lesson 1 \u00b7 Plan Your Form", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false, "selector": "textarea[data-save]"}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300010","tagged":"2026-12-14","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"},{"id":"mo2","state":"MO","label":"Missouri Learning Standards"},{"id":"mo3","state":"MO","label":"Missouri Learning Standards"}],"item":[{"fw":"fl","code":"MU.68.F.3.3","role":"teach"},{"fw":"tx","code":"117.209(c)(1)(D)","role":"teach"},{"fw":"al","code":"2","role":"assess"},{"fw":"mo","code":"MU:Cr2A.6a","role":"assess"},{"fw":"mo2","code":"MU:Cr2A.7a","role":"assess"}],"blocks":{"binary-form-a-b":{"hash":"3e9f246ab267","tags":[{"fw":"tx","code":"117.209(c)(1)(D)","role":"teach"}]},"verse-chorus":{"hash":"ce7b5fea1aba","tags":[{"fw":"fl","code":"MU.68.F.3.3","role":"teach"}]},"hear-a-form":{"hash":"82eb14640301","tags":[{"fw":"tx","code":"117.209(c)(1)(D)","role":"practice"}]},"3-two-contrasting-parameters":{"hash":"03098fab8721","tags":[{"fw":"al","code":"2","role":"assess"},{"fw":"mo","code":"MU:Cr2A.6a","role":"assess"},{"fw":"mo2","code":"MU:Cr2A.7a","role":"assess"}]}}}</script>
+</body></html>

@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 1 · Visit or Move</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.btn{font-size:16px}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+.msg{min-height:28px;font-weight:600;color:var(--navy);margin:8px 0}.msg.bad{color:var(--no)}
+.res{background:var(--navy-l);border-radius:10px;padding:10px 14px;margin:8px 0;font-size:17px;min-height:26px}
+.hear{font-size:16px;font-weight:600;line-height:1;font-family:inherit;padding:9px 14px;border-radius:999px;border:2px solid var(--red);background:#fff;color:var(--red);cursor:pointer}
+.hear:hover{background:var(--red-l)}
+.hear.stop{border-color:var(--navy);color:var(--navy)}
+table.t2{border-collapse:collapse;width:100%;margin:8px 0}
+table.t2 th,table.t2 td{border:1.5px solid var(--line);padding:6px 8px;text-align:left;font-size:16px;vertical-align:top}
+table.t2 th{background:var(--navy-l);color:var(--navy)}
+.tw{overflow-x:auto}
+select,input[type=text]{font:inherit;font-size:16px}
+
+.cbs{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;margin:10px 0}
+.cb{min-width:64px;text-align:center;border:2px solid var(--navy);border-radius:12px;background:#fff;padding:8px 8px 6px;transition:background .15s}
+.cb b{display:block;font-size:22px;color:var(--navy)}
+.cb .o,.cb .nw{display:block;font-size:16px;min-height:22px;font-weight:600}
+.cb .o{color:var(--navy)}.cb .nw{color:var(--red)}
+.cb.on{background:var(--red-l);border-color:var(--red)}
+.cb.piv{border:3px solid var(--red);background:var(--red-l)}
+.cb.gap{border:none;background:none;min-width:30px;font-size:30px;color:var(--red);padding:6px 0}
+.dgm{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+@media(max-width:760px){.dgm{grid-template-columns:1fr}}
+.dg{background:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 1px 2px rgba(20,40,75,.08),0 8px 24px rgba(20,40,75,.07);border-top:6px solid var(--navy)}
+.dg.r{border-top-color:var(--red)}
+.dg h4{margin:0 0 6px;color:var(--navy);font-size:19px}
+.sortrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+.sortrow .o button{font-size:16px;font-family:inherit;padding:8px 14px;border-radius:8px;border:1.5px solid var(--line);background:#fff;cursor:pointer}
+.sortrow .o button.right{border-color:var(--ok);background:var(--ok-l)}.sortrow .o button.wrong{border-color:var(--no);background:var(--red-l)}
+.pickgrid{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.pg{font-size:20px;font-weight:700;font-family:inherit;min-width:74px;padding:10px 12px;border-radius:12px;border:2px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer;text-align:center}
+.pg.sel{background:var(--navy);color:#fff}
+.pg.good{border-color:var(--ok);background:var(--ok-l);color:var(--navy)}.pg.bad{border-color:var(--no);background:var(--red-l);color:var(--navy)}
+.pg small{display:block;font-size:16px;font-weight:600}
+.flip{background:#fff;border:2px solid var(--navy);border-radius:14px;padding:12px 14px;cursor:pointer;text-align:left;font-family:inherit;font-size:16px;margin:6px 0;width:100%}
+.flip b{font-size:18px;color:var(--navy)}.flip span{display:none;margin-top:6px}.flip.open span{display:block}
+.flip .tap{color:var(--red);font-weight:600}
+
+.tick label{display:block;margin:6px 0}
+.bars{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+@media(max-width:700px){.bars{grid-template-columns:repeat(2,1fr)}}
+.bar{border:2px solid var(--navy);border-radius:12px;background:#fff;padding:6px 8px;cursor:pointer;font-family:inherit;text-align:left;font-size:16px}
+.bar small{display:block;font-size:16px;color:var(--red);font-weight:700}
+.bar b{font-size:22px;color:var(--navy)}
+.bar.on{background:var(--red-l);border-color:var(--red)}
+.bar.sel{outline:3px solid var(--red)}
+</style></head>
+<body data-lesson="mt2-w27-l1" data-hero="img/w27-hero-mozart-family.jpg" data-hero-credit="Louis Carrogis Carmontelle, watercolor of the Mozart family performing in Paris (detail). Public domain, via Wikimedia Commons.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · M/J MUSIC THEORY 2</div><h1><a href="index.html" title="Back to the semester map">Lesson 1 · Visit or Move</a></h1><div class="meta">Week 27 · Modulation · Lesson 1 of 4 · 10 points · about 40 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Start Here">
+<h2>Is the music visiting a key or moving to it?</h2><p><b>Today's focus.</b> When music changes key, how do composers get from one tonal center to another? And how do analysts tell the difference between a brief visit and a full relocation?</p><p>Tonicization is a brief visit to another chord's neighborhood: one or two secondary dominants, then back home. Modulation is a full move: the music commits to a new key center, establishes it with a cadence, and stays long enough that the listener forgets where home was. This lesson covers three ways composers accomplish that move: the smooth pivot chord, the dream-like common-tone, and the abrupt direct modulation you hear in pop songs.</p><div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to distinguish tonicization from modulation using the criteria of duration and cadential commitment.</li><li>I will be able to analyze a pivot chord modulation and label the pivot chord with dual Roman numerals (function in both keys).</li><li>I will be able to identify a direct (phrase) modulation by the sudden change of key center and explain its expressive effect.</li></ul></div><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Today you will hear a brief visit, a smooth move and an abrupt move, and learn to tell them apart by ear and on the page.</div></div><p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p><div class="act g"><span class="num">1</span><h3>First instinct</h3><p>When a piece of music changes key, how does the composer guide you from one tonal center to another? Write 2 or 3 sentences of your first instinct. There is no wrong answer yet.</p><textarea id="ans-instinct" data-save="instinct" data-label="My first instinct: how a composer guides you from one key to another" placeholder="I think..."></textarea><p>How comfortable are you identifying secondary dominants and tonicization right now?</p><select data-save="conf1" data-label="Confidence at the start: secondary dominants and tonicization (1 to 5)"><option value="">Choose 1 to 5</option><option>1 = I need to review</option><option>2</option><option>3 = Somewhat comfortable</option><option>4</option><option>5 = Very comfortable</option></select></div><h3>Visit or move</h3><p>Both tonicization and modulation involve chords that point toward a pitch other than the main tonic. The difference is duration and commitment. A secondary dominant that resolves and moves on is tonicization. A passage that establishes a new key with a cadence and stays there long enough to feel settled is a modulation.</p><div class="dgm"><div class="dg"><h4>Tonicization: a brief visit</h4><div class="cbs" id="bx1" role="img" aria-label="Chord boxes"></div><div class="btnrow"><button class="hear" id="h1">▶ Hear it</button></div><p>V/V points toward G, but the music returns to C at once. No new key is established. One secondary dominant, then back. No cadence in the new key. The old tonic is never abandoned.</p></div><div class="dg r"><h4>Modulation: a full move</h4><div class="cbs" id="bx2" role="img" aria-label="Chord boxes"></div><div class="btnrow"><button class="hear" id="h2">▶ Hear it</button></div><p>The music pivots to G and cadences there. G is now the new tonic. Multiple phrases in the new key. The old tonic recedes from memory.</p></div></div><div class="key"><b class="k">THE RULE</b>If the new key is established with a cadence and multiple phrases, it is a modulation. If a secondary dominant resolves and the original key continues uninterrupted, it is tonicization only. When in doubt, ask: does the music feel like it has moved home, or just visited?</div><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="It is a dominant chord that points at some chord other than the tonic. In C major, D7 is the dominant of G, so it is written V7/V and leans toward G.">What is a secondary dominant?</button><button data-a="A cadence is the resting point at the end of a phrase, such as V to I. A cadence in the new key tells your ear that the new key is home.">What is a cadence?</button><button data-a="It is the note that feels like home, the one the music wants to come back to.">What is a tonal center?</button></div><div class="ans"></div></details><div class="next"><button class="btn">Continue to Visit or Move →</button></div>
+</section>
+<section class="tab" data-title="Visit or Move">
+<h2>Listen and decide</h2><p>Press Hear it for each passage. The chords are shown, but the key is not. Decide whether the music only visits another key or really moves to it.</p><div class="act g" data-done="sortDone"><span class="num">2</span><h3>Four passages</h3><div id="sorter"></div><div class="res" id="sortOut" aria-live="polite">Answer all four passages.</div></div><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="Listen to the last chords. If the final chord feels like home and the chords before it point at it, that is the key the music has settled in.">How do I know where it ends?</button><button data-a="Count how long the new key lasts and whether a full cadence arrives in it. Short and no cadence is a visit. Long with a cadence is a move.">What if both answers seem possible?</button></div><div class="ans"></div></details><div class="next"><button class="btn">Continue to Pivot Chords →</button></div>
+</section>
+<section class="tab" data-title="Pivot Chords">
+<h2>The pivot chord</h2><p>The smoothest way to change keys is to find a chord that belongs to both the old key and the new key. That chord is the pivot chord. The listener hears it as part of the original key; the music then uses the new key's harmonic logic to cadence in the new key. The pivot is labeled with dual Roman numerals: its function in the old key on top, its function in the new key below.</p><div class="dgm"><div class="dg"><h4>C major to F major</h4><div class="cbs" id="pv1"></div><p>The chord F-A-C is IV in C and I in F. The pivot moment is where the key shifts. After it, C7 (V7 in F) and F (I) confirm the new key.</p></div><div class="dg r"><h4>C major to G major</h4><div class="cbs" id="pv2"></div><p>The chord C-E-G is I in C and IV in G. After it, D7 (V7 in G) and G (I) confirm the new key. Closest related keys share the most chords.</p></div></div><div class="btnrow"><button class="hear" id="hp1">▶ Hear C to F</button><button class="hear" id="hp2">▶ Hear C to G</button></div><h3>Common modulation targets</h3><div class="tw"><table class="t2"><tr><th>From a major key</th><th>New key signature</th></tr><tr><td>Dominant (V)</td><td>1 sharp added</td></tr><tr><td>Relative minor (vi)</td><td>same key signature</td></tr><tr><td>Subdominant (IV)</td><td>1 flat added</td></tr></table><table class="t2"><tr><th>From a minor key</th><th>New key signature</th></tr><tr><td>Relative major (III)</td><td>same key signature</td></tr><tr><td>Dominant minor (v)</td><td>1 sharp added</td></tr><tr><td>Subtonic (VII)</td><td>1 sharp added</td></tr><tr><td>Subdominant minor (iv) or VI</td><td>1 flat added</td></tr></table></div><p>Closely related keys differ by only one sharp or flat, the smoothest pivots. More distant keys require more preparation.</p><div class="key"><b class="k">HOW TO FIND THE PIVOT</b>(1) Identify where the new key begins (look for the first cadence in the new key or the first chord that only makes sense in the new key). (2) Look just before that point for the last chord that works in both the old and new key. (3) Label it with dual Roman numerals, old key on top and new key below. (4) Continue analysis in the new key from that chord forward.</div><div class="act g" data-done="finderDone"><span class="num">3</span><h3>Pivot finder</h3><p>These are the chords of C major. Tap every chord that also belongs to the new key, then check. Do both new keys.</p><h4>New key: G major</h4><div class="pickgrid" id="pgG"></div><div class="btnrow"><button class="btn" id="cgG">Check G major</button></div><div class="msg" id="mG" aria-live="polite"></div><h4>New key: F major</h4><div class="pickgrid" id="pgF"></div><div class="btnrow"><button class="btn" id="cgF">Check F major</button></div><div class="msg" id="mF" aria-live="polite"></div></div><div class="next"><button class="btn">Continue to Switchboard →</button></div>
+</section>
+<section class="tab" data-title="Switchboard">
+<h2>The modulation switchboard</h2><p>Hear the same idea, a phrase in C that ends up in a new key, done two ways. Try all four settings. Then say what you notice.</p><div class="act g" data-done="swDone" data-obl-immersive="a modulation switchboard: pick a new key and a method, hear the same phrase move by pivot chord and by direct change, and see the pivot labeled in both keys"><span class="num">4</span><h3>Choose a new key and a method</h3><div class="pick" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><label for="swK"><b>New key</b></label><select id="swK"><option value="G">G major</option><option value="F">F major</option></select><label for="swM"><b>Method</b></label><select id="swM"><option value="pivot">Pivot chord</option><option value="direct">Direct (no pivot)</option></select><button class="hear" id="swPlay">▶ Play it</button><button class="hear stop" id="swStop">■ Stop</button></div><div class="cbs" id="swBox"></div><div class="res" id="swNote" aria-live="polite">Press Play it.</div><div class="tick" id="swTick"></div><h3>What did you notice?</h3><p>Compare a pivot with a direct change. Which one felt smoother, and which felt more surprising? Say what you heard in the chords.</p><textarea id="ans-switch" data-save="switch" data-label="What I noticed comparing the pivot and the direct change" placeholder="The pivot felt... The direct change felt..."></textarea></div><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="The red box with two labels is the pivot chord. It belongs to both keys, so it has a Roman numeral in each.">What do the red boxes mean?</button><button data-a="The gap marks the sudden change. The old key finishes with a cadence, and the new key begins with no chord that connects them.">Why does the direct one have a gap?</button></div><div class="ans"></div></details><div class="next"><button class="btn">Continue to Three Ways →</button></div>
+</section>
+<section class="tab" data-title="Three Ways">
+<h2>Three ways to change key</h2><p>Tap each card to review the three modulation types.</p><button class="flip" aria-expanded="false"><b>Pivot chord modulation</b> <span class="tap">(tap to review)</span><span>Smooth. A chord that functions in both the old and new key is reinterpreted as the listener's attention shifts to the new key. Label with dual Roman numerals: old key on top, new key below. Example: IV in C = I in F. Most common in Classical-era music.</span></button><button class="flip" aria-expanded="false"><b>Common-tone modulation</b> <span class="tap">(tap to review)</span><span>Dream-like. A single pitch is held or repeated while the surrounding harmony changes to the new key. The retained note is the thread of continuity. The listener hears a floating shift as the old tonic dissolves under the held pitch.</span></button><button class="flip" aria-expanded="false"><b>Direct (phrase) modulation</b> <span class="tap">(tap to review)</span><span>Abrupt. No pivot. The old key cadences, and the new key simply begins. Creates a jolt of energy. Common in pop ("truck-driver" up a step for the final chorus) and Romantic music. Identify by: sudden new accidentals or key signature with no preparation in the preceding measure.</span></button><h3>Common-tone modulation: a held pitch</h3><p>A related technique: a single pitch is sustained while the harmony around it changes to the new key. The retained pitch provides a thread of continuity while the tonal center shifts. Common-tone modulations create a dream-like or floating effect. Listen for a held or repeated note while the chord underneath suddenly changes character.</p><p>Listen for the held C on top while the chords underneath change from C major to A-flat major and F minor. Every one of those chords contains the note C.</p><div class="cbs" id="ct"></div><div class="btnrow"><button class="hear" id="hct">▶ Hear the held C</button></div><h3>Direct modulation: the truck-driver</h3><p>(Common in pop and Romantic music; named "truck-driver" for its blunt, unmistakable effect)</p><p>The chorus is in A-flat major. For the final chorus the same chords move one whole step higher, to B-flat major, with nothing to prepare it.</p><div class="cbs" id="td"></div><div class="btnrow"><button class="hear" id="htd">▶ Hear the key change</button></div><div class="key"><b class="k">WHY IT WORKS</b>The listener's ear expects repetition. The sudden shift upward breaks that expectation, the music feels more intense, more urgent. The key rising a half step or whole step for the final chorus is called the "truck-driver" modulation (or climax modulation). Very common in pop ballads.</div><div class="key"><b class="k">HOW TO IDENTIFY IT</b>If you see a sudden key change (new key signature or a cluster of accidentals pointing to a new center) without a preceding pivot chord, you have a direct modulation. Look for: (1) a clear cadence in the old key; (2) an immediate start in the new key on the next downbeat; (3) no chord that can be labeled in both keys. Often the new key is just a half step or whole step higher than the old one.</div><div class="key"><b class="k">WORTH KNOWING · AI REHARMONIZATION AND ANALYTICAL JUDGMENT</b>An AI reharmonization tool can insert what looks like a modulation into a chord progression the moment you ask for one. Deciding whether a real passage in a piece of music is a true modulation or only a brief tonicization is an analytical judgment call, weighing duration, cadence, and whether the ear accepts a new home. That judgment is exactly what this lesson teaches, and no tool can settle it for you.</div><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="A half step is the smallest distance on a piano, from one key to the very next key. A whole step is two half steps.">What is the difference between a half step and a whole step?</button><button data-a="No. It depends on the two keys and on the passage. From C to G, the pivot can be C, Em, G or Am. From C to F, it can be C, Dm, F or Am.">Is a pivot chord always the same chord?</button></div><div class="ans"></div></details><div class="next"><button class="btn">Continue to Check It →</button></div>
+</section>
+<section class="tab" data-title="Check It">
+<h2>Check what you can tell apart</h2><p>Think through each question using the diagrams above before you tap.</p><div class="act g"><span class="num">5</span><h3>Graded checks</h3><p>Which statement best distinguishes modulation from tonicization?</p><div class="choice" data-q="q1" data-label="Modulation versus tonicization" data-ans="Modulation establishes a new key with a cadence and extended stay; tonicization is a brief secondary-dominant visit." data-ok="Yes. Commitment and duration are the difference." data-no="Think about which one stays long enough for a cadence."><button>Modulation uses secondary dominants; tonicization uses pivot chords.</button><button>Tonicization always uses a key signature change; modulation does not.</button><button>Modulation is only possible from major to minor.</button><button>Modulation establishes a new key with a cadence and extended stay; tonicization is a brief secondary-dominant visit.</button></div><p>The smoothest type of modulation uses a…</p><div class="choice" data-q="q2" data-label="The smoothest modulation" data-ans="pivot chord that functions in both keys" data-ok="Yes. A shared chord carries you across." data-no="Which method has a chord that belongs to both keys?"><button>direct shift at the phrase boundary</button><button>common retained tone</button><button>pivot chord that functions in both keys</button><button>secondary dominant only</button></div><p>In a pivot chord modulation from C major to G major, the chord C-E-G (the tonic chord of C) can also be labeled as what in G major?</p><div class="choice" data-q="q3" data-label="C-E-G in G major" data-ans="IV in G major" data-ok="Yes. C is the fourth note of the G scale." data-no="Count up from G: G A B C."><button>V in G major</button><button>IV in G major</button><button>ii in G major</button><button>VII in G major</button></div><p>When labeling a pivot chord, the Roman numeral notation shows:</p><div class="choice" data-q="q4" data-label="How a pivot chord is labeled" data-ans="The old-key function above and the new-key function below" data-ok="Yes. One numeral for each key." data-no="The label has to show the chord in both places."><button>The new key label only</button><button>The root in both key names</button><button>The old-key function above and the new-key function below</button><button>The chord quality and both key names</button></div><p>In a modulation from C major to F major, the chord Dm is ii in C. What is it in F major?</p><div class="choice" data-q="q5" data-label="Dm in F major" data-ans="vi in F major" data-ok="Yes. In F major, D is the sixth note, so Dm is vi." data-no="Count up from F: F G A Bb C D."><button>ii in F major</button><button>iii in F major</button><button>vi in F major</button><button>IV in F major</button></div><p>Modulation differs from tonicization because:</p><div class="choice" data-q="q7" data-label="Modulation differs from tonicization" data-ans="Modulation establishes a new key with a cadence and stays there; tonicization is a brief secondary-dominant visit" data-ok="Yes. Commitment and duration are the difference." data-no="Think about which one stays long enough for a cadence."><button>Modulation uses secondary dominants; tonicization does not</button><button>Modulation establishes a new key with a cadence and stays there; tonicization is a brief secondary-dominant visit</button><button>Modulation only moves to the dominant; tonicization can go anywhere</button><button>Tonicization always changes the key signature</button></div><p>In a pivot chord modulation from C major to G major, the chord C-E-G functions as:</p><div class="choice" data-q="q8" data-label="C-E-G as a pivot" data-ans="IV in G" data-ok="Yes. C is the fourth note of the G scale." data-no="Count up from G: G A B C."><button>V in G</button><button>IV in G</button><button>ii in G</button><button>VII in G</button></div><p>Modulations between closely related keys (those differing by only one sharp or flat) are smoothest because…</p><div class="choice" data-q="q9" data-label="Why closely related keys are smoothest" data-ans="they share many common chords, making it easy to find a pivot" data-ok="Yes. Shared chords are pivot chords." data-no="Which method uses a chord that belongs to both keys?"><button>they use direct modulation exclusively</button><button>the listener cannot hear the key change</button><button>they share many common chords, making it easy to find a pivot</button><button>they always begin on the same tonic pitch</button></div><p>A passage plays C, Am, D7, G, C. The D7 leans toward G, but the music ends on C. This is…</p><div class="choice" data-q="q6" data-label="C, Am, D7, G, C" data-ans="a tonicization of G" data-ok="Yes. It visits G and returns home at once." data-no="Does the music settle in G, or come back to C?"><button>a pivot chord modulation to G</button><button>a direct modulation to G</button><button>a common-tone modulation</button><button>a tonicization of G</button></div></div><div class="act"><span class="num">6</span><h3>Before you turn in</h3><div class="checklist"><label><input type="checkbox"> I answered every check.</label><label><input type="checkbox"> I decided whether four passages were visits or moves.</label><label><input type="checkbox"> I found the chords that belong to both keys.</label><label><input type="checkbox"> I tried all four switchboard settings and wrote what I noticed.</label></div><p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p><p><label><b>Your name</b> <input type="text" data-save="name" placeholder="First and last name"></label></p>
+    <button class="btn green" id="pdfBtn">📄 Save my PDF</button></div><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>You can hear whether music is visiting or moving, and you can label the chord that carries it across.</div></div>
+</section>
+</main>
+<footer>M/J Music Theory 2 · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="theory.js"></script>
+<script src="deco.js"></script>
+<script>
+const CH={ C:['C3','G3','C4','E4'], F:['F3','A3','C4','F4'], G:['G3','B3','D4','G4'], Am:['A2','E3','A3','C4'], Dm:['D3','A3','D4','F4'],
+    D7:['D3','A3','C4','F#4'], D:['D3','A3','D4','F#4'], A:['A2','E3','A3','C#4'], Bb:['Bb2','F3','Bb3','D4'], C7:['C3','G3','Bb3','E4'], Em:['E3','G3','B3','E4'],
+    Ab:['Ab2','Eb3','Ab3','C4'], Db:['Db3','Ab3','Db4','F4'], Eb:['Eb3','Bb3','Eb4','G4'], Fm:['F3','Ab3','C4','F4'], E:['E3','B3','E4','G#4'], B7:['B2','F#3','A3','D#4'], B:['B2','F#3','B3','D#4'], Gb:['Gb3','Bb3','Db4','Gb4'] };
+  function chordSeq(list,bpm,onc,onend){ T.play(list.map(x=>x==null?[null,1]:[CH[x[0]],x[1]]),{bpm:bpm,onnote:i=>onc&&onc(i),onend:onend}); }
+
+(function(){
+  const P=LID+':';
+  const $=id=>document.getElementById(id);
+  const lsj=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(P+k));return v==null?d:v}catch(e){return d}};
+  const sav=(k,v)=>localStorage.setItem(P+k,JSON.stringify(v));
+  document.addEventListener('tabshow',()=>{ T.play([],{}); });
+  function boxes(el,arr){ el.innerHTML=''; arr.forEach((b,i)=>{ const d=document.createElement('div'); d.className='cb'+(b.cls?' '+b.cls:''); if(b.cls==='gap'){ d.textContent='‖'; d.setAttribute('aria-label','sudden key change'); } else d.innerHTML='<b>'+b.s+'</b><span class="o">'+(b.o||'')+'</span><span class="nw">'+(b.n||'')+'</span>'; el.appendChild(d); }); return [...el.children]; }
+  function hi(bx,i){ bx.forEach((x,k)=>x.classList.toggle('on',k===i)); }
+  function run(bx,list,bpm){ T.play([],{}); chordSeq(list,bpm,i=>hi(bx,i),()=>hi(bx,-1)); }
+  const L2=(...a)=>a.map(x=>x==null?null:[x[0],x[1]]);
+  /* start here */
+  const b1=boxes($('bx1'),[{s:'C',o:'I'},{s:'D7',o:'V/V'},{s:'G',o:'V'},{s:'C',o:'I'}]);
+  $('h1').onclick=()=>run(b1,[['C',2],['D7',2],['G',2],['C',4]],72);
+  const b2=boxes($('bx2'),[{s:'C',o:'I'},{s:'F',o:'IV'},{s:'C',o:'I',n:'IV in G',cls:'piv'},{s:'D7',n:'V7'},{s:'G',n:'I'}]);
+  $('h2').onclick=()=>run(b2,[['C',2],['F',2],['C',2],['D7',2],['G',4]],72);
+  /* sorter */
+  const SP=[ {c:[['C',2],['F',2],['D7',2],['G',2],['C',2],['F',2],['G',2],['C',4]], a:'visit'},
+             {c:[['C',2],['F',2],['C',2],['D7',2],['G',2],['C',2],['D',2],['G',4]], a:'move'},
+             {c:[['C',2],['F',2],['G',2],['C',2],null,['D',2],['G',2],['A',2],['D',4]], a:'move'},
+             {c:[['C',2],['Am',2],['D7',2],['G',2],['C',2],['G',2],['C',4]], a:'visit'} ];
+  const NAMES={C:'C',F:'F',G:'G',D:'D',A:'A',Am:'Am',D7:'D7'};
+  let sans=lsj('sans',Array(4).fill(''));
+  const sh=$('sorter'); const sb=[];
+  SP.forEach((p,i)=>{ const r=document.createElement('div'); r.className='dq'; r.style.cssText='background:#fff;border-radius:12px;padding:10px 14px;margin:10px 0;box-shadow:0 1px 2px rgba(20,40,75,.08),0 6px 18px rgba(20,40,75,.06)';
+    r.innerHTML='<b>Passage '+(i+1)+'</b><div class="cbs"></div><div class="sortrow"><button class="hear" type="button">▶ Hear it</button><span class="o"><button type="button" data-v="visit">A visit (tonicization)</button> <button type="button" data-v="move">A move (modulation)</button></span></div>';
+    const bx=boxes(r.querySelector('.cbs'),p.c.map(x=>x==null?{cls:'gap'}:{s:x[0]})); sb.push(bx);
+    r.querySelector('.hear').onclick=()=>run(bx,p.c,72);
+    r.querySelectorAll('.o button').forEach(b=>{ if(sans[i]===b.dataset.v) b.classList.add(b.dataset.v===p.a?'right':'wrong'); b.onclick=()=>{ sans[i]=b.dataset.v; sav('sans',sans); r.querySelectorAll('.o button').forEach(x=>x.classList.remove('right','wrong')); b.classList.add(b.dataset.v===p.a?'right':'wrong'); sscore(); if(b.dataset.v===p.a) chime(); }; });
+    sh.appendChild(r); });
+  function sscore(){ const n=sans.filter(Boolean).length, ok=sans.filter((a,i)=>a===SP[i].a).length; $('sortOut').textContent=n<4?(n+' of 4 answered.'):(ok===4?'All four right. Passages 2 and 3 settle in a new key with a cadence. Passages 1 and 4 return home.':(ok+' of 4 right. Change the red ones: listen for where the music finally rests.')); }
+  sscore(); window.sortDone=()=>sans.every((a,i)=>a===SP[i].a);
+  /* pivots */
+  const p1=boxes($('pv1'),[{s:'C',o:'I'},{s:'Am',o:'vi'},{s:'F',o:'IV',n:'I in F',cls:'piv'},{s:'C7',n:'V7'},{s:'F',n:'I'}]);
+  const p2=boxes($('pv2'),[{s:'C',o:'I'},{s:'F',o:'IV'},{s:'C',o:'I',n:'IV in G',cls:'piv'},{s:'D7',n:'V7'},{s:'G',n:'I'}]);
+  $('hp1').onclick=()=>run(p1,[['C',2],['Am',2],['F',2],['C7',2],['F',4]],72);
+  $('hp2').onclick=()=>run(p2,[['C',2],['F',2],['C',2],['D7',2],['G',4]],72);
+  const CMAJ=['C','Dm','Em','F','G','Am'];
+  const KEYS={G:{ok:['C','Em','G','Am'],dual:{C:'I in C = IV in G',Em:'iii in C = vi in G',G:'V in C = I in G',Am:'vi in C = ii in G'}},
+              F:{ok:['C','Dm','F','Am'],dual:{C:'I in C = V in F',Dm:'ii in C = vi in F',F:'IV in C = I in F',Am:'vi in C = iii in F'}}};
+  const fdone=lsj('fdone',{G:false,F:false}), sel={G:new Set(),F:new Set()};
+  ['G','F'].forEach(k=>{ const g=$('pg'+k); CMAJ.forEach(c=>{ const b=document.createElement('button'); b.type='button'; b.className='pg'; b.textContent=c; b.setAttribute('aria-pressed','false'); b.onclick=()=>{ if(fdone[k]) return; b.classList.toggle('sel'); const on=b.classList.contains('sel'); b.setAttribute('aria-pressed',on); on?sel[k].add(c):sel[k].delete(c); }; g.appendChild(b); });
+    function shown(){ [...g.children].forEach(b=>{ const c=b.textContent; if(KEYS[k].ok.includes(c)){ b.classList.add('good'); b.classList.remove('sel'); b.innerHTML=c+'<small>'+KEYS[k].dual[c]+'</small>'; } }); }
+    if(fdone[k]){ shown(); $('m'+k).textContent='Right. These four chords are in both keys.'; }
+    $('cg'+k).onclick=()=>{ if(fdone[k]) return; const ok=KEYS[k].ok; const same=sel[k].size===ok.length&&ok.every(c=>sel[k].has(c));
+      if(same){ fdone[k]=true; sav('fdone',fdone); shown(); $('m'+k).className='msg'; $('m'+k).textContent='Right. These four chords are in both keys. Each has one Roman numeral in C and another in the new key.'; chime(); }
+      else { [...g.children].forEach(b=>{ const c=b.textContent; b.classList.toggle('bad',sel[k].has(c)&&!ok.includes(c)); }); $('m'+k).className='msg bad'; $('m'+k).textContent='Not yet. A chord belongs to the new key only if all its notes are in that key\'s scale. Check the red ones.'; } }; });
+  window.finderDone=()=>fdone.G&&fdone.F;
+  /* switchboard */
+  const SW={ 'G|pivot':{c:[['C',2],['F',2],['C',2],['D7',2],['G',4]],bx:[{s:'C',o:'I'},{s:'F',o:'IV'},{s:'C',o:'I',n:'IV in G',cls:'piv'},{s:'D7',n:'V7'},{s:'G',n:'I'}],note:'Pivot: C is I in C and IV in G. After it, D7 and G cadence in the new key.'},
+             'G|direct':{c:[['C',2],['F',2],['G',2],['C',2],null,['G',2],['C',2],['D',2],['G',4]],bx:[{s:'C',o:'I'},{s:'F',o:'IV'},{s:'G',o:'V'},{s:'C',o:'I'},{cls:'gap'},{s:'G',n:'I'},{s:'C',n:'IV'},{s:'D',n:'V'},{s:'G',n:'I'}],note:'Direct: a cadence in C, then G begins at once. No chord in between belongs to both keys as a connection.'},
+             'F|pivot':{c:[['C',2],['Am',2],['F',2],['C7',2],['F',4]],bx:[{s:'C',o:'I'},{s:'Am',o:'vi'},{s:'F',o:'IV',n:'I in F',cls:'piv'},{s:'C7',n:'V7'},{s:'F',n:'I'}],note:'Pivot: F is IV in C and I in F. After it, C7 and F cadence in the new key.'},
+             'F|direct':{c:[['C',2],['F',2],['G',2],['C',2],null,['F',2],['Bb',2],['C',2],['F',4]],bx:[{s:'C',o:'I'},{s:'F',o:'IV'},{s:'G',o:'V'},{s:'C',o:'I'},{cls:'gap'},{s:'F',n:'I'},{s:'Bb',n:'IV'},{s:'C',n:'V'},{s:'F',n:'I'}],note:'Direct: a cadence in C, then F begins at once, with nothing to prepare it.'} };
+  let heard=lsj('heard',{}); let swbx=null;
+  function swDraw(){ const k=$('swK').value+'|'+$('swM').value, d=SW[k]; swbx=boxes($('swBox'),d.bx); $('swNote').textContent=d.note; }
+  function swTicks(){ $('swTick').innerHTML=['G|pivot','G|direct','F|pivot','F|direct'].map(k=>'<label><input type="checkbox" disabled '+(heard[k]?'checked':'')+'> '+(k[0]==='G'?'G major':'F major')+', '+(k.endsWith('pivot')?'pivot chord':'direct change')+'</label>').join(''); }
+  $('swK').onchange=$('swM').onchange=swDraw; swDraw(); swTicks();
+  $('swPlay').onclick=()=>{ const k=$('swK').value+'|'+$('swM').value, d=SW[k]; heard[k]=true; sav('heard',heard); swTicks(); run(swbx,d.c,76); };
+  $('swStop').onclick=()=>{ T.play([],{}); hi(swbx,-1); };
+  window.swDone=()=>Object.keys(SW).every(k=>heard[k])&&$('ans-switch').value.trim().length>0;
+  /* three ways */
+  document.querySelectorAll('.flip').forEach(f=>f.onclick=()=>{ f.classList.toggle('open'); f.setAttribute('aria-expanded',f.classList.contains('open')); });
+  const ctb=boxes($('ct'),[{s:'C',o:'I'},{s:'Ab',o:'(C is held)'},{s:'Fm',o:'(C is held)'},{s:'Ab',o:'(C is held)'}]);
+  $('hct').onclick=()=>{ T.play([],{}); const c=ac(), t=c.currentTime+.1; T.note('C5',t,8.2,.16); [['C',0],['Ab',2],['Fm',4],['Ab',6]].forEach(([s,o],i)=>{ T.chord(CH[s],t+o,1.9,.2); setTimeout(()=>hi(ctb,i),o*1000+100); }); setTimeout(()=>hi(ctb,-1),8200); };
+  const tdb=boxes($('td'),[{s:'Ab',o:'I'},{s:'Db',o:'IV'},{s:'Eb',o:'V'},{s:'Ab',o:'I'},{cls:'gap'},{s:'Bb',n:'I'},{s:'Eb',n:'IV'},{s:'F',n:'V'},{s:'Bb',n:'I'}]);
+  $('htd').onclick=()=>run(tdb,[['Ab',2],['Db',2],['Eb',2],['Ab',2],null,['Bb',2],['Eb',2],['F',2],['Bb',4]],84);
+  window.pdfExtra=()=>'<h3>Pivot finder</h3><p>G major: '+(fdone.G?'done':'not finished')+'. F major: '+(fdone.F?'done':'not finished')+'.</p>';
+})();
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300010-w27-l1", "title": "Lesson 1 \u00b7 Visit or Move", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false, "selector": "textarea[data-save]"}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300010","tagged":"2026-12-14","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"},{"id":"mo2","state":"MO","label":"Missouri Learning Standards"},{"id":"mo3","state":"MO","label":"Missouri Learning Standards"}],"item":[{"fw":"tx","code":"117.209(c)(1)(B)","role":"teach"}],"blocks":{"visit-or-move":{"hash":"09087930e66e","tags":[{"fw":"tx","code":"117.209(c)(1)(B)","role":"teach"}]},"four-passages":{"hash":"b2f6559dc335","tags":[{"fw":"tx","code":"117.209(c)(1)(B)","role":"teach"}]},"ask-dr-cadence-3":{"hash":"7650cb69297a","tags":[{"fw":"tx","code":"117.209(c)(1)(B)","role":"assess"}]}}}</script>
+</body></html>

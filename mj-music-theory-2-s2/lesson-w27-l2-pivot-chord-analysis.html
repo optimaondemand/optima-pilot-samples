@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 2 · Pivot Chord Analysis</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.btn{font-size:16px}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+.msg{min-height:28px;font-weight:600;color:var(--navy);margin:8px 0}.msg.bad{color:var(--no)}
+.res{background:var(--navy-l);border-radius:10px;padding:10px 14px;margin:8px 0;font-size:17px;min-height:26px}
+.hear{font-size:16px;font-weight:600;line-height:1;font-family:inherit;padding:9px 14px;border-radius:999px;border:2px solid var(--red);background:#fff;color:var(--red);cursor:pointer}
+.hear:hover{background:var(--red-l)}
+.hear.stop{border-color:var(--navy);color:var(--navy)}
+table.t2{border-collapse:collapse;width:100%;margin:8px 0}
+table.t2 th,table.t2 td{border:1.5px solid var(--line);padding:6px 8px;text-align:left;font-size:16px;vertical-align:top}
+table.t2 th{background:var(--navy-l);color:var(--navy)}
+.tw{overflow-x:auto}
+select,input[type=text]{font:inherit;font-size:16px}
+
+.cbs{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;margin:10px 0}
+.cb{min-width:64px;text-align:center;border:2px solid var(--navy);border-radius:12px;background:#fff;padding:8px 8px 6px;transition:background .15s}
+.cb b{display:block;font-size:22px;color:var(--navy)}
+.cb .o,.cb .nw{display:block;font-size:16px;min-height:22px;font-weight:600}
+.cb .o{color:var(--navy)}.cb .nw{color:var(--red)}
+.cb.on{background:var(--red-l);border-color:var(--red)}
+.cb.piv{border:3px solid var(--red);background:var(--red-l)}
+.cb.gap{border:none;background:none;min-width:30px;font-size:30px;color:var(--red);padding:6px 0}
+.dgm{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+@media(max-width:760px){.dgm{grid-template-columns:1fr}}
+.dg{background:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 1px 2px rgba(20,40,75,.08),0 8px 24px rgba(20,40,75,.07);border-top:6px solid var(--navy)}
+.dg.r{border-top-color:var(--red)}
+.dg h4{margin:0 0 6px;color:var(--navy);font-size:19px}
+.sortrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+.sortrow .o button{font-size:16px;font-family:inherit;padding:8px 14px;border-radius:8px;border:1.5px solid var(--line);background:#fff;cursor:pointer}
+.sortrow .o button.right{border-color:var(--ok);background:var(--ok-l)}.sortrow .o button.wrong{border-color:var(--no);background:var(--red-l)}
+.pickgrid{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.pg{font-size:20px;font-weight:700;font-family:inherit;min-width:74px;padding:10px 12px;border-radius:12px;border:2px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer;text-align:center}
+.pg.sel{background:var(--navy);color:#fff}
+.pg.good{border-color:var(--ok);background:var(--ok-l);color:var(--navy)}.pg.bad{border-color:var(--no);background:var(--red-l);color:var(--navy)}
+.pg small{display:block;font-size:16px;font-weight:600}
+.flip{background:#fff;border:2px solid var(--navy);border-radius:14px;padding:12px 14px;cursor:pointer;text-align:left;font-family:inherit;font-size:16px;margin:6px 0;width:100%}
+.flip b{font-size:18px;color:var(--navy)}.flip span{display:none;margin-top:6px}.flip.open span{display:block}
+.flip .tap{color:var(--red);font-weight:600}
+
+.tick label{display:block;margin:6px 0}
+.bars{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+@media(max-width:700px){.bars{grid-template-columns:repeat(2,1fr)}}
+.bar{border:2px solid var(--navy);border-radius:12px;background:#fff;padding:6px 8px;cursor:pointer;font-family:inherit;text-align:left;font-size:16px}
+.bar small{display:block;font-size:16px;color:var(--red);font-weight:700}
+.bar b{font-size:22px;color:var(--navy)}
+.bar.on{background:var(--red-l);border-color:var(--red)}
+.bar.sel{outline:3px solid var(--red)}
+</style></head>
+<body data-lesson="mt2-w27-l2" data-hero="img/w27-hero-mozart-paris.jpg" data-hero-credit="Louis Carrogis Carmontelle, Mozart playing in Paris with his father and sister (detail). Google Art Project, public domain, via Wikimedia Commons.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · M/J MUSIC THEORY 2</div><h1><a href="index.html" title="Back to the semester map">Lesson 2 · Pivot Chord Analysis</a></h1><div class="meta">Week 27 · Modulation · Lesson 2 of 4 · 10 points · about 45 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="The Excerpt">
+<h2>A 16-measure excerpt</h2><div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to distinguish tonicization from modulation using the criteria of duration and cadential commitment.</li><li>I will be able to analyze a pivot chord modulation and label the pivot chord with dual Roman numerals (function in both keys).</li></ul></div><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Today you analyze a short passage written for this page. It has block chords, one chord in each measure, and you can hear any measure or any phrase. Listen before you analyze.</div></div><p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p><p>Each box is one measure in 4/4. Tap a measure to hear its chord and see its notes. The excerpt is not labeled with a key or with Roman numerals. That is your job.</p><div class="bars" id="bars"></div><div class="btnrow"><button class="hear" id="eAll">▶ Hear all 16 measures</button><button class="hear" id="e1">▶ Measures 1 to 4</button><button class="hear" id="e2">▶ Measures 5 to 8</button><button class="hear" id="e3">▶ Measures 9 to 12</button><button class="hear" id="e4">▶ Measures 13 to 16</button><button class="hear stop" id="eStop">■ Stop</button></div><div class="stage" style="background:#fff;border-radius:14px;padding:10px 14px"><b id="barTitle">Tap a measure to see its notes.</b><div id="barStaff"></div></div><div class="act g" data-done="exDone"><span class="num">1</span><h3>Listen first</h3><p>Hear the whole excerpt once, and tap at least four different measures to see their notes. Then go on to Part A.</p><div class="res" id="exOut" aria-live="polite">Not yet: hear the whole excerpt and tap four measures.</div></div><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="A block chord plays all of its notes at the same time instead of one after another.">What is a block chord?</button><button data-a="It is not given on purpose. You will work out where the music is at home by listening to where the chords come to rest.">Why is there no key signature?</button></div><div class="ans"></div></details><div class="next"><button class="btn">Continue to Part A →</button></div>
+</section>
+<section class="tab" data-title="Part A">
+<h2>Part A: visit or move?</h2><p>Does the passage contain a tonicization, a modulation, or both? Identify the measure(s) where the secondary dominant or modulation occurs. If it is a modulation: does the music establish a cadence in the new key? Cite the measure number and the cadence type (authentic, half, etc.). If it is tonicization only: which chord is targeted, and does the music return to the original tonic?</p><div class="act g"><span class="num">2</span><h3>Find the visit</h3><div class="btnrow"><button class="hear" id="a1">▶ Hear measures 5 to 9</button></div><p>In which measure does the music lean toward another chord and then go back to where it started?</p><div class="choice" data-q="q1" data-label="The measure that visits another key" data-ans="Measure 7" data-ok="Yes. The D7 leans toward G, and the passage then goes on in the original key." data-no="Listen for a chord that points somewhere but is followed by the old key again."><button>Measure 3</button><button>Measure 7</button><button>Measure 11</button><button>Measure 15</button></div><h3>Find the move</h3><div class="btnrow"><button class="hear" id="a2">▶ Hear measures 9 to 16</button></div><p>Where does the first cadence in the new key arrive?</p><div class="choice" data-q="q2" data-label="First cadence in the new key" data-ans="Measure 12" data-ok="Yes. D7 to G is an authentic cadence in the new key, and the music stays there." data-no="The cadence in measure 4 and the one in measure 8 are in the old key. Find the first cadence in the new key."><button>Measure 4</button><button>Measure 8</button><button>Measure 12</button><button>Measure 16</button></div><h3>Write your analysis</h3><p>In your own words: does the passage contain a tonicization, a modulation, or both? Give the measure numbers, the target chord of the tonicization, and the cadence type in the new key.</p><textarea id="ans-partA" data-save="partA" data-label="Part A: tonicization, modulation or both, with measure numbers, the target chord and the cadence type" placeholder="The excerpt has... in measure... The target chord is... The cadence in the new key is a(n)... cadence in measure..."></textarea></div><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="An authentic cadence is V to I. A half cadence ends on V. A plagal cadence is IV to I.">What cadence types are there?</button><button data-a="The home key is the chord the music keeps resting on. In the first four measures, listen for where the music feels finished.">How can I tell the home key?</button></div><div class="ans"></div></details><div class="next"><button class="btn">Continue to Part B →</button></div>
+</section>
+<section class="tab" data-title="Part B">
+<h2>Part B: the pivot chord</h2><p>Locate the pivot chord. Write out its notes. Label it with dual Roman numerals: its function in the original key above, its function in the new key below. Write a 2 to 3 sentence explanation of why this chord works as the pivot: what do the two keys have in common at that point?</p><div class="key"><b class="k">HOW TO FIND THE PIVOT</b>(1) Identify where the new key begins (look for the first cadence in the new key or the first chord that only makes sense in the new key). (2) Look just before that point for the last chord that works in both the old and new key. (3) Label it with dual Roman numerals, old key on top and new key below. (4) Continue analysis in the new key from that chord forward.</div><div class="act g"><span class="num">3</span><h3>Find it</h3><div class="btnrow"><button class="hear" id="b1">▶ Hear measures 9 to 12</button></div><p>Which chord is the pivot chord?</p><div class="choice" data-q="q3" data-label="The pivot chord" data-ans="Am in measure 10" data-ok="Yes. D7 in measure 11 is the first chord that only fits the new key, and Am just before it fits both keys." data-no="The pivot is the last chord that fits both keys, just before the first chord that fits only the new key. F has an F natural that G major does not."><button>F in measure 9</button><button>D7 in measure 11</button><button>C in measure 14</button><button>Am in measure 10</button></div><p>Which pair of Roman numerals labels that pivot, old key above and new key below?</p><div class="choice" data-q="q4" data-label="The dual label" data-ans="vi in C = ii in G" data-ok="Yes. A is the sixth note of C major and the second note of G major." data-no="Count up from C and from G to the note A."><button>IV in C = I in G</button><button>vi in C = ii in G</button><button>iii in C = vi in G</button><button>ii in C = vi in G</button></div><h3>Write it out</h3><p>Write the three notes of the pivot chord (letters only, for example C E G).</p><input type="text" data-save="pnotes" data-label="The notes of the pivot chord" placeholder="The notes are..."><p>Write the dual Roman numeral label.</p><input type="text" data-save="plabel" data-label="The dual Roman numeral label of the pivot chord" placeholder="old key on top... new key below..."><p>Why does this chord work as the pivot: what do the two keys have in common at that point?</p><textarea id="ans-pwhy" data-save="pwhy" data-label="Why the pivot works: what the two keys share" placeholder="It works because both keys..."></textarea></div><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="D7 has an F-sharp. C major has no F-sharp, so the D7 only makes sense in G.">What is the first chord only in G?</button><button data-a="Sometimes two chords fit both keys. The pivot you label is the last shared chord before the new key takes over.">Can there be more than one pivot?</button></div><div class="ans"></div></details><div class="next"><button class="btn">Continue to Part C →</button></div>
+</section>
+<section class="tab" data-title="Part C">
+<h2>Part C: smooth or abrupt?</h2><p>Here is a second version of the excerpt. The first eight measures are the same. Version B changes the end. Listen to both and compare how each one moves from C to a new key.</p><div class="dgm"><div class="dg"><h4>Version A</h4><div class="cbs" id="vA"></div><div class="btnrow"><button class="hear" id="pa">▶ Hear version A</button></div></div><div class="dg r"><h4>Version B</h4><div class="cbs" id="vB"></div><div class="btnrow"><button class="hear" id="pb">▶ Hear version B</button></div></div></div><div class="act g"><span class="num">4</span><h3>Compare the two</h3><p>In version B, which measure is the first one in the new key?</p><div class="choice" data-q="q5" data-label="First measure of the new key in version B" data-ans="Measure 13" data-ok="Yes. Measure 12 closes in C with a cadence, and measure 13 starts a whole step higher with no connecting chord." data-no="Find the measure that follows the cadence in C."><button>Measure 9</button><button>Measure 11</button><button>Measure 12</button><button>Measure 13</button></div><p>Which version uses a pivot chord, and which changes key directly? How can you tell from the chords? What does each one do to the feeling?</p><textarea id="ans-partC" data-save="partC" data-label="Part C: which version uses a pivot and which is direct, how I can tell, and what each does to the feeling" placeholder="Version A uses... Version B..."></textarea></div><div class="act"><span class="num">5</span><h3>Before you turn in</h3><div class="checklist"><label><input type="checkbox"> I answered every check.</label><label><input type="checkbox"> I listened to the excerpt and tapped four measures.</label><label><input type="checkbox"> I wrote my analysis for Part A.</label><label><input type="checkbox"> I labeled the pivot chord for Part B.</label><label><input type="checkbox"> I compared the two versions in Part C.</label></div><p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p><p><label><b>Your name</b> <input type="text" data-save="name" placeholder="First and last name"></label></p>
+    <button class="btn green" id="pdfBtn">📄 Save my PDF</button></div><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>You told a visit from a move, found the chord that carries the music across, and heard the difference between a pivot and a direct change.</div></div>
+</section>
+</main>
+<footer>M/J Music Theory 2 · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="theory.js"></script>
+<script src="deco.js"></script>
+<script>
+const CH={ C:['C3','G3','C4','E4'], F:['F3','A3','C4','F4'], G:['G3','B3','D4','G4'], Am:['A2','E3','A3','C4'], Dm:['D3','A3','D4','F4'],
+    D7:['D3','A3','C4','F#4'], D:['D3','A3','D4','F#4'], A:['A2','E3','A3','C#4'], Bb:['Bb2','F3','Bb3','D4'], C7:['C3','G3','Bb3','E4'], Em:['E3','G3','B3','E4'],
+    Ab:['Ab2','Eb3','Ab3','C4'], Db:['Db3','Ab3','Db4','F4'], Eb:['Eb3','Bb3','Eb4','G4'], Fm:['F3','Ab3','C4','F4'], E:['E3','B3','E4','G#4'], B7:['B2','F#3','A3','D#4'], B:['B2','F#3','B3','D#4'], Gb:['Gb3','Bb3','Db4','Gb4'] };
+  function chordSeq(list,bpm,onc,onend){ T.play(list.map(x=>x==null?[null,1]:[CH[x[0]],x[1]]),{bpm:bpm,onnote:i=>onc&&onc(i),onend:onend}); }
+
+(function(){
+  const P=LID+':';
+  const $=id=>document.getElementById(id);
+  const lsj=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(P+k));return v==null?d:v}catch(e){return d}};
+  const sav=(k,v)=>localStorage.setItem(P+k,JSON.stringify(v));
+  document.addEventListener('tabshow',()=>{ T.play([],{}); });
+  const A=['C','F','G','C','C','Am','D7','G','F','Am','D7','G','G','C','D7','G'];
+  const BV=['C','F','G','C','C','Am','D7','G','C','F','G','C','D','G','A','D'];
+  const bars=$('bars'); const bb=[]; let sel=-1, tapped=new Set(lsj('tapped',[])), allHeard=lsj('allheard',false);
+  A.forEach((c,i)=>{ const b=document.createElement('button'); b.type='button'; b.className='bar'; b.innerHTML='<small>Measure '+(i+1)+'</small><b>'+c+'</b>'; b.setAttribute('aria-label','Measure '+(i+1)+', chord '+c);
+    b.onclick=()=>{ T.play([],{}); T.chord(CH[c],0,2.2,.25); bb.forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); $('barTitle').textContent='Measure '+(i+1)+': '+c+', notes '+CH[c].map(n=>n.replace(/\d/,'')).filter((n,k,a)=>a.indexOf(n)===k).join(' ');
+      T.staff($('barStaff'),[{n:CH[c],beats:4,whole:true,open:true}],{clef:'bass',click:false,dx:90,alt:'The chord of measure '+(i+1)+' on a staff'}); tapped.add(i); sav('tapped',[...tapped]); exCheck(); };
+    bars.appendChild(b); bb.push(b); });
+  function hiBar(i){ bb.forEach((x,k)=>x.classList.toggle('on',k===i)); }
+  function playBars(from,to,bpm,whole){ T.play([],{}); const list=A.slice(from,to).map(c=>[CH[c],4]); T.play(list,{bpm:bpm||96,onnote:i=>hiBar(from+i),onend:()=>{ hiBar(-1); if(whole){ allHeard=true; sav('allheard',true); exCheck(); } }}); }
+  $('eAll').onclick=()=>playBars(0,16,96,true); $('e1').onclick=()=>playBars(0,4); $('e2').onclick=()=>playBars(4,8); $('e3').onclick=()=>playBars(8,12); $('e4').onclick=()=>playBars(12,16);
+  $('eStop').onclick=()=>{ T.play([],{}); hiBar(-1); };
+  function exCheck(){ const ok=allHeard&&tapped.size>=4; $('exOut').textContent=ok?'Done. You have heard the excerpt and looked at the notes.':('Not yet: '+(allHeard?'':'hear the whole excerpt; ')+(tapped.size>=4?'':'tap '+(4-tapped.size)+' more measure'+((4-tapped.size)>1?'s':'')+'.')); }
+  exCheck(); window.exDone=()=>allHeard&&tapped.size>=4;
+  $('a1').onclick=()=>playBars(4,9); $('a2').onclick=()=>playBars(8,16); $('b1').onclick=()=>playBars(8,12);
+  function mini(el,list,gapAt){ el.innerHTML=''; const out=[]; list.forEach((c,i)=>{ const d=document.createElement('div'); d.className='cb'; d.innerHTML='<b>'+c+'</b><span class="o">m. '+(i+1)+'</span>'; el.appendChild(d); out.push(d); }); return out; }
+  const mA=mini($('vA'),A), mB=mini($('vB'),BV);
+  function runV(list,m){ T.play([],{}); T.play(list.map(c=>[CH[c],4]),{bpm:96,onnote:i=>m.forEach((x,k)=>x.classList.toggle('on',k===i)),onend:()=>m.forEach(x=>x.classList.remove('on'))}); }
+  $('pa').onclick=()=>runV(A,mA); $('pb').onclick=()=>runV(BV,mB);
+  window.pdfExtra=()=>'<h3>The excerpt (measures 1 to 16)</h3><p>'+A.map((c,i)=>(i+1)+' '+c).join(' | ')+'</p>';
+})();
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300010-w27-l2", "title": "Lesson 2 \u00b7 Pivot Chord Analysis", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false, "selector": "textarea[data-save]"}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300010","tagged":"2026-12-14","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"},{"id":"mo2","state":"MO","label":"Missouri Learning Standards"},{"id":"mo3","state":"MO","label":"Missouri Learning Standards"}],"item":[{"fw":"tx","code":"117.209(c)(1)(B)","role":"assess"}],"blocks":{"ask-dr-cadence-2":{"hash":"5cc3aea5fb99","tags":[{"fw":"tx","code":"117.209(c)(1)(B)","role":"teach"}]},"find-it":{"hash":"a61c61fe9b34","tags":[{"fw":"tx","code":"117.209(c)(1)(B)","role":"assess"}]}}}</script>
+</body></html>

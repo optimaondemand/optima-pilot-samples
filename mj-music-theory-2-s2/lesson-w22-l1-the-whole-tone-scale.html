@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 1 · The Whole-Tone Scale</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.btn{font-size:16px}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+.msg{min-height:26px;font-weight:600;color:var(--navy);margin:8px 0;font-size:17px}.msg.bad{color:var(--no)}
+.fig img{max-height:420px;width:auto;max-width:100%;display:block;margin:0 auto}
+.stage{background:linear-gradient(135deg,#fff,#f1f3fb);border-radius:14px;padding:14px 16px;margin:10px 0}
+.tbl{width:100%;border-collapse:collapse;font-size:17px;margin:10px 0}
+.tbl th{background:var(--navy);color:#fff;text-align:left;padding:8px 12px}
+.tbl td{padding:8px 12px;border-bottom:1px solid var(--line)}
+.tbl tr:nth-child(even) td{background:#f4efe2}
+.chip{display:inline-block;font:600 17px/1 inherit;padding:8px 12px;border-radius:999px;border:2px solid var(--navy);background:#fff;color:var(--navy);margin:3px}
+.chip.r{border-color:var(--red);color:var(--red)}
+.fc{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;margin:10px 0}
+.fc .q{font-weight:700;color:var(--navy)}
+.fc input[type=text]{width:100%;margin:6px 0}
+.fc .back{display:none;background:var(--navy-l);border-radius:10px;padding:8px 12px;margin-top:8px;font-size:17px}
+.fc.open .back{display:block}
+.rowb{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+.rowb select,.rowb input[type=text]{font:600 17px/1.2 inherit;padding:8px;border-radius:8px;border:2px solid var(--line);background:#fff}
+.rowb input.ok,select.ok{border-color:var(--ok);background:var(--ok-l)}
+.rowb input.bad,select.bad{border-color:var(--no)}
+@media(max-width:760px){.rowb input[type=text]{width:96px}}
+.wr select,.sortrow select,.build select{font:600 17px/1.2 inherit;padding:8px;border-radius:8px;border:2px solid var(--line);background:#fff}
+.wr select.ok,.sortrow select.ok{border-color:var(--ok);background:var(--ok-l)}.wr select.bad,.sortrow select.bad{border-color:var(--no)}
+.kbw{max-width:760px}
+.build .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.build .row b{min-width:150px}
+.build input[type=text]{width:76px;text-align:center}
+.cols{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0}
+.cols span{padding:4px 10px;border-radius:999px;font-weight:700;font-size:16px}
+.cols .a{background:var(--red-l);color:var(--red);border:2px solid var(--red)}
+.cols .b{background:var(--navy-l);color:var(--navy);border:2px solid var(--navy)}
+</style></head>
+<body data-lesson="mt2-w22-l1" data-hero="img/w22-hero-debussy.jpg" data-hero-credit="Photo: Atelier Nadar, Claude Debussy, between 1890 and 1910, Bibliothèque nationale de France (Gallica), via Wikimedia Commons. Public domain.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · M/J MUSIC THEORY 2</div><h1><a href="index.html" title="Back to the semester map">Lesson 1 · The Whole-Tone Scale</a></h1><div class="meta">Week 22 · Whole-Tone and Octatonic Collections · Lesson 1 of 3 · 10 points · about 40 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Start Here">
+<h2>Week 22: music that floats</h2><div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to build a whole-tone scale from any starting note.</li><li>I will be able to explain why a scale with no half steps has no leading tone.</li><li>I will be able to name the two whole-tone collections and the triad they make.</li></ul></div><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Most music you know leans toward a home note. Today we take away the lean. Press play, listen to a scale made only of whole steps, and notice what your ear is waiting for.</div></div><p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p><h3>Today's focus</h3><p><b>What happens to music when harmony stops relying on the pull of the dominant toward the tonic?</b></p><p>Tonal music is organized around keys, scales, and chords that move toward or away from a home pitch. Two collections, the whole-tone scale and the octatonic (diminished) scale, are built differently. They divide the octave into equal slices, which means there is no unique leading tone and no single note that serves as the inevitable home. Today you build both collections, study their symmetrical structure, and look at how Debussy and Stravinsky used them.</p><div class="act"><span class="num">1</span><h3>Your name</h3><input type="text" data-save="name" placeholder="First and last name"></div><div class="act g"><span class="num">2</span><h3>First instinct</h3><p><b>What do you expect music to feel like when harmony avoids the familiar dominant-to-tonic pull?</b> Write 2-3 sentences of your first instinct. No wrong answer yet.</p><textarea id="ans-instinct" data-save="instinct" data-label="My first instinct: what music feels like when harmony avoids the dominant-to-tonic pull" placeholder="I think it would feel..."></textarea><p>How familiar are you with scales that use non-standard step patterns (like whole-tone or diminished scales)?</p><select data-save="conf1" data-label="Familiarity at the start: whole-tone and diminished scales (1 to 5)"><option value="">Choose 1 to 5</option><option>1 · not at all</option><option>2</option><option>3</option><option>4</option><option>5 · very familiar</option></select></div><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="The dominant is the chord built on the fifth note of a key. The tonic is the home chord. In most music the dominant pulls toward the tonic like a ball rolling downhill.">What does dominant-to-tonic mean?</button><button data-a="Both. Composers such as Debussy built whole pieces from this scale. Later in this week you will hear a few bars of his music.">Is this real music or just a scale?</button><button data-a="No. The page makes every sound in your browser, so nothing here is a recording.">Is the sound made by real instruments?</button></div><div class="ans"></div></details>
+<div class="next"><button class="btn">Continue to The Whole-Tone Scale →</button></div>
+</section>
+<section class="tab" data-title="Six Equal Steps">
+<h2>Part 1 · The whole-tone scale</h2><p>A whole-tone scale is built entirely from whole steps: every note to the next is exactly a major second (M2). There are no half steps anywhere. The result is a scale of six pitches that divides the octave into six equal slices. Because all the intervals are the same size, the scale sounds floating and directionless. Claude Debussy used it to create harmonies that shimmer without moving anywhere in particular.</p><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Here is the scale that starts on C. Click any note to hear it, or press the play button to hear all six climb. Count the steps. Every one is the same size.</div></div><div id="stWT"></div><div class="rowb"><span class="chip">W</span><span class="chip">W</span><span class="chip">W</span><span class="chip">W</span><span class="chip">W</span><span class="chip">W</span><span style="font-size:17px">six whole steps, back to C</span></div><div class="btnrow"><button class="btn green" id="wtPlay">▶ Play the whole-tone scale on C</button></div><div class="kbw" id="kbWT"></div><div class="key"><b class="k">LOOK CLOSELY</b>G♯ to B♭ looks like a bigger step on the staff because of how the notes are spelled, but it sounds like a whole step. On the keyboard it is two keys over, the same as every other step.</div><p><b>Symmetry:</b> The whole-tone scale divides the octave into <b>6 equal major second slices</b>. Each slice is the same size, so the pattern repeats at every M2 interval. Transpose the scale up a whole step and you get the same six pitches in a different order.</p><div class="act g"><span class="num">3</span><h3>Hear every step</h3><p>Press the button, then click the six notes on the keyboard from the left one, C, to the right, skipping every other key. Each time you skip exactly one key.</p><div class="btnrow"><button class="btn" id="wtSkip">▶ Hear it skip one key at a time</button></div><p>All six intervals are whole steps. In your own words, what do you notice about how the scale sounds going up?</p><textarea id="ans-wt-hear" data-save="wthear" data-label="What I notice about how the whole-tone scale sounds" placeholder="It sounds..."></textarea></div><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="Whole tone is another name for a whole step. Every step of the scale is a whole step.">Why is it called whole-tone?</button><button data-a="On the keyboard they are two keys apart, the same distance as C to D. The spelling changes how it looks on the staff, not how it sounds.">Why does G-sharp to B-flat count as a whole step?</button></div><div class="ans"></div></details>
+<div class="next"><button class="btn">Continue to No Pull →</button></div>
+</section>
+<section class="tab" data-title="No Pull">
+<h2>No pull, no home</h2><p>Notice what is missing: no half steps means no leading tone, no dominant-tonic pull, and no perfect fourth or fifth. Because the scale is made entirely of equal M2 intervals, every pitch in it could feel like the tonic. The harmony floats.</p><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Your ear knows a major scale is heading home, because the seventh note sits a half step below the top. Hear it first, then the whole-tone scale. Listen for the lean.</div></div><div class="act g"><span class="num">4</span><h3>Lean or float?</h3><p>Press both buttons and listen to how each one ends.</p><div class="btnrow"><button class="btn" id="hMaj">▶ Scale A</button><button class="btn" id="hWT">▶ Scale B</button></div><p>Which scale is the whole-tone scale?</p><div class="choice" data-q="hear1" data-label="Which scale is whole-tone (hearing)" data-ans="Scale B" data-ok="Yes. Scale A is the major scale, which ends with a half step that leans to the top note. Scale B has no half steps, so it never leans." data-no="Listen to the last two notes of each scale. Which one sounds like it is stepping into a home note?"><button>Scale A</button><button>Scale B</button><button>Neither one</button><button>Both of them</button></div></div><h2>Only two exist</h2><p><b>Only two whole-tone scales exist.</b> Every pitch in the chromatic scale belongs to either the C whole-tone collection (C-D-E-F♯-G♯-B♭) or the C♯ whole-tone collection (C♯-D♯-F-G-A-B). Every pitch belongs to one of these two groups. Any starting pitch you choose will land you in one of these two groups.</p><div class="cols"><span class="a">Red keys: the C collection</span><span class="b">Navy keys: the C♯ collection</span></div><div class="kbw" id="kbTwo"></div><div class="btnrow"><button class="btn" id="pC">▶ Hear the C collection</button><button class="btn" id="pCs">▶ Hear the C♯ collection</button></div><div class="act g"><span class="num">5</span><h3>Where does my note land?</h3><p>Pick any starting note. The page lights its collection and plays the scale.</p><div class="rowb"><label for="startSel"><b>Starting note:</b></label><select id="startSel"></select><button class="btn green" id="startGo">▶ Light it and play</button></div><div class="msg" id="startMsg" aria-live="polite"></div><p>Try at least four different starting notes. Which two collections did you find?</p><textarea id="ans-two" data-save="two" data-label="The two whole-tone collections I found, and what I noticed" placeholder="I found..."></textarea></div><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="No. There are only two different whole-tone collections. Every starting note belongs to one of them.">Do I have to learn all 12 scales?</button><button data-a="No. Count the half steps between any two notes of the scale. You will never find seven.">Is there a perfect fifth anywhere?</button></div><div class="ans"></div></details>
+<div class="next"><button class="btn">Continue to Whole-Tone Triads →</button></div>
+</section>
+<section class="tab" data-title="Whole-Tone Triads">
+<h2>The chord this scale makes</h2><p>The scale generates only augmented triads because stacking two major thirds (which are also two whole steps each) always produces an augmented fifth. No perfect fourths or fifths appear anywhere in the scale.</p><div class="btnrow"><div id="stAug1"></div><div id="stAug2"></div></div><div class="btnrow"><button class="btn" id="aug1">▶ C-E-G♯</button><button class="btn" id="aug2">▶ D-F♯-A♯</button></div><div class="key"><b class="k">KEY IDEA</b>Each augmented triad is two major thirds stacked, so it divides the octave into three equal slices. It sounds just as unsettled as the scale it came from.</div><div class="act g"><span class="num">6</span><h3>Which collection?</h3><p>Both triads above come from the same collection. Here is a third augmented triad.</p><p>The augmented triad E-G♯-B♯ (B♯ sounds as C) belongs to which whole-tone collection?</p><div class="choice" data-q="a3" data-label="Collection of the augmented triad E G♯ B♯" data-ans="The C collection" data-ok="Yes. E, G♯ and B♯ are all on the red keys, because B♯ is the same key as C. It uses the same notes as C-E-G♯, in a different order." data-no="Look for E, G♯ and B♯ (the same key as C) on the keyboard. Which color are they?"><button>The C♯ collection</button><button>The C collection</button><button>Neither one</button><button>Both of them</button></div></div><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="Both of its intervals are the same size, so no note acts as a root that the other two lean on.">Why does the triad sound unsettled?</button></div><div class="ans"></div></details>
+<div class="next"><button class="btn">Continue to Build Your Own →</button></div>
+</section>
+<section class="tab" data-title="Build Your Own">
+<h2>Build a whole-tone scale from any note</h2><p>Each row gives you a starting note. Type the next five notes going up by whole steps. Use # and b for sharps and flats. Either spelling of the same sound is fine.</p><div class="act g" data-done="buildDone"><span class="num">7</span><h3>Three scales</h3><div class="build" id="build"></div><div class="btnrow"><button class="btn green" id="bChk">Check my scales</button></div><div class="msg" id="bMsg" aria-live="polite"></div></div><div class="act g"><span class="num">8</span><h3>Which collection?</h3><p>For each scale you built, which collection does it belong to, the C collection or the C♯ collection? Write one sentence and say how you know.</p><textarea id="ans-which" data-save="which" data-label="Which collection each of my three scales belongs to" placeholder="The scale on E belongs to... because..."></textarea></div>
+<div class="next"><button class="btn">Continue to Graded Checks →</button></div>
+</section>
+<section class="tab" data-title="Graded Checks">
+<h2>Graded checks and turn in</h2><div class="act g"><span class="num">9</span><h3>Graded checks</h3><p>Think through each one before tapping an answer. Your first answer counts the most.</p><p>The whole-tone scale contains how many notes?</p><div class="choice" data-q="ck1" data-label="Check it 1" data-ans="6" data-ok="Yes. Six notes, all a whole step apart." data-no="Count the notes in the staff above."><button>5</button><button>7</button><button>6</button><button>8</button></div><p>A whole-tone scale generates which type of triad?</p><div class="choice" data-q="ck3" data-label="Check it 3" data-ans="augmented triads" data-ok="Yes. Two stacked major thirds make an augmented triad." data-no="Look at the triads on the Whole-Tone Triads tab."><button>diminished triads</button><button>minor triads</button><button>major triads</button><button>augmented triads</button></div><p>The whole-tone scale is built entirely of:</p><div class="choice" data-q="q1" data-label="The whole-tone scale is built of" data-ans="whole steps" data-ok="Yes. Every step is a major second." data-no="Count the keys between neighboring notes in the scale."><button>half steps</button><button>minor thirds</button><button>whole steps</button><button>perfect fourths</button></div><p>How many notes does a whole-tone scale contain?</p><div class="choice" data-q="q2" data-label="Notes in a whole-tone scale" data-ans="6" data-ok="Yes: six pitches, six equal slices of the octave." data-no="Count the notes on the staff before the C repeats."><button>8</button><button>5</button><button>7</button><button>6</button></div><p>How many unique transpositions of the whole-tone scale exist?</p><div class="choice" data-q="q3" data-label="Transpositions of the whole-tone scale" data-ans="2" data-ok="Yes. Only two exist: the C collection and the C♯ collection." data-no="Look at the red and navy keys. Every key is one color or the other."><button>6</button><button>3</button><button>2</button><button>4</button></div><p>The whole-tone scale generates which type of triad?</p><div class="choice" data-q="q4" data-label="Triad from the whole-tone scale" data-ans="augmented triads" data-ok="Yes. Two major thirds stacked make an augmented triad." data-no="Stack two intervals of two whole steps each."><button>minor triads</button><button>diminished triads</button><button>augmented triads</button><button>major triads</button></div><p>Which set of notes is a whole-tone scale starting on D?</p><div class="choice" data-q="x1" data-label="Whole-tone scale on D" data-ans="D E F♯ G♯ A♯ C" data-ok="Yes. Every step is two keys apart, and the last note, C, is a whole step below the D that starts the scale again." data-no="Check each step. Every step must be a whole step, with no half steps."><button>D E F♯ G♯ A♯ C</button><button>D E F G A B</button><button>D E♭ F G A♭ B</button><button>D E F♯ G♯ B♭ C♯</button></div><p>Press each button and listen. Which scale has no half steps in it?</p><div class="btnrow"><button class="btn" data-sc="0">▶ Scale A</button><button class="btn" data-sc="1">▶ Scale B</button><button class="btn" data-sc="2">▶ Scale C</button><button class="btn" data-sc="3">▶ Scale D</button></div><div class="choice" data-q="x2" data-label="Which scale has no half steps (hearing)" data-ans="Scale C" data-ok="Yes. Scale C is a whole-tone scale. Every step is the same size." data-no="Listen again. The whole-tone scale is the one that never leans toward a note."><button>Scale A</button><button>Scale B</button><button>Scale C</button><button>Scale D</button></div></div><div class="act"><span class="num">10</span><h3>Before you turn in</h3><div class="checklist"><label><input type="checkbox"> I built three whole-tone scales and the page checked them.</label><label><input type="checkbox"> I heard the major scale and the whole-tone scale side by side.</label><label><input type="checkbox"> I answered every graded check.</label></div><p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p><button class="btn green" id="pdfBtn">📄 Save my PDF</button></div><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Six equal steps, no leaning, only two collections. You can now build the scale Debussy reached for when he wanted harmony to shimmer.</div></div>
+
+</section>
+</main>
+<footer>M/J Music Theory 2 · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="theory.js"></script>
+<script src="deco.js"></script>
+<script>
+(function(){
+const P="mt2-w22-l1:";
+const $=id=>document.getElementById(id);
+const lsj=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(P+k));return v==null?d:v}catch(e){return d}};
+const sav=(k,v)=>localStorage.setItem(P+k,JSON.stringify(v));
+const pc=n=>n.replace(/-?\d$/,'');
+const NAMES=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+const FLATS=['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'];
+const pcOf=s=>{const m=/^([A-Ga-g])([#b\u266f\u266d]?)/.exec(s.trim());if(!m)return null;return ({C:0,D:2,E:4,F:5,G:7,A:9,B:11}[m[1].toUpperCase()]+({'#':1,'\u266f':1,'b':-1,'\u266d':-1,'':0}[m[2]])+12)%12;};
+const pretty=n=>n.replace(/\d+$/,'').replace('#','\u266f').replace(/^([A-G])b/,'$1\u266d');
+/* play ascending pitch classes from a start midi */
+function ascend(pcs,startMidi){const out=[];let m=startMidi;out.push(m);for(let i=1;i<pcs.length;i++){let d=((pcs[i]-pcs[i-1])%12+12)%12;if(d===0)d=12;m+=d;out.push(m);}return out;}
+function playMidis(ms,bpm,voice){return T.play(ms.map(m=>[T.name(m),1]),{bpm:bpm||110,voice:voice});}
+/* flip cards: type a guess first, then show the answer */
+document.querySelectorAll('.fc').forEach(c=>{const i=c.querySelector('input'),b=c.querySelector('button');
+  i.addEventListener('input',()=>{b.disabled=!i.value.trim();});b.disabled=!i.value.trim();
+  b.onclick=()=>{c.classList.add('open');};});
+document.addEventListener('tabshow',()=>{try{T.play([],{})}catch(e){}});
+
+
+const WT=['C4','D4','E4','F#4','G#4','Bb4','C5'];
+const st=T.staff('#stWT',WT,{labels:['C','D','E','F♯','G♯','B♭','C']});
+const kbw=T.keyboard('#kbWT',{from:'C4',to:'C5',flats:false});
+kbw.hi(['C4','D4','E4','F#4','G#4','A#4','C5'],'a');
+$('wtPlay').onclick=()=>st.play({bpm:96});
+$('wtSkip').onclick=()=>{ T.play(WT.map(n=>[n,1]),{bpm:84,onnote:i=>{kbw.clear();kbw.hi(WT[i].replace('Bb','A#'),'a');},onend:()=>kbw.clear()}); };
+const MAJ=['C4','D4','E4','F4','G4','A4','B4','C5'];
+$('hMaj').onclick=()=>T.play(MAJ.map(n=>[n,1]),{bpm:96});
+$('hWT').onclick=()=>T.play(WT.map(n=>[n,1]),{bpm:96});
+const kb2=T.keyboard('#kbTwo',{from:'C4',to:'B4'});
+const CA=[0,2,4,6,8,10];
+const colA=[],colB=[];for(let m=60;m<72;m++)((CA.includes(m%12))?colA:colB).push(T.name(m));
+kb2.hi(colA,'a');kb2.hi(colB,'b');
+const seq=(pcs,start)=>ascend(pcs,start).map(m=>[T.name(m),1]);
+$('pC').onclick=()=>T.play(seq([0,2,4,6,8,10,0],60),{bpm:96});
+$('pCs').onclick=()=>T.play(seq([1,3,5,7,9,11,1],61),{bpm:96});
+const sel=$('startSel');NAMES.forEach((n,i)=>{const o=document.createElement('option');o.value=i;o.textContent=pretty(n);sel.appendChild(o);});
+const NM=NAMES.slice();NM[10]='Bb';
+$('startGo').onclick=()=>{const s=+sel.value,inA=(s%2===0);const pcs=[0,2,4,6,8,10,0].map(x=>(s+x)%12);
+  $('startMsg').textContent=pretty(NAMES[s])+' is in the '+(inA?'C':'C♯')+' collection. Its scale: '+pcs.slice(0,6).map(x=>pretty(NM[x])).join(' ')+'.';
+  T.play(seq(pcs,60+s),{bpm:96});};
+/* augmented triads */
+const a1=T.staff('#stAug1',[['C4','E4','G#4']],{labels:['C aug']}),a2=T.staff('#stAug2',[['D4','F#4','A#4']],{labels:['D aug']});
+$('aug1').onclick=()=>T.play([[['C4','E4','G#4'],2]],{bpm:60,voice:'organ'});
+$('aug2').onclick=()=>T.play([[['D4','F#4','A#4'],2]],{bpm:60,voice:'organ'});
+/* build rows */
+const ROWS=[['E',4],['Bb',10],['F#',6]];let okRows=lsj('okrows',[false,false,false]);
+const bd=$('build');
+ROWS.forEach((r,ri)=>{const d=document.createElement('div');d.className='row';d.innerHTML='<b>Start on '+pretty(r[0]+'4')+':</b><span class="chip r">'+pretty(r[0]+'4')+'</span>';
+  for(let k=0;k<5;k++){const i=document.createElement('input');i.type='text';i.setAttribute('aria-label','Note '+(k+2)+' of scale '+(ri+1));i.value=(lsj('r'+ri,['','','','',''])[k])||'';i.oninput=()=>{const a=lsj('r'+ri,['','','','','']);a[k]=i.value;sav('r'+ri,a);okRows[ri]=false;sav('okrows',okRows);i.className='';};d.appendChild(i);}
+  const b=document.createElement('button');b.className='btn ghost';b.textContent='▶ Hear mine';b.onclick=()=>{const a=[r[0]].concat([...d.querySelectorAll('input')].map(x=>x.value));const pcs=a.map(pcOf);if(pcs.includes(null)){$('bMsg').textContent='Fill in every note first.';$('bMsg').className='msg bad';return;}T.play(ascend(pcs,60+ROWS[ri][1]%12+0).map(m=>[T.name(m),1]),{bpm:96});};d.appendChild(b);bd.appendChild(d);});
+$('bChk').onclick=()=>{const bad=[];ROWS.forEach((r,ri)=>{const d=bd.children[ri],ins=[...d.querySelectorAll('input')],s=pcOf(r[0]);let ok=true;ins.forEach((x,k)=>{const want=(s+2*(k+1))%12,got=pcOf(x.value);const g=(got===want);x.className=g?'ok':'bad';if(!g)ok=false;});okRows[ri]=ok;if(!ok)bad.push(ri+1);});sav('okrows',okRows);
+  const m=$('bMsg');if(!bad.length){m.className='msg';m.textContent='All three are correct. Each step is a whole step.';chime();}else{m.className='msg bad';m.textContent='Check scale'+(bad.length>1?'s ':' ')+bad.join(' and ')+'. Every note is a whole step (two keys) above the one before it.';}};
+window.buildDone=()=>okRows.every(Boolean);
+/* hearing item */
+const SCS=[['D4','E4','F#4','G4','A4','B4','C#5','D5'],['A3','B3','C4','D4','E4','F4','G4','A4'],['E4','F#4','G#4','A#4','C5','D5','E5'],['G3','A3','Bb3','C4','D4','Eb4','F4','G4']];
+document.querySelectorAll('[data-sc]').forEach(b=>b.onclick=()=>T.play(SCS[+b.dataset.sc].map(n=>[n,1]),{bpm:104}));
+const lstSt=()=>({p:1,r:ROWS.map((r,ri)=>{const a=[r[0]].concat([...bd.children[ri].querySelectorAll('input')].map(x=>x.value)).map(pcOf);return a.includes(null)?0:a;})});
+const lstBody=s=>'<p>'+s.r.map((a,ri)=>a?(a.map(x=>pretty(NAMES[x])).join(' ')):'(not finished)').join('<br>')+'</p>';
+const lstPlay=s=>{const q=[];s.r.forEach((a,ri)=>{if(a){ascend(a,60+ROWS[ri][1]%12).forEach(m=>q.push([T.name(m),1]));q.push([null,1]);}});T.play(q,{bpm:96});};
+window.pdfExtra=()=>'<h3>My whole-tone scales</h3><p>'+ROWS.map((r,ri)=>pretty(r[0]+'4')+' '+(lsj('r'+ri,[])||[]).join(' ')).join('<br>')+'</p>'+LISTEN.link(lstSt(),'Hear my whole-tone scales');
+{const s=LISTEN.state();if(s&&s.p===1)LISTEN.panel('Whole-tone scales a student built',lstBody(s),()=>lstPlay(s),()=>T.play([],{}));}
+{const b=$('pdfBtn');if(b&&!document.getElementById('lstLine'))b.insertAdjacentHTML('afterend','<p id="lstLine">Your PDF includes a link your teacher can use to hear your piece.</p>');}
+
+
+})();
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300010-w22-l1", "title": "Lesson 1 \u00b7 The Whole-Tone Scale", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false, "selector": "textarea[data-save]"}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300010","tagged":"2026-12-14","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"},{"id":"mo2","state":"MO","label":"Missouri Learning Standards"},{"id":"mo3","state":"MO","label":"Missouri Learning Standards"}],"item":[{"fw":"tx","code":"117.209(c)(1)(B)","role":"assess"}],"blocks":{"ask-dr-cadence":{"hash":"126a731d013a","tags":[{"fw":"tx","code":"117.209(c)(1)(B)","role":"teach"}]},"ask-dr-cadence-4":{"hash":"903a4b7db938","tags":[{"fw":"tx","code":"117.209(c)(1)(B)","role":"practice"}]},"graded-checks-and-turn-in":{"hash":"5cf1a64aa04c","tags":[{"fw":"tx","code":"117.209(c)(1)(B)","role":"assess"}]}}}</script>
+</body></html>

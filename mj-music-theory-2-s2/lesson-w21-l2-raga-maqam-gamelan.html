@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 2 · Raga, Maqam, and Gamelan</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.btn{font-size:16px}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+.msg{min-height:28px;font-weight:600;color:var(--navy);margin:8px 0}.msg.bad{color:var(--no)}
+select.sm,.btnrow select{font:inherit;font-size:16px;padding:6px;border-radius:8px;border:2px solid var(--line)}
+.g12{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.g12 .bar{border:2px solid var(--navy);border-radius:10px;padding:8px 4px;text-align:center;background:#fff;min-height:84px}
+.g12 .bar small{display:block;font-size:16px;color:var(--muted)}
+.g12 .bar b{display:block;font-size:22px;color:var(--navy)}
+.g12 .bar.I{background:var(--navy-l)}
+.g12 .bar.IV{background:var(--red-l);border-color:var(--red)}.g12 .bar.IV b{color:var(--red)}
+.g12 .bar.V{background:var(--red);border-color:var(--red)}.g12 .bar.V b,.g12 .bar.V small{color:#fff}
+.g12 .bar.ii{background:#fff;border-color:var(--red);border-style:dashed}
+.g12 .bar.sub{outline:4px solid var(--red);outline-offset:1px}
+.g12 .bar.now{box-shadow:0 0 0 5px #f0a43a}
+@media(max-width:600px){.g12{grid-template-columns:repeat(2,1fr)}}
+
+table.cmp{border-collapse:collapse;width:100%;margin:12px 0;font-size:16px;background:#fff}
+table.cmp th,table.cmp td{border:2px solid var(--line);padding:10px;text-align:left;vertical-align:top}
+table.cmp th{background:var(--navy);color:#fff}
+table.cmp td:first-child{font-weight:700;color:var(--navy);background:var(--navy-l)}
+.ruler{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-width:720px;margin:14px 0}
+.ruler button{font:inherit;font-size:18px;font-weight:800;padding:14px 4px;border-radius:12px;border:2px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer}
+.ruler button.q{border-color:var(--red);color:var(--red)}
+.ruler button small{display:block;font-size:16px;font-weight:600;color:var(--muted)}
+.ruler button.now{background:#f0a43a;color:#14284b}
+.rbrace{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-width:720px;font-size:16px;color:var(--muted);text-align:center}
+.rbrace span{grid-column:span 2;border-top:3px solid var(--navy);padding-top:4px;margin:0 8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.opts button{font:inherit;font-size:16px;padding:8px 14px;border-radius:999px;border:2px solid var(--line);background:#fff;cursor:pointer}
+.opts button.on{border-color:var(--red);background:var(--red-l);font-weight:700}
+.refl{display:grid;gap:8px;margin:10px 0}
+.refl button{font:inherit;font-size:16px;text-align:left;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:#fff;cursor:pointer}
+.refl button.on{border-color:var(--navy);background:var(--navy-l)}
+.reflfb{border-left:5px solid var(--red);background:var(--red-l);padding:10px 14px;border-radius:8px;margin:8px 0;min-height:24px}
+.stage{position:relative;overflow:hidden;border-radius:16px;padding:18px;background:#14161c;color:#f1ede3;margin:12px 0}
+.stage>*{position:relative}.stage h3{color:#f0a43a;margin-top:0}
+.stage .btn.ghost{color:#f1ede3}
+.stage .sysrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:10px 0}
+.stage .sysrow button{font:inherit;font-size:16px;font-weight:700;padding:12px;border-radius:12px;border:2px solid #4a4f5c;background:#1d2029;color:#f1ede3;cursor:pointer;text-align:left}
+.stage .sysrow button.tried{border-color:#2e7d4f}
+.stage .sysrow button.now{background:#f0a43a;color:#14284b;border-color:#f0a43a}
+.stage .msg{color:#f0a43a}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chips span{border:2px solid var(--line);border-radius:999px;padding:4px 12px;font-size:16px;background:#fff}
+.chips span.used{border-color:#2e7d4f;background:#e5f4ea;font-weight:700}
+.sel2{font:inherit;font-size:16px;padding:6px;border-radius:8px;border:2px solid var(--line);max-width:100%}
+.cols2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.cols2 .fig{margin:0}
+.scalerow{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+</style></head>
+<body data-lesson="mt2-w21-l2" data-hero="img/w21-hero-wayang.jpg" data-hero-credit="Photo: Kassian Cephas, Tropenmuseum, 1880 to 1910. Public domain, via Wikimedia Commons.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · M/J MUSIC THEORY 2</div><h1><a href="index.html" title="Back to the semester map">Lesson 2 · Raga, Maqam, and Gamelan</a></h1><div class="meta">Week 21 · Modes in Global Musical Context · Lesson 2 of 3 · 10 points · about 40 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Raga">
+<h2>Indian raga</h2><div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to name what a raga specifies beyond its pitches.</li><li>I will be able to hear how a neutral third or second differs from a Western major or minor interval.</li><li>I will be able to explain why two gamelan ensembles can have the same note names but different pitches.</li></ul></div><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>A raga is more than a scale. Today you meet raga, maqam, and gamelan one at a time, and then you retune one melody across all of them.</div></div><p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p><p>Indian raga uses two traditions: Hindustani (North India) and Carnatic (South India). Each raga specifies not just which pitches to use but: (1) the ascending scale (aroha), (2) the descending scale (avaroha, which may differ from the ascending), (3) characteristic phrases (pakad), (4) the emotional content or mood (rasa), and (5) sometimes the time of day or season when the raga should be performed. The ornaments (gamakas) span microtonal intervals and are essential: without them, the raga does not sound like itself.</p><h3>Two ragas, two moods</h3><p>These two scales are shown with the tonic on C. Yaman is traditionally an evening raga. Bhairav is traditionally a morning raga. Hear each with a drone.</p><div class="scalerow"><div><b>Yaman</b>: C D E F&#9839; G A B C</div></div><div id="stY"></div><div class="scalerow"><div><b>Bhairav</b>: C D&#9837; E F G A&#9837; B C</div></div><div id="stB"></div><div class="btnrow"><button class="btn green" id="rY">▶ Yaman, with drone</button><button class="btn green" id="rB">▶ Bhairav, with drone</button><button class="btn ghost" id="rS">■ Stop</button></div><h3>Gamaka: the slide between notes</h3><p>A gamaka is an ornament that moves through the space between pitches. Hear the same two notes played as separate steps, then joined by a slide.</p><div class="btnrow"><button class="btn" id="gStep">▶ Two separate notes</button><button class="btn green" id="gSlide">▶ The same notes with a slide</button></div><h3>A real recording</h3><div class="listen"><h3>A sitar playing in raga Yaman</h3><div class="lf"><b>Listen for:</b> whether the melody has a home pitch it keeps returning to, and whether any notes slide into each other. Do not worry about naming notes.</div><audio controls preload="none" src="audio/w21-sitar-yaman.mp3"></audio><p class="credit">Audio: "Sitar sample yaman," Tito Dutta, 2011, CC BY-SA 3.0, via Wikimedia Commons.</p></div><div class="act g"><span class="num">1</span><h3>Check it: raga</h3><p>Indian raga specifies, beyond the pitches to use:</p><div class="choice" data-q="q4" data-label="What a raga specifies" data-ans="ascending scale, descending scale, characteristic phrases, emotional content (rasa), and often a time of day" data-ok="Yes: raga fixes much more than the pitches." data-no="Reread the numbered list above the scales."><button>only the key signature and tempo</button><button>the exact rhythm and instrumentation</button><button>only which ornaments to use</button><button>ascending scale, descending scale, characteristic phrases, emotional content (rasa), and often a time of day</button></div><p>What does Indian raga specify beyond just which pitches to use?</p><div class="choice" data-q="q4L" data-label="What a raga specifies (second wording)" data-ans="ascending and descending scales, characteristic phrases, emotional content (rasa), and often a time of day for performance" data-ok="Yes." data-no="Think of the five items in the list: aroha, avaroha, pakad, rasa, time."><button>only the key signature and tempo</button><button>ascending and descending scales, characteristic phrases, emotional content (rasa), and often a time of day for performance</button><button>the exact rhythm and meter of every composition</button><button>the instrumentation of the ensemble</button></div><p>The "rasa" in Indian raga refers to:</p><div class="choice" data-q="q5" data-label="Rasa" data-ans="the emotional content or mood associated with a specific raga" data-ok="Yes: the emotional content or mood." data-no="Item 4 in the list above."><button>the emotional content or mood associated with a specific raga</button><button>the rhythmic cycle (tala) underlying the performance</button><button>the tuning system of the ensemble</button><button>the number of pitches in the raga</button></div><p>The ascending and descending versions of an Indian raga must use the same pitches in both directions. This statement is:</p><div class="choice" data-q="q10" data-label="Ascending and descending forms" data-ans="false, because they may use different pitches in each direction" data-ok="Yes: the avaroha may differ from the aroha." data-no="The list says the descending scale &quot;may differ&quot; from the ascending one."><button>true, because the scale must match in both directions</button><button>true, but only for Carnatic ragas</button><button>false, because they may use different pitches in each direction</button><button>false, because only the descending form is ever played</button></div></div><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="A steady note, or two, sounding the whole time. It keeps the tonic in your ear so you can hear how the melody relates to it.">What is a drone?</button><button data-a="The notes of the Yaman scale shown here match a Western Lydian scale on C. A raga is more than its notes, so Yaman is not just Lydian.">Is Yaman the same as Lydian?</button><button data-a="A long-necked plucked string instrument from North India.">What is a sitar?</button></div><div class="ans"></div></details><div class="next"><button class="btn">Continue to Maqam →</button></div>
+</section>
+<section class="tab" data-title="Maqam">
+<h2>Arabic maqam</h2><p>Arabic maqam (plural: maqamat) is a system of over 70 modes used in Arabic and Turkish music. Many maqamat use the neutral second: an interval halfway between a whole step and a half step (three-quarter of a whole tone). That pitch cannot be played on a standard piano tuned to equal temperament. Maqam Rast, for example, uses a neutral third above the tonic, giving it a sound that is neither major nor minor by Western standards.</p><div class="btnrow"><button class="btn" id="mMaj">▶ Western C major scale</button><button class="btn green" id="mRast">▶ Maqam Rast on C</button><button class="btn ghost" id="mS">■ Stop</button></div><p>Rast on C: C D, then a note halfway between E&#9837; and E (written E with a half-flat sign), F G A, and a note halfway between B&#9837; and B. Those two in-between notes are the main difference you hear.</p><h3>Three thirds above C</h3><p>One of these is a minor third, one a major third, and one a neutral third. A neutral third falls between the other two.</p><div class="btnrow"><button class="btn" id="t1">▶ Third A</button><button class="btn" id="t2">▶ Third B</button><button class="btn" id="t3">▶ Third C</button></div><div class="act g"><span class="num">2</span><h3>Check it: maqam</h3><p>Arabic maqam uses how many distinct named modes?</p><div class="choice" data-q="q6" data-label="How many maqamat" data-ans="over 70" data-ok="Yes: over 70." data-no="Check the table on the first lesson of this week, or the first paragraph of this tab."><button>7, same as Western modes</button><button>about 12</button><button>exactly 24</button><button>over 70</button></div><p>Play the three thirds. Which one is the neutral third?</p><div class="choice" data-q="a1" data-label="Which third is neutral" data-ans="Third C" data-ok="Yes. Third C sounds between the other two." data-no="The neutral third falls between a minor third and a major third in height. Play all three in a row."><button>Third A</button><button>Third B</button><button>Third C</button><button>None of them</button></div></div><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="A sign that lowers a note by a quarter tone, not a full semitone. It writes the in-between notes that maqam uses.">What is a half-flat?</button><button data-a="No. It is a pitch chosen on purpose for the character of the mode.">Is a neutral third out of tune?</button></div><div class="ans"></div></details><div class="next"><button class="btn">Continue to Gamelan →</button></div>
+</section>
+<section class="tab" data-title="Gamelan">
+<h2>Indonesian gamelan</h2><p>Indonesian gamelan uses two tuning systems: slendro (roughly 5 notes per octave, similar in structure to a pentatonic scale but not equal-tempered) and pelog (roughly 7 notes per octave). Neither system matches Western equal temperament. Gamelan ensembles are tuned to themselves: two gamelans from different villages may have the same names for their notes but produce pitches that do not match each other.</p><figure class="fig"><img src="img/w21-wayang-gamelan.jpg" alt="Old photograph of a courtyard: a lit white screen with flat puppets in front of it, and seated musicians with drums and rows of small gongs on both sides" loading="lazy" data-zoom="2.4"><figcaption>A wajang kulit (shadow puppet) performance with its gamelan orchestra, 1880 to 1910. Use the magnifying glass on the musicians.<span class="cr">Photo: Kassian Cephas, Tropenmuseum, 1880 to 1910. Public domain, via Wikimedia Commons. <a href="https://commons.wikimedia.org/wiki/File:COLLECTIE_TROPENMUSEUM_Een_wajang_kulit_voorstelling_begeleid_door_een_gamelanorkest_TMnr_60009276.jpg" target="_blank" rel="noopener">Source</a></span></figcaption></figure><p>These two buttons play five notes from two made-up gamelans. Both are rough stand-ins built on the page, not recordings. Note 3 is the same note name in each, yet the pitch is not the same.</p><div class="btnrow"><button class="btn" id="gA">▶ Ensemble A, notes 1 to 5</button><button class="btn" id="gB">▶ Ensemble B, notes 1 to 5</button><button class="btn" id="gA3">▶ A, note 3 alone</button><button class="btn" id="gB3">▶ B, note 3 alone</button></div><div class="listen"><h3>A gamelan ensemble from the court of Yogyakarta</h3><div class="lf"><b>Listen for:</b> metal keys and gongs in layers, and whether the pitches seem to follow a Western scale. Do not worry about naming the tuning.</div><audio controls preload="none" src="audio/w21-gamelan-kraton.mp3"></audio><p class="credit">Audio: "Gamelan angka 1 Kraton Ngayogyakarta," court musicians of the Royal Palace of the Sultan of Yogyakarta, recorded 2014 by RTB45 via Freesound, CC BY 4.0, trimmed to 60 seconds, via Wikimedia Commons.</p></div><div class="act g"><span class="num">3</span><h3>Look closely and check it</h3><p>Photo: where are the musicians sitting in relation to the screen?</p><div class="choice" data-q="p1" data-label="Photo: where the musicians sit" data-ans="On both sides of the screen, on the ground" data-ok="Yes: on the ground, at the left and right of the screen." data-no="Look at the lower half of the photo."><button>On both sides of the screen, on the ground</button><button>Only on the left, standing</button><button>In front of the screen, on a stage</button><button>Behind the screen, in the dark</button></div><p>Photo: what hangs or stands in the center of the scene?</p><div class="choice" data-q="p2" data-label="Photo: the center of the scene" data-ans="A lit white screen with flat puppets in front" data-ok="Yes: the screen and the flat figures in front of it." data-no="Look at the middle of the photo."><button>A tall piano</button><button>A lit white screen with flat puppets in front</button><button>A large painting of a landscape</button><button>An open book on a stand</button></div><p>Indonesian gamelan uses which two tuning systems?</p><div class="choice" data-q="q7" data-label="Gamelan tuning systems" data-ans="slendro (5-note) and pelog (7-note)" data-ok="Yes: slendro and pelog." data-no="First paragraph on this tab."><button>major and minor</button><button>slendro (5-note) and pelog (7-note)</button><button>raga and maqam</button><button>Dorian and Mixolydian</button></div><p>Indonesian gamelan uses which tuning systems?</p><div class="choice" data-q="q3L" data-label="Gamelan tuning systems (second wording)" data-ans="slendro (5-note) and pelog (7-note) systems, neither of which matches Western equal temperament" data-ok="Yes: slendro and pelog." data-no="First paragraph on this tab."><button>the major and minor scale only</button><button>12-tone equal temperament, same as Western piano</button><button>maqam and raga borrowed from South Asia</button><button>slendro (5-note) and pelog (7-note) systems, neither of which matches Western equal temperament</button></div><p>Why do two gamelan ensembles from different villages often sound slightly different in pitch?</p><div class="choice" data-q="a4" data-label="Why gamelans differ" data-ans="each ensemble is tuned to itself, so the same note names can sound at different pitches" data-ok="Yes: gamelan ensembles are tuned to themselves." data-no="Press the two note 3 buttons and compare."><button>one of them is always out of tune</button><button>each ensemble is tuned to itself, so the same note names can sound at different pitches</button><button>they use a different number of octaves</button><button>gamelan has no fixed tuning at all</button></div><p>Press the note 3 buttons for Ensemble A and Ensemble B. What do you hear?</p><div class="choice" data-q="a3" data-label="Note 3 in A and B" data-ans="The two pitches are different, and that is normal for gamelan" data-ok="Yes. Same name, different pitch: each ensemble is tuned to itself." data-no="Play A’s note 3, then B’s note 3, back to back."><button>The two pitches are identical</button><button>B is a wrong note that needs fixing</button><button>A is slendro and B is pelog</button><button>The two pitches are different, and that is normal for gamelan</button></div></div><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="No. They are simple bell-like tones that show the idea of two ensembles tuned differently. The recording above is real.">Are these buttons real gamelan?</button><button data-a="It is similar in structure, with about five notes per octave, but the steps are not the ones a Western pentatonic scale uses.">Is slendro a pentatonic scale?</button></div><div class="ans"></div></details><div class="next"><button class="btn">Continue to Mode Machine →</button></div>
+</section>
+<section class="tab" data-title="Mode Machine">
+<h2>Mode machine</h2><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Here is one short tune over one drone. You can retune it into six different systems. Try at least four, then write what you noticed.</div></div><div class="act g" data-done="machineDone"><span class="num">4</span><h3>Retune the same tune</h3><div class="stage" data-obl-immersive="one melody retuned into Western, raga, maqam and gamelan-style scales"><h3>MODE MACHINE</h3><div class="sysrow" id="sysrow"></div><div class="btnrow"><button class="btn ghost" id="mmStop">■ Stop</button></div><div class="msg" id="mmMsg" aria-live="polite">Tap a system to hear the tune in it. Systems tried: 0 of 6.</div></div><p>Goal: hear the tune in at least four systems. Then write about it.</p><p>Which version sounded most "in tune" to you at first? After hearing the others, did that change? Why do you think so?</p><textarea id="ans-machine" data-save="machine" data-label="Which version sounded most in tune at first, and did that change" placeholder="At first the ... version sounded most in tune because..."></textarea></div><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="So the same tune fits every system on the machine. Each system supplies its own five pitches.">Why does the tune use only five notes?</button><button data-a="It is a rough stand-in: five steps of roughly equal size. Real gamelans differ from one another.">Is the last button a real gamelan scale?</button></div><div class="ans"></div></details>
+<div class="act"><span class="num">5</span><h3>Before you turn in</h3><div class="checklist"><label><input type="checkbox"> I listened to the raga, the maqam and the gamelan examples.</label><label><input type="checkbox"> I tried at least four systems on the mode machine.</label><label><input type="checkbox"> I wrote my reflection.</label><label><input type="checkbox"> I answered every check.</label></div><p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p><p><label><b>Your name</b> <input type="text" data-save="name" placeholder="First and last name"></label></p>
+    <button class="btn green" id="pdfBtn">📄 Save my PDF</button></div>
+</section>
+</main>
+<footer>M/J Music Theory 2 · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="theory.js"></script>
+<script src="deco.js"></script>
+<script>
+(function(){
+const P=LID+':ui:';
+const lsj=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(P+k));return v==null?d:v}catch(e){return d}};
+const sav=(k,v)=>localStorage.setItem(P+k,JSON.stringify(v));
+const $=id=>document.getElementById(id);
+const F0=T.freq('C4');
+const fc=c=>F0*Math.pow(2,c/1200);            /* cents above C4 -> Hz */
+/* scales as cents above the tonic C (the piano cannot play the ones that are not multiples of 100) */
+const SC={
+  ion:[0,200,400,500,700,900,1100,1200],
+  dor:[0,200,300,500,700,900,1000,1200],
+  yam:[0,200,400,600,700,900,1100,1200],
+  bha:[0,100,400,500,700,800,1100,1200],
+  rast:[0,200,350,500,700,900,1050,1200],
+  bay5:[0,150,300,500,700],
+  slen:[0,240,480,720,960,1200]
+};
+let DR=null, CUR=null;
+function drone(on){
+  const c=ac();
+  if(DR){ DR.g.gain.cancelScheduledValues(c.currentTime); DR.g.gain.setTargetAtTime(0,c.currentTime,.06); const o=DR.os; setTimeout(()=>o.forEach(x=>{try{x.stop()}catch(e){}}),600); DR=null; }
+  if(on){ const g=c.createGain(); g.gain.value=0; g.gain.setTargetAtTime(.08,c.currentTime,.1); g.connect(c.destination);
+    const os=[F0/2,F0*.75].map(f=>{ const o=c.createOscillator(); o.type='triangle'; o.frequency.value=f; o.connect(g); o.start(); return o; }); DR={g,os}; }
+}
+/* one pitched note at an exact frequency; a soft string-like tone */
+function tone(f,t,dur,vol,glideTo){
+  const c=ac(),o=c.createOscillator(),g=c.createGain(),lp=c.createBiquadFilter();
+  o.type='sawtooth'; lp.type='lowpass'; lp.frequency.value=Math.min(4500,f*5);
+  o.frequency.setValueAtTime(f,t); if(glideTo) o.frequency.exponentialRampToValueAtTime(glideTo,t+dur*.7);
+  g.gain.setValueAtTime(.0001,t); g.gain.linearRampToValueAtTime(vol||.15,t+.03); g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  o.connect(lp); lp.connect(g); g.connect(c.destination); o.start(t); o.stop(t+dur+.05);
+}
+/* rough bell: inharmonic partials, fast decay, used only as a stand-in for metal keys */
+function bell(f,t,dur,vol){
+  const c=ac(); [[1,1],[2.76,.45],[5.4,.2]].forEach(([m,l])=>{ const o=c.createOscillator(),g=c.createGain(); o.type='sine'; o.frequency.value=f*m;
+    g.gain.setValueAtTime(.0001,t); g.gain.linearRampToValueAtTime((vol||.2)*l,t+.01); g.gain.exponentialRampToValueAtTime(.0001,t+dur); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t+dur+.05); });
+}
+function stopAll(){ if(CUR){ CUR.timers.forEach(clearTimeout); CUR=null; } drone(false); document.querySelectorAll('audio').forEach(a=>a.pause()); }
+/* play a list of cents values (or null for a rest) as notes, step seconds each; options: drone, bell, onnote, onend */
+function playCents(list,step,o){
+  o=o||{}; stopAll(); const c=ac(),t0=c.currentTime+.12,timers=[]; CUR={timers};
+  if(o.drone) drone(true);
+  list.forEach((x,i)=>{ if(x==null) return; const t=t0+i*step, f=fc(x);
+    if(o.bell) bell(f,t,step*1.8,.22); else tone(f,t,step*.95,.17);
+    timers.push(setTimeout(()=>o.onnote&&o.onnote(i),Math.max(0,(t-c.currentTime)*1000))); });
+  timers.push(setTimeout(()=>{ o.onnote&&o.onnote(-1); if(o.drone) drone(false); o.onend&&o.onend(); CUR=null; },(t0+list.length*step-c.currentTime)*1000+300));
+}
+const upDown=a=>a.concat(a.slice(0,-1).reverse());
+document.addEventListener('tabshow',stopAll);
+
+  $('rY').onclick=()=>playCents(upDown(SC.yam),.4,{drone:true}); $('rB').onclick=()=>playCents(upDown(SC.bha),.4,{drone:true}); $('rS').onclick=stopAll;
+  T.staff('#stY',SC.yam.map((c,i)=>({n:['C4','D4','E4','F#4','G4','A4','B4','C5'][i],label:['C','D','E','F♯','G','A','B','C'][i],color:i===3?'#c8462b':undefined})),{});
+  T.staff('#stB',SC.bha.map((c,i)=>({n:['C4','Db4','E4','F4','G4','Ab4','B4','C5'][i],label:['C','D♭','E','F','G','A♭','B','C'][i],color:(i===1||i===5)?'#c8462b':undefined})),{flats:true});
+  $('gStep').onclick=()=>{ stopAll(); const c=ac(),t=c.currentTime+.1; tone(fc(0),t,.8,.2); tone(fc(200),t+.9,.8,.2); };
+  $('gSlide').onclick=()=>{ stopAll(); const c=ac(),t=c.currentTime+.1; tone(fc(0),t,.4,.2); tone(fc(0),t+.4,1.3,.2,fc(200)); };
+  $('mMaj').onclick=()=>playCents(SC.ion,.4,{drone:true}); $('mRast').onclick=()=>playCents(SC.rast,.4,{drone:true}); $('mS').onclick=stopAll;
+  const TH={t1:400,t2:300,t3:350};
+  Object.keys(TH).forEach(k=>$(k).onclick=()=>{ stopAll(); const c=ac(),t=c.currentTime+.1; tone(fc(0),t,.9,.2); tone(fc(TH[k]),t+1,.9,.2); });
+  const GA=[0,240,480,720,960], GB=[0,260,540,740,1010];
+  $('gA').onclick=()=>playCents(GA,.55,{bell:true}); $('gB').onclick=()=>playCents(GB,.55,{bell:true});
+  $('gA3').onclick=()=>{ stopAll(); bell(fc(GA[2]),ac().currentTime+.05,1.5,.25); }; $('gB3').onclick=()=>{ stopAll(); bell(fc(GB[2]),ac().currentTime+.05,1.5,.25); };
+  /* mode machine */
+  const SYS=[['Western major (Ionian)',[0,200,400,500,700]],['Western Dorian',[0,200,300,500,700]],['Raga Bhairav, first five notes',[0,100,400,500,700]],['Maqam Rast, first five notes',[0,200,350,500,700]],['Maqam Bayati, first five notes',[0,150,300,500,700]],['Gamelan-style, five roughly equal steps',[0,240,480,720,960]]];
+  const TUNE=[0,1,2,3,4,3,2,1,0,2,4,2,0];
+  const tried=new Set(lsj('tried',[])); const row=$('sysrow'), mb=[];
+  const upd=()=>{ $('mmMsg').textContent='Systems tried: '+tried.size+' of 6.'+(tried.size>=4?' That is enough. Write your reflection below.':' Try at least four.'); };
+  SYS.forEach(([n,d],i)=>{ const b=document.createElement('button'); b.type='button'; b.textContent=n; if(tried.has(i)) b.classList.add('tried'); b.onclick=()=>{ tried.add(i); sav('tried',[...tried]); b.classList.add('tried'); mb.forEach(x=>x.classList.remove('now')); b.classList.add('now');
+      playCents(TUNE.map(k=>d[k]),.42,{drone:true,onend:()=>b.classList.remove('now')}); upd(); }; row.appendChild(b); mb.push(b); });
+  $('mmStop').onclick=()=>{ stopAll(); mb.forEach(x=>x.classList.remove('now')); }; upd();
+  window.machineDone=()=>tried.size>=4&&$('ans-machine').value.trim().length>0;
+})();
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300010-w21-l2", "title": "Lesson 2 \u00b7 Raga, Maqam, and Gamelan", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false, "selector": "textarea[data-save]"}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300010","tagged":"2026-12-14","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"},{"id":"mo2","state":"MO","label":"Missouri Learning Standards"},{"id":"mo3","state":"MO","label":"Missouri Learning Standards"}],"item":[{"fw":"al","code":"16","role":"teach"},{"fw":"mo","code":"MU:Re7B.6b","role":"teach"},{"fw":"mo2","code":"MU:Re7B.7b","role":"teach"},{"fw":"al","code":"10","role":"teach"},{"fw":"tx","code":"117.209(c)(1)(B)","role":"practice"},{"fw":"tx","code":"117.209(c)(4)(B)","role":"practice"}],"blocks":{"indian-raga":{"hash":"86e518df3573","tags":[{"fw":"al","code":"16","role":"teach"},{"fw":"mo","code":"MU:Re7B.6b","role":"teach"},{"fw":"mo2","code":"MU:Re7B.7b","role":"teach"},{"fw":"al","code":"10","role":"teach"},{"fw":"mo","code":"MU:Pr4B.6c","role":"teach"},{"fw":"mo2","code":"MU:Pr4B.7c","role":"teach"}]},"ask-dr-cadence":{"hash":"9c5b06ddd011","tags":[{"fw":"tx","code":"117.209(c)(1)(B)","role":"teach"}]},"check-it-maqam":{"hash":"e0e10a4ab194","tags":[{"fw":"tx","code":"117.209(c)(1)(B)","role":"practice"}]},"retune-the-same-tune":{"hash":"f0480c9d479e","tags":[{"fw":"tx","code":"117.209(c)(4)(B)","role":"practice"}]}}}</script>
+</body></html>

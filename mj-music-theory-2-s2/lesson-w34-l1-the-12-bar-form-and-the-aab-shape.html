@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 1 · The 12-Bar Form and the AAB Shape</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.btn{font-size:16px}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+.msg{min-height:28px;font-weight:600;color:var(--navy);margin:8px 0}.msg.bad{color:var(--no)}
+.grid12{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.grid12 .bar{border:2px solid var(--navy);border-radius:10px;padding:8px 4px;text-align:center;background:#fff;cursor:pointer;font:inherit;color:inherit}
+.grid12 .bar small{display:block;font-size:16px;color:var(--muted)}
+.grid12 .bar b{display:block;font-size:24px;color:var(--navy)}
+.grid12 .bar i{display:block;font-size:16px;font-style:normal;color:var(--muted)}
+.grid12 .bar.IV{background:var(--red-l);border-color:var(--red)}
+.grid12 .bar.IV b{color:var(--red)}
+.grid12 .bar.V{background:var(--red);border-color:var(--red)}.grid12 .bar.V b,.grid12 .bar.V small,.grid12 .bar.V i{color:#fff}
+.grid12 .bar.I{background:var(--navy-l)}
+.grid12 .bar.now{outline:4px solid #f0a43a;outline-offset:2px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:16px;margin:4px 0}.legend i{display:inline-block;width:16px;height:16px;border-radius:4px;vertical-align:-2px;margin-right:6px;border:2px solid var(--navy)}
+.chart{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.chart label{display:block;font-size:16px;color:var(--muted)}
+.chart select{width:100%;font:inherit;font-size:18px;padding:6px;border-radius:8px;border:2px solid var(--line)}
+.chart select.bad{border-color:var(--no)}.chart select.good{border-color:var(--ok)}
+.aab{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:12px 0}
+.aab div{border:2px solid var(--navy);border-radius:12px;padding:10px;background:#fff;text-align:center}
+.aab div b{display:block;font-size:22px;color:var(--navy)}
+.aab div small{display:block;font-size:16px;color:var(--muted)}
+.aab div.a2{background:var(--red-l);border-color:var(--red)}.aab div.a2 b{color:var(--red)}
+.aab div.bb{background:var(--navy);color:#fff}.aab div.bb b,.aab div.bb small{color:#fff}
+.lbl{font-weight:700;color:var(--navy);margin:14px 0 2px}
+@media(max-width:600px){.grid12,.chart{grid-template-columns:repeat(2,1fr)}.aab{grid-template-columns:1fr}}
+</style></head>
+<body data-lesson="mt2-w34-l1" data-hero="img/w34-jukejoint-hero.jpg" data-hero-credit="Photo: Marion Post Wolcott, 1939, Farm Security Administration, Library of Congress. Public domain, via Wikimedia Commons.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · M/J MUSIC THEORY 2</div><h1><a href="index.html" title="Back to the semester map">Lesson 1 · The 12-Bar Form and the AAB Shape</a></h1><div class="meta">Week 34 · Blues Composition and Performance · Lesson 1 of 3 · 10 points · about 40 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Start Here">
+<h2>Week 34: how can a fixed 12-bar form still sound like you?</h2><div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to map the 12-bar blues form showing I7, IV7, and V7 in their correct bar positions.</li><li>I will be able to explain the AAB melody shape (call, variation, response) and place it over the 12-bar form.</li></ul></div><p>This week I will (a) map the 12-bar blues form and its I7/IV7/V7 chords, (b) understand the AAB call-and-response melody shape, (c) identify the blues scale and blue notes, (d) compose an original 12-bar blues melody with a composer statement.</p><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>How do blues composers build something that feels both structured and deeply expressive? You have analyzed blues harmony and the blues scale. Today you put those tools to work as a composer. You will map the 12-bar form, study the AAB melody shape, understand the blue notes, and then build your own original 12-bar blues melody.</div></div><p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p><div class="act"><span class="num">1</span><h3>Your name</h3><input type="text" data-save="name" placeholder="First and last name"></div><div class="act g"><span class="num">2</span><h3>First instinct</h3><p>Before this lesson, what do you know about the blues, as a style, a form, or a feeling? Write 2 or 3 sentences of first instinct. There is no wrong answer yet.</p><textarea id="ans-instinct" data-save="instinct" data-label="My first instinct: what I know about the blues" placeholder="I think..."></textarea><p>How confident are you with the 12-bar blues chord progression right now?</p><select data-save="conf1" data-label="Confidence at the start: the 12-bar blues chords (1 to 5)"><option value="">Choose 1 to 5</option><option>1 · not yet</option><option>2</option><option>3</option><option>4</option><option>5 · very confident</option></select></div><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="Blues uses seventh chords on all three chords because the sound is restless even at home. A plain major chord sounds more settled.">Why does every chord have a 7?</button><button data-a="Twelve bars is the standard length of one trip through the form, called a chorus. Players repeat the chorus as many times as they like.">Why twelve bars?</button><button data-a="Yes. Every bar on this page can be played. Press the buttons and click the bars.">Can I hear everything on this page?</button></div><div class="ans"></div></details><div class="next"><button class="btn">Continue to The 12 Bars →</button></div>
+</section>
+<section class="tab" data-title="The 12 Bars">
+<h2>The 12-bar blues form</h2><p>The 12-bar blues is one of the most recognizable forms in Western music. Every bar carries a specific chord. Three dominant seventh chords do all the work: <b>I7</b> (home), <b>IV7</b> (subdominant), and <b>V7</b> (dominant). Dominant sevenths (major triad + minor seventh) give the blues its characteristic gritty tension even on the home chord.</p><div class="lbl">The 12-bar blues form grid (example key: G). Click a bar to hear its chord.</div><div class="grid12" id="g12"></div><div class="legend"><span><i style="background:var(--navy-l)"></i>I7 (home)</span><span><i style="background:var(--red-l);border-color:var(--red)"></i>IV7 (subdominant)</span><span><i style="background:var(--red);border-color:var(--red)"></i>V7 (dominant)</span></div><div class="btnrow"><button class="btn green" id="hForm">▶ Hear one chorus</button><button class="btn ghost" id="hStop">■ Stop</button></div><p>Bars 1 to 4: I7. Bars 5 and 6: IV7. Bars 7 and 8: I7. Bar 9: V7. Bar 10: IV7. Bars 11 and 12: I7.</p><p>In bar 12, many players put V7 instead of I7. The turnaround (bar 12, V7) pulls the ear back to the start. After the turnaround, bar 1 begins again. Either way, I7 or V7 in bar 12, is correct. Blues can loop this form endlessly for improvisation or stop at any chorus for a composed ending.</p><div class="key"><b class="k">KEY POINT</b>All three chords are <b>dominant sevenths</b> (major triad + minor 7th). In functional harmony, V7 is the only diatonic dominant seventh. Blues uses I7 and IV7 as dominant sevenths too, which gives the entire form a characteristic restless tension even at rest on the tonic.</div><p>In G the three chords are spelled <b>G7</b> (G-B-D-F), <b>C7</b> (C-E-G-B♭) and <b>D7</b> (D-F♯-A-C).</p><div class="act g" data-done="chartDone"><span class="num">3</span><h3>Fill in the form in C</h3><p>The form is the same in every key. In C the three chords are C7, F7 and G7. Choose the chord for each bar, then press Check.</p><div class="chart" id="chart"></div><div class="btnrow"><button class="btn green" id="chk">Check my chart</button><button class="btn" id="hChart">▶ Hear my chart</button></div><div class="msg" id="cmsg" aria-live="polite"></div></div><div class="act g" data-done="turnDone"><span class="num">4</span><h3>Turn the form around</h3><p>Hear two choruses with I7 in bar 12, then two choruses with V7 in bar 12. Watch the lit bar and listen to what happens when bar 1 comes back.</p><div class="btnrow"><button class="btn" id="t1">▶ Bar 12 is I7</button><button class="btn" id="t2">▶ Bar 12 is V7</button><button class="btn ghost" id="tStop">■ Stop</button></div><p>In one or two sentences, what do you hear different at the turn back to bar 1?</p><textarea id="ans-turn" data-save="turn" data-label="What I hear different at the turn back to bar 1" placeholder="With V7 in bar 12 I hear..."></textarea></div><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="Both are correct. I7 in bar 12 sounds settled. V7 in bar 12 leans forward and makes you want to hear bar 1 again.">Is bar 12 I7 or V7?</button><button data-a="Yes. The form is the same pattern of I7, IV7 and V7 in any key. Only the chord names change.">Does the form work in other keys?</button></div><div class="ans"></div></details><div class="next"><button class="btn">Continue to The AAB Shape →</button></div>
+</section>
+<section class="tab" data-title="The AAB Shape">
+<h2>The AAB melody shape</h2><p>Blues melodies almost always follow an <b>AAB</b> phrase pattern even when there are no lyrics. Phrase A (the <b>call</b>) states a musical idea over bars 1 to 4 (I7). Phrase A' (a <b>variation or repetition</b>) restates the idea over bars 5 to 8 as the harmony moves to IV7 and back. Phrase B (the <b>response</b>) answers over bars 9 to 12 as the V7-IV7-I7-V7 sequence closes the chorus, with I7 or V7 in bar 12.</p><div class="aab"><div><b>A · call</b><small>bars 1 to 4</small>I7 for four bars</div><div class="a2"><b>A' · variation</b><small>bars 5 to 8</small>IV7, IV7, I7, I7</div><div class="bb"><b>B · response</b><small>bars 9 to 12</small>V7, IV7, I7, and bar 12</div></div><p>AAB = the melodic architecture of one 12-bar chorus. Repeat the form for multiple choruses.</p><p>The A phrase lands on the tonic at the end of bar 4. The A' phrase shifts when the harmony moves to IV7 (bar 5), so the melody may need to adjust slightly even if the shape stays similar. The B phrase climbs higher in response (bars 9 to 10) and then falls to a firm close at bar 11, before the turnaround begins.</p><div class="key"><b class="k">COMPOSER INSIGHT</b>A common blues melody strategy: the A phrase ends on a held note or rest (the “call” leaves space). The B response fills that space with a busier phrase that drives to the cadence. That balance of statement and answer is the engine of blues expressiveness.</div><h3>One chorus, written out in G</h3><p>Each line is four bars. The chord under each bar is written under its first note. Click any note to hear it, or press a play button.</p><div class="lbl">A · call (bars 1 to 4)</div><div id="stA"></div><div class="btnrow"><button class="btn" id="pA">▶ Hear A</button></div><div class="lbl">A' · variation (bars 5 to 8)</div><div id="stA2"></div><div class="btnrow"><button class="btn" id="pA2">▶ Hear A'</button></div><div class="lbl">B · response (bars 9 to 12)</div><div id="stB"></div><div class="btnrow"><button class="btn" id="pB">▶ Hear B</button><button class="btn green" id="pAll">▶ Hear all twelve bars with the band</button><button class="btn ghost" id="pStop">■ Stop</button></div><div class="act g" data-done="aabDone"><span class="num">5</span><h3>Compare the call and the variation</h3><p>Hear A, then hear A'. Look at the notes of both lines.</p><p>What stays the same, and what changes, between the A phrase and the A' phrase?</p><textarea id="ans-aab" data-save="aab" data-label="What stays the same and what changes between A and A'" placeholder="The same: ... What changes: ..."></textarea></div><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="Not exactly. A' is a variation: the idea comes back, a little changed, so the listener hears both repetition and something new.">Is A' an exact copy of A?</button><button data-a="A lyric usually states a line, repeats it, then answers it. The melody follows the same plan, so it is AAB even with no words.">Why do blues melodies repeat the first idea?</button></div><div class="ans"></div></details><div class="next"><button class="btn">Continue to Check It →</button></div>
+</section>
+<section class="tab" data-title="Check It">
+<h2>Check what you know</h2><div class="act g"><span class="num">6</span><h3>Graded checks</h3><p>Think through each question before you tap. Use the form grid and the written-out chorus above.</p><p>In the standard 12-bar blues form, bars 1 to 4 carry which chord?</p><div class="choice" data-q="q1" data-label="Chord in bars 1 to 4" data-ans="I7" data-ok="Yes: four bars of I7, the home chord." data-no="Look at the first row of the form grid."><button>IV7</button><button>I7</button><button>V7</button><button>ii7</button></div><p>The V7 chord first appears on which bar of the 12-bar blues?</p><div class="choice" data-q="q3" data-label="First bar of V7" data-ans="Bar 9" data-ok="Yes: V7 first sounds in bar 9." data-no="Look at the start of the third row of the form grid."><button>Bar 5</button><button>Bar 7</button><button>Bar 9</button><button>Bar 11</button></div><p>Which bar in the 12-bar blues form is the V7 "turnaround" bar?</p><div class="choice" data-q="q2" data-label="The turnaround bar" data-ans="Bar 12" data-ok="Yes: V7 in bar 12 leans back to bar 1." data-no="Think about which bar comes just before bar 1 begins again."><button>Bar 4</button><button>Bar 6</button><button>Bar 10</button><button>Bar 12</button></div><p>In the AAB blues melody shape, bars 5 to 8 carry the…</p><div class="choice" data-q="q2b" data-label="Bars 5 to 8 in the AAB shape" data-ans="A' variation phrase (same idea, shifted for IV7)" data-ok="Yes: the A' variation." data-no="Bars 5 to 8 restate the idea as the harmony moves to IV7."><button>B response phrase</button><button>A' variation phrase (same idea, shifted for IV7)</button><button>A call phrase (exact repeat)</button><button>a wholly new theme</button></div><p>In the AAB blues melody shape, the "B" phrase (bars 9 to 12) is the:</p><div class="choice" data-q="q4" data-label="The B phrase" data-ans="Response phrase that answers and resolves" data-ok="Yes: the response." data-no="The B phrase answers the call."><button>Second statement of the call</button><button>Exact repeat of the A phrase</button><button>Introduction before the main melody</button><button>Response phrase that answers and resolves</button></div><p>All three chords in the 12-bar blues (I, IV, V) are built as:</p><div class="choice" data-q="q5" data-label="How the blues chords are built" data-ans="Dominant seventh chords (major triad + minor seventh)" data-ok="Yes: all three are dominant sevenths." data-no="Spell G7: G-B-D-F. What kind of chord is that?"><button>Major triads</button><button>Minor seventh chords</button><button>Dominant seventh chords (major triad + minor seventh)</button><button>Diminished seventh chords</button></div><p>A blues in G uses G7, C7 and D7. Press play, then answer: which chord is in bar 5?</p><div class="btnrow"><button class="btn" id="hQ7">▶ Hear one chorus</button></div><div class="choice" data-q="q7" data-label="Chord in bar 5 of a blues in G" data-ans="C7" data-ok="Yes: bar 5 is the IV7 chord, C7 in G." data-no="Bar 5 is where the chord first changes away from home."><button>D7</button><button>G7</button><button>C7</button><button>A7</button></div></div><div class="act"><span class="num">7</span><h3>Before you turn in</h3><div class="checklist"><label><input type="checkbox"> I filled in the form in C and turned the form around.</label><label><input type="checkbox"> I compared the A and A' phrases in writing.</label><label><input type="checkbox"> I answered every graded check.</label></div><p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p><button class="btn green" id="pdfBtn">📄 Save my PDF</button></div><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Twelve bars and one melody shape. That is the frame. Next you decide what goes inside it.</div></div>
+</section>
+</main>
+<footer>M/J Music Theory 2 · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="theory.js"></script>
+<script src="deco.js"></script>
+<script>
+(function(){
+  const P='mt2-w34-l1:';
+  const lsj=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(P+k));return v==null?d:v}catch(e){return d}};
+  const sav=(k,v)=>localStorage.setItem(P+k,JSON.stringify(v));
+  const $=id=>document.getElementById(id);
+  /* G blues chords: G7 = G B D F, C7 = C E G Bb, D7 = D F# A C */
+  const CH={I:{sym:'G7',n:['G3','B3','D4','F4'],r:'G2'},IV:{sym:'C7',n:['C4','E4','G4','Bb4'],r:'C3'},V:{sym:'D7',n:['D4','F#4','A4','C5'],r:'D3'}};
+  const FORM=['I','I','I','I','IV','IV','I','I','V','IV','I','I'];
+  let STOP=null;
+  function halt(){ if(STOP){ const s=STOP; STOP=null; s(); } }
+  function band(o){ halt(); const c=ac(), m=c.createGain(); m.connect(c.destination); const B=60/(o.bpm||88), t0=c.currentTime+.2, tm=[], n=12*(o.choruses||1), CHS=o.chords||CH, F=o.form||FORM;
+    for(let k=0;k<n;k++){ const bar=k%12; let d=F[bar]; if(bar===11&&o.turn==='V') d='V'; const t=t0+k*4*B, ch=CHS[d];
+      T.click(t,true,m); T.note(ch.r,t,B*1.9,.24,m,'piano'); T.note(ch.r,t+2*B,B*1.9,.24,m,'piano');
+      T.chord(ch.n,t+B,B*.7,.16,m,'organ'); T.chord(ch.n,t+3*B,B*.7,.16,m,'organ');
+      tm.push(setTimeout(()=>o.onbar&&o.onbar(bar),(t-c.currentTime)*1000)); }
+    if(o.mel){ let b=0; o.mel.forEach(([nt,l])=>{ if(nt) T.note(nt,t0+b*B,l*B*.95,.26,m,'piano'); b+=l; }); }
+    tm.push(setTimeout(()=>{ halt(); o.onend&&o.onend(); },(n*4*B+.5)*1000));
+    STOP=()=>{ try{m.gain.setValueAtTime(0,c.currentTime);}catch(e){} tm.forEach(clearTimeout); o.onbar&&o.onbar(-1); }; }
+  /* the grid in G */
+  const g12=$('g12'), bars=[];
+  FORM.forEach((d,i)=>{ const b=document.createElement('button'); b.type='button'; b.className='bar '+d; b.innerHTML='<small>Bar '+(i+1)+'</small><b>'+CH[d].sym+'</b><i>'+d+'7</i>'; b.onclick=()=>{ halt(); T.note(CH[d].r,0,1.2,.25); T.chord(CH[d].n,0,1.2,.2); }; g12.appendChild(b); bars.push(b); });
+  const paint=i=>bars.forEach((b,j)=>b.classList.toggle('now',j===i));
+  $('hForm').onclick=()=>band({onbar:paint});
+  $('hStop').onclick=halt;
+  /* fill in the form in C: C7 = C E G Bb, F7 = F A C Eb, G7 = G B D F */
+  const CC={I:{sym:'C7',n:['C3','E3','G3','Bb3'],r:'C2'},IV:{sym:'F7',n:['F3','A3','C4','Eb4'],r:'F2'},V:{sym:'G7',n:['G3','B3','D4','F4'],r:'G2'}};
+  const chart=$('chart'), sel=[];
+  FORM.forEach((d,i)=>{ const w=document.createElement('div'); w.innerHTML='<label for="cs'+i+'">Bar '+(i+1)+'</label>'; const s=document.createElement('select'); s.id='cs'+i;
+    [['','Choose'],['I','C7'],['IV','F7'],['V','G7']].forEach(([v,t])=>{ const o=document.createElement('option'); o.value=v; o.textContent=t; s.appendChild(o); });
+    s.value=lsj('cs'+i,''); s.onchange=()=>{ sav('cs'+i,s.value); s.className=''; if(s.value) T.chord(CC[s.value].n,0,1,.2); }; w.appendChild(s); chart.appendChild(w); sel.push(s); });
+  let chartOK=lsj('chartOK',false);
+  $('chk').onclick=()=>{ let bad=[],empty=0; sel.forEach((s,i)=>{ const want=FORM[i], ok=(s.value===want)||(i===11&&s.value==='V'); if(!s.value){ empty++; s.className=''; } else { s.className=ok?'good':'bad'; if(!ok) bad.push(i+1); } });
+    const m=$('cmsg'); if(empty){ m.className='msg bad'; m.textContent='Choose a chord for every bar first.'; return; }
+    if(bad.length){ m.className='msg bad'; m.textContent='Check bar'+(bad.length>1?'s ':' ')+bad.join(', ')+'. In C the home chord is C7, the IV7 chord is F7 and the V7 chord is G7.'; }
+    else { m.className='msg'; m.textContent='Yes. That is the 12-bar blues in C.'; chartOK=true; sav('chartOK',true); chime(); } };
+  $('hChart').onclick=()=>{ const f=sel.map(s=>s.value||'I'); band({form:f,chords:CC,turn:'I'}); };
+  window.chartDone=()=>chartOK;
+  /* turn the form around */
+  let heard=lsj('heard',{});
+  const tstate=k=>{ heard[k]=1; sav('heard',heard); };
+  $('t1').onclick=()=>{ band({turn:'I',choruses:2,onbar:paint}); tstate('I'); };
+  $('t2').onclick=()=>{ band({turn:'V',choruses:2,onbar:paint}); tstate('V'); };
+  $('tStop').onclick=halt;
+  window.turnDone=()=>heard.I&&heard.V&&$('ans-turn').value.trim().length>0;
+  /* the written-out chorus in G, one note per item. Quarter = filled, half = open. */
+  const q=(n,l)=>({n:n,beats:1,label:l}), h=(n,l)=>({n:n,beats:2,open:true,label:l}), w=(n,l)=>({n:n,beats:4,open:true,whole:true,label:l});
+  const A=[q('G4','G7'),q('Bb4'),q('C5'),q('D5'),h('F5','G7'),h('D5'),q('Bb4','G7'),q('C5'),q('Bb4'),q('G4'),w('G4','G7')];
+  const A2=[q('G4','C7'),q('Bb4'),q('C5'),q('D5'),h('F5','C7'),q('D5'),q('C5'),q('Bb4','G7'),q('C5'),q('Bb4'),q('G4'),w('G4','G7')];
+  const Bp=[q('D5','D7'),q('F5'),q('G5'),q('F5'),q('C5','C7'),q('Db5'),q('C5'),q('Bb4'),h('G4','G7'),q('Bb4'),q('G4'),w('G4','G7')];
+  const sA=T.staff('#stA',A,{bars:[3,5,9]}), sA2=T.staff('#stA2',A2,{bars:[3,6,10]}), sB=T.staff('#stB',Bp,{bars:[3,7,10]});
+  $('pA').onclick=()=>{ halt(); sA.play({bpm:90}); };
+  $('pA2').onclick=()=>{ halt(); sA2.play({bpm:90}); };
+  $('pB').onclick=()=>{ halt(); sB.play({bpm:90}); };
+  const MEL=[].concat(A,A2,Bp).map(x=>[x.n,x.beats]);
+  $('pAll').onclick=()=>band({mel:MEL,turn:'I',onbar:paint});
+  $('pStop').onclick=halt;
+  window.aabDone=()=>$('ans-aab').value.trim().length>0;
+  $('hQ7').onclick=()=>band({onbar:()=>{}});
+  document.addEventListener('tabshow',halt);
+  window.pdfExtra=()=>'<h3>The 12-bar form in C</h3><p>Chart checked and correct: '+(chartOK?'yes':'no')+'. Bar 12 heard both ways: '+((heard.I&&heard.V)?'yes':'no')+'.</p>';
+})();
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300010-w34-l1", "title": "Lesson 1 \u00b7 The 12-Bar Form and the AAB Shape", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false, "selector": "textarea[data-save]"}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300010","tagged":"2026-12-14","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"},{"id":"mo2","state":"MO","label":"Missouri Learning Standards"},{"id":"mo3","state":"MO","label":"Missouri Learning Standards"}],"item":[{"fw":"tx","code":"117.209(c)(1)(D)","role":"teach"},{"fw":"fl","code":"MU.68.S.1.6","role":"teach"},{"fw":"ar","code":"RE.7","role":"teach"},{"fw":"mo","code":"MU:Re7B.6a","role":"teach"}],"blocks":{"ask-dr-cadence":{"hash":"7ae645453d54","tags":[{"fw":"tx","code":"117.209(c)(1)(D)","role":"teach"}]},"ask-dr-cadence-2":{"hash":"ed70306a0dfa","tags":[{"fw":"fl","code":"MU.68.S.1.6","role":"teach"},{"fw":"ar","code":"RE.7","role":"teach"},{"fw":"mo","code":"MU:Re7B.6a","role":"teach"}]}}}</script>
+</body></html>

@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 3 · Collections, Technology and Breaking Away</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.btn{font-size:16px}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+.msg{min-height:26px;font-weight:600;color:var(--navy);margin:8px 0;font-size:17px}.msg.bad{color:var(--no)}
+.fig img{max-height:420px;width:auto;max-width:100%;display:block;margin:0 auto}
+.stage{background:linear-gradient(135deg,#fff,#f1f3fb);border-radius:14px;padding:14px 16px;margin:10px 0}
+.tbl{width:100%;border-collapse:collapse;font-size:17px;margin:10px 0}
+.tbl th{background:var(--navy);color:#fff;text-align:left;padding:8px 12px}
+.tbl td{padding:8px 12px;border-bottom:1px solid var(--line)}
+.tbl tr:nth-child(even) td{background:#f4efe2}
+.chip{display:inline-block;font:600 17px/1 inherit;padding:8px 12px;border-radius:999px;border:2px solid var(--navy);background:#fff;color:var(--navy);margin:3px}
+.chip.r{border-color:var(--red);color:var(--red)}
+.fc{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;margin:10px 0}
+.fc .q{font-weight:700;color:var(--navy)}
+.fc input[type=text]{width:100%;margin:6px 0}
+.fc .back{display:none;background:var(--navy-l);border-radius:10px;padding:8px 12px;margin-top:8px;font-size:17px}
+.fc.open .back{display:block}
+.rowb{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+.rowb select,.rowb input[type=text]{font:600 17px/1.2 inherit;padding:8px;border-radius:8px;border:2px solid var(--line);background:#fff}
+.rowb input.ok,select.ok{border-color:var(--ok);background:var(--ok-l)}
+.rowb input.bad,select.bad{border-color:var(--no)}
+@media(max-width:760px){.rowb input[type=text]{width:96px}}
+.wr select,.sortrow select,.build select{font:600 17px/1.2 inherit;padding:8px;border-radius:8px;border:2px solid var(--line);background:#fff}
+.wr select.ok,.sortrow select.ok{border-color:var(--ok);background:var(--ok-l)}.wr select.bad,.sortrow select.bad{border-color:var(--no)}
+.game{background:#24262c;color:#f2f2f2;border-radius:16px;padding:16px;margin:12px 0}
+.game .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:700;font-size:17px;color:#f0a43a}
+.game .dots{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.game .dots i{width:28px;height:28px;border-radius:50%;background:#3a3e48;display:grid;place-items:center;font-style:normal;font-size:16px;color:#c9ccd4}
+.game .dots i.ok{background:var(--ok);color:#fff}.game .dots i.late{background:#f0a43a;color:#1d1f24}.game .dots i.cur{outline:3px solid #fff}
+.game .q{font-size:20px;margin:10px 0}
+.game .opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.game .opts button{font:600 17px/1.3 inherit;font-family:inherit;padding:12px;border-radius:10px;border:2px solid #8a8f9c;background:#31343c;color:#f2f2f2;cursor:pointer;text-align:left}
+.game .opts button:hover{border-color:#f0a43a}.game .opts button.right{background:var(--ok);border-color:var(--ok)}.game .opts button.wrong{background:#8a2c1b;border-color:#c8462b}
+.game .fbk{min-height:26px;font-size:17px;margin:6px 0}.game .btn.ghost{color:#fff}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:12px 0}
+.cards .cd{background:#fff;border:2px solid var(--navy);border-radius:14px;padding:12px}
+.cards .cd b{display:block;font-size:19px;color:var(--navy)}
+.cards .cd span{display:block;font-size:17px;margin:4px 0 8px}
+.chart td input[type=text]{width:100%;min-width:0;box-sizing:border-box}.tblwrap{overflow-x:auto;max-width:100%}
+.chart th,.chart td{vertical-align:top}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;align-items:center;max-width:760px}
+.pairs select{font:600 17px/1.2 inherit;padding:8px;border-radius:8px;border:2px solid var(--line);background:#fff;width:100%}
+.audiobox{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+.audiobox audio{width:100%}
+@media(max-width:760px){.game .opts{grid-template-columns:1fr}.pairs{grid-template-columns:1fr}}
+</style></head>
+<body data-lesson="mt2-w23-l3" data-hero="img/w23-hero-edison.jpg" data-hero-credit="Photo: Levin C. Handy, Edison's early phonograph, Library of Congress. Public domain, via Wikimedia Commons.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · M/J MUSIC THEORY 2</div><h1><a href="index.html" title="Back to the semester map">Lesson 3 · Collections, Technology and Breaking Away</a></h1><div class="meta">Week 23 · 20th-Century Movements and Pitch Collections · Lesson 3 of 3 · 10 points · about 45 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Analyze with Collections">
+<h2>Part 7 · Analyzing with Collections</h2><div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to identify the compositional approach (pitch collection, serial technique, or tonal) of a given 20th-century excerpt.</li><li>I will be able to hear and name pentatonic, whole-tone, octatonic and chromatic collections.</li><li>I will be able to explain how recording technology changed how music was made.</li></ul></div><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>When a piece has no home key, Roman numerals will not help. So we start somewhere different: with the notes themselves. Press play on each card and listen to what each collection sounds like.</div></div><p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p><p>Open Music Theory gives a framework for analyzing post-tonal music. Because you cannot assume a tonal center, you start somewhere different than Roman numeral analysis.</p><ol><li><b>Identify the pitch collection.</b> What pitches does the passage actually use? Count them. Do they form a pentatonic scale (5 notes, no semitones)? A whole-tone scale (6 notes, all whole steps)? An octatonic scale (8 notes, alternating half and whole steps)? The full chromatic (all 12)? A tone row?</li><li><b>Look for patterns and repetition.</b> Does a melodic fragment repeat exactly, transposed, inverted, or in different voices? Repetition is the structural glue when harmonic function is absent.</li><li><b>Describe the organization without assuming a tonal center.</b> Instead of "the piece is in G major," say "the piece uses a pentatonic collection centered around G" or "the passage is based on a whole-tone collection."</li></ol><h3>Which pitch collection is it?</h3><div class="cards"><div class="cd"><b>Whole-tone scale</b><span>All whole steps, 6 notes, no leading tone, no semitones</span><button class="btn ghost" data-cd="0">▶ Hear it</button></div><div class="cd"><b>Octatonic scale</b><span>Half-whole alternating pattern, 8 notes, highly symmetrical</span><button class="btn ghost" data-cd="1">▶ Hear it</button></div><div class="cd"><b>Pentatonic scale</b><span>5 notes, no semitones, floating, ambiguous, no leading tone</span><button class="btn ghost" data-cd="2">▶ Hear it</button></div><div class="cd"><b>Chromatic / serial</b><span>All 12 pitches, no tonal center. Chromatic saturation, check for a tone row if the passage is serial</span><button class="btn ghost" data-cd="3">▶ Hear it</button></div></div><div class="key"><b class="k">BARTÓK, FOR CHILDREN (1908 TO 1909)</b>For Children is a set of piano pieces by Béla Bartók based on folk tunes. Folk tunes like these often use modal and pentatonic collections instead of traditional major and minor, so identifying the collection first is a good way to begin analyzing them.</div><div class="act"><span class="num">1</span><h3>Your name</h3><input type="text" data-save="name" placeholder="First and last name"></div><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="A half step, the smallest distance between two keys on a piano.">What is a semitone?</button><button data-a="Each collection has a different number of different pitches: 5, 6, 8 or 12. The count narrows the choices.">Why count the notes first?</button></div><div class="ans"></div></details>
+<div class="next"><button class="btn">Continue to Hear and Name →</button></div>
+</section>
+<section class="tab" data-title="Hear and Name">
+<h2>Hear and name the collection</h2><p>The page plays a collection from a different starting note each time. Choose its name. Complete 15 questions.</p><div class="act g" data-done="drillDone"><span class="num">2</span><h3>Collection ear drill</h3><div class="game">
+<div class="top"><span id="dRound">Question 1 of 15</span><span id="dScore">Right on the first try: 0</span></div>
+<div class="dots" id="dDots"></div>
+<div class="q" id="dQ">Press play and listen.</div>
+<div class="btnrow"><button class="btn green" id="dPlay">▶ Play it</button><button class="btn ghost" id="dStop">■ Stop</button></div>
+<div class="opts" id="dOpts"></div><div class="fbk" id="dFb" aria-live="polite"></div>
+<div class="btnrow"><button class="btn ghost" id="dNext" disabled>Next question →</button></div></div>
+<div class="key" id="dSum" hidden></div></div><h3>Name the collection in a passage</h3><p>Look at each passage, press play, count the different pitches, and choose the collection. Do not name a key.</p><div id="stP1"></div><div class="btnrow"><button class="btn" data-ps="0">▶ Passage 1</button></div><div class="act g"><span class="num">3</span><h3>Passage 1</h3><p>Passage 1 uses nine notes, but how many different pitch names?</p><p>Which collection does passage 1 use?</p><div class="choice" data-q="x1" data-label="Collection of passage 1" data-ans="Pentatonic scale" data-ok="Yes. Five different pitches (C, D, E, G, A) and no half steps." data-no="Count the different note names, then check whether any two neighbors are a half step apart."><button>Pentatonic scale</button><button>Whole-tone scale</button><button>Octatonic scale</button><button>Chromatic scale</button></div><p>Step 3 of the method: describe the passage without naming a key.</p><textarea id="ans-p1" data-save="p1" data-label="Passage 1 described without naming a key" placeholder="The passage uses a ... collection centered around ..."></textarea></div><div id="stP2"></div><div class="btnrow"><button class="btn" data-ps="1">▶ Passage 2</button></div><div class="act g"><span class="num">4</span><h3>Passage 2</h3><p>Which collection does passage 2 use?</p><div class="choice" data-q="x2" data-label="Collection of passage 2" data-ans="Whole-tone scale" data-ok="Yes. Six different pitches, every step a whole step." data-no="Count the different pitches, then compare neighbors."><button>Pentatonic scale</button><button>Octatonic scale</button><button>Whole-tone scale</button><button>Chromatic scale</button></div></div><div id="stP3"></div><div class="btnrow"><button class="btn" data-ps="2">▶ Passage 3</button></div><div class="act g"><span class="num">5</span><h3>Passage 3</h3><p>Which collection does passage 3 use?</p><div class="choice" data-q="x3" data-label="Collection of passage 3" data-ans="Octatonic scale" data-ok="Yes. Eight different pitches, with half steps and whole steps alternating." data-no="Count the different pitches, then look at the pattern of step sizes."><button>Whole-tone scale</button><button>Chromatic scale</button><button>Pentatonic scale</button><button>Octatonic scale</button></div></div>
+<div class="next"><button class="btn">Continue to Style Chart →</button></div>
+</section>
+<section class="tab" data-title="Style Chart">
+<h2>Style chart</h2><p>Create a two-column chart. Left column: list the five movements (Impressionism, Expressionism, Neoclassicism, Minimalism, Serialism). Right column: for each movement, write the names of 1 to 2 composers and one characteristic technique.</p><div class="act g"><span class="num">6</span><h3>My five-movement chart</h3><div class="tblwrap"><table class="tbl chart"><tr><th>Movement</th><th>Composers (1-2)</th><th>One characteristic technique</th></tr><tr><td><b>Impressionism</b></td><td><input type="text" id="cc0" data-save="comp0" data-label="Impressionism: composers" placeholder="Names"></td><td><input type="text" id="ct0" data-save="tech0" data-label="Impressionism: characteristic technique" placeholder="One technique"></td></tr><tr><td><b>Expressionism</b></td><td><input type="text" id="cc1" data-save="comp1" data-label="Expressionism: composers" placeholder="Names"></td><td><input type="text" id="ct1" data-save="tech1" data-label="Expressionism: characteristic technique" placeholder="One technique"></td></tr><tr><td><b>Neoclassicism</b></td><td><input type="text" id="cc2" data-save="comp2" data-label="Neoclassicism: composers" placeholder="Names"></td><td><input type="text" id="ct2" data-save="tech2" data-label="Neoclassicism: characteristic technique" placeholder="One technique"></td></tr><tr><td><b>Minimalism</b></td><td><input type="text" id="cc3" data-save="comp3" data-label="Minimalism: composers" placeholder="Names"></td><td><input type="text" id="ct3" data-save="tech3" data-label="Minimalism: characteristic technique" placeholder="One technique"></td></tr><tr><td><b>Serialism</b></td><td><input type="text" id="cc4" data-save="comp4" data-label="Serialism: composers" placeholder="Names"></td><td><input type="text" id="ct4" data-save="tech4" data-label="Serialism: characteristic technique" placeholder="One technique"></td></tr></table></div><div class="btnrow"><button class="btn green" id="chChk">Compare with the lesson</button></div><div class="msg" id="chMsg" aria-live="polite"></div></div><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="Use composers named in this lesson, such as Debussy, Ravel, Schoenberg, Berg, Webern, Stravinsky, Prokofiev, Reich, Glass or Adams.">Which composers can I use?</button><button data-a="A way of making the music that belongs to that style, such as whole-tone scales, tone rows, or repeating patterns.">What is a characteristic technique?</button></div><div class="ans"></div></details>
+<div class="next"><button class="btn">Continue to Technology and Access →</button></div>
+</section>
+<section class="tab" data-title="Technology and Access">
+<h2>Technology and access</h2><p>The 20th century is also the century recording technology transformed music. Read the following short overview, then match each technology and answer the two questions.</p><figure class="fig "><img src="img/w23-edison-phonograph.jpg" alt="A man in a plaid suit sits on a chair beside a small table. On the table, covered with a patterned cloth, is an early phonograph machine with a metal cylinder." loading="lazy" data-zoom="2.4"><figcaption>Thomas Edison's early phonograph. Move the magnifying glass over the table.<span class="cr">Photo: Levin C. Handy, Library of Congress. Public domain, via Wikimedia Commons.</span></figcaption></figure><div class="act g"><span class="num">7</span><h3>Look closely</h3><p>Use only what you can see in the picture.</p><p>What does the early phonograph sit on in this photograph?</p><div class="choice" data-q="pic1" data-label="What the machine sits on" data-ans="A table covered with a cloth" data-ok="Yes. The machine sits on a small table with a patterned cloth." data-no="Look to the left of the seated man."><button>A piano</button><button>A table covered with a cloth</button><button>The floor</button><button>A shelf on a wall</button></div></div><h3>Overview</h3><blockquote style="border-left:4px solid var(--navy);margin:10px 0;padding:6px 14px;font-size:17px">In 1900, hearing music meant being in the room where it was made, there was no other way. The phonograph (widespread by the 1910s-20s) let people hear a performance without the performer present for the first time in history. Radio (1920s-30s) broadcast music into homes live and for free, reaching far more listeners than any concert hall could. Magnetic tape (1940s-50s) let composers cut, splice, and layer sound, Musique concr&egrave;te and early electronic music would not exist without it. The LP record (1948) and later the cassette (1960s) let listeners build personal collections and replay music on demand. Digital technology (CDs in the 1980s, then streaming today) removed physical format entirely, most listeners now access nearly any recorded music instantly, a total reversal of the 1900 &quot;you had to be in the room&quot; reality.</blockquote><div class="act g" data-done="pairsDone"><span class="num">8</span><h3>Match the technology</h3><p>Choose what each technology made possible.</p><div class="pairs" id="pairs"></div><div class="btnrow"><button class="btn green" id="pairChk">Check my matches</button></div><div class="msg" id="pairMsg" aria-live="polite"></div></div><div class="act g"><span class="num">9</span><h3>Technology and creating music</h3><p>Pick one technology from the reading (phonograph, radio, magnetic tape, or digital/streaming). In 2 to 3 sentences, describe one specific way it changed how music was CREATED (not just heard), for example, tape splicing enabling Musique concr&egrave;te, or streaming changing how short a pop song's intro can be before listeners skip it.</p><textarea id="ans-tech1" data-save="tech1" data-label="One technology and one way it changed how music was created" placeholder="I chose... It changed how music was created because..."></textarea><p>In 1 to 2 sentences, name one piece of 20th-century music from this module (or another you know) that could not have been created, performed, or widely heard without one of these technologies.</p><textarea id="ans-tech2" data-save="tech2" data-label="A 20th-century piece that needed one of these technologies" placeholder="The piece is... It needed..."></textarea></div><div class="key"><b class="k">WORTH KNOWING · AI COMPOSITION IN HISTORICAL CONTEXT</b>This lesson's own reading traces how recording technology has repeatedly reshaped how music is made and heard, from the phonograph to magnetic tape to digital audio workstations. AI composition tools are simply the newest development in that same long history. Understanding why each technological shift mattered to composers and listeners is a reasoning skill this lesson asks you to build, not something an AI tool can do in your place.</div><div class="act g"><span class="num">10</span><h3>Applied check</h3><p>Which technology let composers cut, splice and layer sound?</p><div class="choice" data-q="a8" data-label="Technology for cutting and layering" data-ans="Magnetic tape" data-ok="Yes. Tape could be cut, spliced and layered, which opened new ways to create music." data-no="Look for cutting, splicing and layering in the list."><button>The phonograph</button><button>Radio</button><button>Streaming</button><button>Magnetic tape</button></div></div>
+<div class="next"><button class="btn">Continue to Breaking Away →</button></div>
+</section>
+<section class="tab" data-title="Breaking Away">
+<h2>Breaking Away: why did composers abandon tonal harmony?</h2><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Listen to the opening of Stravinsky's The Rite of Spring (the 1913 premiere famously caused a riot in the audience), then compare it with the pull you know.</div></div><div class="audiobox"><b>The Rite of Spring (1913), opening bassoon solo</b><audio controls preload="none" src="audio/w23-rite-bassoon.mp3">Your browser cannot play this audio file.</audio><div style="font-size:16px;color:var(--muted)">Audio: opening bassoon solo from Stravinsky's The Rite of Spring, a synthesized rendering by SweetBanana679, CC BY-SA 4.0, via Wikimedia Commons. The composition is in the public domain in the United States.</div></div><div class="btnrow"><button class="btn" id="vi">▶ Compare: the V-I pull in a tonal cadence</button></div><div class="act g"><span class="num">11</span><h3>What feels different</h3><p>What makes the opening feel different from the tonal music you have studied so far? Point to at least one specific thing: a texture, a rhythm, a chord, or a scale choice.</p><textarea id="ans-diff" data-save="diff" data-label="What feels different about the Rite of Spring opening, with one specific thing" placeholder="The opening feels different because..."></textarea></div><div class="act g"><span class="num">12</span><h3>Why leave the pull behind?</h3><p>Explain the choice. Why do you think Stravinsky (and other 20th-century composers) were willing to leave behind the familiar V-I pull that had defined Western music for 300 years? What could they express this way that tonal music could not?</p><textarea id="ans-why" data-save="why" data-label="Why composers left the V-I pull behind and what they could express" placeholder="I think composers wanted..."></textarea></div><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="No. It is a synthesized rendering of the bassoon solo, not an orchestra.">Is this a real orchestra?</button><button data-a="It is the pull of the dominant chord toward the tonic chord. Press the compare button to hear it in a tonal cadence.">What is the V-I pull?</button></div><div class="ans"></div></details>
+<div class="next"><button class="btn">Continue to Checks and Look Back →</button></div>
+</section>
+<section class="tab" data-title="Checks and Look Back">
+<h2>Graded check</h2><div class="act g"><span class="num">13</span><h3>Check Your Understanding</h3><p>Select the best answer.</p><p>According to Open Music Theory, the first step in analyzing post-tonal music is:</p><div class="choice" data-q="ck4" data-label="Check it: first step" data-ans="Identify the pitch collection being used" data-ok="Yes. Start with the notes themselves." data-no="Reread the three-step method."><button>Find the leading tone</button><button>Identify the key signature</button><button>Identify the pitch collection being used</button><button>Label the Roman numerals</button></div></div><div class="act g"><span class="num">14</span><h3>Graded check</h3><p>According to Open Music Theory, the first step in analyzing post-tonal music is to:</p><div class="choice" data-q="q8" data-label="First step in post-tonal analysis" data-ans="Identify the pitch collection being used" data-ok="Yes. Start with the notes themselves." data-no="Reread the three-step method."><button>Find the tonic and dominant</button><button>Identify the key signature</button><button>Identify the pitch collection being used</button><button>Label all Roman numerals</button></div></div><h2>Look back at your first instinct</h2><p>At the start you wrote how music feels when it has no clear home key or no V-I cadences. Here is what you wrote:</p><div class="key" id="firstGuess"><b class="k">MY FIRST INSTINCT</b><span></span></div><textarea id="ans-firstmem" data-save="firstmem" data-label="My first answer, written from memory" placeholder="At the start I thought..." style="display:none"></textarea><div class="act g"><span class="num">15</span><h3>Now that I know the movements</h3><p>Now that you know the movements, how would you describe music that has no clear tonal center? Revise or expand the answer you wrote at the start of the module.</p><textarea id="ans-revise" data-save="revise" data-label="My revised description of music with no clear tonal center" placeholder="Now I think..."></textarea><p>How confident are you matching a composer to their movement (Impressionism, Expressionism, Neoclassicism, or Minimalism)?</p><select data-save="conf2" data-label="Confidence now: matching composer to movement (1 to 5)"><option value="">Choose 1 to 5</option><option>1 · not yet</option><option>2</option><option>3</option><option>4</option><option>5 · very confident</option></select><p>How confident are you identifying whether a piece uses a pitch collection vs. a tone row vs. tonal harmony?</p><select data-save="conf3" data-label="Confidence now: collection vs tone row vs tonal (1 to 5)"><option value="">Choose 1 to 5</option><option>1 · not yet</option><option>2</option><option>3</option><option>4</option><option>5 · very confident</option></select><p>In one sentence each, describe Serialism and Minimalism.</p><textarea id="ans-two" data-save="two" data-label="Serialism and Minimalism, one sentence each" placeholder="Serialism is... Minimalism is..."></textarea><h3>Curiosity</h3><p>This module practiced curiosity (engaging with unfamiliar music without dismissing it). Name one other situation where approaching something unfamiliar with curiosity, rather than immediate judgment, would make a difference.</p><textarea id="ans-cur" data-save="cur" data-label="Another situation where curiosity instead of quick judgment would help" placeholder="One situation is..."></textarea></div><div class="key"><b class="k">THE ONE THING TO REMEMBER</b>20th-century music organized itself through pitch collections (Impressionism used whole-tone and pentatonic; Expressionism went fully chromatic), serialism (12-tone rows gave every pitch equal status without a tonic), and gradual process (Minimalism built complexity from simple, repeating patterns). Traditional V-I progressions were not abolished everywhere at once: they were replaced in different ways by different movements at different times. Knowing which collection a piece draws from is the starting point for any post-tonal analysis.</div><div class="act"><span class="num">16</span><h3>Before you turn in</h3><div class="checklist"><label><input type="checkbox"> All five movements are in my chart.</label><label><input type="checkbox"> I named one technology and how it changed creating music, and one piece.</label><label><input type="checkbox"> I finished the 15-question collection drill.</label><label><input type="checkbox"> I answered every graded check.</label></div><p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p><button class="btn green" id="pdfBtn">📄 Save my PDF</button></div><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>You can now sort a century of music by how it chooses its notes. Keep listening for the collection first.</div></div>
+
+</section>
+</main>
+<footer>M/J Music Theory 2 · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="theory.js"></script>
+<script src="deco.js"></script>
+<script>
+(function(){
+const P="mt2-w23-l3:";
+const $=id=>document.getElementById(id);
+const lsj=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(P+k));return v==null?d:v}catch(e){return d}};
+const sav=(k,v)=>localStorage.setItem(P+k,JSON.stringify(v));
+const pc=n=>n.replace(/-?\d$/,'');
+const NAMES=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+const FLATS=['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'];
+const pcOf=s=>{const m=/^([A-Ga-g])([#b\u266f\u266d]?)/.exec(s.trim());if(!m)return null;return ({C:0,D:2,E:4,F:5,G:7,A:9,B:11}[m[1].toUpperCase()]+({'#':1,'\u266f':1,'b':-1,'\u266d':-1,'':0}[m[2]])+12)%12;};
+const pretty=n=>n.replace(/\d+$/,'').replace('#','\u266f').replace(/^([A-G])b/,'$1\u266d');
+/* play ascending pitch classes from a start midi */
+function ascend(pcs,startMidi){const out=[];let m=startMidi;out.push(m);for(let i=1;i<pcs.length;i++){let d=((pcs[i]-pcs[i-1])%12+12)%12;if(d===0)d=12;m+=d;out.push(m);}return out;}
+function playMidis(ms,bpm,voice){return T.play(ms.map(m=>[T.name(m),1]),{bpm:bpm||110,voice:voice});}
+/* flip cards: type a guess first, then show the answer */
+document.querySelectorAll('.fc').forEach(c=>{const i=c.querySelector('input'),b=c.querySelector('button');
+  i.addEventListener('input',()=>{b.disabled=!i.value.trim();});b.disabled=!i.value.trim();
+  b.onclick=()=>{c.classList.add('open');};});
+document.addEventListener('tabshow',()=>{try{T.play([],{})}catch(e){}});
+
+
+const fg=localStorage.getItem('mt2-w23-l1:instinct');document.querySelector('#firstGuess span').textContent=fg&&fg.trim()?fg:'(Nothing saved on this device. Write your first answer from memory in the box below.)';{const fm=$('ans-firstmem');if(fm){if(fg&&fg.trim())fm.remove();else fm.style.display='';}}
+const CD=[[0,2,4,6,8,10,12],[0,1,3,4,6,7,9,10,12],[0,2,4,7,9,12],[0,1,2,3,4,5,6,7,8,9,10,11,12]];
+document.querySelectorAll('[data-cd]').forEach(b=>b.onclick=()=>T.play(CD[+b.dataset.cd].map(x=>[T.name(60+x),1]),{bpm:116}));
+/* drill */
+const TY={pent:{n:'Pentatonic scale',p:[[0,2,4,7,9,12]]},wt:{n:'Whole-tone scale',p:[[0,2,4,6,8,10,12]]},oc:{n:'Octatonic scale',p:[[0,1,3,4,6,7,9,10,12],[0,2,3,5,6,8,9,11,12]]},chr:{n:'Chromatic scale',p:[[0,1,2,3,4,5,6,7,8,9,10,11,12]]}};
+const ORDER=['pent','wt','oc','chr'];
+function gen(){const l=[];['pent','pent','pent','pent','wt','wt','wt','wt','oc','oc','oc','oc','chr','chr','chr'].forEach(t=>l.push({t:t,r:55+Math.floor(Math.random()*12),v:Math.floor(Math.random()*TY[t].p.length),res:null}));for(let i=l.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[l[i],l[j]]=[l[j],l[i]];}return l;}
+let D=lsj('drill',null);if(!D){D=gen();sav('drill',D);}
+let cur=D.findIndex(x=>!x.res);if(cur<0)cur=D.length-1;let tried=false;
+const dots=$('dDots');function mkDots(){dots.innerHTML='';D.forEach((x,i)=>{const d=document.createElement('i');d.textContent=i+1;dots.appendChild(d);});}mkDots();
+function paintD(){[...dots.children].forEach((d,i)=>{d.className=(D[i].res==='first'?'ok':D[i].res==='later'?'late':'')+(i===cur?' cur':'');});$('dScore').textContent='Right on the first try: '+D.filter(x=>x.res==='first').length;$('dRound').textContent='Question '+(cur+1)+' of 15';}
+function loadD(){const q=D[cur];tried=false;$('dFb').textContent='';$('dNext').disabled=!q.res;$('dQ').textContent='Which collection is this?';const o=$('dOpts');o.innerHTML='';
+  ORDER.forEach(k=>{const b=document.createElement('button');b.textContent=TY[k].n;b.onclick=()=>{if(k===q.t){b.classList.add('right');if(!q.res)q.res=tried?'later':'first';sav('drill',D);$('dFb').textContent='Yes: '+TY[k].n+'.';$('dNext').disabled=false;chime();finishD();}else{tried=true;b.classList.add('wrong');$('dFb').textContent='Not that one. Press play again and count the steps.';}paintD();};o.appendChild(b);});
+  if(q.res){[...o.children].find(x=>x.textContent===TY[q.t].n).classList.add('right');$('dFb').textContent='Done: '+TY[q.t].n+'.';}paintD();}
+$('dPlay').onclick=()=>{const q=D[cur];T.play(TY[q.t].p[q.v].map(x=>[T.name(q.r+x),1]),{bpm:116});};$('dStop').onclick=()=>T.play([],{});
+$('dNext').onclick=()=>{T.play([],{});if(cur<D.length-1){cur++;loadD();}};
+function finishD(){if(D.every(x=>x.res)){const f=D.filter(x=>x.res==='first').length;sav('finished',true);const s=$('dSum');s.hidden=false;s.innerHTML='<b class="k">DONE</b>You named '+f+' of 15 on the first try. <button class="btn ghost" id="dAgain">Try another round</button>';$('dAgain').onclick=()=>{D=gen();sav('drill',D);cur=0;s.hidden=true;mkDots();loadD();};}}
+loadD();finishD();window.drillDone=()=>lsj('finished',false);
+/* passages */
+const PS=[['C4','D4','E4','G4','A4','G4','E4','D4','C4'],['C4','D4','E4','F#4','G#4','Bb4','Bb4','G#4','F#4'],['C4','Db4','Eb4','E4','F#4','G4','A4','Bb4']];
+T.staff('#stP1',PS[0],{});T.staff('#stP2',PS[1],{});T.staff('#stP3',PS[2],{});
+document.querySelectorAll('[data-ps]').forEach(b=>b.onclick=()=>T.play(PS[+b.dataset.ps].map(n=>[n,1]),{bpm:104}));
+/* chart check */
+const KEYS=[/debussy|ravel/i,/schoenberg|schönberg|berg|webern/i,/stravinsky|prokofiev/i,/reich|glass|adams/i,/schoenberg|schönberg|webern|berg|boulez/i];
+$('chChk').onclick=()=>{let ok=0,miss=[];const nm=['Impressionism','Expressionism','Neoclassicism','Minimalism','Serialism'];nm.forEach((n,i)=>{const c=$('cc'+i).value,t=$('ct'+i).value;if(KEYS[i].test(c)&&t.trim())ok++;else miss.push(n);});
+  $('chMsg').className=miss.length?'msg bad':'msg';$('chMsg').textContent=miss.length?('Check these rows against the lesson: '+miss.join(', ')+'. Each row needs a composer from the lesson and one technique.'):'Every row has a composer from the lesson and a technique.';if(!miss.length)chime();};
+/* pairs */
+const PR=[['Phonograph','Hearing a performance without the performer present'],['Radio','Live music broadcast into homes for free'],['Magnetic tape','Cutting, splicing, and layering sound'],['LP and cassette','Personal collections, replayed on demand'],['Digital and streaming','Instant access to nearly any recording']];
+const pb=$('pairs'),pok=lsj('pairsok',false);let pairsOk=pok;
+const answers=PR.map(x=>x[1]).slice();const shuf=[2,0,4,1,3];
+PR.forEach((r,i)=>{const l=document.createElement('b');l.textContent=r[0];const s=document.createElement('select');s.setAttribute('aria-label','What '+r[0]+' made possible');s.innerHTML='<option value="">Choose</option>'+shuf.map(k=>'<option value="'+k+'">'+answers[k]+'</option>').join('');s.value=lsj('pair'+i,'');s.onchange=()=>{sav('pair'+i,s.value);pairsOk=false;sav('pairsok',false);s.classList.remove('ok','bad');};pb.appendChild(l);pb.appendChild(s);});
+$('pairChk').onclick=()=>{let ok=true;[...pb.querySelectorAll('select')].forEach((s,i)=>{const g=(s.value===String(i));s.classList.remove('ok','bad');s.classList.add(g?'ok':'bad');if(!g)ok=false;});pairsOk=ok;sav('pairsok',ok);$('pairMsg').className=ok?'msg':'msg bad';$('pairMsg').textContent=ok?'All five match.':'Not yet. Red menus are wrong. Reread the list above the matches.';if(ok)chime();};
+window.pairsDone=()=>pairsOk;
+$('vi').onclick=()=>T.play([[['C3','G3','E4'],1.5],[['G2','D3','B3','F4'],1.5],[['C3','G3','E4','C5'],3]],{bpm:72,voice:'organ'});
+window.pdfExtra=()=>{let r='<h3>My style chart</h3><table border="1" cellpadding="4" style="border-collapse:collapse;width:100%"><tr><th>Movement</th><th>Composers</th><th>Technique</th></tr>';['Impressionism','Expressionism','Neoclassicism','Minimalism','Serialism'].forEach((n,i)=>{r+='<tr><td>'+n+'</td><td>'+($('cc'+i).value||'')+'</td><td>'+($('ct'+i).value||'')+'</td></tr>';});return r+'</table>';};
+
+})();
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300010-w23-l3", "title": "Lesson 3 \u00b7 Collections, Technology and Breaking Away", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false, "selector": "textarea[data-save]"}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300010","tagged":"2026-12-14","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"},{"id":"mo2","state":"MO","label":"Missouri Learning Standards"},{"id":"mo3","state":"MO","label":"Missouri Learning Standards"}],"item":[{"fw":"tx","code":"117.209(c)(1)(B)","role":"assess"},{"fw":"fl","code":"MU.68.S.3.4","role":"practice"},{"fw":"fl","code":"MU.68.H.1.5","role":"practice"},{"fw":"al","code":"16","role":"practice"},{"fw":"mo","code":"MU:Re7B.6b","role":"practice"},{"fw":"mo2","code":"MU:Re7B.7b","role":"practice"},{"fw":"fl","code":"MU.68.H.2.2","role":"practice"},{"fw":"al","code":"17","role":"practice"},{"fw":"ar","code":"RE.8","role":"practice"},{"fw":"mo","code":"MU:Re8A.6a","role":"practice"}],"blocks":{"part-7-analyzing-with-collections":{"hash":"a6b8a954ec8b","tags":[{"fw":"tx","code":"117.209(c)(1)(B)","role":"teach"}]},"collection-ear-drill":{"hash":"426dfd6ca667","tags":[{"fw":"fl","code":"MU.68.S.3.4","role":"practice"}]},"passage-2":{"hash":"1df03bd2a684","tags":[{"fw":"fl","code":"MU.68.H.1.5","role":"practice"},{"fw":"al","code":"16","role":"practice"},{"fw":"mo","code":"MU:Re7B.6b","role":"practice"},{"fw":"mo2","code":"MU:Re7B.7b","role":"practice"}]},"look-closely":{"hash":"c1e753a0f9b2","tags":[{"fw":"fl","code":"MU.68.H.2.2","role":"teach"}]},"match-the-technology":{"hash":"0342abf6e35a","tags":[{"fw":"fl","code":"MU.68.H.2.2","role":"practice"}]},"why-leave-the-pull-behind":{"hash":"2d6f0b262df9","tags":[{"fw":"al","code":"17","role":"practice"},{"fw":"ar","code":"RE.8","role":"practice"},{"fw":"mo","code":"MU:Re8A.6a","role":"practice"}]},"graded-check":{"hash":"77ec8a80a12f","tags":[{"fw":"tx","code":"117.209(c)(1)(B)","role":"assess"}]}}}</script>
+</body></html>

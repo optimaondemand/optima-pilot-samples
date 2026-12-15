@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 1 · Dorian and Mixolydian Side by Side</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.btn{font-size:16px}
+.stwrap,.t-staffwrap{max-width:100%;overflow-x:auto}
+.abpair>div,.modes>div,.sch>div{min-width:0}
+select{max-width:100%}
+.opt-grid>div,.cset>div,.chrow>div{min-width:0}
+table.tb,table.chart,table.tbl{display:block;overflow-x:auto;max-width:100%}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+.msg{min-height:28px;font-weight:600;color:var(--navy);margin:8px 0}.msg.bad{color:var(--no)}
+.res{background:var(--navy-l);border-radius:10px;padding:10px 14px;margin:8px 0;font-size:17px;min-height:26px}
+table.tb{border-collapse:collapse;width:100%;margin:8px 0}
+table.tb th,table.tb td{border:1.5px solid var(--line);padding:6px 8px;text-align:left;font-size:16px;vertical-align:middle}
+table.tb th{background:var(--navy-l);color:var(--navy)}
+select,input[type=number]{font:inherit;font-size:17px;padding:6px 8px;border-radius:8px;border:2px solid var(--line)}
+select.good{border-color:var(--ok)}select.bad{border-color:var(--no)}
+.lbl{font-weight:600;display:block;margin-bottom:4px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:10px 0}
+
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+@media(max-width:760px){.modes{grid-template-columns:1fr}}
+.mode{border:2px solid var(--navy);border-radius:14px;background:#fff;padding:12px 14px}
+.mode h3{margin:0 0 6px;color:var(--navy)}
+.mode .fp{background:var(--red-l);border-left:5px solid var(--red);border-radius:8px;padding:8px 12px;margin:8px 0;font-weight:600}
+.loop{display:flex;gap:8px;margin:8px 0;flex-wrap:wrap}
+.loop span{border:2px solid var(--navy);border-radius:10px;padding:6px 14px;font-weight:700;font-size:18px;background:#fff;color:var(--navy)}
+.loop span.ch{background:var(--red);border-color:var(--red);color:#fff}
+.stwrap{margin:8px 0}
+
+</style></head>
+<body data-lesson="mt2-w30-l1" data-hero="img/w30-gradual-hero.jpg" data-hero-credit="Sailko, Antiphonary gradual, 1257, Museo diocesano, Volterra (detail). CC BY 3.0, via Wikimedia Commons.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · M/J MUSIC THEORY 2</div><h1><a href="index.html" title="Back to the semester map">Lesson 1 · Dorian and Mixolydian Side by Side</a></h1><div class="meta">Week 30 · Modal Composition · Lesson 1 of 3 · 10 points · about 40 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Start Here">
+<h2>Week 30: where is home without V to I?</h2><div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to name what makes Dorian and Mixolydian different from natural minor and major.</li><li>I will be able to hear and name each mode's characteristic chord.</li></ul></div><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Most of the music you have studied pulls toward home with V to I. This week you meet music that finds home a different way, and by the end you will compose some.</div></div><p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p><div class="act"><span class="num">1</span><h3>Your name</h3><input type="text" data-save="name" placeholder="First and last name"></div><div class="act g"><span class="num">2</span><h3>First instinct</h3><p><b>When music does not use the V-I pull to feel resolved, what else can create a sense of "home"?</b> Write 2 to 3 sentences of your first instinct.</p><textarea id="ans-instinct" data-save="instinct" data-label="My first instinct: what creates &quot;home&quot; without the V-I pull" placeholder="I think..."></textarea><p>How confident are you identifying Dorian or Mixolydian by ear right now?</p><select data-save="conf1" data-label="Confidence at the start: identifying Dorian or Mixolydian by ear (1 to 5)"><option value="">Choose 1 to 5</option><option>1 · not at all confident</option><option>2</option><option>3 · somewhat confident</option><option>4</option><option>5 · very confident</option></select></div><div class="next"><button class="btn">Continue to Two Modes →</button></div>
+</section>
+<section class="tab" data-title="Two Modes">
+<h2>Dorian and Mixolydian: side by side</h2><p>Modes are very old ways of arranging a scale. Singers wrote down melodies like the ones on this page long before major and minor keys.</p><figure class="fig"><img src="img/w30-gradual.jpg" alt="A large open book of chant with red staff lines, black square notes, Latin words under the notes, and a painted blue and red capital letter on the left page." loading="lazy" data-zoom="2.4"><figcaption>A chant book from 1257. Move the magnifying glass over the notes and the lines they sit on.<span class="cr">Image: Sailko, Antiphonary gradual, 1257, Museo diocesano, Volterra. CC BY 3.0, via Wikimedia Commons. <a href="https://commons.wikimedia.org/wiki/File:Antifonario_graduale,_1257,_da_s._michele_a_volterra_01.jpg" target="_blank" rel="noopener">Source</a></span></figcaption></figure><div class="act g"><span class="num">3</span><h3>Look closely</h3><p>What color are the lines of the staff on this page?</p><div class="choice" data-q="p1" data-label="Chant page: staff line color" data-ans="Red" data-ok="Yes: the staff lines are drawn in red." data-no="Look at the lines the black notes sit on."><button>Black</button><button>Red</button><button>Blue</button><button>Green</button></div><p>Under the notes, the page has...</p><div class="choice" data-q="p2" data-label="Chant page: what is under the notes" data-ans="Words to be sung" data-ok="Yes. The Latin words sit under the notes they go with." data-no="Use the magnifying glass on the lines of writing between the staves."><button>Words to be sung</button><button>Chord symbols</button><button>Measure numbers</button><button>Fingering numbers</button></div></div><h3>The modes side by side</h3><div class="modes">
+<div class="mode"><h3>Dorian: D, E, F, G, A, B, C, D</h3><div id="stD" class="stwrap"></div><div class="fp">Raised 6: B♮ (not B♭). Natural minor with a raised 6. The major IV chord sets it apart.</div><p>The major IV chord (G major in D Dorian) is the characteristic chord that tells the listener "this is Dorian, not natural minor." Build your progression around i and IV.</p><div class="loop"><span>i Dm</span><span class="ch">IV G major</span><span>i Dm</span></div><div class="btnrow"><button class="btn" id="pD">▶ Hear the scale</button><button class="btn green" id="lD">▶ Hear i, IV, i</button></div></div>
+<div class="mode"><h3>Mixolydian: G, A, B, C, D, E, F, G</h3><div id="stM" class="stwrap"></div><div class="fp">Lowered ♭7: F♮ (not F♯). Major with a ♭7. The ♭VII chord sets it apart.</div><p>The ♭VII chord (F major in G Mixolydian) is the characteristic chord that tells the listener "this is Mixolydian, not major." Build your progression around I and ♭VII.</p><div class="loop"><span>I G</span><span class="ch">♭VII F major</span><span>IV C</span><span>I G</span></div><div class="btnrow"><button class="btn" id="pM">▶ Hear the scale</button><button class="btn green" id="lM">▶ Hear I, ♭VII, IV, I</button></div></div></div>
+<div class="key"><b class="k">KEY POINT</b>Modal music is everywhere: Dorian is common in jazz, Celtic and folk music (think of "Scarborough Fair" or Radiohead). Mixolydian is all over rock and folk (think of "Norwegian Wood" or "Clocks"). You already know this sound.</div>
+<p>Dorian is natural minor with a raised 6. In D Dorian, that means B♮ instead of B♭. Mixolydian is major with a ♭7. In G Mixolydian, that means F♮ instead of F♯. Both modes avoid the leading tone. There is no V7-I pull. Modal music finds resolution through repetition and return to the tonic chord, not through tension and release.</p><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="It is the chord that most clearly separates a mode from its plain relative. In Dorian it is the major IV. In Mixolydian it is the ♭VII.">What is a characteristic chord?</button><button data-a="Dorian and Mixolydian have a whole step, not a half step, below the tonic. Without that half step the V7 to I pull is weak.">Why no leading tone?</button></div><div class="ans"></div></details><div class="next"><button class="btn">Continue to Hear the Difference →</button></div>
+</section>
+<section class="tab" data-title="Hear the Difference">
+<h2>Same start, different color</h2><p>Press each loop. Both start on the same tonic chord. Only the second chord changes.</p><div class="act g"><span class="num">4</span><h3>Dorian or natural minor?</h3><div class="btnrow"><button class="btn" id="dA">▶ Loop 1</button><button class="btn" id="dB">▶ Loop 2</button></div><p>Which loop is Dorian?</p><div class="choice" data-q="a1" data-label="Hearing Dorian" data-ans="Loop 2" data-ok="Yes. Loop 2 moves between D minor and G major. G major uses the raised 6, B♮, which makes it Dorian." data-no="Listen for the chord that contains the raised 6, B♮."><button>Loop 1</button><button>Loop 2</button><button>Neither of them</button><button>Both of them</button></div></div><div class="act g"><span class="num">5</span><h3>Mixolydian or major?</h3><div class="btnrow"><button class="btn" id="mA">▶ Loop 1</button><button class="btn" id="mB">▶ Loop 2</button></div><p>Which loop is Mixolydian?</p><div class="choice" data-q="a2" data-label="Hearing Mixolydian" data-ans="Loop 1" data-ok="Yes. Loop 1 moves between G major and F major. F major is ♭VII, the Mixolydian fingerprint." data-no="Listen for the chord built on the lowered seventh degree."><button>Loop 1</button><button>Loop 2</button><button>Neither of them</button><button>Both of them</button></div></div><div class="next"><button class="btn">Continue to Check Your Understanding →</button></div>
+</section>
+<section class="tab" data-title="Check Your Understanding">
+<h2>Modal Concept Check</h2><p>Self-check: Modal Concept Check, select the best answer for each question.</p><div class="act g"><span class="num">6</span><h3>Four questions</h3><p>Q1: The characteristic chord that identifies Dorian mode is:</p><div class="choice" data-q="c1" data-label="Dorian characteristic chord" data-ans="The major IV chord" data-ok="Yes: the major IV." data-no="In D Dorian, the chord that G major makes is the fingerprint."><button>The major I chord</button><button>The ♭VII chord</button><button>The major IV chord</button><button>The diminished vii chord</button></div><p>Q2: The characteristic chord that identifies Mixolydian mode is:</p><div class="choice" data-q="c2" data-label="Mixolydian characteristic chord" data-ans="The ♭VII chord" data-ok="Yes: the ♭VII." data-no="In G Mixolydian the F major chord is the fingerprint."><button>The major IV chord</button><button>The ♭VII chord</button><button>The minor v chord</button><button>The augmented II chord</button></div><p>Q3: A pedal point in modal composition:</p><div class="choice" data-q="c3" data-label="What a pedal point does" data-ans="Sustains the tonic pitch in the bass while harmonies change above, anchoring the modal center" data-ok="Yes: a held pitch in the bass." data-no="A pedal point is a sustained pitch, usually in the bass."><button>Sustains the tonic pitch in the bass while harmonies change above, anchoring the modal center</button><button>Is a fast ornament played on beat 1</button><button>Is the same as a cadence</button><button>Requires a V-I resolution at the end</button></div><p>Q4: Modal music avoids a strong V-I cadence because:</p><div class="choice" data-q="c4" data-label="Why modal music avoids V-I" data-ans="Modal music establishes home through repetition and the characteristic chord, not through dominant tension and release" data-ok="Yes: home comes from repetition and the characteristic chord." data-no="Dorian and Mixolydian have no half step below the tonic, so their v chord is minor and has no leading-tone pull."><button>V is not a chord in modal music</button><button>The leading tone does not exist at all in any mode</button><button>Modal music uses only the tonic chord</button><button>Modal music establishes home through repetition and the characteristic chord, not through dominant tension and release</button></div></div><div class="act"><span class="num">7</span><h3>Before you turn in</h3><div class="checklist"><label><input type="checkbox"> I looked closely at the chant page.</label><label><input type="checkbox"> I heard both modes and their characteristic chords.</label><label><input type="checkbox"> I answered every graded check.</label></div><p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p><button class="btn green" id="pdfBtn">📄 Save my PDF</button></div><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>You can name each mode and its fingerprint chord. Next you learn how a held bass note anchors the mode.</div></div>
+</section>
+</main>
+<footer>M/J Music Theory 2 · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="theory.js"></script>
+<script src="deco.js"></script>
+<script>
+(function(){
+  const stop=()=>{};
+  T.staff('#stD',['D4','E4','F4','G4','A4','B4','C5','D5'].map(n=>({n:n,label:n.replace(/\d/,''),beats:1,color:n==='B4'?'#d1432b':undefined})),{});
+  T.staff('#stM',['G4','A4','B4','C5','D5','E5','F5','G5'].map(n=>({n:n,label:n.replace(/\d/,''),beats:1,color:n==='F5'?'#d1432b':undefined})),{});
+  const sc=(id,ns)=>document.getElementById(id).onclick=()=>T.play(ns.map(x=>[x,1]),{bpm:100,voice:'piano'});
+  sc('pD',['D4','E4','F4','G4','A4','B4','C5','D5']); sc('pM',['G4','A4','B4','C5','D5','E5','F5','G5']);
+  const ch=(ns,t,d)=>T.chord(ns,t,d,.28,undefined,'organ');
+  const prog=(chs,beat)=>{ const c=ac(), t0=c.currentTime+.1, B=60/(beat||72); chs.forEach((ns,i)=>T.chord(ns,t0+i*2*B,1.9*B,.28,undefined,'organ')); };
+  const Dm=['D3','F3','A3'], G=['G3','B3','D4'], Bb=['Bb2','D3','F3'], Gm=G, F=['F3','A3','C4'], C=['C3','E3','G3'], Dmaj=['D3','F#3','A3'];
+  document.getElementById('lD').onclick=()=>prog([Dm,G,Dm],70);
+  document.getElementById('lM').onclick=()=>prog([G,F,C,G],70);
+  document.getElementById('dA').onclick=()=>prog([Dm,Bb,Dm,Bb],72);
+  document.getElementById('dB').onclick=()=>prog([Dm,G,Dm,G],72);
+  document.getElementById('mA').onclick=()=>prog([G,F,G,F],72);
+  document.getElementById('mB').onclick=()=>prog([G,Dmaj,G,Dmaj],72);
+})();
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300010-w30-l1", "title": "Lesson 1 \u00b7 Dorian and Mixolydian Side by Side", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false, "selector": "textarea[data-save]"}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300010","tagged":"2026-12-14","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"},{"id":"mo2","state":"MO","label":"Missouri Learning Standards"},{"id":"mo3","state":"MO","label":"Missouri Learning Standards"}],"item":[{"fw":"tx","code":"117.209(c)(1)(B)","role":"teach"},{"fw":"al","code":"16","role":"teach"},{"fw":"mo","code":"MU:Re7B.6b","role":"teach"},{"fw":"mo2","code":"MU:Re7B.7b","role":"teach"}],"blocks":{"mixolydian-g-a-b-c-d-e-f-g":{"hash":"04d3dafce719","tags":[{"fw":"tx","code":"117.209(c)(1)(B)","role":"teach"},{"fw":"al","code":"16","role":"teach"},{"fw":"mo","code":"MU:Re7B.6b","role":"teach"},{"fw":"mo2","code":"MU:Re7B.7b","role":"teach"}]},"mixolydian-or-major":{"hash":"5b06d358268d","tags":[{"fw":"tx","code":"117.209(c)(1)(B)","role":"assess"}]}}}</script>
+</body></html>

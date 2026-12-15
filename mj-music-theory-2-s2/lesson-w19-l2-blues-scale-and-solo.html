@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 2 · The Blues Scale and Your Solo</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.btn{font-size:16px}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+.msg{min-height:28px;font-weight:600;color:var(--navy);margin:8px 0}.msg.bad{color:var(--no)}
+select.sm,.btnrow select{font:inherit;font-size:16px;padding:6px;border-radius:8px;border:2px solid var(--line)}
+.g12{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.g12 .bar{border:2px solid var(--navy);border-radius:10px;padding:8px 4px;text-align:center;background:#fff;min-height:84px}
+.g12 .bar small{display:block;font-size:16px;color:var(--muted)}
+.g12 .bar b{display:block;font-size:22px;color:var(--navy)}
+.g12 .bar.I{background:var(--navy-l)}
+.g12 .bar.IV{background:var(--red-l);border-color:var(--red)}.g12 .bar.IV b{color:var(--red)}
+.g12 .bar.V{background:var(--red);border-color:var(--red)}.g12 .bar.V b,.g12 .bar.V small{color:#fff}
+.g12 .bar.ii{background:#fff;border-color:var(--red);border-style:dashed}
+.g12 .bar.sub{outline:4px solid var(--red);outline-offset:1px}
+.g12 .bar.now{box-shadow:0 0 0 5px #f0a43a}
+@media(max-width:600px){.g12{grid-template-columns:repeat(2,1fr)}}
+
+.g12 .bar.IVq{background:var(--red-l);border-color:var(--red)}.g12 .bar.IVq b{color:var(--red)}
+.g12 .bar.T{background:#fff;border-color:var(--red);border-style:dashed}
+.lab .tile{border:2px solid var(--navy);border-radius:10px;padding:8px 6px;text-align:center;background:#fff}
+.lab .tile small{display:block;font-size:16px;color:var(--muted)}
+.lab .tile b{display:block;font-size:22px;color:var(--navy)}
+.lab .tile select{width:100%;font:inherit;font-size:16px;padding:6px;border-radius:8px;border:2px solid var(--line);margin-top:6px}
+.lab .tile.good{border-color:var(--ok);background:var(--ok-l)}.lab .tile.bad{border-color:var(--no)}
+.circ .tile{cursor:pointer;font:inherit}
+.circ .tile.on{outline:4px solid var(--red);outline-offset:1px;background:var(--red-l)}
+.degs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.degs .d{min-width:84px;text-align:center;border:2px solid var(--navy);border-radius:12px;padding:8px 10px;background:#fff}
+.degs .d b{display:block;font-size:24px;color:var(--navy)}
+.degs .d.blue{border-color:var(--red);background:var(--red-l)}.degs .d.blue b{color:var(--red)}
+.degs .d small{display:block;font-size:16px;color:var(--muted)}
+.stage{position:relative;overflow:hidden;border-radius:16px;padding:18px;background:#14161c;color:#f1ede3;margin:12px 0}
+.stage::before{content:"";position:absolute;left:-10%;top:-60%;width:60%;height:180%;background:radial-gradient(ellipse at top,rgba(232,116,59,.3),transparent 65%);transform:rotate(14deg);animation:swing 8s ease-in-out infinite alternate;pointer-events:none}
+@keyframes swing{to{transform:rotate(-14deg) translateX(110%)}}
+.stage>*{position:relative}.stage h3{color:#f0a43a;margin-top:0}
+.stage select{font:inherit;font-size:16px;padding:6px;border-radius:8px}
+.stage .btn.ghost{color:#f1ede3}
+.sbar{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin:10px 0}
+.sbar div{border:2px solid #4a4f5c;border-radius:8px;text-align:center;padding:8px 0;font-size:16px;font-weight:700;background:#1d2029}
+.sbar div.now{border-color:#f0a43a;background:#3a2c18}
+.meter{display:flex;gap:18px;flex-wrap:wrap;font-size:18px}.meter b{color:#f0a43a;font-size:24px}
+.stage .msg{color:#f0a43a}.stage .msg.bad{color:#ffb4a2}
+.keyleg{display:flex;flex-wrap:wrap;gap:14px;font-size:16px;margin:4px 0}.keyleg i{display:inline-block;width:16px;height:16px;border-radius:4px;vertical-align:-2px;margin-right:6px}
+@media(max-width:700px){.sbar{grid-template-columns:repeat(6,1fr)}}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.opts button{font:inherit;font-size:16px;padding:8px 14px;border-radius:999px;border:2px solid var(--line);background:#fff;cursor:pointer}
+.opts button.on{border-color:var(--red);background:var(--red-l);font-weight:700}
+.ex{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:12px 0}
+.ex .card{text-align:center}
+.ex .card h3{margin:0 0 6px}
+</style></head>
+<body data-lesson="mt2-w19-l2" data-hero="img/w19-hero-jukejoint.jpg" data-hero-credit="Photo: Marion Post Wolcott, Farm Security Administration, Library of Congress, 1939. Public domain, via Wikimedia Commons.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · M/J MUSIC THEORY 2</div><h1><a href="index.html" title="Back to the semester map">Lesson 2 · The Blues Scale and Your Solo</a></h1><div class="meta">Week 19 · Blues: Advanced Form and Improvisation · Lesson 2 of 3 · 10 points · about 40 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="The Blues Scale">
+<h2>The blues scale and blue notes</h2><div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to build the blues scale from any root and identify the blue note (flat 5) within it.</li><li>I will be able to hear the tension that a flat 3 makes over a major chord.</li><li>I will be able to solo over a jazz blues band for at least 15 seconds using the blues scale.</li></ul></div><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>The blues scale is the minor pentatonic scale with one note added. Build it, hear the clash it makes, then take the stage and play over a jazz blues band.</div></div><p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p><p>The blues scale adds one note to the minor pentatonic: the flat 5, also called the blue note or tritone. The blues scale from F has six notes: F-A♭-B♭-C♭-C-E♭. The C♭ is that added blue note, sitting a tritone above F.</p><div class="degs"><div class="d"><b>1</b>F</div><div class="d blue"><b>♭3</b>A♭<small>blue note</small></div><div class="d"><b>4</b>B♭</div><div class="d blue"><b>♭5</b>C♭<small>blue note</small></div><div class="d"><b>5</b>C</div><div class="d blue"><b>♭7</b>E♭<small>blue note</small></div></div><div id="stBl"></div><div class="btnrow"><button class="btn green" id="hBl">▶ Hear the F blues scale</button><button class="btn" id="hPent">▶ Hear only the minor pentatonic</button></div><div class="key"><b class="k">BLUE NOTES</b>Blue notes: ♭3, ♭5, ♭7 played expressively over major harmony. The ♭5 (tritone) is the most striking. It sits a tritone above the root. The ♭3 and ♭7 are already in the minor pentatonic. The ♭5 is the one the blues scale adds.</div><div class="key"><b class="k">TWO NAMES, ONE SOUND</b>In F, the flat 5 is C♭. Players often write the same key as a sharp 4 going up: B natural in F. Two names, one sound. On the piano, C♭ and B are the same white key.</div><p>The C♭ is the blue note: a tritone above the root. It clashes with the F major chord underneath it and creates that unmistakable blues tension. Minor pentatonic = F, A♭, B♭, C, E♭ (every note except C♭). Blues scale = all six notes. The three red notes (A♭, C♭, E♭) are the blue notes.</p><div class="act g"><span class="num">1</span><h3>Check the scale</h3><p>The blues scale is best described as:</p><div class="choice" data-q="q5" data-label="What the blues scale is" data-ans="the minor pentatonic scale plus the flat 5 (blue note)" data-ok="Yes: minor pentatonic plus the flat 5." data-no="Look at the six boxes: which note is the one added to the pentatonic scale?"><button>the minor pentatonic scale plus the flat 5 (blue note)</button><button>the major scale with a lowered third</button><button>the whole-tone scale with an added pitch</button><button>a six-note major scale</button></div><p>"Blue notes" in blues and jazz refer to:</p><div class="choice" data-q="q9" data-label="Blue notes" data-ans="flat 3, flat 5, and flat 7 used expressively over major harmony" data-ok="Yes: ♭3, ♭5 and ♭7, the red boxes." data-no="Look at the red boxes above."><button>the notes of the major scale</button><button>sharped 4 and raised 7</button><button>flat 3, flat 5, and flat 7 used expressively over major harmony</button><button>the notes of a dominant seventh chord</button></div></div><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="On a piano they are the same key. We write C♭ because the note is a lowered 5th, and the 5th of F is C. Writing B natural counts it as a raised 4th. Two names, one sound.">Is C♭ the same as B?</button><button data-a="It is the interval of six half steps, halfway through the octave. From F up to C♭ (the same key as B) is six half steps.">What is a tritone?</button><button data-a="The blues scale is built on the pentatonic scale, which has five notes, plus one added blue note. It is not a major or minor scale.">Why six notes and not seven?</button></div><div class="ans"></div></details><div class="next"><button class="btn">Continue to Tension and Bends →</button></div>
+</section>
+<section class="tab" data-title="Tension and Bends">
+<h2>Why the blues sounds the way it does</h2><p>The tension in blues music comes from playing minor-scale pitches (A♭ and E♭) over a major-harmony chord (F7 = F-A♮-C-E♭). The A♭ in the melody clashes with the A♮ in the chord. Blues musicians do not resolve that clash quickly. Instead, they hold the tension, slide between A♭ and A♮, and use it as the emotional core of the music.</p><div id="stCl"></div><div class="btnrow"><button class="btn" id="clA">▶ F7 chord with A natural</button><button class="btn green" id="clB">▶ F7 chord with A♭ (the clash)</button><button class="btn" id="clC">▶ F7 chord, slide from A♭ to A natural</button></div><div class="key"><b class="k">THE CHARACTERISTIC TENSION</b>In blues, the flat 3 (A♭) is played over the I7 chord (which contains A♮). That is a half-step clash. Western classical music would call this an error. Blues musicians call it the sound. The tension stays unresolved on purpose.</div><p>Groove vocabulary: bends (sliding pitch up or down), vibrato (oscillating pitch), and slides (connecting two notes by sliding through intermediate pitches). These are standard blues techniques beyond standard notation. Hear each one on a sustained note:</p><div class="btnrow"><button class="btn" id="dBend">▶ A bend: E♭ up to E</button><button class="btn" id="dVib">▶ Vibrato on E♭</button><button class="btn" id="dSlide">▶ A slide: F up to B♭</button><button class="btn ghost" id="dTwo">▶ E♭ and E as two separate notes</button></div><div class="act g"><span class="num">2</span><h3>Check the tension</h3><p>In the F blues scale (F-A♭-B♭-C♭-C-E♭), the "blue note" that creates the most tension is:</p><div class="choice" data-q="q2" data-label="Blue note with the most tension" data-ans="C♭ (flat 5, tritone from F)" data-ok="Right: C♭, the flat 5, the same key as B natural." data-no="A tritone is six half steps. Count them up from F."><button>A♭ (flat 3)</button><button>C♭ (flat 5, tritone from F)</button><button>E♭ (flat 7)</button><button>B♭ (the 4th)</button></div><p>The characteristic tension of blues melody comes from:</p><div class="choice" data-q="q7" data-label="Source of blues tension" data-ans="playing minor-scale pitches (especially flat 3 and flat 7) over major harmony" data-ok="Yes: the A♭ against the A♮ in an F7 chord is the example." data-no="Press the clash button again and think about which note disagrees with the chord."><button>playing minor-scale pitches (especially flat 3 and flat 7) over major harmony</button><button>playing major pitches over minor harmony</button><button>using only the pentatonic scale</button><button>avoiding the dominant chord</button></div></div><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="Blues players do not fix the clash right away. They hold it, bend it and let it hang. That unsettled feeling is the sound people recognize as the blues.">Why does the clash feel good?</button><button data-a="It is a small, fast wobble in the pitch of a held note. Singers, guitarists and horn players use it to make a note feel alive.">What is vibrato?</button></div><div class="ans"></div></details><div class="next"><button class="btn">Continue to Build the Scale →</button></div>
+</section>
+<section class="tab" data-title="Build the Scale">
+<h2>Build the blues scale from any root</h2><p>Choose a key. Click the six keys of its blues scale on the piano. The pattern from the root is 1, ♭3, 4, ♭5, 5, ♭7. Build it in any two keys.</p><div class="act g" data-done="bluesBuilt"><span class="num">3</span><h3>Build the blues scale</h3><div class="btnrow"><label for="bkey"><b>Key:</b></label><select id="bkey"><option value="F">F blues scale</option><option value="C">C blues scale</option><option value="G">G blues scale</option></select><button class="btn ghost" id="bhint">Hint</button><button class="btn ghost" id="bclr">Clear</button></div><p>Black keys carry flat names here. C♭ in F is the white key B, and the key labels show B.</p><div id="kbB"></div><div class="btnrow"><button class="btn green" id="bchk">Check</button><button class="btn" id="bhear">▶ Hear my keys</button></div><div class="msg" id="bmsg" aria-live="polite"></div><div id="bhintTxt"></div><p>Built: <b id="bdone">0 of 2</b> keys (any two of F, C, G).</p></div><div class="act g"><span class="num">4</span><h3>Check it: spell the scale</h3><p>The C blues scale is:</p><div class="choice" data-q="a1" data-label="C blues scale spelling" data-ans="C, E♭, F, G♭, G, B♭" data-ok="Yes. 1, ♭3, 4, ♭5, 5, ♭7 counted from C: C, E♭, F, G♭, G, B♭." data-no="Use the degrees: 1, ♭3, 4, ♭5, 5, ♭7 from C."><button>C, E♭, F, G♮, G, B♭</button><button>C, E, F, G♭, G, B♭</button><button>C, E♭, F, G♭, G, B♭</button><button>C, D, E♭, F, G, B♭</button></div><p>In the key of G, the flat 5, spelled with a flat, is:</p><div class="choice" data-q="a2" data-label="Flat 5 in G" data-ans="D♭" data-ok="Yes. The 5th of G is D, and lowering it gives D♭. The same key is also called C♯, a raised 4th." data-no="Find the 5th of G first, then lower it by a half step."><button>D♭</button><button>C♯</button><button>F♮</button><button>B♭</button></div><p>In the F blues scale (F-A♭-B♭-C♭-C-E♭), the blue note is:</p><div class="choice" data-q="q6" data-label="Added blue note in F" data-ans="C♭ (flat 5, tritone from F)" data-ok="Yes: C♭. The other five notes make the F minor pentatonic scale." data-no="Compare with the five notes of the minor pentatonic: F, A♭, B♭, C, E♭."><button>A♭ (flat 3)</button><button>C♭ (flat 5, tritone from F)</button><button>E♭ (flat 7)</button><button>B♭ (4th)</button></div></div><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="Find the 5th note of the major scale, then lower it by one half step. In C the 5th is G, so the flat 5 is G♭.">How do I find the flat 5?</button><button data-a="A note is named by its job in the scale. The ♭3, ♭5 and ♭7 are lowered notes, so they are written with flats.">Why are the labels flats?</button></div><div class="ans"></div></details><div class="next"><button class="btn">Continue to Blues Stage →</button></div>
+</section>
+<section class="tab" data-title="Blues Stage">
+<h2>Your turn to solo</h2><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>The band plays a jazz blues in F with a swing feel. The keyboard shows the blues scale: orange keys are the scale, navy keys are the three blue notes. Keep playing for at least fifteen seconds. Short phrases with space between them sound best.</div></div><div class="act g" data-done="soloDone"><span class="num">5</span><h3>Take the solo</h3><div class="stage" data-obl-immersive="a jazz blues in F you solo over with the blues scale on the keyboard"><h3>BLUES STAGE</h3><div class="btnrow"><button class="btn green" id="jGo">▶ Start the band</button><button class="btn ghost" id="jStop">■ Stop</button></div><div class="sbar" id="sbar"></div><div id="kbJ"></div><div class="keyleg"><span><i style="background:#f0a43a"></i>blues scale</span><span><i style="background:#9fb4dd"></i>blue notes (♭3, ♭5, ♭7)</span></div><p>The B key is C♭, the flat 5 in F.</p><div class="meter"><span>Scale notes played: <b id="jn">0</b></span><span>Solo time: <b id="jt">0</b> of 15 seconds</span></div><div class="msg" id="jmsg" aria-live="polite">Start the band, then play.</div></div><p>Goal: at least 20 scale notes over at least 15 seconds while the band plays. Then write two sentences below.</p><p>Which note sounded the most bluesy to you, and what did you try (repeating, bending your idea, leaving space)?</p><textarea id="ans-solo" data-save="solo" data-label="My solo: the bluesiest note and what I tried" placeholder="The bluesiest note was... I tried..."></textarea></div><div class="act"><span class="num">6</span><h3>Before you turn in</h3><div class="checklist"><label><input type="checkbox"> I built the blues scale in two keys.</label><label><input type="checkbox"> I soloed for at least 15 seconds over the band.</label><label><input type="checkbox"> I wrote about my solo.</label><label><input type="checkbox"> I answered every check.</label></div><p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p><p><label><b>Your name</b> <input type="text" data-save="name" placeholder="First and last name"></label></p>
+    <button class="btn green" id="pdfBtn">📄 Save my PDF</button><p class="small">Your PDF includes a link your teacher can use to hear your piece.</p></div><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Twelve bars, six notes and a lot of space: that is the whole machine.</div></div><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="Nothing breaks. Notes outside the scale will not count toward your total, and some will sound tense. That tension can be a choice. Listen to it.">What if I play a note outside the scale?</button><button data-a="Play a blue note, then rest, then play it again. Repeat a short idea. Blues soloists leave space for the band.">How do I sound bluesy?</button><button data-a="No. The band stays in F and plays the jazz blues chart, including the quick change, the ii-V and the turnaround.">Does the band change key?</button></div><div class="ans"></div></details>
+</section>
+</main>
+<footer>M/J Music Theory 2 · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="theory.js"></script>
+<script src="deco.js"></script>
+<script>
+(function(){
+const P=LID+':ui:';
+const lsj=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(P+k));return v==null?d:v}catch(e){return d}};
+const sav=(k,v)=>localStorage.setItem(P+k,JSON.stringify(v));
+const $=id=>document.getElementById(id);
+const pcOf=n=>T.midi(n)%12;
+/* chords of the F blues (spelled by letter: F7 = F A C Eb, Bb7 = Bb D F Ab, C7 = C E G Bb, Gm7 = G Bb D F, D7 = D F# A C) */
+const CH={
+  F7:{n:['A3','C4','Eb4'],b:['F2','A2','C3','A2'],b2:['F2','C3'],sym:'F7'},
+  Bb7:{n:['Ab3','D4','F4'],b:['Bb2','D3','F3','D3'],b2:['Bb2','F3'],sym:'B♭7'},
+  C7:{n:['Bb3','E4','G4'],b:['C3','E3','G3','E3'],b2:['C3','G3'],sym:'C7'},
+  Gm7:{n:['Bb3','D4','F4'],b:['G2','Bb2','D3','Bb2'],b2:['G2','D3'],sym:'Gm7'},
+  D7:{n:['C4','F#4','A4'],b:['D3','F#3','A3','F#3'],b2:['D3','A3'],sym:'D7'}
+};
+const BASIC=[['F7'],['F7'],['F7'],['F7'],['Bb7'],['Bb7'],['F7'],['F7'],['C7'],['Bb7'],['F7'],['F7']];
+const BASIC_V=BASIC.map(x=>x.slice()); BASIC_V[11]=['C7'];
+const JAZZ=[['F7'],['Bb7'],['F7'],['F7'],['Bb7'],['Bb7'],['F7'],['F7'],['Gm7'],['C7'],['F7','D7'],['Gm7','C7']];
+const FN_BASIC=['I','I','I','I','IV','IV','I','I','V','IV','I','I'];
+const FN_JAZZ=['I','IVq','I','I','IV','IV','I','I','ii','V','T','T'];
+const FNTXT={I:'I7',IV:'IV7',IVq:'IV7 quick change',V:'V7',ii:'ii7',T:'turnaround'};
+function drawGrid(el,chart,fns,cur,subs,showFn){
+  el.innerHTML='';
+  chart.forEach((c,i)=>{const d=document.createElement('div');
+    d.className='bar '+(showFn===false?'':fns[i])+(subs&&subs.includes(i)?' sub':'')+(i===cur?' now':'');
+    d.innerHTML='<small>Bar '+(i+1)+'</small><b>'+c.map(x=>CH[x].sym).join(' ')+'</b>'+(showFn===false?'':'<small>'+FNTXT[fns[i]]+'</small>');
+    el.appendChild(d);});
+}
+/* a small swing band: walking bass, backbeat piano chords, ride hats, soft kick; optional snare and lead line */
+function Band(o){
+  let on=false,tm=null,next=0,n=0,lo=0,hi=12,once=false,ending=false;
+  const B=60/(o.bpm||104);
+  function stop(){ if(!on) return; on=false; clearInterval(tm); if(o.onStop) o.onStop(); }
+  function pump(){
+    const c=ac();
+    while(on&&next<c.currentTime+.3){
+      const len=(hi-lo)*4;
+      if(once&&n>=len){ if(!ending){ ending=true; setTimeout(stop,Math.max(0,(next-c.currentTime)*1000)+250); } return; }
+      const bar=lo+Math.floor(n/4)%(hi-lo), beat=n%4, chart=o.form()[bar];
+      const idx=chart.length>1?(beat<2?0:1):0, ch=CH[chart[idx]], t=next, sw=t+B*2/3;
+      const bn=chart.length>1?ch.b2[beat%2]:ch.b[beat];
+      T.note(bn,t,B*.92,.2);
+      if(beat===1||beat===3) T.chord(ch.n,t,B*.45,.13);
+      hat(t,beat%2===0?.09:.06); if(beat%2===1) hat(sw,.05);
+      if(beat===0) kick(t,.28);
+      if(o.drums&&(beat===1||beat===3)) snare(t,.3);
+      if(o.lead){ const ln=o.lead(bar,beat); if(ln) T.note(ln,t,B*.8,.2,undefined,'voice'); }
+      const d=Math.max(0,(t-c.currentTime)*1000);
+      setTimeout(()=>{ if(on&&o.onBeat) o.onBeat(bar,beat,chart[idx]); },d);
+      next+=B; n++;
+    }
+  }
+  return { start(r){ if(on) return; r=r||{}; lo=r.lo||0; hi=r.hi||12; once=!!r.once; ending=false; on=true; n=0; next=ac().currentTime+.1; pump(); tm=setInterval(pump,40); },
+           stop, get on(){return on;} };
+}
+/* a bent or vibrato note (Web Audio), like a blues guitar or voice */
+function voiceTone(f1,f2,dur,vib){
+  const c=ac(),t=c.currentTime+.05,o=c.createOscillator(),g=c.createGain(),lp=c.createBiquadFilter();
+  o.type='sawtooth'; lp.type='lowpass'; lp.frequency.value=2200;
+  o.frequency.setValueAtTime(f1,t);
+  if(f2!==f1){ o.frequency.setValueAtTime(f1,t+.3); o.frequency.exponentialRampToValueAtTime(f2,t+dur*.65); }
+  if(vib){ const l=c.createOscillator(),lg=c.createGain(); l.frequency.value=5.5; lg.gain.value=f2*.012; l.connect(lg); lg.connect(o.frequency); l.start(t+.4); l.stop(t+dur+.05); }
+  g.gain.setValueAtTime(.0001,t); g.gain.linearRampToValueAtTime(.16,t+.05); g.gain.setValueAtTime(.16,t+dur-.2); g.gain.linearRampToValueAtTime(0,t+dur);
+  o.connect(lp); lp.connect(g); g.connect(c.destination); o.start(t); o.stop(t+dur+.05);
+}
+/* play a list of [note, beats, voice] at tempo bpm starting now; onnote(i) as each sounds; returns total seconds */
+function seqPlay(list,bpm,vol,onnote){
+  const c=ac(),B=60/bpm,t0=c.currentTime+.08; let off=0;
+  list.forEach(([nm,b,v],i)=>{ if(nm) T.note(nm,t0+off,Math.max(.15,b*B*.92),vol||.24,undefined,v||'piano'); if(onnote) setTimeout(()=>onnote(i),off*1000+80); off+=b*B; });
+  return off;
+}
+
+  const FB=['F4','Ab4','Bb4','Cb5','C5','Eb5','F5'];
+  const sBl=T.staff('#stBl',FB.map((n,i)=>({n,label:['1','♭3','4','♭5','5','♭7','1'][i],color:[1,3,5].includes(i)?'#c8462b':undefined})),{});
+  $('hBl').onclick=()=>sBl.play({bpm:100});
+  $('hPent').onclick=()=>T.play(['F4','Ab4','Bb4','C5','Eb5','F5'].map(n=>[n,1]),{bpm:100});
+  /* tab 2 */
+  T.staff('#stCl',[{n:['F4','A4','C5','Eb5'],label:'F7'},{n:'Ab4',label:'A♭ (blue)',color:'#c8462b'},{n:'A4',label:'A♮'}],{});
+  const f7=()=>T.chord(['F3','A3','C4','Eb4'],0,2.4,.2);
+  $('clA').onclick=()=>{ f7(); T.note('A4',0,2.2,.26); };
+  $('clB').onclick=()=>{ f7(); T.note('Ab4',0,2.2,.26); };
+  $('clC').onclick=()=>{ f7(); voiceTone(T.freq('Ab4'),T.freq('A4'),2.2,true); };
+  $('dBend').onclick=()=>voiceTone(T.freq('Eb4'),T.freq('E4'),1.7,false);
+  $('dVib').onclick=()=>voiceTone(T.freq('Eb4'),T.freq('Eb4'),1.8,true);
+  $('dSlide').onclick=()=>voiceTone(T.freq('F4'),T.freq('Bb4'),1.4,false);
+  $('dTwo').onclick=()=>{ T.note('Eb4',0,.8,.25); T.note('E4',ac().currentTime+.9,.8,.25); };
+  /* tab 3 builder: blues scale pitch classes */
+  const SCALES={F:{pcs:[5,8,10,11,0,3],names:'F, A♭, B♭, C♭, C, E♭'},C:{pcs:[0,3,5,6,7,10],names:'C, E♭, F, G♭, G, B♭'},G:{pcs:[7,10,0,1,2,5],names:'G, B♭, C, D♭, D, F'}};
+  const built=lsj('built',{}); let sel=new Set();
+  const kbB=T.keyboard('#kbB',{from:'C4',to:'C6',flats:true,onkey:(n,m,k)=>{ if(sel.has(m)){sel.delete(m);k.classList.remove('on-a');}else{sel.add(m);k.classList.add('on-a');} }});
+  const bk=$('bkey'),bm=$('bmsg'),showDone=()=>$('bdone').textContent=Object.keys(built).length+' of 2';
+  bk.onchange=()=>{ sel.clear(); kbB.clear(); bm.textContent=''; $('bhintTxt').innerHTML=''; };
+  $('bclr').onclick=()=>{ sel.clear(); kbB.clear(); bm.textContent=''; };
+  $('bhint').onclick=()=>{ $('bhintTxt').innerHTML='<div class="key"><b class="k">HINT</b>Blues scale degrees: 1, ♭3, 4, ♭5, 5, ♭7. Counted in half steps from the root: 0, 3, 5, 6, 7, 10.</div>'; };
+  $('bhear').onclick=()=>{ const ns=[...sel].sort((a,b)=>a-b); if(ns.length) T.play(ns.map(m=>[m,1]),{bpm:120}); };
+  $('bchk').onclick=()=>{ const k=bk.value,want=SCALES[k].pcs,have=new Set([...sel].map(m=>m%12));
+    if(have.size===want.length&&want.every(x=>have.has(x))){ built[k]=1; sav('built',built); bm.className='msg'; bm.textContent='Yes: '+SCALES[k].names+'. That is the '+k+' blues scale.'; chime(); showDone(); }
+    else { bm.className='msg bad'; bm.textContent=have.size!==6?'You have '+have.size+' different notes lit. The blues scale has six.':'Not quite. Count the half steps from the root: 0, 3, 5, 6, 7, 10.'; } };
+  showDone(); window.bluesBuilt=()=>Object.keys(built).length>=2;
+  /* tab 4: the stage */
+  const FPCS=[5,8,10,11,0,3], BLUE=[8,11,3];
+  const sbar=$('sbar'),jmsg=$('jmsg'),bars=[];
+  for(let i=0;i<12;i++){ const d=document.createElement('div'); sbar.appendChild(d); bars.push(d); }
+  const paintBars=cur=>bars.forEach((d,i)=>{ d.className=i===cur?'now':''; d.textContent=JAZZ[i].map(x=>CH[x].sym).join(' '); });
+  paintBars(-1);
+  let times=[],soloOK=lsj('soloOK',false),rec=lsj('solo',[]),t0m=0;
+  const band=Band({form:()=>JAZZ,onBeat:b=>paintBars(b),onStop:()=>paintBars(-1)});
+  const kbJ=T.keyboard('#kbJ',{from:'F4',to:'F6',flats:true,onkey:(nm,m)=>{
+    if(!band.on){ jmsg.className='msg'; jmsg.textContent='Start the band first.'; return; }
+    if(FPCS.includes(m%12)){ times.push(performance.now()); if(rec.length<300){ rec.push([Math.round(performance.now()-t0m),m]); sav('solo',rec); } const span=(times[times.length-1]-times[0])/1000;
+      $('jn').textContent=times.length; $('jt').textContent=Math.min(15,Math.floor(span)); jmsg.className='msg'; jmsg.textContent=BLUE.includes(m%12)?'That is a blue note.':'';
+      if(times.length>=20&&span>=15&&!soloOK){ soloOK=true; sav('soloOK',true); jmsg.textContent='You soloed for 15 seconds or more. Keep going if you like.'; chime(); } }
+    else { jmsg.className='msg bad'; jmsg.textContent='That key is outside the blues scale. It does not count toward your total.'; } }});
+  (function(){ const a=[],b=[]; for(let m=T.midi('F4');m<=T.midi('F6');m++){ if(BLUE.includes(m%12)) b.push(m); else if(FPCS.includes(m%12)) a.push(m); } kbJ.hi(a.map(m=>T.name(m,true)),'a'); kbJ.hi(b.map(m=>T.name(m,true)),'b'); })();
+  $('jGo').onclick=()=>{ times=[]; rec=[]; sav('solo',rec); t0m=performance.now(); $('jn').textContent='0'; $('jt').textContent='0'; band.start(); jmsg.className='msg'; jmsg.textContent='The band is playing.'; };
+  $('jStop').onclick=()=>band.stop();
+  document.addEventListener('tabshow',()=>band.stop());
+  window.soloDone=()=>soloOK&&$('ans-solo').value.trim().length>0;
+  window.pdfExtra=()=>'<h3>Blues Stage</h3><p>Solo of 15 seconds or more over the band: '+(soloOK?'yes':'no')+'. Blues scales built: '+Object.keys(built).join(', ')+'.</p>'+(rec.length?LISTEN.link({s:rec},'Hear this Blues Stage solo'):'');
+  let lt=[],lb=null; const lStop=()=>{ lt.forEach(clearTimeout); lt=[]; if(lb){ lb.stop(); lb=null; } };
+  const ls=LISTEN.state();
+  if(ls&&ls.s){ const sec=ls.s.length?Math.round(ls.s[ls.s.length-1][0]/1000):0;
+    LISTEN.panel('Blues Stage solo', '<p>Jazz blues in F, band at the lesson tempo. The student played '+ls.s.length+' blues-scale notes over about '+sec+' seconds.</p><p>Notes in order: '+ls.s.map(x=>x[1]%12===11?'C\u266d':T.name(x[1],true).replace(/\d/,'')).join(' ')+'</p>',
+      ()=>{ lStop(); lb=Band({form:()=>JAZZ,onBeat:()=>{},onStop:()=>{}}); lb.start(); ls.s.forEach(([ms,m])=>lt.push(setTimeout(()=>T.note(T.name(m,true),ac().currentTime,.6,.26),ms+100))); lt.push(setTimeout(lStop,(sec+2)*1000)); }, lStop); }
+})();
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300010-w19-l2", "title": "Lesson 2 \u00b7 The Blues Scale and Your Solo", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false, "selector": "textarea[data-save]"}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300010","tagged":"2026-12-14","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"},{"id":"mo2","state":"MO","label":"Missouri Learning Standards"},{"id":"mo3","state":"MO","label":"Missouri Learning Standards"}],"item":[{"fw":"tx","code":"117.209(c)(1)(B)","role":"teach"},{"fw":"al","code":"1","role":"practice"},{"fw":"tx","code":"117.209(c)(3)(G)","role":"practice"}],"blocks":{"the-blues-scale-and-blue-notes":{"hash":"ed69b94abd60","tags":[{"fw":"tx","code":"117.209(c)(1)(B)","role":"teach"}]},"build-the-blues-scale":{"hash":"d2899aa3b3f5","tags":[{"fw":"tx","code":"117.209(c)(1)(B)","role":"practice"}]},"take-the-solo":{"hash":"e9c6574d6f17","tags":[{"fw":"al","code":"1","role":"practice"},{"fw":"tx","code":"117.209(c)(3)(G)","role":"practice"}]}}}</script>
+</body></html>

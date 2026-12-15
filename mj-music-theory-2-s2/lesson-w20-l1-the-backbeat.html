@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 1 · The Backbeat</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.btn{font-size:16px}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+.msg{min-height:28px;font-weight:600;color:var(--navy);margin:8px 0}.msg.bad{color:var(--no)}
+select.sm,.btnrow select{font:inherit;font-size:16px;padding:6px;border-radius:8px;border:2px solid var(--line)}
+.g12{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.g12 .bar{border:2px solid var(--navy);border-radius:10px;padding:8px 4px;text-align:center;background:#fff;min-height:84px}
+.g12 .bar small{display:block;font-size:16px;color:var(--muted)}
+.g12 .bar b{display:block;font-size:22px;color:var(--navy)}
+.g12 .bar.I{background:var(--navy-l)}
+.g12 .bar.IV{background:var(--red-l);border-color:var(--red)}.g12 .bar.IV b{color:var(--red)}
+.g12 .bar.V{background:var(--red);border-color:var(--red)}.g12 .bar.V b,.g12 .bar.V small{color:#fff}
+.g12 .bar.ii{background:#fff;border-color:var(--red);border-style:dashed}
+.g12 .bar.sub{outline:4px solid var(--red);outline-offset:1px}
+.g12 .bar.now{box-shadow:0 0 0 5px #f0a43a}
+@media(max-width:600px){.g12{grid-template-columns:repeat(2,1fr)}}
+
+.lane8{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin:6px 0;max-width:640px}
+.lane8 span{border:2px solid var(--line);border-radius:8px;text-align:center;padding:6px 0;font-weight:700;background:#fff;font-size:18px}
+.lane8 span.beat{border-color:var(--navy);color:var(--navy)}
+.lane8 span.now{background:#f0a43a;border-color:#f0a43a;color:#14284b}
+.egrid{display:grid;grid-template-columns:90px repeat(8,1fr);gap:4px;align-items:center;max-width:680px;margin:10px 0}
+.egrid .eh{text-align:center;font-size:18px;color:var(--muted)}.egrid .eh.beat{color:var(--navy)}
+.egrid .eh.ring{outline:3px solid var(--red);border-radius:50%}
+.egrid .el{font-weight:700;color:var(--navy)}
+.egrid .eb{height:42px;border:2px solid var(--navy);border-radius:8px;background:#fff;cursor:pointer}
+.egrid .eb.on{background:var(--red);border-color:var(--red)}
+.egrid .eb.now{box-shadow:0 0 0 4px #f0a43a}
+.egrid .eb.bad{outline:3px dashed var(--no)}
+.beatrow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:640px;margin:8px 0}
+.beatrow div{border:2px solid var(--line);border-radius:12px;padding:10px 4px;text-align:center;font-size:20px;font-weight:700;background:#fff}
+.beatrow div.acc{background:var(--red);border-color:var(--red);color:#fff}
+.beatrow div small{display:block;font-size:16px;font-weight:600;opacity:.85}
+.tres{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;max-width:680px;margin:10px 0}
+.tres div{border:2px solid var(--navy);border-radius:10px;text-align:center;padding:8px 0;background:#fff;font-weight:700}
+.tres div.hit{background:var(--red);border-color:var(--red);color:#fff}
+.tres div small{display:block;font-size:16px;font-weight:600}
+.tres div.now{box-shadow:0 0 0 4px #f0a43a}
+.tres .grp{grid-column:span 3;text-align:center;background:var(--navy-l);border-radius:8px;padding:4px;font-weight:700;color:var(--navy);border:0}
+.tres .grp2{grid-column:span 2;text-align:center;background:var(--navy-l);border-radius:8px;padding:4px;font-weight:700;color:var(--navy);border:0}
+.tapbtn{font:inherit;font-size:28px;font-weight:800;padding:26px 60px;border-radius:20px;border:0;background:var(--grad);color:#fff;cursor:pointer;margin:8px 0;box-shadow:0 8px 20px rgba(200,70,43,.35)}
+.tapbtn:active{transform:scale(.97)}
+.stage{position:relative;overflow:hidden;border-radius:16px;padding:18px;background:#14161c;color:#f1ede3;margin:12px 0}
+.stage>*{position:relative}.stage h3{color:#f0a43a;margin-top:0}
+.stage .lane8 span{background:#1d2029;border-color:#4a4f5c;color:#f1ede3}
+.stage .lane8 span.tgt{border-color:#f0a43a}
+.stage .lane8 span.hit{background:#2e7d4f;border-color:#2e7d4f}
+.stage .lane8 span.now{background:#f0a43a;color:#14284b}
+.stage .msg{color:#f0a43a}.stage .msg.bad{color:#ffb4a2}
+.stage .btn.ghost{color:#f1ede3}
+.meter{display:flex;gap:18px;flex-wrap:wrap;font-size:18px}.meter b{color:#f0a43a;font-size:24px}
+.syn{border:2px solid var(--line);border-radius:12px;padding:10px 14px;margin:10px 0;background:#fff}
+.syn>button.rv{font:inherit;font-size:18px;font-weight:700;background:none;border:0;color:var(--navy);cursor:pointer;padding:0;text-align:left}
+.syn .body{margin-top:8px}
+.mix{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0}
+.mix label{border:2px solid var(--navy);border-radius:999px;padding:6px 14px;cursor:pointer;font-size:16px}
+.mix input{margin-right:6px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.opts button{font:inherit;font-size:16px;padding:8px 14px;border-radius:999px;border:2px solid var(--line);background:#fff;cursor:pointer}
+.opts button.on{border-color:var(--red);background:var(--red-l);font-weight:700}
+.sel2{font:inherit;font-size:16px;padding:6px;border-radius:8px;border:2px solid var(--line);max-width:100%}
+@media(max-width:600px){.egrid{grid-template-columns:70px repeat(8,1fr)}}
+</style></head>
+<body data-lesson="mt2-w20-l1" data-hero="img/w20-hero-drums.jpg" data-hero-credit="Photo: William P. Gottlieb, Library of Congress, about 1947. Public domain, via Wikimedia Commons.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · M/J MUSIC THEORY 2</div><h1><a href="index.html" title="Back to the semester map">Lesson 1 · The Backbeat</a></h1><div class="meta">Week 20 · Rhythm and Meter in Popular Music · Lesson 1 of 3 · 10 points · about 40 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Start Here">
+<h2>Week 20: where the accent lands</h2><div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to explain the difference between on-beat emphasis (beats 1 and 3) and the backbeat (beats 2 and 4) in 4/4 meter.</li><li>I will be able to hear a backbeat and name the drum that plays it.</li><li>I will be able to explain what the groove is.</li></ul></div><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Rock, pop, and R&B are built on a rhythmic feel that is fundamentally different from classical music. The difference is not just tempo. It is where the accents land. Today you learn to hear and notate the backbeat, identify syncopation patterns, and analyze the tresillo: a 3+3+2 rhythmic pattern at the heart of reggaeton, hip-hop, and dozens of current pop songs.</div></div><p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p><h3>Why does the backbeat make you want to move, and why does a march not?</h3><div class="act"><span class="num">1</span><h3>Your name</h3><input type="text" data-save="name" placeholder="First and last name"></div><div class="act g"><span class="num">2</span><h3>First instinct</h3><p>Why does rock music make you want to tap your foot or nod your head, while classical music usually does not produce the same physical reaction? Write 2 to 3 sentences of your first instinct. No wrong answer yet.</p><textarea id="ans-instinct" data-save="instinct" data-label="My first instinct: why rock makes you want to tap your foot" placeholder="I think..."></textarea><p>How confident are you identifying the backbeat in a song right now?</p><select data-save="conf1" data-label="Confidence at the start: identifying the backbeat (1 to 5)"><option value="">Choose 1 to 5</option><option>1 · not yet</option><option>2</option><option>3</option><option>4</option><option>5 · very confident</option></select></div><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="It is a pattern that puts the accent on beats 2 and 4 of each bar. You will hear it on the next tab.">What is a backbeat?</button><button data-a="Each bar has four beats, and a quarter note gets one beat. You count 1, 2, 3, 4 and start again.">What does 4/4 mean?</button><button data-a="No. Everything you need is on the page: sound, grids and buttons.">Do I need drums at home?</button></div><div class="ans"></div></details><div class="next"><button class="btn">Continue to On the Beat or Backbeat →</button></div>
+</section>
+<section class="tab" data-title="On the Beat or Backbeat">
+<h2>On the beat or on the backbeat</h2><p>In 4/4 meter, there are four beats per bar. The question is: which beats get the accent? In classical music, marches, and hymns, the accents typically fall on beats 1 and 3. In rock, pop, and R&B, the accent shifts to beats 2 and 4. That shift is called the backbeat, and the snare drum usually marks it.</p><h3>One bar of 4/4: where do the accents land?</h3><p><b>Classical, march</b>: accents on beats 1 and 3</p><div class="beatrow"><div class="acc">1<small>accent</small></div><div>2</div><div class="acc">3<small>accent</small></div><div>4</div></div><p><b>Rock, pop</b>: accents on beats 2 and 4</p><div class="beatrow"><div>1</div><div class="acc">2<small>backbeat</small></div><div>3</div><div class="acc">4<small>backbeat</small></div></div><p>The backbeat is typically played by the snare drum. Removing it makes rock sound like a march.</p><div class="btnrow"><button class="btn" id="pOn">▶ Accents on 1 and 3</button><button class="btn green" id="pBack">▶ Accents on 2 and 4 (backbeat)</button><button class="btn ghost" id="pStop">■ Stop</button></div><div id="laneA"></div><div class="btnrow"><label><input type="checkbox" id="noSnare"> Take the snare off the backbeat loop</label></div><div class="key"><b class="k">KEY POINT</b>The physical response to the backbeat (nodding, swaying, tapping foot on 2 and 4) is one reason listeners feel pop and rock as physically different from classical music. The accent placement is the mechanism.</div><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="The snare is sharp and loud, so it is the easiest drum to hear. Drummers use it to put the accent on beats 2 and 4.">Why does the snare mark the backbeat?</button><button data-a="Yes. Kick drum and bass drum are two names for the big drum played with a foot pedal.">Is the kick drum the same as the bass drum?</button></div><div class="ans"></div></details><div class="next"><button class="btn">Continue to The Rhythm Section →</button></div>
+</section>
+<section class="tab" data-title="The Rhythm Section">
+<h2>The rhythm section and the groove</h2><figure class="fig"><img src="img/w20-rhythm-section.jpg" alt="A drummer wearing a hat holds a fan of wire brushes over a drum set with cymbals on stands, while a man behind him plays an upright bass" loading="lazy" data-zoom="2.4"><figcaption>A drummer and a bass player in New York, between 1938 and 1948. Move the magnifying glass over the drum set and the player behind it.<span class="cr">Photo: William P. Gottlieb, Library of Congress. Public domain, via Wikimedia Commons. <a href="https://commons.wikimedia.org/wiki/File:Shadow_Wilson,_between_1938_and_1948_(William_P._Gottlieb_09381).jpg" target="_blank" rel="noopener">Source</a></span></figcaption></figure><div class="act g"><span class="num">3</span><h3>Look closely</h3><p>Which large stringed instrument stands behind the drummer?</p><div class="choice" data-q="p1" data-label="Photo: instrument behind the drummer" data-ans="A double bass" data-ok="Yes: a double bass, played standing up." data-no="Look behind the drummer, at the instrument with a curled scroll at the top."><button>A double bass</button><button>A harp</button><button>A cello</button><button>A banjo</button></div><p>What is the drummer holding in his hands that looks like a fan of thin wires?</p><div class="choice" data-q="p2" data-label="Photo: what the drummer holds" data-ans="A brush" data-ok="Yes: a drummer’s wire brush, which makes a soft, swishing sound." data-no="Look at the drummer’s hand, near the middle of the picture."><button>A tambourine</button><button>A maraca</button><button>A brush</button><button>A whisk broom for sweeping</button></div><p>Besides the drummer, how many other musicians can you see?</p><div class="choice" data-q="p3" data-label="Photo: how many other players" data-ans="One" data-ok="Yes: just the bass player." data-no="Count the faces in the picture."><button>Two</button><button>Three</button><button>None</button><button>One</button></div></div><p>The groove is the repeating rhythmic pattern that the rhythm section (drums, bass, rhythm guitar or keys) locks into. The melody and harmony float on top of the groove. Good groove analysis means mapping the kick drum pattern, the snare pattern, and the bass pattern. The kick drum typically marks beat 1 (and often beat 3 or the "and" of 3). The snare marks beats 2 and 4. The bass follows the kick and "breathes" with the harmony.</p><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="They keep the beat and the groove going so the other players can float on top. Together with a chord instrument they are called the rhythm section.">Why do the drummer and bass player belong together?</button><button data-a="A brush makes a soft swish instead of a sharp crack, so it is used when a quieter sound is wanted.">What does a brush sound like?</button></div><div class="ans"></div></details><div class="next"><button class="btn">Continue to Build a Backbeat →</button></div>
+</section>
+<section class="tab" data-title="Build a Backbeat">
+<h2>Build a backbeat</h2><p>One bar of 4/4 has eight eighth notes, counted 1 & 2 & 3 & 4 &. Click the boxes to place the drums. Put the snare where the backbeat goes, then press play.</p><div class="act g" data-done="buildDone"><span class="num">4</span><h3>Your groove</h3><div id="build"></div><div class="btnrow"><button class="btn green" id="bPlay">▶ Hear my groove</button><button class="btn ghost" id="bStop">■ Stop</button><button class="btn ghost" id="bClr">Clear</button><button class="btn" id="bChk">Check</button></div><div class="msg" id="bMsg" aria-live="polite"></div><p>Which beats did you put the snare on, and how did it change the feel compared with the on-beat loop?</p><textarea id="ans-mine" data-save="mine" data-label="Where I put the snare and how it changed the feel" placeholder="I put the snare on... It felt..."></textarea></div><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="The numbers 2 and 4 in the top row: the third and seventh boxes. The &quot;&amp;&quot; boxes sit between the beats.">Which boxes are beats 2 and 4?</button><button data-a="The kick usually marks beat 1, and often beat 3. Put it on the first and fifth boxes.">What should the kick do?</button></div><div class="ans"></div></details><div class="next"><button class="btn">Continue to Check →</button></div>
+</section>
+<section class="tab" data-title="Check">
+<h2>Check what you know</h2><p>Think before you tap. Your first answer counts the most.</p><div class="act g"><span class="num">5</span><h3>Check it: the backbeat</h3><p>The "backbeat" in rock and pop refers to:</p><div class="choice" data-q="q1" data-label="What the backbeat is" data-ans="accents on beats 2 and 4 in 4/4 meter, usually played by the snare drum" data-ok="Yes: beats 2 and 4, usually on the snare." data-no="Look at the rock row on the On the Beat tab."><button>accents on beats 1 and 3, played by the kick drum</button><button>accents on beats 2 and 4 in 4/4 meter, usually played by the snare drum</button><button>a rhythmic pattern played only by the bass guitar</button><button>any rhythm that comes before the first beat</button></div><p>The "backbeat" in rock and pop refers to:</p><div class="choice" data-q="q1b" data-label="What the backbeat is (second wording)" data-ans="accents on beats 2 and 4" data-ok="Yes: beats 2 and 4." data-no="Look at the rock row on the On the Beat tab."><button>accents on beats 2 and 4</button><button>accents on beats 1 and 3</button><button>a bass drum pattern</button><button>the tempo of the song</button></div><p>Which instrument most commonly plays the backbeat in a rock drum kit?</p><div class="choice" data-q="q2" data-label="Backbeat instrument" data-ans="snare drum" data-ok="Yes: the snare drum." data-no="The backbeat is on 2 and 4. Which drum did you put there?"><button>kick drum</button><button>hi-hat</button><button>snare drum</button><button>crash cymbal</button></div><p>"On-beat emphasis" (accents on beats 1 and 3) is most characteristic of:</p><div class="choice" data-q="q3" data-label="On-beat emphasis" data-ans="classical music and marches" data-ok="Yes: classical music and marches." data-no="Look at the first row on the On the Beat tab."><button>classical music and marches</button><button>reggaeton</button><button>R&B</button><button>hip-hop</button></div><p>Press play on each loop. Which loop has a backbeat?</p><div class="btnrow"><button class="btn" id="cx">▶ Loop X</button><button class="btn" id="cy">▶ Loop Y</button></div><div class="choice" data-q="a1" data-label="Which loop has a backbeat" data-ans="Loop Y" data-ok="Yes. In Loop Y the snare lands on beats 2 and 4." data-no="In a backbeat the snare is on beats 2 and 4. Replay both and count 1 2 3 4."><button>Loop X</button><button>Loop Y</button><button>Both loops</button><button>Neither loop</button></div></div><div class="act"><span class="num">6</span><h3>Before you turn in</h3><div class="checklist"><label><input type="checkbox"> I answered the photo questions.</label><label><input type="checkbox"> I built a groove with the snare on the backbeat and heard it.</label><label><input type="checkbox"> I answered every check.</label><label><input type="checkbox"> I wrote my first instinct.</label></div><p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p><button class="btn green" id="pdfBtn">📄 Save my PDF</button><p class="small">Your PDF includes a link your teacher can use to hear your piece.</p></div><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>You can now hear where the accent lands. Next you will meet the pattern that does not line up with the beats.</div></div>
+</section>
+</main>
+<footer>M/J Music Theory 2 · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="theory.js"></script>
+<script src="deco.js"></script>
+<script>
+(function(){
+const P=LID+':ui:';
+const lsj=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(P+k));return v==null?d:v}catch(e){return d}};
+const sav=(k,v)=>localStorage.setItem(P+k,JSON.stringify(v));
+const $=id=>document.getElementById(id);
+const HEAD=['1','&','2','&','3','&','4','&'];
+/* run a list of {s:eighth-step, f:(time,dest)=>...}; count = clicks of count-in; returns {t0,E,stop(),onend} */
+function runEvents(evs,bpm,count,onstep,nsteps){
+  const c=ac(),E=60/bpm/2,master=c.createGain(); master.connect(c.destination);
+  const start=c.currentTime+.1, t0=start+(count||0)*60/bpm, tm=[];
+  for(let k=0;k<(count||0);k++) T.click(start+k*60/bpm,k===0,master);
+  evs.forEach(e=>e.f(t0+e.s*E,master));
+  if(onstep) for(let s=0;s<nsteps;s++) tm.push(setTimeout(()=>onstep(s),Math.max(0,(t0+s*E-c.currentTime)*1000)));
+  const api={t0,E,stop(){ tm.forEach(clearTimeout); clearTimeout(end); master.gain.setValueAtTime(0,ac().currentTime); onstep&&onstep(-1); }};
+  const end=setTimeout(()=>{ onstep&&onstep(-1); api.onend&&api.onend(); },(t0+nsteps*E-c.currentTime)*1000+120);
+  return api;
+}
+const INS={kick:(t,d)=>kick(t,.9,d),snare:(t,d)=>snare(t,.55,d),hat:(t,d)=>hat(t,.16,d)};
+function grooveEv(g,bars,mute){
+  mute=mute||{}; const ev=[];
+  for(let b=0;b<bars;b++){ const bi=b%g.len, o=b*8;
+    ['kick','snare','hat'].forEach(k=>{ if(mute[k]||!g[k]) return; (g[k][bi%g[k].length]||[]).forEach(s=>ev.push({s:o+s,f:(t,d)=>INS[k](t,d)})); });
+    if(!mute.bass&&g.bass) (g.bass[bi%g.bass.length]||[]).forEach(([s,n])=>ev.push({s:o+s,f:(t,d)=>T.note(n,t,.3,.3,d)}));
+    if(!mute.chord&&g.chord) (g.chord[bi%g.chord.length]||[]).forEach(([s,ns])=>ev.push({s:o+s,f:(t,d)=>T.chord(ns,t,.28,.16,d)}));
+    if(!mute.mel&&g.mel) (g.mel[bi%g.mel.length]||[]).forEach(([s,n,l])=>ev.push({s:o+s,f:(t,d)=>T.note(n,t,l*.27,.22,d,'voice')}));
+  }
+  return ev;
+}
+function allSteps(){ return [0,1,2,3,4,5,6,7]; }
+/* simple loops used in lesson 1 */
+function loop(kickS,snareS,hatS,bassS){ return {len:1,kick:[kickS],snare:[snareS],hat:[hatS],bass:[bassS.map(s=>[s,s===0?'C2':'G2'])]}; }
+const L_ON=loop([0,4],[0,4],allSteps(),[0,4]);          /* accents on beats 1 and 3 */
+const L_BACK=loop([0,4],[2,6],allSteps(),[0,4]);   /* snare on beats 2 and 4 */
+const G1={len:2,kick:[[0,4,5]],snare:[[2,6]],hat:[allSteps()],
+  bass:[[[0,'E2'],[4,'E2'],[5,'G2']],[[0,'C2'],[4,'C2'],[5,'E2']]],
+  chord:[[[0,['E3','G3','B3']],[4,['E3','G3','B3']],[7,['C3','E3','G3']]],[[0,['C3','E3','G3']],[4,['C3','E3','G3']]]],
+  mel:[[[0,'E4',2],[2,'G4',2],[4,'B4',2],[7,'C5',1]],[[0,'C5',3],[4,'B4',2],[6,'G4',2]]]};
+const G2={len:2,kick:[[0,4]],snare:[[2,6]],hat:[[1,3,5,7]],
+  bass:[[[0,'A2'],[3,'A2'],[6,'C3']],[[0,'F2'],[3,'F2'],[6,'A2']]],
+  chord:[[[0,['A3','C4','E4']],[4,['A3','C4','E4']]],[[0,['F3','A3','C4']],[4,['F3','A3','C4']]]],
+  mel:[[[0,'E4',2],[2,'A4',2],[4,'C5',2],[6,'A4',2]],[[0,'C5',2],[2,'A4',2],[4,'F4',2],[6,'A4',2]]]};
+/* a lane of eight boxes per bar that lights as it plays */
+function lane(el,bars){ el.innerHTML=''; const out=[]; for(let b=0;b<bars;b++){ const r=document.createElement('div'); r.className='lane8'; HEAD.forEach((h,i)=>{ const s=document.createElement('span'); s.textContent=h; if(i%2===0) s.className='beat'; r.appendChild(s); out.push(s); }); el.appendChild(r); } return out; }
+function lit(cells,s){ cells.forEach((c,i)=>c.classList.toggle('now',i===s)); }
+/* an editable grid: rows [{k,label}] ; state {k:[bool x8]} */
+function editGrid(el,rows,state,onchange){
+  el.innerHTML=''; const t=document.createElement('div'); t.className='egrid';
+  t.appendChild(document.createElement('span'));
+  HEAD.forEach((h,i)=>{ const s=document.createElement('b'); s.textContent=h; s.className='eh'+(i%2===0?' beat':''); s.dataset.i=i; t.appendChild(s); });
+  rows.forEach(r=>{ const l=document.createElement('span'); l.className='el'; l.textContent=r.label; t.appendChild(l);
+    for(let i=0;i<8;i++){ const b=document.createElement('button'); b.type='button'; b.className='eb'+(state[r.k][i]?' on':''); b.setAttribute('aria-label',r.label+' on '+HEAD[i]+' of beat '+(Math.floor(i/2)+1)); b.dataset.r=r.k; b.dataset.i=i;
+      b.onclick=()=>{ state[r.k][i]=!state[r.k][i]; b.classList.toggle('on'); onchange&&onchange(); }; t.appendChild(b); } });
+  el.appendChild(t); return t;
+}
+
+  let cur=null; const stopAll=()=>{ if(cur){ cur.stop(); cur=null; } };
+  const laneA=lane($('laneA'),1);
+  const playLoop=(g,mute)=>{ stopAll(); cur=runEvents(grooveEv(g,4,mute),92,0,s=>lit(laneA,s>=0?s%8:-1),32); };
+  $('pOn').onclick=()=>playLoop(L_ON); $('pBack').onclick=()=>playLoop(L_BACK,$('noSnare').checked?{snare:1}:null); $('pStop').onclick=stopAll;
+  $('cx').onclick=()=>{ stopAll(); cur=runEvents(grooveEv(L_ON,2),92,0,null,16); };
+  $('cy').onclick=()=>{ stopAll(); cur=runEvents(grooveEv(L_BACK,2),92,0,null,16); };
+  document.addEventListener('tabshow',stopAll);
+  const st=lsj('grid',{kick:Array(8).fill(false),snare:Array(8).fill(false),hat:Array(8).fill(false)}); let ok=lsj('buildOk',false),heard=lsj('buildHeard',false);
+  const bm=$('bMsg');
+  const tg=editGrid($('build'),[{k:'kick',label:'Kick'},{k:'snare',label:'Snare'},{k:'hat',label:'Hi-hat'}],st,()=>{ sav('grid',st); ok=false; sav('buildOk',false); bm.textContent=''; });
+  const idx=a=>a.map((v,i)=>v?i:-1).filter(i=>i>=0);
+  const mine=()=>({len:1,kick:[idx(st.kick)],snare:[idx(st.snare)],hat:[idx(st.hat)]});
+  $('bPlay').onclick=()=>{ stopAll(); cur=runEvents(grooveEv(mine(),4),92,0,s=>{ tg.querySelectorAll('.eb').forEach(b=>b.classList.toggle('now',s>=0&&+b.dataset.i===s%8)); },32); heard=true; sav('buildHeard',true); };
+  $('bStop').onclick=stopAll;
+  $('bClr').onclick=()=>{ ['kick','snare','hat'].forEach(k=>st[k].fill(false)); sav('grid',st); tg.querySelectorAll('.eb').forEach(b=>b.classList.remove('on')); ok=false; bm.textContent=''; };
+  $('bChk').onclick=()=>{ const sn=idx(st.snare).join(',');
+    if(sn==='2,6'&&st.kick[0]){ ok=true; sav('buildOk',true); bm.className='msg'; bm.textContent='That is a backbeat: the snare is on beats 2 and 4, and the kick marks beat 1.'; chime(); }
+    else if(!st.kick[0]){ bm.className='msg bad'; bm.textContent='Put the kick on beat 1, the first box.'; }
+    else { bm.className='msg bad'; bm.textContent='The snare should land on beats 2 and 4. Those are the boxes under the numbers 2 and 4.'; } };
+  window.buildDone=()=>ok&&heard&&$('ans-mine').value.trim().length>0;
+  const NAMES=['1','1 and','2','2 and','3','3 and','4','4 and'];
+  window.pdfExtra=()=>'<h3>My groove</h3><p>Kick on: '+idx(st.kick).map(i=>NAMES[i]).join(', ')+'. Snare on: '+idx(st.snare).map(i=>NAMES[i]).join(', ')+'. Hi-hat on: '+idx(st.hat).map(i=>NAMES[i]).join(', ')+'. One bar of 4/4 repeated at 92 beats per minute.</p>'+LISTEN.link({k:idx(st.kick),s:idx(st.snare),h:idx(st.hat)},'Hear this groove');
+  const lsx=LISTEN.state();
+  if(lsx&&lsx.k){ const lg={len:1,kick:[lsx.k],snare:[lsx.s],hat:[lsx.h]}; let lc=null;
+    LISTEN.panel('Student groove','<p>One bar of 4/4, eight eighth notes (1 & 2 & 3 & 4 &), repeated at 92 beats per minute.</p><p>Kick on: '+lsx.k.map(i=>NAMES[i]).join(', ')+'<br>Snare on: '+lsx.s.map(i=>NAMES[i]).join(', ')+'<br>Hi-hat on: '+lsx.h.map(i=>NAMES[i]).join(', ')+'</p>',()=>{ if(lc) lc.stop(); lc=runEvents(grooveEv(lg,4),92,0,null,32); },()=>{ if(lc){ lc.stop(); lc=null; } }); }
+})();
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300010-w20-l1", "title": "Lesson 1 \u00b7 The Backbeat", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false, "selector": "textarea[data-save]"}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300010","tagged":"2026-12-14","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"},{"id":"mo2","state":"MO","label":"Missouri Learning Standards"},{"id":"mo3","state":"MO","label":"Missouri Learning Standards"}],"item":[{"fw":"tx","code":"117.209(c)(1)(C)","role":"teach"},{"fw":"tx","code":"117.209(c)(2)(C)","role":"practice"},{"fw":"fl","code":"MU.68.O.2.1","role":"practice"}],"blocks":{"ask-dr-cadence":{"hash":"3b6013b5e1bb","tags":[{"fw":"tx","code":"117.209(c)(1)(C)","role":"teach"}]},"ask-dr-cadence-3":{"hash":"57fac0919bdd","tags":[{"fw":"tx","code":"117.209(c)(2)(C)","role":"practice"}]},"your-groove":{"hash":"734ded7c9a34","tags":[{"fw":"fl","code":"MU.68.O.2.1","role":"practice"}]}}}</script>
+</body></html>

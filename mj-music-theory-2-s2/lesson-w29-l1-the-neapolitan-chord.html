@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 1 · The Neapolitan Chord</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.btn{font-size:16px}
+.stwrap,.t-staffwrap{max-width:100%;overflow-x:auto}
+.abpair>div,.modes>div,.sch>div{min-width:0}
+select{max-width:100%}
+.opt-grid>div,.cset>div,.chrow>div{min-width:0}
+table.tb,table.chart,table.tbl{display:block;overflow-x:auto;max-width:100%}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+.msg{min-height:28px;font-weight:600;color:var(--navy);margin:8px 0}.msg.bad{color:var(--no)}
+.res{background:var(--navy-l);border-radius:10px;padding:10px 14px;margin:8px 0;font-size:17px;min-height:26px}
+table.tb{border-collapse:collapse;width:100%;margin:8px 0}
+table.tb th,table.tb td{border:1.5px solid var(--line);padding:6px 8px;text-align:left;font-size:16px;vertical-align:middle}
+table.tb th{background:var(--navy-l);color:var(--navy)}
+select,input[type=number]{font:inherit;font-size:17px;padding:6px 8px;border-radius:8px;border:2px solid var(--line)}
+select.good{border-color:var(--ok)}select.bad{border-color:var(--no)}
+.lbl{font-weight:600;display:block;margin-bottom:4px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:10px 0}
+
+.stwrap{margin:8px 0}
+.abpair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.abpair{grid-template-columns:1fr}}
+.prog{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.prog .pc{border:2px solid var(--navy);border-radius:10px;padding:8px 4px;text-align:center;background:#fff}
+.prog .pc small{display:block;font-size:16px;color:var(--muted)}
+.prog .pc b{display:block;font-size:22px;color:var(--navy)}
+.prog .pc.now{outline:4px solid #f0a43a;outline-offset:2px}
+.prog .pc.mid{background:var(--red-l);border-color:var(--red)}
+.prog .pc.mid b{color:var(--red)}
+.moves{background:var(--navy-l);border-radius:10px;padding:10px 14px;margin:8px 0;font-size:17px;min-height:26px}
+.moves li{margin:3px 0}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.pick button{font:600 17px/1 inherit;font-family:inherit;padding:10px 14px;border-radius:999px;border:2px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer}
+.pick button.on{background:var(--navy);color:#fff}
+.pick button.tried::after{content:" \2713"}
+
+.zoomwrap img[src*="portrait"]{max-width:440px}
+.zoomwrap:has(img[src*="portrait"]){display:block;margin:0 auto;max-width:440px}
+.opt-grid{display:grid;grid-template-columns:repeat(4,minmax(120px,1fr));gap:10px;margin:10px 0}
+.opt-grid label{font-weight:600;font-size:16px;display:block;margin-bottom:4px}
+@media(max-width:760px){.opt-grid{grid-template-columns:repeat(2,1fr)}}
+
+</style></head>
+<body data-lesson="mt2-w29-l1" data-hero="img/w29-beethoven-hero.jpg" data-hero-credit="Joseph Karl Stieler, portrait of Ludwig van Beethoven, 1820 (detail). Public domain, via Wikimedia Commons.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · M/J MUSIC THEORY 2</div><h1><a href="index.html" title="Back to the semester map">Lesson 1 · The Neapolitan Chord</a></h1><div class="meta">Week 29 · Chromatic Harmony · Lesson 1 of 3 · 10 points · about 40 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Start Here">
+<h2>Week 29: notes from outside the key</h2><div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to identify and build the Neapolitan chord (♭II or N6).</li><li>I will be able to resolve the Neapolitan chord correctly to V.</li></ul></div><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Most chords in a piece belong to its key. A few borrow a color from outside. This week you meet two of those colors, and today you meet the first: a chord that sounds like a deep shadow falling just before the end of a phrase.</div></div><p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p><div class="act"><span class="num">1</span><h3>Your name</h3><input type="text" data-save="name" placeholder="First and last name"></div><div class="act g"><span class="num">2</span><h3>First instinct</h3><p><b>What does it mean for a chord to be "chromatic" in a key?</b> Write 2 to 3 sentences of your first instinct, what do you already know about notes or chords outside the key signature?</p><textarea id="ans-instinct" data-save="instinct" data-label="My first instinct: what it means for a chord to be chromatic in a key" placeholder="I think..."></textarea><p>How confident are you building or identifying chords that use notes outside the key signature right now?</p><select data-save="conf1" data-label="Confidence at the start: chords outside the key signature (1 to 5)"><option value="">Choose 1 to 5</option><option>1 · not at all confident</option><option>2</option><option>3 · somewhat confident</option><option>4</option><option>5 · very confident</option></select></div><div class="next"><button class="btn">Continue to Build the N6 →</button></div>
+</section>
+<section class="tab" data-title="Build the N6">
+<h2>Step by step: the Neapolitan sixth</h2>
+<p>The Neapolitan chord (♭II) is a chromatic predominant: it intensifies the approach to the dominant from the flat side rather than from within the key. In A minor, the diatonic second scale degree is B. Flatten it to B♭, build a major triad on it (B♭, D, F), and put that triad in first inversion so that D is in the bass. That is the N6.</p>
+<div class="key"><b class="k">KEY VOCABULARY: NEAPOLITAN CHORD</b>A major triad built on the lowered second scale degree (♭II); typically appears in first inversion (N6) in minor keys as a predominant chord.</div>
+<div class="key"><b class="k">HOW TO BUILD N6 IN ANY MINOR KEY</b>(1) Find scale degree 2. (2) Lower it by a half step to get ♭2. (3) Build a major triad on ♭2. (4) Put the triad in first inversion (the third of the triad is the bass note). You now have an N6.</div>
+<p>Now build one yourself in A minor. Choose an answer for each step.</p><div class="act g" data-done="n6Done"><span class="num">3</span><h3>Build the N6 in A minor</h3><div class="opt-grid"><div><label for="b1">Scale degree 2 in A minor is</label><select id="b1"><option value="">(choose)</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option></select></div><div><label for="b2">Lower it a half step to get</label><select id="b2"><option value="">(choose)</option><option value="Bb">B♭</option><option value="B">B</option><option value="A#">A♯</option><option value="C">C</option></select></div><div><label for="b3">Root of the major triad</label><select id="b3"><option value="">(choose)</option><option value="A">A</option><option value="Bb">B♭</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G#">G♯</option></select></div><div><label for="b4">Third of the triad</label><select id="b4"><option value="">(choose)</option><option value="A">A</option><option value="Bb">B♭</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G#">G♯</option></select></div><div><label for="b5">Fifth of the triad</label><select id="b5"><option value="">(choose)</option><option value="A">A</option><option value="Bb">B♭</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G#">G♯</option></select></div><div><label for="b6">In first inversion the bass is</label><select id="b6"><option value="">(choose)</option><option value="Bb">B♭</option><option value="D">D</option><option value="F">F</option><option value="A">A</option></select></div></div><div class="btnrow"><button class="btn green" id="bChk">Check my N6</button></div><div class="msg" id="bMsg" aria-live="polite"></div><div id="stN6" class="stwrap"></div><div class="btnrow"><button class="btn" id="bPlay">▶ Hear the N6</button></div></div><div class="act g"><span class="num">4</span><h3>Check the idea</h3><p>The Neapolitan chord is...</p><div class="choice" data-q="q1" data-label="What the Neapolitan chord is" data-ans="A major triad on lowered scale degree 2 (♭II)" data-ok="Yes: a major triad on ♭II." data-no="The Neapolitan is built on the lowered second degree, and it is a major triad."><button>A major triad on lowered scale degree 2 (♭II)</button><button>A minor triad on scale degree 2</button><button>A diminished triad on scale degree 7</button><button>A major triad on scale degree 4</button></div><p>N6 means the Neapolitan chord is in...</p><div class="choice" data-q="q2" data-label="What N6 means" data-ans="First inversion" data-ok="Yes: the 6 means first inversion." data-no="The 6 comes from the interval between the bass and the root, as in any first inversion chord."><button>Root position</button><button>Third inversion</button><button>Second inversion</button><button>First inversion</button></div><p>The Neapolitan chord (N6) in A minor is built on:</p><div class="choice" data-q="l1" data-label="What the N6 in A minor is built on" data-ans="Lowered scale degree 2 (B♭), a major triad in first inversion" data-ok="Yes: B♭ major, with D in the bass." data-no="The N6 is built on the lowered second degree, and it is a major triad."><button>Scale degree 2 (B), a minor triad</button><button>Scale degree 4 (D), a major triad</button><button>Lowered scale degree 2 (B♭), a major triad in first inversion</button><button>Scale degree 6 (F), a major triad</button></div><p>In A minor, the N6 chord has a bass note of...</p><div class="choice" data-q="q3" data-label="Bass of the N6 in A minor" data-ans="D, which is scale degree 4" data-ok="Yes. In first inversion the bass is the chord's third. The third of B♭, D and F is D, which is scale degree 4 in A minor." data-no="First inversion puts the third of the triad in the bass. What is the third of B♭, D and F?"><button>B, which is scale degree 2</button><button>E, which is scale degree 5</button><button>D, which is scale degree 4</button><button>A, which is scale degree 1</button></div></div><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="The name goes back to the school of composers in Naples, Italy, who used this chord a lot. The name stuck even though composers everywhere use it.">Why is it called Neapolitan?</button><button data-a="Composers usually write it in first inversion, so the bass note is the chord's third. That bass note, scale degree 4, then steps up to the dominant note.">Why do we put it in first inversion?</button><button data-a="No. It is a major triad. The B♭ major triad is unusual in A minor because it needs a note, B♭, that is not in the key.">Is the N6 a minor chord?</button></div><div class="ans"></div></details><div class="next"><button class="btn">Continue to Hear and Resolve →</button></div>
+</section>
+<section class="tab" data-title="Hear and Resolve">
+<h2>Where does the N6 go?</h2>
+<p>It then resolves to V (E major), often directly or through a cadential I6/4. The bass D, which is scale degree 4, rises by step to scale degree 5 (E). The B♭ (♭2) sits in an upper voice and falls to the leading tone (G♯).</p>
+<div class="key"><b class="k">KEY POINT</b>The N6 label = first inversion. The N stands for Neapolitan, which is a chromatic supertonic major triad that approaches the dominant from a half step above.</div>
+<p>Compare it with a chord you already know. In A minor the iv chord is D, F, A. The N6 is D, F, B♭. Only one note is different: A rises a half step to B♭.</p>
+<div class="prog" id="prog"><div class="pc"><small>chord 1</small><b>i</b></div><div class="pc mid"><small>chord 2</small><b id="midName">iv</b></div><div class="pc"><small>chord 3</small><b>V</b></div><div class="pc"><small>chord 4</small><b>i</b></div></div>
+<div class="btnrow"><button class="btn" id="hIv">▶ i, iv, V, i</button><button class="btn green" id="hN6">▶ i, N6, V, i</button><button class="btn ghost" id="hStop">■ Stop</button></div>
+<div class="moves" id="moves">Press a button to hear the progression and see how the voices move.</div><div class="act g"><span class="num">5</span><h3>Which one is the N6?</h3><p>Each progression is in A minor, and the second chord is different. One uses iv and the other uses the N6. Press each one, then choose.</p><div class="btnrow"><button class="btn" id="mA">▶ Progression 1</button><button class="btn" id="mB">▶ Progression 2</button></div><p>Which progression uses the N6?</p><div class="choice" data-q="a2" data-label="Hearing the N6" data-ans="Progression 2" data-ok="Yes. You hear the one with the darker, flatter color in the second chord." data-no="Listen for the chord with the extra half step of tension."><button>Progression 1</button><button>Both of them</button><button>Neither of them</button><button>Progression 2</button></div></div><div class="act g"><span class="num">6</span><h3>Check the idea</h3><p>The Neapolitan chord typically resolves to...</p><div class="choice" data-q="q4" data-label="Where the Neapolitan resolves" data-ans="The dominant (V) or cadential 6/4" data-ok="Yes: it prepares the dominant." data-no="The N6 is a predominant chord. What does a predominant chord lead to?"><button>The tonic</button><button>The dominant (V) or cadential 6/4</button><button>The submediant</button><button>Scale degree 4</button></div><p>Spell the N6 in D minor. Which choice is right?</p><div class="choice" data-q="a1" data-label="Spelling the N6 in D minor" data-ans="G, B♭, E♭ with G in the bass" data-ok="Yes. Scale degree 2 in D minor is E. Lowered, it is E♭. The major triad E♭, G and B♭ in first inversion has G in the bass." data-no="Find scale degree 2 in D minor, lower it, build a major triad, and put the third in the bass."><button>G, B♭, E♭ with G in the bass</button><button>E♭, G, B♭ with E♭ in the bass</button><button>E, G, B♭ with E in the bass</button><button>G, B, E♭ with G in the bass</button></div></div><div class="next"><button class="btn">Continue to The N6 in Beethoven →</button></div>
+</section>
+<section class="tab" data-title="In Beethoven">
+<h2>The shadow chord in a famous piece</h2><p>Beethoven used the Neapolitan chord many times. One of the best known is in the opening of his Piano Sonata No. 14, the "Moonlight" Sonata, first movement. Here is the composer at work.</p><figure class="fig"><img src="img/w29-beethoven-portrait.jpg" alt="Painting of Beethoven with gray wavy hair, a red scarf and a dark coat. He holds a pencil in one hand and an open book of music in the other." loading="lazy" data-zoom="2.4"><figcaption>Ludwig van Beethoven in 1820, working on a piece of music. Move the magnifying glass over the book and the pencil.<span class="cr">Image: Joseph Karl Stieler, portrait of Ludwig van Beethoven, 1820. Public domain, via Wikimedia Commons. <a href="https://commons.wikimedia.org/wiki/File:Beethoven.jpg" target="_blank" rel="noopener">Source</a></span></figcaption></figure><div class="act g"><span class="num">7</span><h3>Look closely</h3><p>What color is the scarf at Beethoven's neck?</p><div class="choice" data-q="p1" data-label="Portrait: color of the scarf" data-ans="Red" data-ok="Yes, a bright red scarf." data-no="Look at the area between his collar and his coat."><button>Blue</button><button>Red</button><button>Green</button><button>White</button></div><p>What is he holding in his hand on the left side of the picture?</p><div class="choice" data-q="p2" data-label="Portrait: what he holds" data-ans="A pencil" data-ok="Yes, a pencil, with an open book of music on his lap." data-no="Use the magnifying glass on the hand at the left."><button>A pencil</button><button>A quill pen</button><button>A violin bow</button><button>A conductor's baton</button></div></div><p>The piece is in C-sharp minor. In the second half of bar 3 of the first movement the bass is F-sharp, and the harmony is a Neapolitan sixth chord: D major in first inversion. Beethoven spreads the chords into flowing triplets. Here are the same chords as simple blocks: i, N6, V, i.</p>
+<div id="stM" class="stwrap"></div><div class="btnrow"><button class="btn green" id="pM">▶ Play the chords</button></div><div class="listen"><h3>Beethoven, Piano Sonata No. 14, "Moonlight," first movement (excerpt)</h3><div class="lf"><b>Listen for:</b> the slow, steady triplets in the first bars, and the moment the music darkens in bar 3.</div><audio controls preload="none" src="audio/w29-moonlight-1.mp3"></audio><p class="credit">Audio: Bernd Krueger, Beethoven, Moonlight Sonata, first movement (excerpt), from piano-midi.de, CC BY-SA 2.0 DE, via Wikimedia Commons. Excerpt shortened.</p></div><div class="act g"><span class="num">8</span><h3>Name the chord</h3><p>In C-sharp minor, the Neapolitan chord is built on D. Which notes make its first inversion, the N6?</p><div class="choice" data-q="a3" data-label="N6 in C-sharp minor" data-ans="F♯, A, D with F♯ in the bass" data-ok="Yes. D major is D, F♯, A. In first inversion F♯ is in the bass." data-no="Build a D major triad, then put its third in the bass."><button>D, F♯, A with D in the bass</button><button>F♯, A♯, D with F♯ in the bass</button><button>F♯, A, D with F♯ in the bass</button><button>D, F♯, A♯ with D in the bass</button></div></div><div class="act"><span class="num">9</span><h3>Before you turn in</h3><div class="checklist"><label><input type="checkbox"> I built an N6 in A minor and heard it.</label><label><input type="checkbox"> I heard the N6 next to the iv chord.</label><label><input type="checkbox"> I looked closely at the picture and listened to the Moonlight Sonata.</label><label><input type="checkbox"> I answered every check.</label></div><p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p><button class="btn green" id="pdfBtn">📄 Save my PDF</button></div><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>You can build a Neapolitan sixth and you can hear it. Next time you meet the augmented sixth chords, the other big chromatic colors.</div></div>
+</section>
+</main>
+<footer>M/J Music Theory 2 · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="theory.js"></script>
+<script src="deco.js"></script>
+<script>
+(function(){
+  const P='mt2-w29-l1:';
+  const lsj=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(P+k));return v==null?d:v}catch(e){return d}};
+  const sav=(k,v)=>localStorage.setItem(P+k,JSON.stringify(v));
+
+  const PRE={n:['A2','E4','A4','C5'],a:['A2','A3','C4','E4']};
+  const MID={
+    iv:{n:'iv',kind:'n',sym:'iv',notes:['D3','F4','A4','D5'],say:'D minor: D, F, A'},
+    n6:{n:'N6',kind:'n',sym:'N6',notes:['D3','F4','Bb4','D5'],say:'B\u266D major in first inversion: D in the bass, then F and B\u266D'},
+    it:{n:'It+6',kind:'a',sym:'It+6',notes:['F3','A3','D#4'],say:'F, A, D\u266F'},
+    fr:{n:'Fr+6',kind:'a',sym:'Fr+6',notes:['F3','A3','B3','D#4'],say:'F, A, B, D\u266F'},
+    ger:{n:'Ger+6',kind:'a',sym:'Ger+6',notes:['F3','A3','C4','D#4'],say:'F, A, C, D\u266F'}};
+  const POST={n:['E3','E4','G#4','B4'],a:['E3','G#3','B3','E4']};
+  const nice=n=>n.replace(/\d/,'').replace('b','\u266D').replace('#','\u266F');
+  function playProg(id,done){ const c=ac(), mg=c.createGain(); mg.connect(c.destination); const B=60/70, t0=c.currentTime+.15, m=MID[id], k=m.kind;
+    const seq=[[PRE[k],2],[m.notes,2],[POST[k],2],[PRE[k],3]];
+    let t=0; seq.forEach(([ns,b])=>{ T.chord(ns,t0+t*B,b*B*.97,.3,mg,'organ'); t+=b; });
+    return {mg:mg,B:B,t0:t0,seq:seq,stop(){ try{mg.gain.setValueAtTime(0,ac().currentTime);}catch(e){} }}; }
+
+  let CUR=null; const stop=()=>{ if(CUR){ CUR.stop(); CUR=null; } };
+  /* tab 2: builder */
+  const want={b1:'B',b2:'Bb',b3:'Bb',b4:'D',b5:'F',b6:'D'};
+  let ok6=lsj('n6ok',false);
+  Object.keys(want).forEach(id=>{ const e=document.getElementById(id); e.value=lsj(id,''); e.addEventListener('change',()=>{ sav(id,e.value); e.className=''; ok6=false; sav('n6ok',false); document.getElementById('bMsg').textContent=''; }); });
+  let stN6=null; const showN6=()=>{ stN6=T.staff('#stN6',[{n:['D3','F3','Bb3'],label:'N6 in A minor',beats:2}],{clef:'bass'}); };
+  if(ok6) showN6();
+  document.getElementById('bChk').onclick=()=>{ const m=document.getElementById('bMsg'); let empty=0,bad=[];
+    Object.keys(want).forEach(id=>{ const e=document.getElementById(id); if(!e.value){ empty++; return; } const ok=e.value===want[id]; e.className=ok?'good':'bad'; if(!ok) bad.push(id); });
+    if(empty){ m.className='msg bad'; m.textContent='Choose an answer for every step.'; return; }
+    if(bad.length){ m.className='msg bad'; m.textContent='Check the steps marked in red. Lower scale degree 2 by a half step. Then build a major triad on it: a major third and a perfect fifth above. The bass of a first inversion is the third.'; return; }
+    ok6=true; sav('n6ok',true); m.className='msg'; m.textContent='Yes. B♭ major is B♭, D, F. With D in the bass it is the N6 in A minor.'; showN6(); chime(); document.dispatchEvent(new Event('input')); };
+  let heardN=lsj('heardn',false);
+  document.getElementById('bPlay').onclick=()=>{ if(!ok6){ const m=document.getElementById('bMsg'); m.className='msg bad'; m.textContent='Check your N6 first.'; return; } stop(); T.chord(['D3','F3','Bb3'],0,2.2,.3,undefined,'organ'); heardN=true; sav('heardn',true); document.dispatchEvent(new Event('input')); };
+  window.n6Done=()=>ok6&&heardN;
+  /* tab 3: iv vs N6 */
+  const mv=document.getElementById('moves'), mid=document.getElementById('midName'); const pcs=[...document.querySelectorAll('#prog .pc')];
+  const MOVES={iv:'<ul><li>Bass: D rises to E (scale degree 4 to 5).</li><li>F falls to E.</li><li>A falls to G♯, the leading tone.</li><li>D falls to B.</li></ul>',n6:'<ul><li>Bass: D rises to E (scale degree 4 to 5).</li><li>F falls to E.</li><li>B♭ (♭2) falls to G♯, the leading tone.</li><li>D falls to B.</li></ul>'};
+  function run(id){ stop(); const h=playProg(id); CUR=h; mid.textContent=MID[id].sym; mv.innerHTML='<b>'+(id==='iv'?'i, iv, V, i':'i, N6, V, i')+':</b> '+MOVES[id];
+    let t=0; h.seq.forEach(([n,b],i)=>{ setTimeout(()=>pcs.forEach((p,j)=>p.classList.toggle('now',j===i)),t*h.B*1000); t+=b; }); setTimeout(()=>pcs.forEach(p=>p.classList.remove('now')),t*h.B*1000); }
+  document.getElementById('hIv').onclick=()=>run('iv'); document.getElementById('hN6').onclick=()=>run('n6'); document.getElementById('hStop').onclick=stop;
+  document.getElementById('mA').onclick=()=>{ stop(); CUR=playProg('iv'); }; document.getElementById('mB').onclick=()=>{ stop(); CUR=playProg('n6'); };
+  /* tab 4: Moonlight chords */
+  const stM=T.staff('#stM',[{n:['C#3','E3','G#3'],label:'i',beats:2},{n:['F#3','A3','D4'],label:'N6',beats:2},{n:['G#3','B#3','D#4'],label:'V',beats:2},{n:['C#3','E3','G#3'],label:'i',beats:3}],{clef:'bass'});
+  document.getElementById('pM').onclick=()=>{ stop(); stM.play({bpm:60,voice:'organ'}); };
+  document.addEventListener('tabshow',stop);
+  window.pdfExtra=()=>{ const g=id=>{const e=document.getElementById(id);return e&&e.selectedOptions[0]?e.selectedOptions[0].textContent:'-'}; return '<h3>My N6 in A minor</h3><p>Scale degree 2: '+g('b1')+'; lowered: '+g('b2')+'; triad: '+g('b3')+', '+g('b4')+', '+g('b5')+'; bass: '+g('b6')+'</p>'; };
+})();
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300010-w29-l1", "title": "Lesson 1 \u00b7 The Neapolitan Chord", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false, "selector": "textarea[data-save]"}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300010","tagged":"2026-12-14","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"},{"id":"mo2","state":"MO","label":"Missouri Learning Standards"},{"id":"mo3","state":"MO","label":"Missouri Learning Standards"}],"item":[{"fw":"tx","code":"117.209(c)(1)(B)","role":"teach"},{"fw":"al","code":"9","role":"practice"},{"fw":"mo","code":"MU:Pr4B.6b","role":"practice"},{"fw":"mo2","code":"MU:Pr4B.7b","role":"practice"}],"blocks":{"step-by-step-the-neapolitan-sixth":{"hash":"f3d219946646","tags":[{"fw":"tx","code":"117.209(c)(1)(B)","role":"teach"}]},"build-the-n6-in-a-minor":{"hash":"0b56087ad79d","tags":[{"fw":"tx","code":"117.209(c)(1)(B)","role":"practice"}]},"which-one-is-the-n6":{"hash":"34f277f5e962","tags":[{"fw":"al","code":"9","role":"practice"},{"fw":"mo","code":"MU:Pr4B.6b","role":"practice"},{"fw":"mo2","code":"MU:Pr4B.7b","role":"practice"}]}}}</script>
+</body></html>

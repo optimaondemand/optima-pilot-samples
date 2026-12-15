@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 3 · Dictation and Repertoire</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.btn{font-size:16px}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+.msg{min-height:28px;font-weight:600;color:var(--navy);margin:8px 0}.msg.bad{color:var(--no)}
+.res{background:var(--navy-l);border-radius:10px;padding:10px 14px;margin:8px 0;font-size:17px;min-height:26px}
+.hear{font-size:16px;font-weight:600;line-height:1;font-family:inherit;padding:9px 14px;border-radius:999px;border:2px solid var(--red);background:#fff;color:var(--red);cursor:pointer}
+.hear:hover{background:var(--red-l)}
+.hear.stop{border-color:var(--navy);color:var(--navy)}
+table.t2{border-collapse:collapse;width:100%;margin:8px 0}
+table.t2 th,table.t2 td{border:1.5px solid var(--line);padding:6px 8px;text-align:left;font-size:16px;vertical-align:top}
+table.t2 th{background:var(--navy-l);color:var(--navy)}
+.tw{overflow-x:auto}
+select,input[type=text]{font:inherit;font-size:16px}
+
+.dq{background:#fff;border-radius:12px;padding:10px 14px;margin:8px 0;box-shadow:0 1px 2px rgba(20,40,75,.08),0 6px 18px rgba(20,40,75,.06)}
+.dq .qrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.dq .qn{font-weight:700;color:var(--navy);min-width:28px}
+.dq .o button{font-size:16px;font-family:inherit;padding:8px 14px;border-radius:8px;border:1.5px solid var(--line);background:#fff;cursor:pointer;min-width:56px}
+.dq .o button:hover{border-color:var(--navy);background:var(--navy-l)}
+.dq .o button.right{border-color:var(--ok);background:var(--ok-l)}.dq .o button.wrong{border-color:var(--no);background:var(--red-l)}
+.dsel{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.dsel label{display:block;font-weight:600;font-size:16px}.dsel select{padding:6px;font-size:16px}.dsel select.good{border:2px solid var(--ok)}.dsel select.bad{border:2px solid var(--no)}
+.stage{background:#fff;border-radius:14px;padding:12px 14px;margin:10px 0;box-shadow:0 1px 2px rgba(20,40,75,.08),0 8px 24px rgba(20,40,75,.07)}
+.marks{font-weight:700;color:var(--navy);font-size:18px;margin:4px 0}
+.tick label{display:block;margin:6px 0}
+.pick{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
+.pick select{padding:6px;font-size:16px}.pick select.good{border:2px solid var(--ok)}.pick select.bad{border:2px solid var(--no)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{display:inline-block;min-width:54px;text-align:center;border:2px solid var(--red);border-radius:10px;background:var(--red-l);padding:4px 10px;font-size:18px;font-weight:700;color:var(--red)}
+</style></head>
+<body data-lesson="mt2-w26-l3" data-hero="img/w26-hero-beethoven.jpg" data-hero-credit="Joseph Karl Stieler, Beethoven with the manuscript of the Missa solemnis, 1820 (detail). Public domain, via Wikimedia Commons.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · M/J MUSIC THEORY 2</div><h1><a href="index.html" title="Back to the semester map">Lesson 3 · Dictation and Repertoire</a></h1><div class="meta">Week 26 · Sight-Singing and Ear Training · Lesson 3 of 3 · 10 points · about 45 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Four-Step Dictation">
+<h2>Writing down what you hear</h2><div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to write down a melody with chromatic pitches after listening (melodic dictation).</li><li>I will be able to explain what inner hearing is and how short daily practice builds it.</li></ul></div><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Dictation is sight-singing in reverse. Instead of reading a melody and singing it, you hear a melody and write it. The same ten syllables protect you in both directions. Start with the four steps, then try them on real melodies.</div></div><p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p><p>Melodic dictation means writing down a melody you hear. When the melody is chromatic, the same solfege system protects you: once you identify a pitch's solfege syllable, you know exactly where to notate it.</p><div class="steps5" style="display:grid;gap:10px"><div style="display:grid;grid-template-columns:48px 1fr;gap:12px;background:#fff;border-radius:12px;padding:12px 14px;box-shadow:0 1px 2px rgba(20,40,75,.08),0 8px 24px rgba(20,40,75,.07)"><span style="width:42px;height:42px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:700;font-size:20px">A</span><div><b style="color:var(--navy)">Note the key.</b> Listen for the key center on the first play-through. Identify Do before worrying about individual pitches.</div></div><div style="display:grid;grid-template-columns:48px 1fr;gap:12px;background:#fff;border-radius:12px;padding:12px 14px;box-shadow:0 1px 2px rgba(20,40,75,.08),0 8px 24px rgba(20,40,75,.07)"><span style="width:42px;height:42px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:700;font-size:20px">B</span><div><b style="color:var(--navy)">Sing back on "la."</b> On the second hearing, hum or sing the melody on a neutral syllable to lock in the contour and rhythm.</div></div><div style="display:grid;grid-template-columns:48px 1fr;gap:12px;background:#fff;border-radius:12px;padding:12px 14px;box-shadow:0 1px 2px rgba(20,40,75,.08),0 8px 24px rgba(20,40,75,.07)"><span style="width:42px;height:42px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:700;font-size:20px">C</span><div><b style="color:var(--navy)">Identify scale degrees and chromatic alterations.</b> Now name each pitch as a solfege syllable. Flag every chromatic note with its correct raised or lowered syllable.</div></div><div style="display:grid;grid-template-columns:48px 1fr;gap:12px;background:#fff;border-radius:12px;padding:12px 14px;box-shadow:0 1px 2px rgba(20,40,75,.08),0 8px 24px rgba(20,40,75,.07)"><span style="width:42px;height:42px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:700;font-size:20px">D</span><div><b style="color:var(--navy)">Write in notation.</b> Translate each solfege syllable to a notehead on staff paper. Add accidentals as needed. Check: does the written version sound like what you heard?</div></div></div><p>Practice frequency matters more than session length. Short, focused dictation sessions (10-15 minutes daily) build inner hearing far faster than one long weekly session. You will encounter skips, some chromaticism, modulation passages, and more complex rhythms. All of these are handled by the same four-step protocol.</p><div class="key"><b class="k">INNER HEARING</b>The ultimate goal of all ear training is inner hearing: looking at written music and hearing it mentally before making any sound. Chromatic solfege is the map. The more syllables you know by reflex, the more accurately your inner ear can construct the sound from the page.</div><div class="key"><b class="k">WORTH KNOWING · AI PITCH DETECTION AND SIGHT-SINGING PRACTICE</b>Pitch-detection apps can tell you accurately whether you sang the correct note. They cannot sight-read the phrase for you, and they cannot build the internal hearing, imagining a melody's sound before you make it, that sight-singing itself is meant to train. That skill has to be practiced through repetition, not automated.</div><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="Singing on &quot;la&quot; lets you copy the shape and the rhythm of the melody without worrying about names yet. The names come in step C.">What does the neutral syllable do?</button><button data-a="A notehead is the oval part of a written note. Its place on the staff shows its pitch.">What is a notehead?</button></div><div class="ans"></div></details><div class="next"><button class="btn">Continue to Dictation Drill →</button></div>
+</section>
+<section class="tab" data-title="Dictation Drill">
+<h2>Hear it and name it</h2><p>Complete at least one session of 10 exercises. For each one, the page plays Do, then a short line with one chromatic note in it. Name the chromatic note. Aim for genuine engagement with the chromatic pitches. You may retake to improve.</p><div class="act g" data-done="drillDone"><span class="num">1</span><h3>Ten rounds</h3><div id="drill"></div><div class="btnrow"><button class="btn" id="dretry">Retake the session</button></div><div class="res" id="dscore" aria-live="polite">Answer all ten rounds.</div></div><div class="act g" data-done="dictDone"><span class="num">2</span><h3>Dictate a melody</h3><p>Follow the four steps. Press the button as often as you like. The first note is Do. Name the other five notes, then write all six as note names.</p><div class="btnrow"><button class="hear" id="dmHear">▶ Hear the melody</button><button class="hear" id="dmDo">▶ Hear Do</button><button class="hear" id="dmSlow">▶ Slowly</button></div><div class="dsel"><div><label>Note 1</label><select disabled><option>Do</option></select></div><div><label for="dm0">Note 2</label><select id="dm0"><option value="">(choose)</option><option>Do</option><option>Di</option><option>Ra</option><option>Re</option><option>Ri</option><option>Me</option><option>Mi</option><option>Fa</option><option>Fi</option><option>Se</option><option>Sol</option><option>Si</option><option>Le</option><option>La</option><option>Li</option><option>Te</option><option>Ti</option></select></div><div><label for="dm1">Note 3</label><select id="dm1"><option value="">(choose)</option><option>Do</option><option>Di</option><option>Ra</option><option>Re</option><option>Ri</option><option>Me</option><option>Mi</option><option>Fa</option><option>Fi</option><option>Se</option><option>Sol</option><option>Si</option><option>Le</option><option>La</option><option>Li</option><option>Te</option><option>Ti</option></select></div><div><label for="dm2">Note 4</label><select id="dm2"><option value="">(choose)</option><option>Do</option><option>Di</option><option>Ra</option><option>Re</option><option>Ri</option><option>Me</option><option>Mi</option><option>Fa</option><option>Fi</option><option>Se</option><option>Sol</option><option>Si</option><option>Le</option><option>La</option><option>Li</option><option>Te</option><option>Ti</option></select></div><div><label for="dm3">Note 5</label><select id="dm3"><option value="">(choose)</option><option>Do</option><option>Di</option><option>Ra</option><option>Re</option><option>Ri</option><option>Me</option><option>Mi</option><option>Fa</option><option>Fi</option><option>Se</option><option>Sol</option><option>Si</option><option>Le</option><option>La</option><option>Li</option><option>Te</option><option>Ti</option></select></div><div><label for="dm4">Note 6</label><select id="dm4"><option value="">(choose)</option><option>Do</option><option>Di</option><option>Ra</option><option>Re</option><option>Ri</option><option>Me</option><option>Mi</option><option>Fa</option><option>Fi</option><option>Se</option><option>Sol</option><option>Si</option><option>Le</option><option>La</option><option>Li</option><option>Te</option><option>Ti</option></select></div></div><p>Step D: write the six notes as letter names, with a ♯ or ♭ where needed. Example: C D E.</p><input type="text" data-save="dnotes" data-label="Dictation: the six notes as letter names" placeholder="C ... "><div class="btnrow"><button class="btn" id="dmChk">Check my dictation</button></div><div class="res" id="dmOut" aria-live="polite">Name every note, write the letters, then check.</div><div id="dmStaff"></div></div><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="A rising chromatic note uses the raised name, such as Fi. A falling one uses the lowered name, such as Se. The line tells you which.">What if two names fit?</button><button data-a="Type the letter and the # sign, like F#. You can also use the ♯ symbol.">How do I write a sharp?</button></div><div class="ans"></div></details><div class="next"><button class="btn">Continue to Repertoire →</button></div>
+</section>
+<section class="tab" data-title="Repertoire">
+<h2>Two takes and a reflection</h2><p>This task asks you to perform a whole piece from start to finish the way a musician performs repertoire, not just notate one or select an answer. The piece is the main theme of "Ode to Joy" from Beethoven's Symphony No. 9, which is in the public domain. The page shows the first eight measures, in two keys. Choose the key that fits your voice or instrument.</p><h3>Singing together</h3><p>Group singing has a long history. Tap the picture to look closely at this hand-colored lantern slide.</p><img src="img/w26-kenya-choir.jpg" alt="A hand-colored lantern slide of a crowd of children seated and standing close together outdoors, many with their arms raised. The handwritten caption at the top reads Children Singing Choruses, and the word Kenya is written at the bottom left." loading="lazy" data-zoom="2.4" style="max-width:560px;width:100%;border-radius:12px;display:block;margin:10px auto"><p style="text-align:center">Children Singing Choruses, Kenya, lantern slide, ca. 1905 to 1940. Public domain, via Wikimedia Commons.</p><div class="act g"><span class="num">3</span><h3>What can you see?</h3><p>What does the handwritten caption at the top say the children are doing?</p><div class="choice" data-q="pic1" data-label="The caption at the top" data-ans="Singing choruses" data-ok="Yes. The caption reads Children Singing Choruses." data-no="Read the handwriting along the top edge."><button>Playing drums</button><button>Singing choruses</button><button>Reading aloud</button><button>Dancing in a ring</button></div><p>Which country is written at the bottom left?</p><div class="choice" data-q="pic2" data-label="The country written at the bottom" data-ans="Kenya" data-ok="Yes. The word is Kenya." data-no="Look at the lettering below the photograph."><button>Ghana</button><button>Egypt</button><button>Kenya</button><button>India</button></div><p>What are many of the children doing with their arms?</p><div class="choice" data-q="pic3" data-label="The children's arms" data-ans="Raising and moving them" data-ok="Yes. Many arms are raised and moving." data-no="Look at the upper half of the crowd."><button>Holding song books open</button><button>Crossing them in front</button><button>Playing small drums</button><button>Raising and moving them</button></div></div><div class="act g" data-done="repKey"><span class="num">4</span><h3>Know your key</h3><p>Before you perform, identify whether your chosen piece is in a major or minor key, and name the key (for example, "Amazing Grace in G major"). Write this down, you will include it in your reflection.</p><div class="pick"><label for="rv">I will use the version in</label><select id="rv"><option value="C">the C version</option><option value="G">the G version</option></select><label for="rk">The key is</label><select id="rk"><option value="">(choose)</option><option>C major</option><option>G major</option><option>A minor</option><option>E minor</option></select></div><div class="msg" id="rmsg" aria-live="polite"></div><p class="marks">Printed marks on this page: Moderato, ♩ = 84, mf (moderately loud).</p><div class="stage"><div id="rst"></div><div class="btnrow"><button class="hear" id="rhear">▶ Hear the melody</button><label><input type="checkbox" id="rsol"> Show solfege</label></div></div><p>In measures 4 and 8 the first note is a dotted quarter and the second an eighth.</p><div class="pick"><label for="rtempo">Tempo</label><select id="rtempo"><option value="60">Slow (60)</option><option value="84" selected>Moderato (84)</option><option value="100">Brisk (100)</option></select></div></div><div class="act g" data-done="repTakes"><span class="num">5</span><h3>Learn it from the notation</h3><p>Learn the piece well enough to sing or play it from the notation. Pay attention to any dynamic markings (soft/loud) and tempo markings (fast/slow) printed on the score, these are the piece's expressive elements, and performing them accurately, not just the correct notes, is part of a real performance. Before you perform, check your own technique: for singers, posture and breath support; for instrumentalists, hand position, embouchure, or bowing as appropriate to your instrument. Name one technique point you focused on for your reflection.</p><select data-save="tech" data-label="The technique point I focused on"><option value="">Choose one point</option><option>Posture</option><option>Breath support</option><option>Hand position</option><option>Embouchure</option><option>Bowing</option><option>Clear vowels</option></select><h3>Take 1: from the score</h3><p>Perform the full piece straight through, reading from the notation, following its dynamic and tempo markings as closely as you can. Press the button. You hear a count-in and a steady click, and each note lights up as it comes.</p><div class="btnrow"><button class="hear" id="take1">▶ Take 1 with the click</button><button class="hear stop" id="rstop">■ Stop</button></div><h3>Take 2: from memory</h3><p>Perform the same piece again, this time without looking at the notation. The page hides the score and plays only the click.</p><div class="btnrow"><button class="hear" id="take2">▶ Take 2: hide the score and start</button></div><div class="tick"><label><input type="checkbox" id="rt1"> I performed Take 1 aloud from the score.</label><label><input type="checkbox" id="rt2"> I performed Take 2 aloud from memory.</label></div><h3>Play or sing by ear</h3><p>Right after Take 2, without looking at anything, play or sing the piece's opening phrase one more time purely from memory of how it sounds, no notation in front of you.</p><div class="tick"><label><input type="checkbox" id="rt3"> I played or sang the opening phrase by ear.</label></div><h3>Add a chord progression</h3><p>Choose a simple chord progression you already know from this course (for example I-IV-V-I in your piece's key). Play or sing your melody one more time along with that progression played on a second instrument, a backing track, a free chord-accompaniment app, or a friend or family member. The button plays I-IV-V-I in your key.</p><div class="btnrow"><button class="hear" id="chordsBtn">▶ Hear I, IV, V, I</button></div><div class="tick"><label><input type="checkbox" id="rt4"> I played or sang my melody along with a chord progression.</label></div><h3>Transfer the skill</h3><p>Here is a second short melody that you have not practiced: the first line of "Amazing Grace" (traditional), in G major. Attempt it once, using the same technique focus you named above. This does not need to be polished, a genuine first attempt is all that's required.</p><div class="stage"><div id="xst"></div><div class="btnrow"><button class="hear" id="xhear">▶ Hear it</button></div></div><div class="tick"><label><input type="checkbox" id="rt5"> I attempted the second melody once.</label></div><p>This is a practice performance, not a polished recital; hesitation, restarts, or imperfect pitch do not reduce credit.</p></div><div class="act g"><span class="num">6</span><h3>Compare and reflect</h3><p>Write 4 to 5 sentences: (1) name your piece and its key (major or minor), (2) describe one specific difference between Take 1 and Take 2 (tempo, dynamics, phrasing, confidence, or accuracy), (3) name the technique point you focused on and whether it improved between takes, and (4) say what you would adjust in a third take.</p><textarea id="ans-repref" data-save="repref" data-label="Repertoire reflection: piece and key, a difference between the takes, my technique point, and what I would adjust" placeholder="My piece is... in the key of... The difference between my takes was..."></textarea></div><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="Eight measures is a full musical idea: a question phrase and an answer phrase. It is enough to practice performing from a score and then from memory.">Why only eight measures?</button><button data-a="Hesitation, restarts and imperfect pitch do not matter here. A real attempt at both takes and a specific reflection is what counts.">What counts as a good take?</button></div><div class="ans"></div></details><div class="next"><button class="btn">Continue to A Chromatic Moment →</button></div>
+</section>
+<section class="tab" data-title="A Chromatic Moment">
+<h2>Where does a chromatic note change the feeling?</h2><p>Press the buttons. Both lines start the same way. One note is different. What happens to the feeling?</p><div class="btnrow"><button class="hear" id="plainBtn">▶ Line A</button><button class="hear" id="chromBtn">▶ Line B</button></div><p>Think about a piece of music you know, a pop song, a movie soundtrack, or a classical piece, that has a moment where the melody suddenly sounds different or tense. That moment often involves a chromatic pitch. Here are the ten syllables to choose from:</p><div class="chips"><span class="chip">Di</span><span class="chip">Ri</span><span class="chip">Fi</span><span class="chip">Si</span><span class="chip">Li</span><span class="chip">Ra</span><span class="chip">Me</span><span class="chip">Se</span><span class="chip">Le</span><span class="chip">Te</span></div><div class="act g"><span class="num">7</span><h3>Describe it</h3><p>Describe the moment you are thinking of: what song or piece is it, and where does the chromatic shift happen? What does the chromatic pitch feel like it is doing, does it want to move somewhere? Which direction?</p><textarea id="ans-moment" data-save="moment" data-label="A chromatic moment: the piece, where it happens, and what the pitch feels like it is doing" placeholder="The piece is... The moment comes when..."></textarea></div><div class="act g"><span class="num">8</span><h3>Name the syllable</h3><p>Now connect it to what you learned in this lesson: which chromatic solfege syllable do you think that pitch might be (Di, Ri, Fi, Si, Li, Ra, Me, Se, Le, or Te)? Explain your reasoning in 2 to 3 sentences.</p><textarea id="ans-syl" data-save="syl" data-label="The syllable I think it is, with my reasoning" placeholder="I think the pitch is... because..."></textarea></div><div class="next"><button class="btn">Continue to Check It →</button></div>
+</section>
+<section class="tab" data-title="Check It">
+<h2>Check dictation and inner hearing</h2><div class="act g"><span class="num">9</span><h3>Graded checks</h3><p>In melodic dictation, what should you do on the FIRST hearing?</p><div class="choice" data-q="q11" data-label="First hearing in dictation" data-ans="Note the key center" data-ok="Yes. Find Do first." data-no="Step A of the protocol is the first hearing."><button>Label every pitch with solfege</button><button>Write out all the noteheads</button><button>Sing back on "la"</button><button>Note the key center</button></div><p>In the four-step dictation protocol, what do you do on the second hearing?</p><div class="choice" data-q="q12" data-label="Second hearing in dictation" data-ans="Hum or sing the melody back on a neutral syllable like &quot;la&quot;" data-ok="Yes. That locks in the contour and the rhythm." data-no="Step B comes after step A."><button>Name every chromatic syllable</button><button>Hum or sing the melody back on a neutral syllable like "la"</button><button>Write every notehead on staff paper</button><button>Identify the key center</button></div><p>True/False: Short daily ear-training sessions (10 to 15 minutes) build inner hearing faster than one long weekly session.</p><div class="choice" data-q="q13" data-label="Short daily sessions versus one long weekly session" data-ans="True: short daily sessions build inner hearing faster" data-ok="Yes. Short, focused sessions every day build inner hearing faster than one long weekly session." data-no="The lesson compares short daily sessions with one long weekly session."><button>False: one long weekly session builds inner hearing faster</button><button>False: only practice right before a test builds inner hearing</button><button>True: short daily sessions build inner hearing faster</button><button>True, but only if each session lasts over an hour</button></div><p>A melody plays: Do, Mi, Fa, and then a note a half step above Fa that leans up toward Sol. Which syllable do you write for the fourth note?</p><div class="choice" data-q="q14" data-label="Fourth note, a half step above Fa" data-ans="Fi" data-ok="Yes. Raised Fa is Fi." data-no="The note is above Fa, so it uses a raised name."><button>Fe</button><button>Fi</button><button>Se</button><button>Si</button></div></div><div class="next"><button class="btn">Continue to Look Back →</button></div>
+</section>
+<section class="tab" data-title="Look Back">
+<h2>Look back at your first instinct</h2><div class="act g"><span class="num">10</span><p>At the start of the week you wrote what you would do when a melody leaves the scale. Here is what you wrote:</p><div class="key" id="firstGuess"><b class="k">MY FIRST INSTINCT</b><span></span></div><h3>Now that you know chromatic solfege, how has your answer changed?</h3><p>What is the first thing you do when you see an accidental in a melody?</p><textarea id="ans-revisit" data-save="revisit" data-label="My answer now: the first thing I do when I see an accidental in a melody" placeholder="Now I think..."></textarea><h3>The five raised syllables</h3><p>What are the five raised chromatic solfege syllables? What is the vowel rule that unites them?</p><textarea id="ans-raised5" data-save="raised5" data-label="The five raised syllables and the vowel rule" placeholder="The five raised syllables are..."></textarea><h3>Precision</h3><p>This week practiced precision: knowing the exact name of a pitch before singing it. Name one place outside music where naming something precisely before acting on it saves you from a mistake.</p><textarea id="ans-precision" data-save="precision" data-label="A place outside music where naming something precisely first prevents a mistake" placeholder="Outside music, naming something first helps when..."></textarea><p>How confident are you now identifying and singing the 10 chromatic solfege syllables?</p><select data-save="conf2" data-label="Confidence at the end: the ten chromatic syllables (1 to 5)"><option value="">Choose 1 to 5</option><option>1 = Not yet confident</option><option>2</option><option>3 = Getting there</option><option>4</option><option>5 = Very confident</option></select></div><div class="act"><span class="num">11</span><h3>Before you turn in</h3><div class="checklist"><label><input type="checkbox"> I answered every check.</label><label><input type="checkbox"> I completed the ten-round drill and dictated a melody.</label><label><input type="checkbox"> I performed two takes and wrote my reflection.</label><label><input type="checkbox"> I looked back at my first instinct.</label></div><p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p><p><label><b>Your name</b> <input type="text" data-save="name" placeholder="First and last name"></label></p>
+    <button class="btn green" id="pdfBtn">📄 Save my PDF</button></div><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Once you know those syllables, you can name any note you hear, sing any note you see, and write down melodies that wander far from home.</div></div>
+</section>
+</main>
+<footer>M/J Music Theory 2 · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="theory.js"></script>
+<script src="deco.js"></script>
+<script>
+(function(){
+  const P=LID+':';
+  const $=id=>document.getElementById(id);
+  const lsj=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(P+k));return v==null?d:v}catch(e){return d}};
+  const sav=(k,v)=>localStorage.setItem(P+k,JSON.stringify(v));
+  document.addEventListener('tabshow',()=>{ T.play([],{}); stopClick(); });
+  const fg=localStorage.getItem('mt2-w26-l1:instinct'); document.querySelector('#firstGuess span').textContent=fg&&fg.trim()?fg:'(Nothing saved on this device. Write your first answer from memory in the box below.)';
+  /* click track that lights notes */
+  let CT=[]; function stopClick(){ CT.forEach(clearTimeout); CT=[]; try{ T.play([],{}); }catch(e){} if(window.RAPI) RAPI.clear(); }
+  function clickRun(bpm,items,light,onend){ stopClick(); const c=ac(), B=60/bpm, t0=c.currentTime+.15; let beats=0; items.forEach(it=>beats+=it.beats);
+    for(let k=0;k<4;k++) T.click(t0+k*B,k===0); const s0=t0+4*B;
+    for(let b=0;b<beats;b++) T.click(s0+b*B,b%4===0);
+    let t=0; items.forEach((it,i)=>{ if(light) CT.push(setTimeout(()=>{ RAPI.clear(); RAPI.hi(i); },(s0-c.currentTime+t*B)*1000)); t+=it.beats; });
+    CT.push(setTimeout(()=>{ if(window.RAPI) RAPI.clear(); onend&&onend(); },(s0-c.currentTime+beats*B)*1000+300)); }
+  /* tab 2: the drill */
+  const DRILL=[[["E4", "F4", "F#4", "G4"], 2, "Fi", ["Ri", "Fi", "Si", "Di"]], [["G4", "G#4", "A4"], 1, "Si", ["Fi", "Li", "Si", "Ri"]], [["C5", "B4", "Bb4", "A4"], 2, "Te", ["Le", "Se", "Te", "Me"]], [["D4", "D#4", "E4"], 1, "Ri", ["Di", "Fi", "Ri", "Si"]], [["C4", "C#4", "D4"], 1, "Di", ["Ri", "Di", "Li", "Fi"]], [["A4", "Ab4", "G4"], 1, "Le", ["Te", "Le", "Se", "Ra"]], [["E4", "Eb4", "D4"], 1, "Me", ["Me", "Ra", "Le", "Se"]], [["G4", "Gb4", "F4"], 1, "Se", ["Te", "Le", "Me", "Se"]], [["D4", "Db4", "C4"], 1, "Ra", ["Me", "Se", "Ra", "Le"]], [["E4", "G4", "G#4", "A4"], 2, "Si", ["Li", "Fi", "Ri", "Si"]]];
+  let dans=lsj('dans',Array(10).fill(''));
+  const dh=$('drill');
+  function drawDrill(){ dh.innerHTML=''; DRILL.forEach((d,i)=>{ const r=document.createElement('div'); r.className='dq'; r.innerHTML='<div class="qrow"><span class="qn">'+(i+1)+'.</span><button class="hear" type="button">▶ Hear it</button><span>Which syllable names the chromatic note?</span></div><div class="o qrow" style="margin-top:8px">'+d[3].map(o=>'<button type="button">'+o+'</button>').join('')+'</div>';
+      r.querySelector('.hear').onclick=()=>T.play([['C4',1.5]].concat([[null,.5]]).concat(d[0].map(n=>[n,1])),{bpm:80});
+      r.querySelectorAll('.o button').forEach(b=>{ if(dans[i]===b.textContent) b.classList.add(b.textContent===d[2]?'right':'wrong'); b.onclick=()=>{ dans[i]=b.textContent; sav('dans',dans); r.querySelectorAll('.o button').forEach(x=>x.classList.remove('right','wrong')); b.classList.add(b.textContent===d[2]?'right':'wrong'); score(); if(b.textContent===d[2]) chime(); }; });
+      dh.appendChild(r); }); score(); }
+  function score(){ const n=dans.filter(Boolean).length, ok=dans.filter((a,i)=>a===DRILL[i][2]).length; $('dscore').textContent=n<10?(n+' of 10 answered. '+ok+' right so far.'):('Session complete: '+ok+' of 10 right.'+(ok<10?' You may retake it to improve.':' Every round right.')); }
+  $('dretry').onclick=()=>{ dans=Array(10).fill(''); sav('dans',dans); drawDrill(); };
+  window.drillDone=()=>dans.filter(Boolean).length===10;
+  drawDrill();
+  /* dictation */
+  const DM=['C4','E4','F4','F#4','G4','E4'], DMS=['Do','Mi','Fa','Fi','Sol','Mi'], DML=['C','E','F','F#','G','E'];
+  const dseq=bpm=>T.play([['C4',1],[null,.5]].concat(DM.map(n=>[n,1])),{bpm:bpm,count:0});
+  $('dmHear').onclick=()=>dseq(80); $('dmSlow').onclick=()=>dseq(48); $('dmDo').onclick=()=>T.note('C4',0,1.5,.3);
+  let dok=lsj('dok',false);
+  $('dmChk').onclick=()=>{ let bad=0; for(let i=0;i<5;i++){ const s=$('dm'+i); if(s.value===DMS[i+1]) s.className='good'; else { s.className='bad'; bad++; } }
+    const typed=(document.querySelector('[data-save=dnotes]').value||'').replace(/♯/g,'#').replace(/♭/g,'b').trim().split(/[\s,]+/).filter(Boolean).map(x=>x[0].toUpperCase()+x.slice(1));
+    const lettersOk=typed.length===6&&typed.every((x,i)=>x===DML[i]); if(!lettersOk) bad++;
+    dok=!bad; sav('dok',dok); $('dmOut').textContent=dok?'Every note is right. Here is how it looks written. Press the notes to hear them.':(bad+' thing'+(bad>1?'s need':' needs')+' another look (red or missing). Hear the melody again and sing it back on "la" first. A rising chromatic note uses the raised name.');
+    if(dok){ T.staff($('dmStaff'),DM.map((n,i)=>({n:n,label:DMS[i],color:i===3?'#c8462b':undefined})),{dx:56}); chime(); } else $('dmStaff').innerHTML=''; };
+  if(dok){ for(let i=0;i<5;i++){ $('dm'+i).value=DMS[i+1]; $('dm'+i).className='good'; } T.staff($('dmStaff'),DM.map((n,i)=>({n:n,label:DMS[i],color:i===3?'#c8462b':undefined})),{dx:56}); }
+  window.dictDone=()=>dok;
+  /* tab 3: Ode to Joy, first eight measures */
+  const BEATS=[1,1,1,1, 1,1,1,1, 1,1,1,1, 1.5,.5,2, 1,1,1,1, 1,1,1,1, 1,1,1,1, 1.5,.5,2];
+  const SYL=['Mi','Mi','Fa','Sol','Sol','Fa','Mi','Re','Do','Do','Re','Mi','Mi','Re','Re','Mi','Mi','Fa','Sol','Sol','Fa','Mi','Re','Do','Do','Re','Mi','Re','Do','Do'];
+  const VC={C:['E4','E4','F4','G4','G4','F4','E4','D4','C4','C4','D4','E4','E4','D4','D4','E4','E4','F4','G4','G4','F4','E4','D4','C4','C4','D4','E4','D4','C4','C4'],
+            G:['B4','B4','C5','D5','D5','C5','B4','A4','G4','G4','A4','B4','B4','A4','A4','B4','B4','C5','D5','D5','C5','B4','A4','G4','G4','A4','B4','A4','G4','G4']};
+  /* every Ode to Joy note is the same scale degree in both keys: the G version is the C version up a perfect fifth (E-B, F-C, G-D, D-A, C-G) */
+  const BARS=[3,7,11,14,18,22,26]; const DL={12:'1½',13:'½',27:'1½',28:'½'};
+  if(BEATS.length!==30||SYL.length!==30) throw new Error('ode length');
+  let ver=lsj('ver','C'), keyOk=lsj('rkeyok',false), showSol=false, RAPI=null; window.RAPI=null;
+  function drawR(hidden){ if(hidden){ $('rst').innerHTML='<p><b>The score is hidden.</b> Sing from memory.</p>'; window.RAPI=RAPI=null; return; }
+    RAPI=window.RAPI=T.staff($('rst'),VC[ver].map((n,i)=>({n:n,beats:BEATS[i],label:(DL[i]?(showSol?SYL[i]+' ':'')+DL[i]:(showSol?SYL[i]:undefined)),open:BEATS[i]>=2})),{bars:BARS,dx:46,alt:'First eight measures of Ode to Joy on a staff'}); }
+  $('rv').value=ver; drawR(false);
+  function kcheck(){ const k=$('rk').value; if(!k) return; keyOk=(k===ver+' major'); sav('rkeyok',keyOk); $('rk').className=keyOk?'good':'bad'; $('rmsg').className='msg'+(keyOk?'':' bad'); $('rmsg').textContent=keyOk?'Yes. The piece ends on '+ver+', so it is in '+ver+' major.':'Not yet. Look at the last note of the melody. It is the tonic. Is the piece major or minor? The tune sounds bright.'; }
+  $('rv').onchange=e=>{ ver=e.target.value; sav('ver',ver); keyOk=false; sav('rkeyok',false); $('rk').value=''; $('rk').className=''; $('rmsg').textContent=''; drawR(false); };
+  $('rk').onchange=kcheck;
+  $('rsol').onchange=e=>{ showSol=e.target.checked; drawR(false); };
+  $('rhear').onclick=()=>{ stopClick(); drawR(false); RAPI.play({bpm:+$('rtempo').value,count:4}); };
+  $('rstop').onclick=()=>{ stopClick(); drawR(false); };
+  const items=()=>BEATS.map(b=>({beats:b}));
+  ['rt1','rt2','rt3','rt4','rt5'].forEach(k=>{ const el=$(k); el.checked=lsj(k,false); el.onchange=e=>sav(k,e.target.checked); });
+  $('chordsBtn').onclick=()=>{ const g=ver==='G'; const CH=g?[['G4','B4','D5'],['C5','E5','G5'],['D5','F#5','A5'],['G4','B4','D5']]:[['C4','E4','G4'],['F4','A4','C5'],['G4','B4','D5'],['C4','E4','G4']]; T.play(CH.map(c=>[c,2]),{bpm:84,count:0}); };
+  const XN=[['D4',1],['G4',2],['B4',.5],['G4',.5],['B4',2],['A4',1],['G4',2],['E4',1],['D4',3]];
+  T.staff($('xst'),XN.map(([n,b])=>({n:n,beats:b,open:b>=2})),{bars:[0,3,5,7],dx:46,alt:'The first line of Amazing Grace on a staff'});
+  $('xhear').onclick=()=>T.play(XN,{bpm:84,count:0});
+  $('take1').onclick=()=>{ drawR(false); clickRun(+$('rtempo').value,items(),true); };
+  $('take2').onclick=()=>{ drawR(true); clickRun(+$('rtempo').value,items(),false,()=>drawR(false)); };
+  window.repKey=()=>keyOk;
+  window.repTakes=()=>!!(document.querySelector('[data-save=tech]').value)&&['rt1','rt2','rt3','rt4','rt5'].every(k=>$(k).checked);
+  /* tab 4 */
+  $('plainBtn').onclick=()=>T.play(['C4','E4','F4','G4','A4','G4','F4','E4','C4'].map(n=>[n,1]),{bpm:84});
+  $('chromBtn').onclick=()=>T.play(['C4','E4','F#4','G4','A4','G4','F4','E4','C4'].map(n=>[n,1]),{bpm:84});
+  window.pdfExtra=()=>'<h3>Drill</h3><p>'+dans.filter((a,i)=>a===DRILL[i][2]).length+' of 10 right.</p>';
+})();
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300010-w26-l3", "title": "Lesson 3 \u00b7 Dictation and Repertoire", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false, "selector": "textarea[data-save]"}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300010","tagged":"2026-12-14","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"},{"id":"mo2","state":"MO","label":"Missouri Learning Standards"},{"id":"mo3","state":"MO","label":"Missouri Learning Standards"}],"item":[{"fw":"fl","code":"MU.68.S.3.5","role":"practice"},{"fw":"fl","code":"MU.68.S.1.4","role":"practice"},{"fw":"fl","code":"MU.68.S.1.5","role":"practice"},{"fw":"tx","code":"117.209(c)(2)(B)","role":"practice"},{"fw":"tx","code":"117.209(c)(2)(D)","role":"teach"},{"fw":"tx","code":"117.209(c)(3)(F)","role":"practice"},{"fw":"al","code":"3","role":"practice"},{"fw":"al","code":"13","role":"assess"},{"fw":"ar","code":"PR.5","role":"practice"},{"fw":"mo","code":"MU:Pr5A.6a","role":"assess"}],"blocks":{"writing-down-what-you-hear":{"hash":"10eeefd67e1a","tags":[{"fw":"fl","code":"MU.68.S.3.5","role":"teach"},{"fw":"al","code":"3","role":"teach"},{"fw":"tx","code":"117.209(c)(2)(D)","role":"teach"}]},"ten-rounds":{"hash":"bcdd5740f146","tags":[{"fw":"fl","code":"MU.68.S.3.5","role":"practice"},{"fw":"tx","code":"117.209(c)(2)(B)","role":"practice"},{"fw":"al","code":"3","role":"practice"}]},"learn-it-from-the-notation":{"hash":"61b9aa1a218b","tags":[{"fw":"tx","code":"117.209(c)(3)(F)","role":"practice"},{"fw":"ar","code":"PR.5","role":"practice"}]},"play-or-sing-by-ear":{"hash":"002c76abee33","tags":[{"fw":"fl","code":"MU.68.S.1.4","role":"practice"}]},"add-a-chord-progression":{"hash":"e459117721f8","tags":[{"fw":"fl","code":"MU.68.S.1.5","role":"practice"}]},"compare-and-reflect":{"hash":"7657dc51bf20","tags":[{"fw":"al","code":"13","role":"assess"},{"fw":"mo","code":"MU:Pr5A.6a","role":"assess"}]}}}</script>
+</body></html>

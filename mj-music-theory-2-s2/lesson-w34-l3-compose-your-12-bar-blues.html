@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 3 · Compose Your 12-Bar Blues</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.btn{font-size:16px}
+.cset{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:10px 0}
+.cset label{display:block;font-weight:600;margin-bottom:4px}
+.cset select{font:inherit;font-size:17px;padding:6px 8px}
+.pages{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.pages button,.ctl button{font:600 17px/1 inherit;font-family:inherit;padding:10px 14px;border-radius:999px;border:2px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer}
+.pages button.on{background:var(--navy);color:#fff}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.ctl button.go{border-color:var(--red);color:var(--red)}
+.gridwrap{overflow-x:auto;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:8px}
+.pg{display:grid;grid-template-columns:74px repeat(16,minmax(34px,1fr));gap:2px;min-width:720px;align-items:stretch}
+.pg .rl{font-weight:700;color:var(--navy);font-size:16px;display:flex;align-items:center;padding-left:2px}
+.pg .rl.tonic{color:var(--red)}
+.pg .rl.blue{color:var(--red);font-style:italic}
+.pg .bh{grid-column:span 4;text-align:center;font-weight:700;color:var(--navy);border-bottom:3px solid var(--navy);font-size:16px;padding:2px}
+.pg .ch{grid-column:span 4;text-align:center;font-weight:700;color:var(--red);font-size:18px;padding:2px}
+.pg .c{height:30px;border:1px solid var(--line);background:#fbf8f1;border-radius:4px;cursor:pointer;padding:0}
+.pg .c.b0{border-left:3px solid var(--navy)}
+.pg .c.bl{background:#fdf1ec}
+.pg .c.on{background:var(--red);border-color:var(--red)}
+.pg .c.hd.on{background:var(--navy);border-color:var(--navy)}
+.pg .c.hold-cell{background:#e8edf6}
+.pg .c.now{outline:3px solid #f0a43a;outline-offset:-2px}
+.res{background:var(--navy-l);border-radius:10px;padding:10px 14px;margin:8px 0;font-size:17px;min-height:26px}
+table.chart{border-collapse:collapse;width:100%;margin:8px 0}
+table.chart th,table.chart td{border:1.5px solid var(--line);padding:6px 8px;text-align:center;font-size:16px}
+table.chart th{background:var(--navy-l);color:var(--navy)}
+.reqs{counter-reset:r;margin:10px 0;padding:0;list-style:none}
+.reqs li{margin:8px 0;padding-left:8px}
+.sc{font-size:16px;color:var(--muted);margin:2px 0 8px}
+.lbl{font-weight:700;color:var(--navy);margin:14px 0 2px}
+</style></head>
+<body data-lesson="mt2-w34-l3" data-hero="img/w34-jukejoint-hero.jpg" data-hero-credit="Photo: Marion Post Wolcott, 1939, Farm Security Administration, Library of Congress. Public domain, via Wikimedia Commons.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · M/J MUSIC THEORY 2</div><h1><a href="index.html" title="Back to the semester map">Lesson 3 · Compose Your 12-Bar Blues</a></h1><div class="meta">Week 34 · Blues Composition and Performance · Lesson 3 of 3 · 10 points · about 45 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Your Task">
+<h2>Compose an original 12-bar blues melody</h2><div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to compose an original 12-bar blues melody and write a composer statement describing your choices.</li><li>I will be able to use at least two blue notes in an AAB melody.</li></ul></div><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Now you compose. Your task is to write an original 12-bar blues melody in any key you like. The page offers C, F, G and A. This is not a recreation of an existing song. You are building something that has never existed before.</div></div><p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p><div class="key"><b class="k">COMPOSITION REQUIREMENTS</b><ol class="reqs"><li><b>12-bar form</b> with the correct I7-IV7-V7 arrangement. Your melody must cover all 12 bars.</li><li><b>AAB melody shape</b>: an A phrase (call, bars 1 to 4), an A' phrase (variation, bars 5 to 8), and a B phrase (response, bars 9 to 12).</li><li><b>Blue notes used expressively</b>: include at least two of the three blue notes (♭3, ♭5, ♭7) in your melody.</li><li><b>Playback with your own settings</b>: play your piece back and set at least two playback controls (tempo, instrument sound, or the balance of melody and chords), so the playback reflects your own interpretive choices.</li><li><b>Composer statement</b> (4 to 6 sentences in the text box below): describe (a) your call-and-response structure, (b) where you placed blue notes and why, (c) the expressive quality you aimed for, (d) which playback settings you changed and why, and (e) using these five requirements as your criteria, one specific thing you would still revise if you had another pass.</li></ol></div><div class="act g" data-done="planDone"><span class="num">1</span><h3>Plan your piece</h3><p>Your feeling for this piece: <b id="moodShow">(not chosen yet)</b></p><p>In two or three sentences, plan your blues. Which key will you use, which feeling will it carry, and where will you place your blue notes?</p><textarea id="ans-plan" data-save="plan" data-label="My plan: key, feeling and blue note placement" placeholder="My key is... The feeling is... I will place blue notes..."></textarea></div><div class="key"><b class="k">WORTH KNOWING · AI AND BLUES COMPOSITION</b>An AI tool could generate a 12-bar blues in moments, complete with a plausible melody and blue notes in the right places. Producing a finished-sounding track is not the point; composing and reflecting on your own choices is.</div><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="Any key in the list works. Pick the one that sits comfortably when you hum the melody. The form is the same in every key.">Which key should I choose?</button><button data-a="No. Each bar has four beats and you choose one note for each beat. Click a square again to remove the note. Hold keeps the note going.">Do I need to fill every beat?</button></div><div class="ans"></div></details><div class="next"><button class="btn">Continue to Compose →</button></div>
+</section>
+<section class="tab" data-title="Compose">
+<h2>Build your three phrases</h2><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Each bar has four beats. For every beat choose one note from the blues scale, or leave it empty for a rest, or use hold to keep the last note ringing. Orange row names are the blue notes. Press play to hear your phrase over the band.</div></div><div class="act g" data-done="compDone" data-obl-immersive="a 12-bar blues composing stage: place a melody note on every beat in the blues scale, hear it over a band, and set the playback"><span class="num">2</span><h3>Compose your blues</h3>
+<div class="cset"><div><label for="c-key">Key</label><select id="c-key"><option>C</option><option>F</option><option>G</option><option>A</option></select></div><div><label for="c-b12">Bar 12 chord</label><select id="c-b12"><option value="I">I7 (home)</option><option value="V">V7 (turnaround)</option></select></div></div>
+<p id="clrBox" role="alert" hidden><b id="clrMsg">This will clear your melody.</b> <button class="btn" id="clrYes">Clear it</button> <button class="btn ghost" id="clrNo">Keep my melody</button></p>
+<div class="res" id="scaleinfo" aria-live="polite"></div>
+<div class="pages" id="pages"></div>
+<div class="gridwrap"><div class="pg" id="pg"></div></div>
+<div class="ctl"><button class="go" id="bPlay">▶ Play all 12 bars</button><button id="bPhrase">▶ Play this phrase</button><button id="bStop">■ Stop</button><button id="bClear">Clear this phrase</button></div>
+<div class="res" id="status" aria-live="polite">Place notes in most bars, then press Play.</div></div>
+<details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="Hold keeps the note from the beat before ringing through this beat. It lets you write longer notes, like a half note, with two beats.">What does hold mean?</button><button data-a="Leave the beat empty, or click the square again to remove its note.">How do I make a rest?</button><button data-a="The A phrase can leave space at the end, like a call. Then the B phrase can fill that space with busier notes and land on the home note.">How do I make a call and response?</button></div><div class="ans"></div></details><div class="next"><button class="btn">Continue to Play and Explain →</button></div>
+</section>
+<section class="tab" data-title="Play and Explain">
+<h2>Set your playback and write your statement</h2><div class="act g" data-done="setDone"><span class="num">3</span><h3>Play it back with your own settings</h3><p>Change at least two of the three controls, then play all 12 bars.</p><div class="cset"><div><label for="p-bpm">Tempo</label><select id="p-bpm"><option value="72">Slow</option><option value="92" selected>Medium</option><option value="112">Fast</option></select></div><div><label for="p-snd">Melody sound</label><select id="p-snd"><option value="piano" selected>Piano</option><option value="organ">Organ</option><option value="voice">Voice-like</option></select></div><div><label for="p-bal">Balance</label><select id="p-bal"><option value="even" selected>Melody and chords even</option><option value="mel">Melody louder</option><option value="band">Chords louder</option></select></div></div><div class="ctl"><button class="go" id="pPlay">▶ Play all 12 bars</button><button id="pStop">■ Stop</button></div><div class="res" id="setout" aria-live="polite">Settings changed so far: none.</div><button class="btn" id="bCheck">Check my piece against the requirements</button><div class="res" id="checkout" aria-live="polite">Press the button to check your piece.</div></div><div class="act g"><span class="num">4</span><h3>Composer statement</h3><p>Composer statement (4 to 6 sentences in the text box below): describe (a) your call-and-response structure, (b) where you placed blue notes and why, (c) the expressive quality you aimed for, (d) which playback settings you changed and why, and (e) using these five requirements as your criteria, one specific thing you would still revise if you had another pass.</p><textarea id="ans-statement" data-save="statement" data-label="Composer statement (4 to 6 sentences)" placeholder="My call is... My blue notes..."></textarea><div class="sc" id="sc" aria-live="polite">Sentences: 0 (aim for 4 to 6)</div><h3>Write it in notation (optional)</h3><p>If you like, write your melody on a staff by hand. Choose <b>Write by hand</b> to draw with a stylus or your finger, or <b>Add a photo</b> of staff paper. Typing your note names works too.</p><textarea id="ans-notation" data-save="notation" data-optional data-label="My piece in notation (optional)" placeholder="Optional: note names, bar by bar. Or choose Write by hand."></textarea></div><div class="next"><button class="btn">Continue to Express →</button></div>
+</section>
+<section class="tab" data-title="Express">
+<h2>The blues and feeling</h2><div class="act g"><span class="num">5</span><h3>Written response</h3><p>The blues was developed to express specific human experiences: loss, longing, resilience. In your composer statement, describe your call-and-response structure, where you placed blue notes and why, and the expressive quality you aimed for.</p><p>Write 3 to 5 sentences. Share one specific compositional choice from your 12-bar blues: where you placed a blue note, how you shaped your call-and-response, or what expressive feeling you tried to capture. Be specific: name the bar or the note, not just the concept.</p><textarea id="ans-express" data-save="express" data-label="How my melody expressed a feeling (3 to 5 sentences)" placeholder="In bar ... I chose ... because..."></textarea><div class="checklist"><label><input type="checkbox"> I named a bar or note.</label><label><input type="checkbox"> My response is 3 to 5 sentences.</label></div></div><div class="next"><button class="btn">Continue to Look Back →</button></div>
+</section>
+<section class="tab" data-title="Look Back">
+<h2>Look back at your first instinct</h2><div class="act g"><span class="num">6</span><p>At the start of the week you described what you know about the blues. Here is what you wrote:</p><div class="key" id="firstGuess"><b class="k">MY FIRST INSTINCT</b><span></span></div><h3>The blues was developed to express specific human experiences. Does it work as an expressive vehicle even when divorced from its original context? Why or why not?</h3><p>Answer now that you have composed your own blues melody.</p><textarea id="ans-revisit" data-save="revisit" data-label="Does the blues work expressively outside its original context" placeholder="I think..."></textarea><h3>Describe the call-and-response shape of your melody in one sentence.</h3><p>Which bar does the B phrase begin on, and why does it feel like a response?</p><textarea id="ans-shape" data-save="shape" data-label="The call-and-response shape of my melody" placeholder="My B phrase begins on bar... because..."></textarea><h3>Creative discipline</h3><p>This week practiced creative discipline (using a fixed form to make something personal). Name one other creative form or structure outside music that works the same way, where a constraint actually enables expression.</p><textarea id="ans-disc" data-save="disc" data-label="Another form outside music where a constraint enables expression" placeholder="One example is..."></textarea><p>How confident are you mapping the 12-bar blues form and placing I7/IV7/V7 correctly?</p><select data-save="conf2" data-label="Confidence at the end (1 to 5)"><option value="">Choose 1 to 5</option><option>1 · not yet</option><option>2</option><option>3</option><option>4</option><option>5 · very confident</option></select></div><div class="act g"><span class="num">7</span><h3>Graded checks</h3><p>A blues in C uses C7, F7 and G7. Which chord plays in bar 9?</p><div class="choice" data-q="q11" data-label="Chord in bar 9 of a blues in C" data-ans="G7" data-ok="Yes: bar 9 is V7, G7 in C." data-no="Bar 9 is where V7 first appears."><button>C7</button><button>F7</button><button>G7</button><button>D7</button></div><p>A melody in C uses the notes E♭ and G♭. Which blue notes are these?</p><div class="choice" data-q="q12" data-label="Blue notes E-flat and G-flat in C" data-ans="The ♭3 and the ♭5" data-ok="Yes: E♭ is the ♭3 and G♭ is the ♭5 of C." data-no="Count up from C: the 3rd is E, the 5th is G. Then lower each."><button>The ♭3 and the ♭5</button><button>The ♭5 and the ♭7</button><button>The ♭3 and the ♭7</button><button>The 3rd and the 5th</button></div><p>You choose V7 for bar 12 of a blues in F. Which chord is it?</p><div class="choice" data-q="q13" data-label="V7 in F" data-ans="C7" data-ok="Yes: V7 in F is C7." data-no="Count up from F: F, G, A, B♭, C. The 5th degree is C."><button>F7</button><button>B♭7</button><button>G7</button><button>C7</button></div></div><div class="act"><span class="num">8</span><h3>Before you turn in</h3><div class="checklist"><label><input type="checkbox"> I composed 12 bars with an AAB shape and at least two blue notes.</label><label><input type="checkbox"> I played it back and set two playback controls.</label><label><input type="checkbox"> I wrote my composer statement and my written response.</label><label><input type="checkbox"> I answered every graded check.</label></div><p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p><p><label><b>Your name</b> <input type="text" data-save="name" placeholder="First and last name"></label></p>
+    <button class="btn green" id="pdfBtn">📄 Save my PDF</button><p class="small">Your PDF includes a link your teacher can use to hear your piece.</p></div><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Blues composition is built on three interlocking structures: the 12-bar I7-IV7-V7 form, the AAB call-and-response melody shape, and the blues scale (with its ♭3, ♭5, and ♭7 blue notes). The blues sound comes from the tension between minor-inflected melody and major dominant harmony. Your original melody is where those three structures become something personal.</div></div>
+</section>
+</main>
+<footer>M/J Music Theory 2 · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="theory.js"></script>
+<script src="deco.js"></script>
+<script>
+(function(){
+  const LET='CDEFGAB', PC={C:0,D:2,E:4,F:5,G:7,A:9,B:11}, K='mt2-w34-l3:', $=id=>document.getElementById(id);
+  const KEYS={C:{l:0,m:60,c:48},F:{l:3,m:53,c:53},G:{l:4,m:55,c:55},A:{l:5,m:57,c:57}};
+  const FORM=['I','I','I','I','IV','IV','I','I','V','IV','I','I'];
+  /* blues scale degrees as [letter steps, semitones]; rows are semitone offsets from the tonic */
+  const DEG={0:[0,0],3:[2,3],5:[3,5],6:[4,6],7:[4,7],10:[6,10]};
+  const ROWS=[-2,0,3,5,6,7,10,12,15,17];
+  const BLUE=[3,6,10];
+  const BAL={even:[1,1],mel:[1.4,.6],band:[.6,1.4]};
+  const SCN={A:'phrase A, the call',B:'phrase A′, the variation',C:'phrase B, the response'};
+  function spell(li,midi){ const l=(li%7+7)%7; let acc=(((midi-PC[LET[l]])%12)+12)%12; if(acc>6) acc-=12; const a=acc===1?'#':acc===-1?'b':acc===0?'':'?'; return LET[l]+a+(Math.floor((midi-acc)/12)-1); }
+  const pretty=n=>n.replace(/\d+$/,'').replace('#','♯').replace(/^([A-G])b/,'$1♭');
+  const LS=window.LISTEN&&LISTEN.state();
+  const D=(LS&&LS.c)?{key:LS.k,b12:LS.b,bpm:LS.t,snd:LS.s,bal:LS.l,cells:LS.c,played:0,sets:0}:JSON.parse(localStorage.getItem(K+'comp')||'null')||{key:'G',b12:'I',bpm:'92',snd:'piano',bal:'even',cells:Array(48).fill(-1),played:0,sets:0};
+  const sv=()=>{ if(LS) return; localStorage.setItem(K+'comp',JSON.stringify(D)); };
+  let page=0, rows=[], CH={};
+  function rebuild(){ const kk=KEYS[D.key];
+    rows=ROWS.map(o=>{ const pc=((o%12)+12)%12, deg=DEG[pc]; return {o:o,pc:pc,midi:kk.m+o,name:spell(kk.l+deg[0],kk.m+o),blue:BLUE.includes(pc)}; }).reverse();
+    const mk=(lo,so)=>{ const rm=kk.c+so, rl=kk.l+lo; return {notes:[0,4,7,10].map((s,k)=>spell(rl+2*k,rm+s)), root:spell(rl,rm-12), sym:pretty(spell(rl,rm))+'7'}; };
+    CH={I:mk(0,0),IV:mk(3,5),V:mk(4,7)};
+    $('scaleinfo').innerHTML='<b>'+D.key+' blues scale</b>: '+[...rows].reverse().filter(r=>r.o>=0&&r.o<12).map(r=>pretty(r.name)).join(' ')+'. Chords: <b>'+CH.I.sym+'</b> (I7), <b>'+CH.IV.sym+'</b> (IV7), <b>'+CH.V.sym+'</b> (V7).';
+    draw(); }
+  const deg=bar=>bar===11?D.b12:FORM[bar];
+  function draw(){ const pg=$('pg'); pg.innerHTML=''; const base=page*16;
+    pg.insertAdjacentHTML('beforeend','<div></div>'); for(let b=0;b<4;b++) pg.insertAdjacentHTML('beforeend','<div class="bh">Bar '+(page*4+b+1)+'</div>');
+    pg.insertAdjacentHTML('beforeend','<div></div>'); for(let b=0;b<4;b++) pg.insertAdjacentHTML('beforeend','<div class="ch">'+CH[deg(page*4+b)].sym+'</div>');
+    const mk=(label,cls,ri)=>{ const l=document.createElement('div'); l.className='rl '+cls; l.textContent=label; pg.appendChild(l);
+      for(let i=0;i<16;i++){ const c=document.createElement('button'); c.type='button'; c.className='c b'+(i%4===0?'0':'')+(ri==='hold'?' hd':'')+(ri!=='hold'&&rows[ri].blue?' bl':''); c.setAttribute('aria-label',(ri==='hold'?'Hold':rows[ri].name)+', bar '+(Math.floor((base+i)/4)+1)+' beat '+((base+i)%4+1));
+        const cell=base+i, v=D.cells[cell]; if((ri==='hold'&&v===-2)||(ri!=='hold'&&v===ri)) c.classList.add('on'); else if(ri!=='hold'&&v===-2&&isHeldRow(cell,ri)) c.classList.add('hold-cell');
+        c.onclick=()=>{ if(ri==='hold'){ D.cells[cell]=(v===-2?-1:-2); } else { D.cells[cell]=(v===ri?-1:ri); T.note(rows[ri].midi,0,.8,.25); } sv(); draw(); status(); }; c.dataset.i=i; pg.appendChild(c); } };
+    rows.forEach((r,ri)=>mk(pretty(r.name)+r.name.match(/\d+$/)[0]+(r.blue?' blue':''),r.o===0?'tonic':(r.blue?'blue':''),ri)); mk('hold','hold','hold');
+    document.querySelectorAll('#pages button').forEach((b,i)=>b.classList.toggle('on',i===page)); }
+  function isHeldRow(cell,ri){ let j=cell; while(j>=0&&D.cells[j]===-2) j--; return j>=0&&D.cells[j]===ri; }
+  ['A · call, bars 1 to 4','A′ · variation, bars 5 to 8','B · response, bars 9 to 12'].forEach((t,i)=>{ const b=document.createElement('button'); b.type='button'; b.textContent=t; b.onclick=()=>{ page=i; draw(); }; $('pages').appendChild(b); });
+  function melody(){ const out=[]; for(let i=0;i<48;i++){ const v=D.cells[i]; if(v>=0) out.push({beat:i,name:rows[v].name,pc:rows[v].pc,len:1}); else if(v===-2&&out.length&&out[out.length-1].beat+out[out.length-1].len===i) out[out.length-1].len++; } return out; }
+  function filled(){ let n=0; for(let b=0;b<12;b++) if(D.cells.slice(b*4,b*4+4).some(v=>v>=0)) n++; return n; }
+  function bluesUsed(){ const s=new Set(); melody().forEach(n=>{ if(BLUE.includes(n.pc)) s.add(n.pc); }); return s; }
+  function status(){ $('status').textContent=filled()+' of 12 bars have notes. '+(D.played?'You have played it.':'Press Play to hear it.'); }
+  let STOP=null;
+  function stop(){ if(STOP){ const s=STOP; STOP=null; s(); } document.querySelectorAll('.pg .c.now').forEach(c=>c.classList.remove('now')); }
+  function play(from,to){ stop(); const c=ac(), m=c.createGain(); m.connect(c.destination); const sec=60/(+D.bpm), t0=c.currentTime+.2, cnt=4, s0=t0+cnt*sec, tm=[], bl=BAL[D.bal];
+    for(let k=0;k<cnt;k++) T.click(t0+k*sec,k===0,m);
+    melody().forEach(n=>{ if(n.beat>=from*4&&n.beat<to*4) T.note(n.name,s0+(n.beat-from*4)*sec,n.len*sec*.95,.24*bl[0],m,D.snd); });
+    for(let b=from;b<to;b++){ const ch=CH[deg(b)], t=s0+(b-from)*4*sec; T.note(ch.root,t,1.9*sec,.24*bl[1],m,'piano'); T.note(ch.root,t+2*sec,1.9*sec,.24*bl[1],m,'piano'); T.chord(ch.notes,t+sec,.7*sec,.16*bl[1],m,'organ'); T.chord(ch.notes,t+3*sec,.7*sec,.16*bl[1],m,'organ'); }
+    for(let i=from*4;i<to*4;i++) tm.push(setTimeout(()=>{ const pgn=Math.floor(i/16); if(pgn!==page){ page=pgn; draw(); } document.querySelectorAll('.pg .c.now').forEach(x=>x.classList.remove('now')); document.querySelectorAll('.pg .c[data-i="'+(i%16)+'"]').forEach(x=>x.classList.add('now')); },(.2+cnt*sec+(i-from*4)*sec)*1000));
+    tm.push(setTimeout(()=>stop(),(.2+cnt*sec+(to-from)*4*sec)*1000+100));
+    STOP=()=>{ try{m.gain.setValueAtTime(0,c.currentTime);}catch(e){} tm.forEach(clearTimeout); };
+    D.played=1; if(from===0&&to===12){ const n=changed().length; if(n>D.sets) D.sets=n; } sv(); status(); showSet(); }
+  const changed=()=>{ const a=[]; if(D.bpm!=='92') a.push('tempo'); if(D.snd!=='piano') a.push('melody sound'); if(D.bal!=='even') a.push('balance'); return a; };
+  function showSet(){ const a=changed(); $('setout').textContent=a.length?'Settings changed so far: '+a.join(', ')+'.'+(D.sets>=2?' Played with two or more changed.':' Now play all 12 bars.'):'Settings changed so far: none.'; }
+  $('bPlay').onclick=()=>{ page=0; draw(); play(0,12); };
+  $('pPlay').onclick=()=>{ page=0; draw(); play(0,12); };
+  $('bPhrase').onclick=()=>play(page*4,page*4+4);
+  $('bStop').onclick=stop; $('pStop').onclick=stop;
+  $('bClear').onclick=()=>{ for(let i=page*16;i<page*16+16;i++) D.cells[i]=-1; sv(); draw(); status(); };
+  function pull(){ $('c-key').value=D.key; $('c-b12').value=D.b12; $('p-bpm').value=D.bpm; $('p-snd').value=D.snd; $('p-bal').value=D.bal; }
+  $('c-key').onchange=e=>{ const nv=e.target.value; if(!D.cells.some(x=>x!==-1)){ D.key=nv; sv(); rebuild(); status(); return; }
+    $('clrMsg').textContent='This will clear your melody.'; $('clrBox').hidden=false; $('clrYes').onclick=()=>{ $('clrBox').hidden=true; D.key=nv; D.cells=Array(48).fill(-1); sv(); rebuild(); status(); }; $('clrNo').onclick=()=>{ $('clrBox').hidden=true; pull(); }; };
+  $('c-b12').onchange=e=>{ D.b12=e.target.value; sv(); rebuild(); };
+  $('p-bpm').onchange=e=>{ D.bpm=e.target.value; sv(); showSet(); };
+  $('p-snd').onchange=e=>{ D.snd=e.target.value; sv(); showSet(); };
+  $('p-bal').onchange=e=>{ D.bal=e.target.value; sv(); showSet(); };
+  pull(); rebuild(); status(); showSet();
+  const mood=localStorage.getItem('mt2-w34-l2:mood'); if(mood) $('moodShow').textContent=mood;
+  /* check against the requirements */
+  function similar(){ let n=0,f=0; for(let i=0;i<16;i++){ if(D.cells[i]!==-1||D.cells[16+i]!==-1){ f++; if(D.cells[i]===D.cells[16+i]) n++; } } return {same:n,total:f}; }
+  $('bCheck').onclick=()=>{ const bu=bluesUsed(), nm={3:'♭3',6:'♭5',10:'♭7'}, s=similar(), mel=melody(), msg=[];
+    msg.push('Bars with notes: '+filled()+' of 12.');
+    msg.push(bu.size>=2?'Blue notes used: '+[...bu].sort((a,b)=>a-b).map(x=>nm[x]).join(', ')+'. That meets the blue note requirement.':'Blue notes used: '+(bu.size?[...bu].map(x=>nm[x]).join(', '):'none')+'. Use at least two of ♭3, ♭5 and ♭7 (the orange rows).');
+    if(s.total){ msg.push(s.same===s.total?'Phrase A′ is an exact copy of phrase A. Change at least one note to make it a variation.':(s.same<=s.total*0.25?'Phrase A′ shares very little with phrase A. A variation should keep part of the idea.':'Phrase A′ keeps part of phrase A and changes part of it. That is a variation.')); } else msg.push('Fill in phrases A and A′ to check the variation.');
+    const last=mel.length?mel[mel.length-1]:null; if(last) msg.push(last.pc===0?'The last note is the home note, a firm close.':'The last note is not the home note. That can be a choice. Listen to how it ends.');
+    $('checkout').innerHTML=msg.join('<br>'); D.checked=1; sv(); };
+  window.compDone=()=>!LS&&filled()>=12&&bluesUsed().size>=2&&!!D.played;
+  window.setDone=()=>!LS&&D.sets>=2;
+  window.planDone=()=>$('ans-plan').value.trim().length>0;
+  /* sentence counter */
+  function sentences(v){ v=v.trim(); if(!v) return 0; const m=v.match(/[^.!?]+[.!?]+/g)||[]; const rest=v.replace(/[^.!?]+[.!?]+/g,'').trim(); return m.length+(rest?1:0); }
+  const st=$('ans-statement'), upd=()=>{ $('sc').textContent='Sentences: '+sentences(st.value)+' (aim for 4 to 6)'; }; st.addEventListener('input',upd); upd();
+  /* first instinct from lesson 1 */
+  const fg=localStorage.getItem('mt2-w34-l1:instinct'); document.querySelector('#firstGuess span').textContent=fg&&fg.trim()?fg:'(Nothing saved on this device. Write your first answer from memory in the box below.)';
+  document.addEventListener('tabshow',()=>stop());
+  const tbl=()=>{ const mel=Array(48).fill(null); melody().forEach(n=>{ mel[n.beat]=n.name; for(let k=1;k<n.len;k++) mel[n.beat+k]='-'; });
+    let r='<h3>My composition</h3><p>'+D.key+' blues, bar 12 is '+(D.b12==='V'?'V7':'I7')+'. Playback: tempo '+({72:'slow',92:'medium',112:'fast'}[D.bpm])+', melody sound '+D.snd+', balance '+D.bal+'.</p><table border="1" cellpadding="4" style="border-collapse:collapse;width:100%"><tr><th>Bar</th><th>Chord</th><th>Melody by beat</th></tr>';
+    for(let b=0;b<12;b++){ r+='<tr><td>'+(b+1)+'</td><td>'+CH[deg(b)].sym+'</td><td>'+mel.slice(b*4,b*4+4).map(x=>x===null?'rest':x==='-'?'hold':pretty(x)).join(' · ')+'</td></tr>'; } return r+'</table>'; };
+  window.pdfExtra=()=>LISTEN.link({k:D.key,b:D.b12,t:D.bpm,s:D.snd,l:D.bal,c:D.cells},'Hear this blues')+tbl()+'<h3>My first instinct</h3><p>'+(fg||'').replace(/</g,'&lt;')+'</p>';
+  if(LS&&LS.c) LISTEN.panel('A student 12-bar blues',tbl(),()=>{ page=0; draw(); play(0,12); },stop);
+})();
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300010-w34-l3", "title": "Lesson 3 \u00b7 Compose Your 12-Bar Blues", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false, "selector": "textarea[data-save]"}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300010","tagged":"2026-12-14","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"},{"id":"mo2","state":"MO","label":"Missouri Learning Standards"},{"id":"mo3","state":"MO","label":"Missouri Learning Standards"}],"item":[{"fw":"fl","code":"MU.68.S.1.6","role":"assess"},{"fw":"fl","code":"MU.68.C.2.3","role":"assess"},{"fw":"tx","code":"117.209(c)(2)(C)","role":"practice"},{"fw":"al","code":"2","role":"assess"},{"fw":"ar","code":"CR.3","role":"assess"},{"fw":"mo","code":"MU:Cr3A.6a","role":"assess"},{"fw":"mo2","code":"MU:Cr3A.7a","role":"assess"}],"blocks":{"compose-an-original-12-bar-blues-melody":{"hash":"be07aa50fb09","tags":[{"fw":"fl","code":"MU.68.S.1.6","role":"assess"},{"fw":"al","code":"2","role":"assess"}]},"ask-dr-cadence":{"hash":"dc6e918af82a","tags":[{"fw":"tx","code":"117.209(c)(2)(C)","role":"practice"}]},"composer-statement":{"hash":"cc075871b4bf","tags":[{"fw":"fl","code":"MU.68.C.2.3","role":"assess"},{"fw":"ar","code":"CR.3","role":"assess"},{"fw":"mo","code":"MU:Cr3A.6a","role":"assess"},{"fw":"mo2","code":"MU:Cr3A.7a","role":"assess"}]}}}</script>
+</body></html>

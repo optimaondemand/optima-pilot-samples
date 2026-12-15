@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 1 · The Course Map</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+.msg{min-height:28px;font-weight:600;color:var(--navy);margin:8px 0}
+.rc{border-left:6px solid var(--navy);background:#fff;border-radius:0 12px 12px 0;padding:10px 16px;margin:10px 0}
+.rc h4{margin:0 0 4px;color:var(--navy);font-size:19px}
+.rc .rem{color:var(--muted);font-size:16px;margin:0 0 6px}
+.grps{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:12px 0}
+.grp{border-radius:16px;padding:10px 12px;background:var(--navy-l)}
+.grp.b{background:var(--red-l)}
+.grp h4{margin:0 0 8px;font-size:18px;color:var(--navy);letter-spacing:.5px}
+.tile{background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0}
+.tile.heard{border-color:var(--ok)}
+.tile b{display:block;font-size:18px;color:var(--navy)}
+.tile p{margin:4px 0 8px;font-size:16px}
+.tile .rate{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.tile .rate button{font:600 16px/1 inherit;font-family:inherit;padding:8px 12px;border-radius:999px;border:2px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer}
+.tile .rate button.on{background:var(--navy);color:#fff}
+.tile .rate button.sh.on{background:var(--red);border-color:var(--red)}
+.tile .st{font-size:16px;color:var(--muted);min-height:22px}
+.tile .solf{font-size:16px;color:var(--navy);letter-spacing:.5px}
+.conn{background:var(--navy);color:#fff;border-radius:12px;padding:12px 16px;margin:12px 0;font-size:17px}
+.prog{font-weight:700;color:var(--navy);margin:8px 0}
+.trg{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:8px 0;max-width:640px}
+.trg .hd{text-align:center;font-weight:700;color:var(--navy);font-size:16px}
+.trg button{height:44px;border:2px solid var(--line);border-radius:8px;background:#fbf8f1;cursor:pointer;padding:0}
+.trg button.on{background:var(--red);border-color:var(--red)}
+.trg button.now{outline:4px solid #f0a43a;outline-offset:1px}
+.sel2{font:inherit;font-size:17px;padding:6px 8px;border:1.5px solid var(--line);border-radius:8px;background:#fff;max-width:100%}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.roles label{display:block;font-weight:600;color:var(--navy);margin-bottom:4px}
+.ab{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}
+.ab button.pick{font:600 17px/1 inherit;font-family:inherit;padding:10px 16px;border-radius:999px;border:2px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer}
+.ab button.pick.right{background:var(--ok);border-color:var(--ok);color:#fff}
+.ab button.pick.wrong{background:var(--no);border-color:var(--no);color:#fff}
+@media(max-width:760px){.grps{grid-template-columns:1fr}.roles{grid-template-columns:1fr}}
+.dp{width:100%;border-collapse:collapse;margin:10px 0}.dp th,.dp td{border:1.5px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;font-size:16px}.dp th{background:var(--navy);color:#fff}.dp td:nth-child(2){text-align:center;color:var(--red);font-size:22px;width:40px}
+.flips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.fl{border:3px solid var(--navy);border-radius:14px;padding:10px 14px;background:#fff}.fl b{display:block;color:var(--navy);font-size:19px}.flb{background:var(--navy-l);border-radius:10px;padding:8px 12px;margin-top:8px}
+@media(max-width:760px){.flips{grid-template-columns:1fr}}
+</style></head>
+<body data-lesson="mt2-w36-l1" data-hero="img/w36-beethoven-hero.jpg" data-hero-credit="Image: Joseph Karl Stieler, Beethoven with the manuscript of the Missa solemnis, 1820 (detail). Public domain, via Wikimedia Commons.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · M/J MUSIC THEORY 2</div><h1><a href="index.html" title="Back to the semester map">Lesson 1 · The Course Map</a></h1><div class="meta">Week 36 · Theory II Review and Synthesis · Lesson 1 of 4 · 10 points · about 40 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Start Here">
+  <h2>Theory II review and synthesis</h2>
+  <div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to trace how Theory I concepts (major scales, triads, basic cadences) were deepened in Theory II.</li><li>I will be able to connect the parts of Theory II into a single map of skills.</li><li>I will be able to apply chromatic harmony concepts (Neapolitan, augmented sixths, modulation) in analysis and articulate how they connect to earlier material.</li></ul></div>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>This week pulls the whole course together. You will map it, review the chromatic harmony, check what you know, and then show it all in the Capstone. First, write down your first instinct before you review anything.</div></div>
+  <div class="key"><b class="k">TODAY'S FOCUS</b>How do all the parts of Music Theory II fit together into a single integrated understanding of how music works?</div>
+  <p>You have spent this year building layer by layer: minor scales, modes, counterpoint, form, jazz, world music, chromatic harmony, and composition. This lesson maps the whole arc, shows how each skill connects to the others, and traces how Theory II deepens every foundation from Theory I. The Capstone Assessment will ask you to draw on this whole picture at once.</p>
+  <p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p>
+  <div class="act g"><span class="num">1</span><h3>First instinct</h3>
+    <p>Looking at everything you have learned in this course: what is the single most important thing you now understand about music that you did not understand before? Write 2-3 sentences of your first instinct before you review.</p>
+    <textarea id="ans-instinct" data-save="instinct" data-label="My first instinct: the most important thing I understand about music now" placeholder="I think the most important thing is..."></textarea>
+    <p>How confident are you identifying and labeling chromatic chords (Neapolitan and augmented sixths) in a harmonic analysis?</p>
+    <select class="sel2" id="conf1" data-save="conf1" data-label="Confidence at the start: labeling Neapolitan and augmented sixth chords (1 to 5)"><option value="">Choose 1 to 5</option><option>1 · I need to review</option><option>2</option><option>3 · Somewhat confident</option><option>4</option><option>5 · Very confident</option></select>
+  </div>
+  <div class="act g"><span class="num">2</span><h3>This week I will:</h3>
+    <select class="sel2" id="ack1" data-save="ack1" data-label="This week I will"><option value="">Choose one</option><option>a) Map Theory II and trace how each skill connects to the others</option><option>b) Review chromatic harmony (Neapolitan, augmented sixths, modulation) before the Capstone</option><option>c) Demonstrate synthesis by completing the Capstone Assessment</option><option>d) All of the above</option></select>
+  </div>
+  <details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs">
+    <button data-a="Synthesis means seeing how the skills fit together, not only knowing each one alone. A good example is a Neapolitan chord: you need to know the key, the chord spelling, and where the chord goes next, all at once.">What does synthesis mean?</button>
+    <button data-a="There is no wrong answer. Write what you think now. At the end of the week you will read it again and see whether it changed.">Can my first instinct be wrong?</button>
+  </div><div class="ans"></div></details>
+  <div class="next"><button class="btn">Continue to The Course Map →</button></div>
+</section>
+<section class="tab" data-title="The Course Map">
+  <h2>The course map</h2>
+  <p>Look at the full arc of the course below. Every skill connects to skills in the others. The map is not a list to memorize; it is a picture of how the pieces fit.</p>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Ten big ideas, five groups. Press <b>Hear it</b> on every tile, then tell me honestly: solid, or shaky? The shaky ones become your review list.</div></div>
+  <div class="act g" data-done="mapDone" data-obl-immersive="Course Map Stage: ten ideas from the course, each one played aloud and rated solid or shaky"><span class="num">3</span><h3>Hear every idea and rate it</h3>
+    <div class="grps" id="lanes"></div>
+    <div class="conn">How the ideas connect: every harmony idea depends on knowing the key. Modulation changes the key, and a Neapolitan or an augmented sixth chord pulls strongly toward V in the key. Modes, blues scales and tone collections change which notes belong. Form, rhythm and composition decide how all of it is used.</div>
+    <div class="msg" id="mapMsg" aria-live="polite">Tiles heard: 0 of 10. Tiles rated: 0 of 10.</div>
+  </div>
+  <div class="key"><b class="k">EACH SKILL CONNECTS</b>Voice leading informs counterpoint; modal ear informs world music; all harmony informs chromatic writing.</div>
+  <p>Skills do not disappear when their unit ends; they are used and extended in every unit that follows.</p>
+  <p>Notice how the map links together. The voice-leading rules you learned in SATB writing are the same rules that governed your five-species counterpoint work. The modal understanding reappears in world music (many non-Western traditions use modes that parallel Dorian or Phrygian) and in modal composition. Every analytical skill from score analysis is needed when you label a Neapolitan chord or identify a modulation with dual Roman numerals.</p>
+  <div class="next"><button class="btn">Continue to How Theory II Deepened Theory I →</button></div>
+</section>
+<section class="tab" data-title="How It Deepened">
+  <h2>How Theory II deepened Theory I</h2>
+  <p>Theory II did not start over. It took every foundation from Theory I and pushed it further. The diagram below shows the exact deepening: what you knew at the end of Theory I, and what you can do now.</p>
+  <div style="overflow-x:auto"><table class="dp"><thead><tr><th>Music Theory I (what you knew)</th><th></th><th>Music Theory II (what you added)</th></tr></thead><tbody>
+  <tr><td><b>Major scales only</b><br>W-W-H-W-W-W-H pattern</td><td>→</td><td><b>All three minor scales + 5 modes</b><br>Natural, harmonic, melodic; Dorian to Locrian</td></tr>
+  <tr><td><b>Diatonic triads</b><br>I through vii° in major</td><td>→</td><td><b>Seventh chords + secondary dominants</b><br>Mm7, mm7, dm7, MM7; V/V through V/iv</td></tr>
+  <tr><td><b>Diatonic harmony only</b><br>All chords within the key</td><td>→</td><td><b>Chromatic harmony</b><br>♭II (Neapolitan), It+6, Fr+6, Ger+6</td></tr>
+  <tr><td><b>Single key center</b><br>Stays in one tonal home</td><td>→</td><td><b>Modulation</b><br>Pivot chord, common-tone, direct shift</td></tr>
+  <tr><td><b>Basic voice leading</b><br>Avoid parallels, smooth motion</td><td>→</td><td><b>All five species counterpoint</b><br>Strict 1st through 5th species over cantus firmus</td></tr>
+  <tr><td><b>Western tonal music</b><br>Major/minor, Classical era focus</td><td>→</td><td><b>Multiple traditions</b><br>Jazz, blues, world music, 20th-century</td></tr>
+  </tbody></table></div>
+  <div class="key"><b class="k">THEORY II DEEPENING PRINCIPLE</b>Every Theory I concept became wider AND deeper. Major became major and minor. Triads became seventh chords. Diatonic became chromatic. One tradition became many.</div>
+  <div class="key"><b class="k">KEY POINT</b>You did not "replace" Theory I. Every Rule from Theory I still applies; Theory II added exceptions, extensions, and new territories. The Neapolitan chord is still built from diatonic-looking intervals; it just lives outside the key. The augmented sixth chord resolves outward like a chromatic dominant. Modulation uses the same cadence types you learned in Theory I, just in a new key.</div>
+  <div class="next"><button class="btn">Continue to Hear and Try →</button></div>
+</section>
+<section class="tab" data-title="Hear and Try">
+  <h2>Hear and try</h2>
+  <div class="act g"><span class="num">4</span><h3>Blues scale: find the blue notes</h3>
+    <div class="rc"><h4>Compare the blues scale with the major scale</h4><p class="rem">Both scales start on F. Press play on each and compare the notes. The blues scale has three blue notes: the flat 3, the flat 5 and the flat 7.</p></div>
+    <p><b>F major scale</b></p><div id="stMaj"></div>
+    <p><b>F blues scale</b></p><div id="stBlu"></div>
+    <div class="btnrow"><button class="btn" id="pMaj">▶ Play F major</button><button class="btn green" id="pBlu">▶ Play F blues</button></div>
+    <p>The flat 5 sits a tritone above the root. Players often write the same key as a sharp 4 going up (B natural in F): two names, one sound.</p>
+    <p>Choose the three blue notes of F.</p>
+    <div class="roles"><div><label for="r3">Flat 3</label><select class="sel2" id="r3"><option value="">Choose</option></select></div><div><label for="r5">Flat 5</label><select class="sel2" id="r5"><option value="">Choose</option></select></div><div><label for="r7">Flat 7</label><select class="sel2" id="r7"><option value="">Choose</option></select></div></div>
+    <div class="btnrow"><button class="btn green" id="bChk">Check my blue notes</button></div>
+    <div class="msg" id="bMsg" aria-live="polite"></div>
+  </div>
+  <div class="act g"><span class="num">5</span><h3>Two modes, one starting note</h3>
+    <div class="rc"><h4>Dorian and Mixolydian on D</h4><p class="rem">Both modes use D as home. Play each scale and look at the notes. One of them is natural minor with one note raised. The other is major with one note lowered.</p></div>
+    <p><b>Scale A</b></p><div id="stA"></div>
+    <p><b>Scale B</b></p><div id="stB"></div>
+    <div class="btnrow"><button class="btn" id="pA">▶ Play Scale A</button><button class="btn green" id="pB">▶ Play Scale B</button></div>
+    <p>Which scale is D Dorian?</p>
+    <div class="ab" id="abD"><button class="pick" data-v="A">Scale A</button><button class="pick" data-v="B">Scale B</button></div>
+    <div class="msg" id="dMsg" aria-live="polite"></div>
+  </div>
+  <div class="act g"><span class="num">6</span><h3>The tresillo, 3 + 3 + 2</h3>
+    <div class="rc"><h4>Eight eighth notes, three hits</h4><p class="rem">The boxes are the eight eighth notes of one measure of 4/4. The tresillo groups them as 3 + 3 + 2. Click the boxes where the three hits fall.</p></div>
+    <div class="trg" id="trg"></div>
+    <div class="btnrow"><button class="btn" id="tHear">▶ Hear my pattern</button><button class="btn green" id="tChk">Check my pattern</button><button class="btn ghost" id="tClr">Clear</button></div>
+    <div class="msg" id="tMsg" aria-live="polite"></div>
+  </div>
+  <details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs">
+    <button data-a="The flat 5 is the same key on a piano as the sharp 4. Look at the letter names of the blues scale in F and think about which spelling keeps every letter name used once.">Why is it C-flat and not B?</button>
+    <button data-a="Look at the notes, not the names. Each scale changes one note compared with a plain scale. Compare the sixth and seventh notes on the staves, and listen for which scale sounds more minor.">How do I tell Dorian from Mixolydian?</button>
+    <button data-a="Only the hit on the fourth eighth note, the and of beat 2, is off the beat. The hits on the first and seventh eighth notes land on beats 1 and 4.">Which tresillo hits are off the beat?</button>
+  </div><div class="ans"></div></details>
+  <div class="next"><button class="btn">Continue to My Review Plan →</button></div>
+</section>
+<section class="tab" data-title="Check It">
+  <h2>Synthesis self-check</h2>
+  <p>Before you tap, think through each question by connecting it to the map above. How does it connect to the chromatic material?</p>
+  <div class="act g"><span class="num">7</span><h3>Check it: Theory II synthesis</h3>
+    <p>Four synthesis questions.</p>
+    <p><b>1. The Neapolitan chord (N6) is best described as…</b></p>
+    <div class="choice" data-q="s1" data-label="The Neapolitan chord (N6) is best described as" data-ans="a major triad built on ♭2, almost always in first inversion, resolving to V" data-ok="Yes. In C minor that is D-flat, F, A-flat with F in the bass." data-no="Check the chord quality, the scale degree it is built on, and the inversion."><button>a diminished seventh chord built on the raised fourth scale degree</button><button>a minor triad borrowed from the parallel minor key</button><button>a major triad built on ♭2, almost always in first inversion, resolving to V</button><button>an augmented triad built on the lowered sixth scale degree</button></div>
+    <p><b>2. When labeling a pivot chord in a modulation, you write…</b></p>
+    <div class="choice" data-q="s2" data-label="Labeling a pivot chord" data-ans="the old-key Roman numeral above and the new-key Roman numeral below" data-ok="Yes. The pivot chord does a job in both keys, so both labels are needed." data-no="A pivot chord belongs to two keys. What would a label need to show?"><button>only the new-key Roman numeral, since the old key is being left behind</button><button>the chord quality only, not the Roman numeral</button><button>the root name and the key names with a slash between them</button><button>the old-key Roman numeral above and the new-key Roman numeral below</button></div>
+    <p><b>3. Italian, French, and German augmented sixth chords all share…</b></p>
+    <div class="choice" data-q="s3" data-label="What the augmented sixth chords share" data-ans="the outer interval of an augmented sixth (♭6 to ♯4) that expands outward to V" data-ok="Yes. The inner voices differ, but the outer interval is the same." data-no="The three chords differ in their inner voices. What stays the same in all of them?"><button>the outer interval of an augmented sixth (♭6 to ♯4) that expands outward to V</button><button>the same four pitches, just in different inversions</button><button>a diminished fifth between the outer voices</button><button>a tritone that resolves to the tonic</button></div>
+    <p><b>4. The voice-leading rules from SATB writing connect most directly to which skill?</b></p>
+    <div class="choice" data-q="s4" data-label="Voice-leading rules connect to which skill" data-ans="all five species counterpoint (the same rules of parallel motion govern both)" data-ok="Yes. Both follow the same rules about parallel motion." data-no="Which skill is also built on rules about how voices move together?"><button>form analysis (identifying sonata, rondo, binary)</button><button>all five species counterpoint (the same rules of parallel motion govern both)</button><button>jazz chord-scale relationships</button><button>tritone substitution in jazz harmony</button></div>
+  </div>
+  <div class="act g" data-done="flipsDone"><span class="num">8</span><h3>Two key terms</h3>
+    <p>Write a definition for each term first, then check.</p>
+    <div class="flips">
+      <div class="fl"><b>Theory II Mastery</b><textarea id="ans-fl1" data-save="fl1" data-label="My definition of Theory II Mastery" placeholder="My definition..."></textarea><button class="btn" data-fl="1">Check</button><div class="flb" id="flb1" hidden>Command of minor scales and keys, modes, modal mixture, advanced cadences, species counterpoint, seventh chords, secondary dominants, form, jazz harmony, and composition. The ability to use any of these tools in analysis or creative work.</div></div>
+      <div class="fl"><b>Synthesis</b><textarea id="ans-fl2" data-save="fl2" data-label="My definition of Synthesis" placeholder="My definition..."></textarea><button class="btn" data-fl="2">Check</button><div class="flb" id="flb2" hidden>The ability to connect all studied concepts into an integrated understanding of how music is organized. Synthesis means seeing the relationships between skills, not just knowing each skill separately.</div></div>
+    </div>
+  </div>
+  <div class="key"><b class="k">THE ONE THING TO REMEMBER</b>Theory II deepened everything from Theory I: major became major and minor, triads became seventh chords, diatonic became chromatic, one tradition became many. The Neapolitan and augmented sixth chords are the furthest extensions of that chromatic reach. Every skill you built is still active. The Capstone is not a memory test; it is a chance to show that you can use all of it at once.</div>
+  <div class="next"><button class="btn">Continue to My Review Plan →</button></div>
+</section>
+<section class="tab" data-title="My Review Plan">
+  <h2>My review plan</h2>
+  <div class="act g"><span class="num">9</span><h3>The ideas I want to review</h3>
+    <div class="key" id="shaky"><b class="k">MY SHAKY LIST</b><span></span></div>
+    <p>Choose your two shakiest ideas. For each one, say one thing you will do to review it this week.</p>
+    <textarea id="ans-plan" data-save="plan" data-label="My two shakiest ideas and what I will do to review each" placeholder="First idea: ... I will... Second idea: ... I will..."></textarea>
+  </div>
+  <div class="act"><span class="num">10</span><h3>Before you turn in</h3>
+    <div class="checklist"><label><input type="checkbox"> I heard all ten tiles and rated each one.</label><label><input type="checkbox"> I tried the blue notes, the two modes and the tresillo.</label><label><input type="checkbox"> I wrote my review plan.</label></div>
+    <p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p>
+    <p><label><b>Your name</b> <input type="text" data-save="name" placeholder="First and last name"></label></p>
+    <button class="btn green" id="pdfBtn">📄 Save my PDF</button>
+  </div>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>A short, honest list is more useful than a long, hopeful one. Next you will review the chromatic chords and check what you know.</div></div>
+</section>
+</main>
+<footer>M/J Music Theory 2 · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="theory.js"></script>
+<script src="deco.js"></script>
+<script>
+(function(){
+  const P='mt2-w36-l1:';
+  const AUD={m:null,timers:[]};
+  function halt(){ T.play([],{}); AUD.timers.forEach(clearTimeout); AUD.timers=[]; if(AUD.m){ try{AUD.m.gain.setValueAtTime(0,ac().currentTime);}catch(e){} AUD.m=null; } }
+  function song(bpm){ halt(); const c=ac(), b=60/bpm, t0=c.currentTime+.12, m=c.createGain(); m.connect(c.destination); AUD.m=m;
+    return { b, n:(nm,beat,len,v,voice)=>T.note(nm,t0+beat*b,len*b*.95,v||.22,m,voice||'piano'), c:(ns,beat,len,v,voice)=>T.chord(ns,t0+beat*b,len*b*.95,v||.2,m,voice||'organ'), x:(beat,v)=>T.clap(t0+beat*b,v||.5,m), k:(beat,a)=>T.click(t0+beat*b,a,m), at:(beat,fn)=>AUD.timers.push(setTimeout(fn,beat*b*1000+120)) }; }
+  const $=id=>document.getElementById(id);
+  document.addEventListener('tabshow',halt);
+  const pr=n=>n.replace(/\d+$/,'').replace('#','♯').replace(/^([A-G])b/,'$1♭');
+  /* ---------- the course map ---------- */
+  const CM=[
+   {g:0,id:'blues',t:'Blues and jazz',d:'The 12-bar blues, the blues scale and its blue notes, and the ii-V-I of jazz.',snd:()=>{ const s=song(130); ['F4','Ab4','Bb4','Cb5','C5','Eb5','F5'].forEach((n,i)=>s.n(n,i,1,.24)); return 'Playing the F blues scale.'; }},
+   {g:0,id:'rhythm',t:'Rhythm in popular music',d:'The backbeat on beats 2 and 4, syncopation, and the tresillo, a 3 + 3 + 2 pattern.',snd:()=>{ const s=song(100); for(let k=0;k<12;k++) s.k(k,k%4===0); [0,1].forEach(r=>[0,1.5,3].forEach(h=>s.x(4+r*4+h,h===1.5?.9:.6))); return 'Four clicks, then the tresillo twice.'; }},
+   {g:1,id:'modes',t:'Modes and world music',d:'Dorian and Mixolydian, the modal frameworks of raga and maqam, and quarter tones.',snd:()=>{ const s=song(150); ['D4','E4','F4','G4','A4','B4','C5','D5'].forEach((n,i)=>s.n(n,i,1,.24)); ['D4','E4','F#4','G4','A4','B4','C5','D5'].forEach((n,i)=>s.n(n,9+i,1,.24)); return 'D Dorian, then D Mixolydian.'; }},
+   {g:1,id:'sets',t:'Whole-tone, octatonic and tone rows',d:'Scales and note sets of the 20th century, and rows that use all twelve notes once.',snd:()=>{ const s=song(150); ['C4','D4','E4','F#4','G#4','A#4','C5'].forEach((n,i)=>s.n(n,i,1,.24)); ['C4','Db4','Eb4','E4','F#4','G4','A4','Bb4','C5'].forEach((n,i)=>s.n(n,8+i,1,.24)); return 'A whole-tone scale, then an octatonic scale.'; }},
+   {g:2,id:'form',t:'Pop song form and analysis',d:'Verse, chorus and bridge, and how to look at a song through lenses such as form, harmony, rhythm and texture.',snd:()=>{ const s=song(100); const L=[['C3','G3','C4','E4'],['G2','G3','B3','D4'],['A2','A3','C4','E4'],['F2','A3','C4','F4']]; for(let r=0;r<2;r++) L.forEach((c,i)=>s.c(c,(r*4+i)*2,2)); return 'A four-chord loop: C, G, Am, F, twice.'; }},
+   {g:2,id:'solfege',t:'Chromatic solfege and sight-singing',d:'Movable-do syllables for raised and lowered notes. Going up the chromatic scale:',snd:()=>{ const s=song(150); ['C4','C#4','D4','D#4','E4','F4','F#4','G4','G#4','A4','A#4','B4','C5'].forEach((n,i)=>s.n(n,i*.8,.8,.24,'voice')); return 'A chromatic scale, with the syllables to sing.'; }},
+   {g:3,id:'modul',t:'Modulation',d:'Moving to a new key with a pivot chord, a chord that belongs to both keys.',snd:()=>{ const s=song(90); s.c(['C3','G3','C4','E4'],0,2); s.c(['A2','A3','C4','E4'],2,2); s.c(['D3','A3','C4','F#4'],4,2); s.c(['G2','G3','B3','D4'],6,4); return 'C major, then Am, D7 and G: the music has moved to G major.'; }},
+   {g:3,id:'fugue',t:'Fugue',d:'A subject, an answer a fifth higher, and an exposition where the voices enter one at a time.',snd:()=>{ const s=song(110);
+      ['C4','D4','Eb4','F4','G4','F4','Eb4','D4'].forEach((n,i)=>s.n(n,i,1,.24,'organ'));
+      ['G4','A4','Bb4','C5','D5','C5','Bb4','A4'].forEach((n,i)=>s.n(n,8+i,1,.24,'voice'));
+      [['Eb4',2],['D4',2],['Bb3',2],['G3',2]].forEach((x,i)=>s.n(x[0],8+i*2,x[1],.2,'organ')); return 'A subject in C minor, then the answer a fifth higher.'; }},
+   {g:4,id:'chrom',t:'Chromatic harmony',d:'The Neapolitan chord and the augmented sixth chords, which lead to V.',snd:()=>{ const s=song(80); s.c(['A2','A3','C4','E4'],0,2); s.c(['D3','Bb3','D4','F4'],2,2); s.c(['E3','G#3','B3','E4'],4,2); s.c(['A2','A3','C4','E4'],6,4); return 'A minor, then the Neapolitan chord, then V, then A minor.'; }},
+   {g:4,id:'comp',t:'Composing',d:'Writing in a mode, in several sections, over a blues and in a jazz head.',snd:()=>{ const s=song(100); s.c(['D2','A2'],0,20,.16); ['D4','F4','E4','A4','B4','A4','G4','F4','E4','D4'].forEach((n,i)=>s.n(n,i*2,2,.24)); return 'A melody in D Dorian over a drone on D.'; }}
+  ];
+  const LANE=['Rhythm and blues','Scales and sets','Form and listening','Keys and counterpoint','Harmony and composition'];
+  const RT=JSON.parse(localStorage.getItem(P+'rate')||'{}'), HD=JSON.parse(localStorage.getItem(P+'heard')||'{}');
+  const lanes=$('lanes');
+  const LG=[[0,1],[2,3],[4,5],[6,7],[8,9]];
+  LG.forEach((ids,li)=>{ const L=document.createElement('div'); L.className='grp'+(li%2?' b':''); L.innerHTML='<h4>'+LANE[li]+'</h4>';
+    ids.forEach(i=>{ const c=CM[i], t=document.createElement('div'); t.className='tile'; t.id='tile-'+c.id;
+      const solf=c.id==='solfege'?'<span class="solf">do di re ri mi fa fi sol si la li ti do</span>':'';
+      t.innerHTML='<b>'+c.t+'</b><p>'+c.d+(solf?'<br>'+solf:'')+'</p><button class="btn" data-hear="'+c.id+'">▶ Hear it</button><div class="st" aria-live="polite"></div><div class="rate"><button data-r="solid" class="so">Solid</button><button data-r="shaky" class="sh">Shaky</button></div>';
+      L.appendChild(t); }); lanes.appendChild(L); });
+  function paintMap(){ let h=0,r=0; CM.forEach(c=>{ const t=$('tile-'+c.id); t.classList.toggle('heard',!!HD[c.id]); if(HD[c.id]) h++; t.querySelectorAll('.rate button').forEach(b=>b.classList.toggle('on',RT[c.id]===b.dataset.r)); if(RT[c.id]) r++; });
+    $('mapMsg').textContent='Tiles heard: '+h+' of 10. Tiles rated: '+r+' of 10.'+(h===10&&r===10?' The whole map is done.':''); shaky(); }
+  function shaky(){ const l=CM.filter(c=>RT[c.id]==='shaky').map(c=>c.t), sp=document.querySelector('#shaky span'); sp.textContent=l.length?l.join(', ')+'.':(Object.keys(RT).length?'You rated every idea you rated as solid. Pick the two you would most like to practice anyway.':'Rate the tiles on the course map to build your list.'); }
+  lanes.addEventListener('click',e=>{ const h=e.target.closest('[data-hear]'), r=e.target.closest('[data-r]'); if(h){ const c=CM.find(x=>x.id===h.dataset.hear); document.querySelectorAll('.tile .st').forEach(s=>s.textContent=''); h.parentNode.querySelector('.st').textContent=c.snd(); HD[c.id]=1; localStorage.setItem(P+'heard',JSON.stringify(HD)); paintMap(); }
+    if(r){ const id=r.closest('.tile').id.slice(5); RT[id]=r.dataset.r; localStorage.setItem(P+'rate',JSON.stringify(RT)); paintMap(); } });
+  paintMap();
+  window.mapDone=()=>CM.every(c=>HD[c.id]&&RT[c.id]);
+  /* ---------- blues scale ---------- */
+  T.staff($('stMaj'),['F4','G4','A4','Bb4','C5','D5','E5','F5'],{labels:['F','G','A','B♭','C','D','E','F']});
+  T.staff($('stBlu'),['F4','Ab4','Bb4','Cb5','C5','Eb5','F5'],{labels:['F','A♭','B♭','C♭','C','E♭','F']});
+  $('pMaj').onclick=()=>{ halt(); const s=song(130); ['F4','G4','A4','Bb4','C5','D5','E5','F5'].forEach((n,i)=>s.n(n,i,1,.24)); };
+  $('pBlu').onclick=()=>{ halt(); const s=song(130); ['F4','Ab4','Bb4','Cb5','C5','Eb5','F5'].forEach((n,i)=>s.n(n,i,1,.24)); };
+  const OPT=[['Ab','A♭'],['A','A'],['Bb','B♭'],['B','B'],['Cb','C♭'],['C','C'],['Db','D♭'],['D','D'],['Eb','E♭'],['E','E'],['Gb','G♭'],['G','G']];
+  ['r3','r5','r7'].forEach(id=>OPT.forEach(([v,l])=>{ const o=document.createElement('option'); o.value=v; o.textContent=l; $(id).appendChild(o); }));
+  $('bChk').onclick=()=>{ const a=$('r3').value,b=$('r5').value,c=$('r7').value; if(!a||!b||!c){ $('bMsg').textContent='Choose all three first.'; return; }
+    const ok=[a==='Ab',b==='Cb'||b==='B',c==='Eb']; const n=ok.filter(Boolean).length;
+    $('bMsg').textContent=n===3?'Yes. The blue notes of F are A♭ (flat 3), C♭ (flat 5, also written as B natural) and E♭ (flat 7).':n+' of 3 are right. Compare the two staves: which notes are different from the major scale? The blues scale also adds one note that is not in the major scale at all.'; if(n===3) chime(); };
+  /* ---------- modes ---------- */
+  T.staff($('stA'),['D4','E4','F#4','G4','A4','B4','C5','D5'],{labels:['D','E','F♯','G','A','B','C','D']});
+  T.staff($('stB'),['D4','E4','F4','G4','A4','B4','C5','D5'],{labels:['D','E','F','G','A','B','C','D']});
+  $('pA').onclick=()=>{ const s=song(150); ['D4','E4','F#4','G4','A4','B4','C5','D5'].forEach((n,i)=>s.n(n,i,1,.24)); };
+  $('pB').onclick=()=>{ const s=song(150); ['D4','E4','F4','G4','A4','B4','C5','D5'].forEach((n,i)=>s.n(n,i,1,.24)); };
+  $('abD').querySelectorAll('button').forEach(b=>b.onclick=()=>{ const ok=b.dataset.v==='B'; $('abD').querySelectorAll('button').forEach(x=>x.classList.remove('right','wrong')); b.classList.add(ok?'right':'wrong');
+    $('dMsg').textContent=ok?'Yes. Scale B is D Dorian: natural minor with a raised 6th, B natural instead of B♭. Scale A is D Mixolydian: major with a lowered 7th, C natural instead of C♯.':'Look at the third note. Dorian is a minor mode, so its third note is F natural.'; if(ok) chime(); });
+  /* ---------- tresillo ---------- */
+  const trg=$('trg'), TR=Array(8).fill(false); const HDN=['1','&','2','&','3','&','4','&'];
+  HDN.forEach(h=>{ const d=document.createElement('div'); d.className='hd'; d.textContent=h; trg.appendChild(d); });
+  const cells=[]; for(let i=0;i<8;i++){ const b=document.createElement('button'); b.setAttribute('aria-label','Eighth note '+(i+1)); b.onclick=()=>{ TR[i]=!TR[i]; b.classList.toggle('on',TR[i]); if(TR[i]) T.clap(0,.6); }; cells.push(b); trg.appendChild(b); }
+  $('tHear').onclick=()=>{ const s=song(100); for(let k=0;k<12;k++) s.k(k,k%4===0); [0,1].forEach(r=>TR.forEach((on,i)=>{ if(on) s.x(4+r*4+i*.5,.7); })); TR.forEach((on,i)=>{}); };
+  $('tClr').onclick=()=>{ TR.fill(false); cells.forEach(b=>b.classList.remove('on')); $('tMsg').textContent=''; };
+  $('tChk').onclick=()=>{ const hits=TR.map((x,i)=>x?i:-1).filter(i=>i>=0).join(','); if(hits==='0,3,6'){ $('tMsg').textContent='Yes. The hits fall on eighths 1, 4 and 7: beat 1, the and of 2, and beat 4. Only the hit on eighth 4 is off the beat.'; chime(); } else $('tMsg').textContent='Not yet. A tresillo groups the eight eighths as 3 + 3 + 2, so the hits start the groups: eighth 1, then 3 later, then 3 later again.'; };
+  const FL={}; document.querySelectorAll('[data-fl]').forEach(b=>b.onclick=()=>{ const n=b.dataset.fl; if(!$('ans-fl'+n).value.trim()){ b.textContent='Write your definition first'; return; } $('flb'+n).hidden=false; b.textContent='Checked'; FL[n]=1; });
+  window.flipsDone=()=>FL[1]&&FL[2];
+  window.pdfExtra=()=>{ const g=CM.map(c=>'<li>'+c.t+': '+(RT[c.id]||'not rated')+'</li>').join(''); return '<h3>My course map ratings</h3><ul>'+g+'</ul>'; };
+})();
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300010-w36-l1", "title": "Lesson 1 \u00b7 The Course Map", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false, "selector": "textarea[data-save]"}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300010","tagged":"2026-12-14","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"},{"id":"mo2","state":"MO","label":"Missouri Learning Standards"},{"id":"mo3","state":"MO","label":"Missouri Learning Standards"}],"item":[{"fw":"tx","code":"117.209(c)(1)(B)","role":"practice"},{"fw":"tx","code":"117.209(c)(1)(C)","role":"practice"}],"blocks":{"hear-and-try":{"hash":"52908fafe7dd","tags":[{"fw":"tx","code":"117.209(c)(1)(B)","role":"practice"}]},"the-tresillo-3-3-2":{"hash":"c8a9678609dc","tags":[{"fw":"tx","code":"117.209(c)(1)(C)","role":"practice"}]}}}</script>
+</body></html>

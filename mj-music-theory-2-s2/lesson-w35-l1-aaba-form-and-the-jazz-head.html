@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 1 · AABA Form and the Jazz Head</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.btn{font-size:16px}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+.msg{min-height:28px;font-weight:600;color:var(--navy);margin:8px 0}.msg.bad{color:var(--no)}
+.fig img{max-height:440px;width:auto;max-width:100%;margin:0 auto}
+.lbl{font-weight:700;color:var(--navy);margin:14px 0 2px}
+.map{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+.map div{border:2px solid var(--navy);border-radius:12px;padding:10px;background:#fff;text-align:center;font-size:16px}
+.map div b{display:block;font-size:26px;color:var(--navy)}
+.map div small{display:block;color:var(--muted);font-size:16px}
+.map div.br{background:var(--red-l);border-color:var(--red)}.map div.br b{color:var(--red)}
+.chartg{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:10px 0}
+.chartg .bar{border:2px solid var(--navy);border-radius:10px;padding:6px 2px;text-align:center;background:#fff;font:inherit;color:var(--ink);cursor:pointer}
+.chartg .bar small{display:block;font-size:16px;color:var(--muted)}
+.chartg .bar b{display:block;font-size:18px;color:var(--navy)}
+.chartg .bar.br{background:var(--red-l);border-color:var(--red)}
+.chartg .bar.now{outline:4px solid #f0a43a;outline-offset:1px}
+.pr{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.pr .card button{font:inherit;font-size:16px;margin-top:8px}
+.pr .card .ans2{margin-top:8px;display:none}.pr .card.open .ans2{display:block}
+@media(max-width:700px){.map{grid-template-columns:1fr 1fr}.chartg{grid-template-columns:repeat(4,1fr)}.pr{grid-template-columns:1fr}}
+</style></head>
+<body data-lesson="mt2-w35-l1" data-hero="img/w35-taft-jordan-hero.jpg" data-hero-credit="Photo: William P. Gottlieb, ca. 1946, Library of Congress. Public domain, via Wikimedia Commons.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · M/J MUSIC THEORY 2</div><h1><a href="index.html" title="Back to the semester map">Lesson 1 · AABA Form and the Jazz Head</a></h1><div class="meta">Week 35 · Jazz Composition: Standard Form and Harmony · Lesson 1 of 3 · 10 points · about 40 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Start Here">
+<h2>Week 35: what makes a standard a standard?</h2><div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to map the 32-bar AABA form showing the function of each section.</li><li>I will be able to say what a jazz head is and how chord tones shape its melody.</li></ul></div><p>This week I will (a) map the 32-bar AABA jazz form, (b) use ii-V-I as the harmonic backbone and identify the turnaround, (c) design a bridge that modulates to a contrasting key, (d) compose an original jazz head and write a composer statement.</p><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>What makes a jazz standard a vehicle that thousands of musicians can make their own? You have studied the ii-V-I progression, chord symbols, and jazz voicings. Today you use those tools as a composer. You will map AABA form, understand the ii-V-I backbone, study the turnaround, and then write an original 32-bar jazz head designed to be performed and improvised over.</div></div><p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p><div class="act"><span class="num">1</span><h3>Your name</h3><input type="text" data-save="name" placeholder="First and last name"></div><div class="act g"><span class="num">2</span><h3>First instinct</h3><p>What do you know about jazz standards, as a form, a tradition, or a kind of music? Write 2 or 3 sentences of first instinct. There is no wrong answer yet.</p><textarea id="ans-instinct" data-save="instinct" data-label="My first instinct: what I know about jazz standards" placeholder="I think..."></textarea><p>How confident are you placing a ii-V-I progression in a key right now?</p><select data-save="conf1" data-label="Confidence at the start: placing a ii-V-I in a key (1 to 5)"><option value="">Choose 1 to 5</option><option>1 · not yet</option><option>2</option><option>3</option><option>4</option><option>5 · very confident</option></select></div><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="A jazz standard is a tune that many musicians learn and play over the years. Each player brings a new solo to the same melody and chords.">What is a jazz standard?</button><button data-a="Yes. Every chord chart and melody on this page can be played with the buttons.">Can I hear the examples?</button><button data-a="Yes. You may write a 16-bar head with four sections of four bars, or a 32-bar head with four sections of eight bars. Both earn full credit.">Do I have to write 32 bars?</button></div><div class="ans"></div></details><div class="next"><button class="btn">Continue to The AABA Form →</button></div>
+</section>
+<section class="tab" data-title="The AABA Form">
+<h2>The AABA form</h2><p>The most common jazz standard form is <b>AABA</b>: four sections of eight bars each, totaling 32 bars. The A sections establish the main theme. The B section (the <b>bridge</b>) provides harmonic contrast, often in a new key. The final A brings the theme back, sometimes with a different ending to stop the tune or loop it.</p><div class="lbl">AABA form map, 32 bars total</div><div class="map"><div><b>A</b><small>Section 1 · bars 1 to 8</small>Establish the key<br>ii-V-I backbone<br>turnaround (bars 7 to 8)</div><div><b>A</b><small>Section 2 · bars 9 to 16</small>Same theme<br>May vary bars 7 and 8<br>(leads into bridge)</div><div class="br"><b>B</b><small>Bridge · bars 17 to 24</small>New key (often IV)<br>Harmonic contrast<br>Returns to home key</div><div><b>A</b><small>Section 3 (final) · bars 25 to 32</small>Theme returns<br>Final ending OR<br>loop back to bar 1</div></div><p>Soloists improvise over this entire 32-bar cycle. The head opens and closes each performance. You may also write a 16-bar head: the same AABA shape with four sections of four bars.</p><div class="key"><b class="k">KEY POINT</b>Lead sheets often write the first two A sections once, with a repeat sign, using <b>first and second endings</b>. The first ending leads back to repeat A. The second ending leads into the bridge. The final A has its own last two bars, which either close the tune or turn around to bar 1 for another chorus.</div><div class="lbl">A 32-bar chord chart in C. Click a bar to hear its chords.</div><div class="chartg" id="cg"></div><div class="btnrow"><button class="btn green" id="hAll">▶ Hear all 32 bars</button><button class="btn" id="hS1">▶ Section 1</button><button class="btn" id="hS2">▶ Section 2</button><button class="btn" id="hS3">▶ Section 3</button><button class="btn" id="hS4">▶ Section 4</button><button class="btn ghost" id="hStop">■ Stop</button></div><div class="act g" data-done="formDone"><span class="num">3</span><h3>Hear the sections</h3><p>Play each section one at a time. Then write what you hear.</p><p>Which section sounds most different from the other three, and what changes in the sound?</p><textarea id="ans-sect" data-save="sect" data-label="The section that sounds most different and what changes" placeholder="Section ... sounds different because..."></textarea></div><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="Bridge is the usual name for the B section. It is a bridge between the A sections: it leaves home and brings the music back.">Why is it called a bridge?</button><button data-a="Many standards are 32 bars. A 16-bar head has the same shape, with four sections of four bars. The chart above is the 32-bar version.">Is 32 bars the only length?</button></div><div class="ans"></div></details><div class="next"><button class="btn">Continue to The Head →</button></div>
+</section>
+<section class="tab" data-title="The Head">
+<h2>The head</h2><p>The <b>head</b> is your composed melody. In a jazz performance, the band plays the head at the start, then each soloist improvises through as many 32-bar choruses as they like, then the band plays the head again to close. Your job as a composer is to write a head that is memorable enough to frame the improvisation.</p><figure class="fig"><img src="img/w35-taft-jordan.jpg" alt="A trumpeter in a light jacket and patterned tie plays a trumpet, looking off to one side, against a dark background with a decorative railing" loading="lazy" data-zoom="2.4"><figcaption>Taft Jordan, trumpeter, at the Aquarium, a New York club, about November 1946. Move the magnifying glass over the player's hands and the instrument.<span class="cr">Image: William P. Gottlieb, Library of Congress, about 1946. Public domain, via Wikimedia Commons. <a href="https://commons.wikimedia.org/wiki/File:Taft_Jordan,_Aquarium,_New_York,_N.Y.,_ca._Nov._1946_(William_P._Gottlieb).jpg" target="_blank" rel="noopener">Source</a></span></figcaption></figure><div class="act g"><span class="num">4</span><h3>Look closely</h3><p>Which instrument is the player holding?</p><div class="choice" data-q="p1" data-label="Photo: the instrument" data-ans="A trumpet" data-ok="Yes, a trumpet. It plays one note at a time, so it plays a melody line." data-no="Look at the mouthpiece at his lips and the valves under his fingers."><button>A guitar</button><button>A violin</button><button>A trumpet</button><button>A drum</button></div><p>A trumpet plays one note at a time. Where would the chords of a tune come from when a trumpeter plays the head?</p><textarea id="ans-pic" data-save="pic" data-label="Where the chords come from when one trumpet plays the head" placeholder="The chords come from..."></textarea></div><h3>A sample A section</h3><p>Here are the first eight bars of a head over the chart you just heard. Each chord is written under its first note. Click any note to hear it, or play it with the band.</p><div id="stH1"></div><div id="stH2"></div><div class="btnrow"><button class="btn green" id="pHead">▶ Hear the head with the band</button><button class="btn ghost" id="pStop">■ Stop</button></div><p>Look at the first note of each chord. The melody lands on a note of the chord on the strong beats.</p><p>A jazz head melody must be singable, memorable, and flexible enough to invite improvisation.</p><div class="lbl">Tap each card to explore a jazz melody principle:</div><div class="pr" id="pr"><div class="card"><div class="word">Chord tones on strong beats</div><button class="btn ghost">Tap to reveal</button><div class="ans2">Place chord tones (root, 3rd, 5th, 7th of the current chord) on beat 1 and beat 3. These beats carry the harmonic weight. Non-chord tones work as passing tones or approach tones on beats 2 and 4 and on off-beats.</div></div><div class="card"><div class="word">Step-wise approach tones</div><button class="btn ghost">Tap to reveal</button><div class="ans2">Land on chord tones by step from a half or whole step above or below. These approach tones (a step away) create smooth voice leading in the melody. A melody that leaps constantly without step-wise motion feels hard to sing and hard to follow.</div></div><div class="card"><div class="word">Singable range</div><button class="btn ghost">Tap to reveal</button><div class="ans2">Keep the melody within a tenth (an octave plus a third) if possible. Leaps larger than an octave are rare and should serve an expressive purpose. A head that sits in a comfortable range for a vocalist or soloist is more likely to become a standard.</div></div><div class="card"><div class="word">Motivic unity</div><button class="btn ghost">Tap to reveal</button><div class="ans2">Use a short rhythmic or melodic cell (a <b>motive</b>) and develop it across the A sections. Vary it in the bridge. Motivic unity makes your head feel composed rather than improvised, and gives soloists material to reference during their solos.</div></div></div><p>Because the bridge moves to a new key, the melody should feel different: a higher register, a new rhythmic feel, or a new melodic shape. This contrast is what makes the return of the A section so satisfying. Think of it as: A sections = home, bridge = departure, final A = return.</p><div class="next"><button class="btn">Continue to Check It →</button></div>
+</section>
+<section class="tab" data-title="Check It">
+<h2>Check what you know</h2><div class="act g"><span class="num">5</span><h3>Graded checks</h3><p>Think through each question using the form map and diagrams above before you tap.</p><p>AABA jazz form has how many total bars in one chorus?</p><div class="choice" data-q="q1" data-label="Bars in a standard AABA chorus" data-ans="32 bars" data-ok="Yes: four sections of eight bars." data-no="Count four sections of eight bars."><button>12 bars</button><button>36 bars</button><button>24 bars</button><button>32 bars</button></div><p>Each section of AABA form is:</p><div class="choice" data-q="q2" data-label="Length of each section" data-ans="8 bars" data-ok="Yes: 8 bars." data-no="Look at the bars listed on each block of the form map."><button>10 bars</button><button>6 bars</button><button>8 bars</button><button>12 bars</button></div><p>The B section in AABA form is called the:</p><div class="choice" data-q="q3" data-label="Name of the B section" data-ans="Bridge" data-ok="Yes: the bridge." data-no="It connects the A sections by leaving home and returning."><button>Bridge</button><button>Verse</button><button>Chorus</button><button>Coda</button></div><p>The purpose of the bridge in AABA form is to:</p><div class="choice" data-q="q4" data-label="Purpose of the bridge" data-ans="Provide harmonic contrast, often by moving to a new key" data-ok="Yes: contrast, often a new key." data-no="Think about what the B block says on the form map."><button>Repeat the A theme at a louder dynamic</button><button>End the piece with a final cadence</button><button>Introduce the melody for the first time</button><button>Provide harmonic contrast, often by moving to a new key</button></div><p>A 16-bar AABA head has four equal sections. How many bars is each section?</p><div class="choice" data-q="q5" data-label="Section length in a 16-bar head" data-ans="4 bars" data-ok="Yes: four sections of four bars." data-no="Divide 16 bars by the four sections."><button>2 bars</button><button>4 bars</button><button>6 bars</button><button>8 bars</button></div><p>Play all four sections of the chart again, then answer: which section moves to a new key?</p><div class="btnrow"><button class="btn" id="hQ1">▶ Section 1</button><button class="btn" id="hQ2">▶ Section 2</button><button class="btn" id="hQ3">▶ Section 3</button><button class="btn" id="hQ4">▶ Section 4</button></div><div class="choice" data-q="q6" data-label="Which section moves to a new key" data-ans="Section 3" data-ok="Yes: section 3 is the bridge, in a new key." data-no="The bridge sits where the form map says B."><button>Section 1</button><button>Section 2</button><button>Section 3</button><button>Section 4</button></div></div><div class="act"><span class="num">6</span><h3>Before you turn in</h3><div class="checklist"><label><input type="checkbox"> I heard the four sections and wrote about the one that sounds different.</label><label><input type="checkbox"> I looked closely at the photograph and answered.</label><label><input type="checkbox"> I answered every graded check.</label></div><p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p><button class="btn green" id="pdfBtn">📄 Save my PDF</button></div><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>A shape that returns home, a melody that sits on the chords: that is the frame a whole tradition plays inside.</div></div>
+</section>
+</main>
+<footer>M/J Music Theory 2 · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="theory.js"></script>
+<script src="deco.js"></script>
+<script>
+(function(){
+  const P='mt2-w35-l1:', $=id=>document.getElementById(id);
+  const LET='CDEFGAB', PC={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+  function spell(li,midi){ const l=(li%7+7)%7; let acc=(((midi-PC[LET[l]])%12)+12)%12; if(acc>6) acc-=12; const a=acc===1?'#':acc===-1?'b':acc===0?'':'?'; return LET[l]+a+(Math.floor((midi-acc)/12)-1); }
+  const pretty=n=>n.replace(/\d+$/,'').replace('#','♯').replace(/^([A-G])b/,'$1♭');
+  const KEYS={C:{l:0,c:48}};
+  const Q={maj7:[0,4,7,11],m7:[0,3,7,10],dom7:[0,4,7,10],m7b5:[0,3,6,10]}, QS={maj7:'maj7',m7:'m7',dom7:'7',m7b5:'m7b5'};
+  const LIB=[['I',0,0,'maj7'],['ii',1,2,'m7'],['iii',2,4,'m7'],['IV',3,5,'maj7'],['V7',4,7,'dom7'],['vi',5,9,'m7'],['vii',6,11,'m7b5'],['v',4,7,'m7'],['I7',0,0,'dom7'],['II7',1,2,'dom7'],['III7',2,4,'dom7'],['VI7',5,9,'dom7']];
+  const kk=KEYS.C;
+  const CH=LIB.map(([rom,lo,so,q])=>{ const rm=kk.c+so, rl=kk.l+lo; return {rom,notes:Q[q].map((s,k)=>spell(rl+2*k,rm+s)),root:spell(rl,rm-12),sym:pretty(spell(rl,rm))+QS[q]}; });
+  /* 32-bar chart in C, each bar = [first chord, second chord or -1] (indexes into LIB) */
+  const AS=[[0,-1],[5,-1],[1,-1],[4,-1],[1,-1],[4,-1],[0,5],[1,4]];
+  const BS=[[7,-1],[8,-1],[3,-1],[3,-1],[5,-1],[9,-1],[4,-1],[4,-1]];
+  const A3=AS.slice(0,6).concat([[0,-1],[0,-1]]);
+  const SL=[].concat(AS,AS,BS,A3);
+  let STOP=null;
+  function halt(){ if(STOP){ const s=STOP; STOP=null; s(); } }
+  function band(from,to,o){ halt(); o=o||{}; const c=ac(), m=c.createGain(); m.connect(c.destination); const B=60/126, t0=c.currentTime+.2, tm=[];
+    for(let b=from;b<to;b++){ const t=t0+(b-from)*4*B, s=SL[b]; [[s[0],0],[s[1]>=0?s[1]:s[0],2]].forEach(([ci,off])=>{ const ch=CH[ci], tt=t+off*B;
+        T.note(ch.root,tt,1.9*B,.24,m,'piano'); T.chord(ch.notes,tt+B*.5,.5*B,.15,m,'organ'); T.chord(ch.notes,tt+1.5*B,.4*B,.12,m,'organ'); });
+      T.click(t,true,m); T.click(t+2*B,false,m);
+      tm.push(setTimeout(()=>o.onbar&&o.onbar(b),(t-c.currentTime)*1000)); }
+    if(o.mel){ let beat=0; o.mel.forEach(([n,l])=>{ if(n) T.note(n,t0+beat*B,l*B*.95,.26,m,'voice'); beat+=l; }); }
+    tm.push(setTimeout(()=>{ halt(); },((to-from)*4*B+.5)*1000));
+    STOP=()=>{ try{m.gain.setValueAtTime(0,c.currentTime);}catch(e){} tm.forEach(clearTimeout); paint(-1); }; }
+  const cg=$('cg'), cells=[];
+  SL.forEach((s,i)=>{ const b=document.createElement('button'); b.type='button'; b.className='bar'+(i>=16&&i<24?' br':''); b.innerHTML='<small>Bar '+(i+1)+'</small><b>'+CH[s[0]].sym+(s[1]>=0?' '+CH[s[1]].sym:'')+'</b>'; b.onclick=()=>{ halt(); T.chord(CH[s[0]].notes,0,1.4,.2); T.note(CH[s[0]].root,0,1.4,.24); }; cg.appendChild(b); cells.push(b); });
+  function paint(i){ cells.forEach((b,j)=>b.classList.toggle('now',j===i)); }
+  let heard=JSON.parse(localStorage.getItem(P+'heard')||'{}');
+  const mark=k=>{ heard[k]=1; localStorage.setItem(P+'heard',JSON.stringify(heard)); };
+  const sec=(k)=>{ halt(); band(k*8,k*8+8,{onbar:paint}); mark(k); };
+  $('hAll').onclick=()=>{ band(0,32,{onbar:paint}); [0,1,2,3].forEach(mark); };
+  [1,2,3,4].forEach(n=>{ $('hS'+n).onclick=()=>sec(n-1); $('hQ'+n).onclick=()=>sec(n-1); });
+  $('hStop').onclick=halt;
+  window.formDone=()=>[0,1,2,3].every(k=>heard[k])&&$('ans-sect').value.trim().length>0;
+  /* sample A-section head: one entry per note */
+  const q=(n,l)=>({n,beats:1,label:l}), h=(n,l)=>({n,beats:2,open:true,label:l});
+  const H1=[q('E5','Cmaj7'),q('D5'),q('C5'),q('E5'),h('A4','Am7'),q('C5'),q('B4'),q('D5','Dm7'),q('C5'),q('A4'),q('G4'),q('G4','G7'),q('A4'),q('B4'),q('D5')];
+  const H2=[q('F5','Dm7'),q('E5'),q('D5'),q('C5'),q('B4','G7'),q('A4'),q('G4'),q('F4'),q('E4','Cmaj7'),q('G4'),q('A4','Am7'),q('C5'),q('D5','Dm7'),q('C5'),q('B4','G7'),q('A4')];
+  T.staff('#stH1',H1,{bars:[3,6,10]}); T.staff('#stH2',H2,{bars:[3,7,11]});
+  const MEL=[].concat(H1,H2).map(x=>[x.n,x.beats]);
+  $('pHead').onclick=()=>{ band(0,8,{mel:MEL,onbar:paint}); };
+  $('pStop').onclick=halt;
+  document.querySelectorAll('#pr .card button').forEach(b=>b.onclick=()=>{ const c=b.closest('.card'); c.classList.toggle('open'); b.textContent=c.classList.contains('open')?'Hide':'Tap to reveal'; });
+  document.addEventListener('tabshow',halt);
+  window.pdfExtra=()=>'<h3>Sections heard</h3><p>'+Object.keys(heard).length+' of 4 sections played.</p>';
+})();
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300010-w35-l1", "title": "Lesson 1 \u00b7 AABA Form and the Jazz Head", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false, "selector": "textarea[data-save]"}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300010","tagged":"2026-12-14","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"},{"id":"mo2","state":"MO","label":"Missouri Learning Standards"},{"id":"mo3","state":"MO","label":"Missouri Learning Standards"}],"item":[{"fw":"tx","code":"117.209(c)(1)(D)","role":"teach"},{"fw":"ar","code":"RE.7","role":"teach"},{"fw":"mo","code":"MU:Re7B.6a","role":"teach"},{"fw":"fl","code":"MU.68.S.1.6","role":"teach"}],"blocks":{"ask-dr-cadence":{"hash":"56399a7f9559","tags":[{"fw":"tx","code":"117.209(c)(1)(D)","role":"teach"},{"fw":"ar","code":"RE.7","role":"teach"},{"fw":"mo","code":"MU:Re7B.6a","role":"teach"}]},"a-sample-a-section":{"hash":"435167ecf7f7","tags":[{"fw":"fl","code":"MU.68.S.1.6","role":"teach"}]}}}</script>
+</body></html>

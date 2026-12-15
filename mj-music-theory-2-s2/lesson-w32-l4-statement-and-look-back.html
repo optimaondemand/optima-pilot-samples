@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 4 · Statement, Discussion and Look Back</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.btn{font-size:16px}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+.btnrow label{font-weight:600}
+select,input[type=text]{font:inherit;font-size:17px;padding:6px 8px;border:2px solid var(--line);border-radius:8px;background:#fff}
+.msg{min-height:28px;font-weight:600;color:var(--navy);margin:8px 0}.msg.bad{color:var(--no)}.msg.good{color:var(--ok)}
+.res{background:var(--navy-l);border-radius:10px;padding:10px 14px;margin:8px 0;font-size:17px;min-height:26px}
+table.t2{border-collapse:collapse;width:100%;margin:10px 0;background:#fff}
+table.t2 th,table.t2 td{border:1.5px solid var(--line);padding:8px 10px;text-align:left;font-size:16px;vertical-align:top}
+table.t2 th{background:var(--navy-l);color:var(--navy)}
+table.t2 tr.hl td{background:var(--red-l)}
+.tw{overflow-x:auto}
+select,input[type=text],textarea{max-width:100%}
+.tab svg,.tab img{max-width:100%}
+.pill{display:inline-block;border:2px solid var(--navy);border-radius:999px;padding:6px 14px;font-weight:700;color:var(--navy);background:#fff;font-size:16px}
+.pill.red{border-color:var(--red);color:var(--red)}
+details.card2{border:2px solid var(--line);border-radius:12px;background:#fff;margin:8px 0;padding:8px 14px}
+details.card2 summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:17px}
+.sbtn{font:600 16px/1 inherit;font-family:inherit;padding:10px 14px;border-radius:999px;border:2px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer;margin:3px}
+.sbtn.on{background:var(--navy);color:#fff}
+.sbtn.go{border-color:var(--red);color:var(--red)}
+.sbtn.go.on{background:var(--red);color:#fff}
+.sbtn:disabled{opacity:.45;cursor:not-allowed}
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin:12px 0}
+.flow .st{flex:1 1 180px;border:2px solid var(--navy);border-radius:12px;background:#fff;padding:10px 12px;font-size:16px}
+.flow .st b{display:block;color:var(--red);font-size:16px;letter-spacing:1px}
+.modes7{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.modes7 div{border:2px solid var(--line);border-radius:12px;background:#fff;padding:8px 10px;font-size:16px}
+.modes7 div b{display:block;color:var(--navy);font-size:18px}
+.modes7 div.r{border-color:var(--red);background:var(--red-l)}
+.rubric td,.rubric th{font-size:16px}
+.cset{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:10px 0}
+.cset label{display:block;font-weight:600;margin-bottom:4px}
+.pages{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.gridwrap{overflow-x:auto;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:8px}
+.pg{display:grid;grid-template-columns:70px repeat(16,minmax(34px,1fr));gap:2px;min-width:720px;align-items:stretch}
+.pg .rl{font-weight:700;color:var(--navy);font-size:16px;display:flex;align-items:center;padding-left:2px}
+.pg .rl.tonic{color:var(--red)}
+.pg .bh{grid-column:span 4;text-align:center;font-weight:700;color:var(--navy);border-bottom:3px solid var(--navy);font-size:16px;padding:2px}
+.pg .c{height:30px;border:1px solid var(--line);background:#fbf8f1;border-radius:4px;cursor:pointer;padding:0}
+.pg .c.b0{border-left:3px solid var(--navy)}
+.pg .c.on{background:var(--red);border-color:var(--red)}
+.pg .c.hd.on{background:var(--navy);border-color:var(--navy)}
+.pg .c.hold-cell{background:#e8edf6}
+.pg .c.now{outline:3px solid #f0a43a;outline-offset:-2px}
+.chrow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0}
+.chrow label{display:block;font-weight:600;font-size:16px}
+.chrow select{width:100%}
+@media(max-width:760px){.chrow{grid-template-columns:1fr 1fr}}
+.fmap{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.fmap span{border:2px solid var(--navy);border-radius:10px;background:var(--navy-l);padding:8px 14px;font-weight:700;color:var(--navy);font-size:18px}
+.fmap span.r{border-color:var(--red);background:var(--red-l);color:var(--red)}
+.fmap span.now{background:var(--red);color:#fff}
+.reqs{list-style:none;padding:0;margin:8px 0}.reqs li{padding:5px 8px 5px 34px;position:relative;font-size:17px}
+.reqs li.ok::before{content:"✓";position:absolute;left:8px;color:var(--ok);font-weight:700}.reqs li.no::before{content:"✗";position:absolute;left:8px;color:var(--no);font-weight:700}
+.st label{display:block;font-weight:600;margin:12px 0 4px}
+
+</style></head>
+<body data-lesson="mt2-w32-l4" data-hero="img/w32-mozart-autograph.jpg" data-hero-credit="Image: Wolfgang Amadeus Mozart, Piano Sonata No. 6, K. 284, autograph manuscript, c. 1775, Jagiellonian Library, via Wikimedia Commons. Public domain.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · M/J MUSIC THEORY 2</div><h1><a href="index.html" title="Back to the semester map">Lesson 4 · Statement, Discussion and Look Back</a></h1><div class="meta">Week 32 · Multi-Section Composition · Lesson 4 of 4 · 10 points · about 40 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Play It Back">
+<h2>Play your piece back</h2><div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to play back my whole piece and choose playback settings that fit my expressive goal.</li><li>I will be able to write a composer statement that names my form, harmonic language, expressive goal and one revision.</li><li>I will be able to describe where my music did not do what I intended and what I changed.</li></ul></div><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Your piece is ready to hear from start to finish. Adjust at least two of the following so the playback reflects choices you made, not just the defaults: tempo, instrument sound, and the balance of melody and chords. You will name them and say why in your statement.</div></div><p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p><div class="act g" data-done="pbDone"><span class="num">1</span><h3>Your piece</h3><div id="noPiece" class="msg bad" hidden>No arranged form was found on this device. Open your form in the arranging lesson first, then come back.</div><div class="fmap" id="fmap"></div><div class="res" id="fsum">Form: (none)</div><h3>Playback controls</h3><div class="cset"><div><label for="pbT">Tempo</label><select id="pbT"><option value="1">As composed</option><option value="0.8">Slower</option><option value="1.25">Faster</option></select></div><div><label for="pbS">Instrument sound for the melody</label><select id="pbS"><option value="piano">Piano</option><option value="organ">Organ</option><option value="voice">Voice-like</option></select></div><div><label for="pbB">Balance of melody and chords</label><select id="pbB"><option value="b">Balanced</option><option value="m">Melody louder</option><option value="c">Chords louder</option></select></div></div><div class="btnrow"><button class="btn green" id="pbPlay">▶ Play my whole piece</button><button class="btn ghost" id="pbStop">■ Stop</button></div><div class="res" id="pbNow" aria-live="polite">Settings changed: 0. Play the piece to hear them.</div></div><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="A tempo, a sound or a balance can change how an expressive goal comes across. Naming your choices shows the playback is yours.">Why change settings?</button><button data-a="Your form is built in the arranging lesson on this device. Build it there first.">What if the page shows no piece?</button></div><div class="ans"></div></details><div class="next"><button class="btn">Continue to Composer Statement →</button></div>
+</section>
+<section class="tab" data-title="Composer Statement">
+<h2>Your composer statement</h2><p>Your composer statement is a reflection, not a summary. Write it after you have revised your draft. After revising, write your composer statement. This is not a summary of what you wrote. It is a reflection that connects specific musical choices to the expressive goal you set before composing. Address all five of the following (approximately one paragraph per item).</p><div class="res"><b>Your piece against the requirements</b><ul class="reqs" id="rq"><li>Loading</li></ul></div><div class="st"><div class="act g"><span class="num">2</span><h3>1. Form</h3><p>Name the form you chose (ABA, binary, verse-chorus, other) and briefly label each section.</p><textarea id="ans-f1" data-save="f1" data-label="Composer statement: Form" placeholder="Write about one paragraph..."></textarea></div><div class="act g"><span class="num">3</span><h3>2. Harmonic language</h3><p>Identify the key or mode and at least two chord functions for each section (for example: "Section A uses D major with a I-IV-V-I progression; Section B moves to D minor and uses i-VI-VII-i with VI (B♭ major) and VII (C major) taken from the natural minor scale").</p><textarea id="ans-f2" data-save="f2" data-label="Composer statement: Harmonic language" placeholder="Write about one paragraph..."></textarea></div><div class="act g"><span class="num">4</span><h3>3. Expressive goal</h3><p>Describe the emotion or narrative the piece is meant to convey and how the two sections contribute to it.</p><textarea id="ans-f3" data-save="f3" data-label="Composer statement: Expressive goal" placeholder="Write about one paragraph..."></textarea></div><div class="act g"><span class="num">5</span><h3>4. One specific revision</h3><p>Describe one specific change you made during drafting and explain why you made it. (Example: "I originally had the bass moving by leap in mm. 5-6, but it sounded awkward when I sang it alone, so I rewrote it as a stepwise descending line.")</p><textarea id="ans-f4" data-save="f4" data-label="Composer statement: One specific revision" placeholder="Write about one paragraph..."></textarea></div><div class="act g"><span class="num">6</span><h3>5. Playback and self-critique</h3><p>Name at least two playback settings you adjusted (balance, instrument sound, or tempo) and why. Then, using the composition requirements above as your criteria, say which part of the piece you are least satisfied with and what you would still change.</p><textarea id="ans-f5" data-save="f5" data-label="Composer statement: Playback and self-critique" placeholder="Write about one paragraph..."></textarea></div></div><div class="key"><b class="k">WHY THE STATEMENT MATTERS</b>You may return to this composition and build on it later. Write your composer statement clearly enough that you will understand your own choices when you come back to this piece.</div><div class="act g"><span class="num">7</span><h3>Graded checks</h3><p>A composer statement is best described as…</p><div class="choice" data-q="d1" data-label="What a statement is" data-ans="A reflection that connects specific musical choices to the expressive goal you set" data-ok="Yes. It is a reflection, not a summary." data-no="Reread the opening of this tab. Is the statement a summary?"><button>A reflection that connects specific musical choices to the expressive goal you set</button><button>A summary of every note you wrote</button><button>A list of the tools you used</button><button>A copy of your planning sheet</button></div><p>Why do you name two playback settings and say why?</p><div class="choice" data-q="d2" data-label="Why name playback settings" data-ans="It shows the playback reflects choices you made, not just the defaults" data-ok="Yes. The settings are part of your choices as a composer." data-no="Think about what changing a setting says about your intent."><button>It makes the piece play louder</button><button>It replaces the form plan</button><button>It shows the playback reflects choices you made, not just the defaults</button><button>It is only needed for pieces in minor keys</button></div><p>Which of these is NOT one of the five parts of the composer statement?</p><div class="choice" data-q="d3" data-label="Not part of the statement" data-ans="A list of the notes in each measure" data-ok="Right. The five parts are form, harmonic language, expressive goal, one specific revision, and playback and self-critique." data-no="Which choice is about notes, not about your choices and reflections?"><button>Form</button><button>A list of the notes in each measure</button><button>Expressive goal</button><button>One specific revision</button></div></div><h3>Write it in notation (optional)</h3><p>If you like, write your melody on a staff by hand. Choose <b>Write by hand</b> to draw with a stylus or your finger, or <b>Add a photo</b> of staff paper. Typing your note names works too.</p><textarea id="ans-notation" data-save="notation" data-optional data-label="My piece in notation (optional)" placeholder="Optional: note names, bar by bar. Or choose Write by hand."></textarea><div class="next"><button class="btn">Continue to Revision Discussion →</button></div>
+</section>
+<section class="tab" data-title="Revision Discussion">
+<h2>The revision process</h2><p>Where in your composition did the music not do what you intended? Select the situation closest to yours.</p><div class="act g"><span class="num">8</span><h3>Where it went off track</h3><select id="dsit" data-save="situation" data-label="The situation closest to mine"><option value="">Choose one</option><option>My planned harmonies sounded more static than I expected when I actually played them.</option><option>The transition between sections felt too sudden, or not sudden enough.</option><option>The emotional peak I imagined never quite arrived: the piece felt flat.</option><option>The voice leading sounded fine in the outer voices but odd in the inner voices.</option><option>Something else (describe it below).</option></select><p>After you have finished revising your composition draft, respond to the following prompt.</p><p>When you revised your composition, where did you find that the music was not doing what you intended? Your response should be at least 4 to 6 sentences. In your response address the following:</p><ul><li>What was the specific problem you noticed (awkward voice leading, unclear formal boundary, weak cadence, flat dynamics, something else)?</li><li>Where in the piece did the problem appear, which measures, which section?</li><li>What specific change did you make to fix it?</li><li>Did the revision change the character of the piece in any way you did not expect?</li></ul><p>You do not need to share the notation itself. Describe the problem and the solution in words.</p><textarea id="ans-disc" data-save="disc" data-label="The revision process: where the music did not do what I intended" placeholder="The problem I noticed was..."></textarea></div><div class="key"><b class="k">WORTH KNOWING · AI AND MULTI-SECTION COMPOSITION</b>An AI tool could generate a multi-section piece with contrasting parts in moments. As with the other composition modules in this course, this assignment specifically requires the student's own composing, playing back the piece, and writing a genuine self-critique. Because you may build on this piece later, it needs to reflect decisions the student actually made and can explain later, not choices a generator made on their behalf.</div><div class="next"><button class="btn">Continue to Look Back →</button></div>
+</section>
+<section class="tab" data-title="Look Back">
+<h2>Look back at your first instinct</h2><p>Before you move on, answer these four questions. Your answers help you consolidate what you did this week.</p><div class="act g"><span class="num">9</span><p>At the start you answered what makes a multi-section piece feel like one unified work. Here is what you wrote:</p><div class="key" id="firstGuess"><b class="k">MY FIRST INSTINCT</b><span></span></div><h3>Now that you have composed, revised and heard your piece, how would you answer?</h3><textarea id="ans-revisit" data-save="revisit" data-label="My answer now: what makes a multi-section piece feel like one work" placeholder="Now I think..."></textarea><label for="lbF"><b>Which form did you ultimately use for your composition?</b></label><br><select id="lbF" data-save="lbform" data-label="The form I used"><option value="">Choose one</option><option>ABA</option><option>Binary</option><option>Verse-chorus</option><option>A different form (I will describe it below)</option></select><p><b>Which two parameters created the clearest contrast between your sections?</b></p><select id="lbP" data-save="lbparams" data-label="The two parameters that created the clearest contrast"><option value="">Choose one</option><option>Key or mode and texture</option><option>Key or mode and register</option><option>Tempo and harmonic language</option><option>Texture and register</option><option>A different combination (I will describe it below)</option></select><p><b>After completing this composition, I feel prepared to revisit and extend it later.</b></p><select id="lbR" data-save="lbready" data-label="Prepared to revisit and extend the piece"><option value="">Choose one</option><option>True</option><option>False, I have a specific question or concern (I will describe it below)</option></select><h3>Your composing process</h3><p>In two or three sentences, describe the most important thing you learned about your own composing process this week. What would you do differently next time, or what worked better than you expected?</p><textarea id="ans-learned" data-save="learned" data-label="The most important thing I learned about my composing process" placeholder="The most important thing I learned was..."></textarea></div><div class="act"><span class="num">10</span><h3>Before you turn in</h3><div class="checklist"><label><input type="checkbox"> I played my whole piece and changed at least two playback settings.</label><label><input type="checkbox"> I wrote all five parts of my composer statement.</label><label><input type="checkbox"> I wrote about my revision process.</label><label><input type="checkbox"> I answered every graded check.</label></div><p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p><p><label><b>Your name</b> <input type="text" data-save="name" placeholder="First and last name"></label></p>
+    <button class="btn green" id="pdfBtn">📄 Save my PDF</button></div><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>You planned a form, composed sections, revised, and arranged a whole piece. Keep your statement. It will help you remember what you were thinking when you come back to this piece.</div></div>
+</section>
+</main>
+<footer>M/J Music Theory 2 · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="theory.js"></script>
+<script src="deco.js"></script>
+<script>
+(function(){
+  const P='mt2-w32-l4:';
+  /* ===== shared helpers: spelling, modes, chords, player ===== */
+  const LET='CDEFGAB', PCV={C:0,D:2,E:4,F:5,G:7,A:9,B:11}, MAJ=[0,2,4,5,7,9,11];
+  const MODES={ionian:{n:'Ionian',alt:{}},dorian:{n:'Dorian',alt:{3:-1,7:-1}},phrygian:{n:'Phrygian',alt:{2:-1,3:-1,6:-1,7:-1}},lydian:{n:'Lydian',alt:{4:1}},mixolydian:{n:'Mixolydian',alt:{7:-1}},aeolian:{n:'Aeolian',alt:{3:-1,6:-1,7:-1}},locrian:{n:'Locrian',alt:{2:-1,3:-1,5:-1,6:-1,7:-1}}};
+  const semis=(mode,i)=>{ const d=((i%7)+7)%7, o=Math.floor(i/7); return MAJ[d]+(MODES[mode].alt[d+1]||0)+12*o; };
+  function spell(li,midi){ const l=((li%7)+7)%7; let acc=(((midi-PCV[LET[l]])%12)+12)%12; if(acc>6) acc-=12; const a={1:'#',2:'##',0:'','-1':'b','-2':'bb'}[acc]; if(a===undefined) throw new Error('cannot spell '+midi); return LET[l]+a+(Math.floor((midi-acc)/12)-1); }
+  const tonicMidi=t=>60+PCV[t[0]]+(t[1]==='#'?1:t[1]==='b'?-1:0);
+  function degNote(tonic,mode,i,oct){ oct=oct||0; const li=LET.indexOf(tonic[0])+i, m=tonicMidi(tonic)+semis(mode,i)+12*oct; return {name:spell(li,m),midi:m}; }
+  function scaleOf(tonic,mode){ return [0,1,2,3,4,5,6,7].map(i=>degNote(tonic,mode,i)); }
+  const pretty=n=>n.replace(/-?\d+$/,'').replace(/##/,'𝄪').replace(/#/,'♯').replace(/^([A-G])bb$/,'$1♭♭').replace(/^([A-G])b$/,'$1♭');
+  const BASE=['I','II','III','IV','V','VI','VII'];
+  function roman(mode,deg,q,sev){ let s=BASE[deg-1]; if(q==='min'||q==='dim') s=s.toLowerCase(); if(q==='dim') s+='°'; if((mode==='mixolydian'||mode==='dorian')&&(MODES[mode].alt[deg]||0)<0) s='♭'+s; if(sev) s+='7'; return s; }
+  function chordOf(tonic,mode,spec,oct){ const s=typeof spec==='number'?{deg:spec}:spec, i0=s.deg-1, ks=[0,2,4].concat(s.seventh?[6]:[]); oct=(oct===undefined?-1:oct);
+    const ns=ks.map(k=>{ let m=tonicMidi(tonic)+semis(mode,i0+k)+12*oct; if(s.harm&&k===2) m+=1; return {name:spell(LET.indexOf(tonic[0])+i0+k,m),midi:m}; });
+    const d1=ns[1].midi-ns[0].midi, d2=ns[2].midi-ns[1].midi, q=d1===4&&d2===3?'maj':d1===3&&d2===4?'min':d1===3&&d2===3?'dim':'aug';
+    const root=pretty(ns[0].name), suf=(s.seventh?(q==='maj'?'7':q==='min'?'m7':'?'):(q==='maj'?'':q==='min'?'m':q)), q2=s.harm?'maj':q;
+    return {notes:ns.map(x=>x.name),midis:ns.map(x=>x.midi),sym:root+suf,rom:roman(mode,s.deg,q2,s.seventh),q:q2,deg:s.deg,seventh:!!s.seventh,harm:!!s.harm}; }
+  /* ===== player: events [beat, kind, what, beats, vol, voice] kinds n note, c chord, x clap, k click ===== */
+  let CUR=null;
+  function halt(){ if(CUR){ CUR.stop(); CUR=null; } try{ T.play([],{}).stop(); }catch(e){} }
+  function go(evs,bpm,o){ o=o||{}; halt(); const c=ac(), sec=60/bpm, t0=c.currentTime+.12, m=c.createGain(); m.gain.value=1; m.connect(c.destination); const timers=[]; let end=0;
+    evs.forEach(e=>{ const b=e[0],k=e[1],w=e[2],d=e[3]||1,v=e[4],vo=e[5], t=t0+b*sec; end=Math.max(end,b+d);
+      if(k==='n') T.note(w,t,d*sec*.95,v||.22,m,vo||'piano'); else if(k==='c') T.chord(w,t,d*sec*.95,v||.2,m,vo||'organ'); else if(k==='x') T.clap(t,v||.5,m); else if(k==='k') T.click(t,!!w,m);
+      if(o.on) timers.push(setTimeout(()=>o.on(b,e),Math.max(0,(t-c.currentTime)*1000))); });
+    const h={dur:end*sec, stop(){ try{ m.gain.cancelScheduledValues(c.currentTime); m.gain.setValueAtTime(0,c.currentTime); }catch(e){} timers.forEach(clearTimeout); if(CUR===h) CUR=null; }};
+    timers.push(setTimeout(()=>{ if(CUR===h) CUR=null; if(o.end) o.end(); },Math.max(0,(t0+end*sec-c.currentTime)*1000)+90));
+    return CUR=h; }
+  const seqEv=(notes,bpm,per)=>notes.map((n,i)=>[i*(per||1),'n',n,per||1,.24,'piano']);
+  const $=id=>document.getElementById(id);
+  const lsRead=k=>{ try{ return localStorage.getItem(k); }catch(e){ return null; } };
+  document.addEventListener('tabshow',halt);
+  function scaleItems(tonic,mode){ return scaleOf(tonic,mode).map((x,i)=>{ const d=i%7+1, a=i<7?(MODES[mode].alt[d]||0):0; return {n:x.name,label:(a<0?'♭':a>0?'♯':'')+d,color:a?'#c8462b':undefined}; }); }
+  const chordBox=(c,i)=>'<span class="lbx" data-i="'+i+'"><b>'+c.rom+'</b><small>'+c.sym+'</small></span>';
+
+
+  const TEMPOS={slow:72,medium:96,fast:120}, TEXN={both:'Melody and chords',mel:'Melody alone',chd:'Chords alone'};
+  /* ===== teacher listening link: piece state, playback from state only ===== */
+  const PNOTE='<p>Your PDF includes a link your teacher can use to hear your piece.</p>';
+  function pieceState(pd,arr,set){ const o={s:{}}; ['A','B','C'].forEach(k=>{ const s=pd[k]; if(!s||!s.bars) return; o.s[k]={k:s.key,m:s.mode,t:s.tempo,x:s.tex,l:s.mel,c:s.chords,y:s.sym}; }); if(arr) o.a={s:arr.slots,v:arr.vars}; if(set) o.z=set; return o; }
+  function pieceOrder(st){ if(st.a){ const out=[]; st.a.s.forEach((x,i)=>{ if(x&&st.s[x]) out.push({s:x,v:st.a.v[i]}); }); return out; } return Object.keys(st.s).map(k=>({s:k,v:'same'})); }
+  function pieceEvents(st){ const z=st.z||{}, tm=z.t||1, bal=z.b||'b', mv=bal==='m'?1.5:bal==='c'?.6:1, cv=bal==='c'?1.6:bal==='m'?.6:1, voice=z.v||'piano'; let t=0, evs=[]; const seen=new Set(); const order=pieceOrder(st);
+    order.forEach((x,i)=>{ const sd=st.s[x.s], ret=seen.has(x.s); seen.add(x.s); let mult=tm, shift=0, vo=voice; if(ret){ if(x.v==='up') shift=12; if(x.v==='down') shift=-12; if(x.v==='fast') mult=tm*1.3; if(x.v==='slow') mult=tm*.77; if(x.v==='organ') vo='organ'; }
+      const bs=60/(TEMPOS[sd.t]*mult), m=sd.x; if(m!=='chd'){ let j=0; while(j<32){ const v=sd.l[j]; if(typeof v==='number'){ let len=1; while(j+len<32&&sd.l[j+len]==='-') len++; evs.push([t+j*bs,'n',v+shift,len*bs,.22*mv,vo]); j+=len; } else j++; } }
+      if(m!=='mel') for(let b=0;b<8;b++){ const c=sd.c[b]; evs.push([t+b*4*bs,'c',c,3.9*bs,.16*cv,'organ']); evs.push([t+b*4*bs,'n',c[0]-12,3.9*bs,.16*cv,'piano']); }
+      evs.push([t,'m',i,x.s]); t+=32*bs; }); return evs; }
+  function pieceBody(st){ const order=pieceOrder(st), z=st.z||{}; let h='<p><b>Form:</b> '+order.map(x=>x.s).join(' ')+' ('+order.length*8+' measures)</p>'; Object.keys(st.s).forEach(k=>{ const s=st.s[k]; h+='<p><b>Section '+k+':</b> '+s.k+' '+MODES[s.m].n+', tempo '+s.t+', '+TEXN[s.x]+'.<br>Chords by bar: '+s.y.join(' | ')+'<br>Melody (notes by beat, - = hold): '+s.l.map(x=>x===null?'rest':x==='-'?'-':T.name(x)).join(' ')+'</p>'; }); if(st.z) h+='<p><b>Playback settings:</b> tempo '+({'1':'as composed','0.8':'slower','1.25':'faster'}[String(z.t)]||'as composed')+', melody sound '+(z.v||'piano')+', balance '+({b:'balanced',m:'melody louder',c:'chords louder'}[z.b||'b'])+'.</p>'; return h; }
+  function pieceListen(title){ const st=LISTEN.state(); if(!st||!st.s) return; LISTEN.panel(title,pieceBody(st),()=>{ halt(); go(pieceEvents(st),60,{}); },()=>halt()); }
+  function pieceLink(st){ return LISTEN.link(st,'Open the listening page'); }
+  if($('pdfBtn')) $('pdfBtn').insertAdjacentHTML('afterend',PNOTE);
+
+  function rd(k){ try{ return JSON.parse(lsRead(k)||'null'); }catch(e){ return null; } }
+  const PD=rd('mt2-w32-l3:play'), ARR=rd('mt2-w32-l3:arr'), REQ=rd('mt2-w32-l3:req');
+  const used=ARR?ARR.slots.map((s,i)=>({s:s,v:ARR.vars[i]})).filter(x=>x.s):[];
+  if(!PD||!used.length){ $('noPiece').hidden=false; $('pbPlay').disabled=true; }
+  else { const seen=new Set(); $('fmap').innerHTML=used.map(x=>{ const ret=seen.has(x.s); seen.add(x.s); return '<span class="'+(ret?'r':'')+'" title="'+(ret?'A return':'')+'">'+x.s+(ret&&x.v!=='same'?'′':'')+'</span>'; }).join(''); $('fsum').textContent='Form: '+used.map(x=>x.s).join(' ')+'. Measures: '+used.length*8+'.'; }
+  let changed=new Set(), played=false;
+  const mark=()=>{ changed=new Set(); if($('pbT').value!=='1') changed.add('tempo'); if($('pbS').value!=='piano') changed.add('sound'); if($('pbB').value!=='b') changed.add('balance'); $('pbNow').textContent='Settings changed: '+changed.size+(changed.size?' ('+[...changed].join(', ')+')':'')+'. '+(played?'You have played it.':'Play the piece to hear them.'); };
+  ['pbT','pbS','pbB'].forEach(id=>$(id).onchange=mark);
+  function secEv(sd,t0,o){ const bs=60/(TEMPOS[sd.tempo]*(o.mult||1)), evs=[], m=o.tex||sd.tex; const wantM=m!=='chd', wantC=m!=='mel';
+    if(wantM){ let i=0; while(i<32){ const v=sd.mel[i]; if(typeof v==='number'){ let len=1; while(i+len<32&&sd.mel[i+len]==='-') len++; evs.push([t0+i*bs,'n',v+(o.shift||0),len*bs,.22*o.mv,o.voice]); i+=len; } else i++; } }
+    if(wantC) for(let b=0;b<8;b++){ const c=sd.chords[b]; evs.push([t0+b*4*bs,'c',c,3.9*bs,.16*o.cv,'organ']); evs.push([t0+b*4*bs,'n',c[0]-12,3.9*bs,.16*o.cv,'piano']); }
+    return {evs:evs,dur:32*bs,bs:bs}; }
+  $('pbPlay').onclick=()=>{ if(!PD||!used.length) return; mark(); played=true; const tm=+$('pbT').value, bal=$('pbB').value, mv=bal==='m'?1.5:bal==='c'?.6:1, cv=bal==='c'?1.6:bal==='m'?.6:1, voice=$('pbS').value; let t=0, evs=[]; const marks=[]; const seen=new Set();
+    used.forEach((x,i)=>{ const ret=seen.has(x.s); seen.add(x.s); const o={mult:tm,mv:mv,cv:cv,voice:voice}; if(ret){ if(x.v==='up') o.shift=12; if(x.v==='down') o.shift=-12; if(x.v==='fast') o.mult=tm*1.3; if(x.v==='slow') o.mult=tm*.77; if(x.v==='organ') o.voice='organ'; }
+      const r=secEv(PD[x.s],t,o); evs=evs.concat(r.evs); evs.push([t,'m',i]); t+=r.dur; });
+    const sp=[...document.querySelectorAll('#fmap span')]; go(evs,60,{on:(b,e)=>{ if(e[1]==='m'){ sp.forEach(s=>s.classList.remove('now')); if(sp[e[2]]) sp[e[2]].classList.add('now'); } },end:()=>{ sp.forEach(s=>s.classList.remove('now')); mark(); }}); mark(); };
+  $('pbStop').onclick=()=>halt();
+  window.pbDone=()=>played&&changed.size>=2;
+  /* requirements */
+  const RQ=[['q1','The form is 32 to 48 measures long.'],['q2','There are at least two different sections.'],['q3','A section returns and the return is varied.'],['q4','Two sections differ in at least two parameters.'],['q5','Each section ends with a cadence, and the last is the strongest.'],['q6','Every section used has notes in at least 6 of 8 measures.']];
+  $('rq').innerHTML=REQ?RQ.map(r=>'<li class="'+(REQ[r[0]]?'ok':'no')+'">'+r[1]+'</li>').join(''):'<li class="no">No arranged form found. Build it in the arranging lesson first.</li>';
+  const fg=lsRead('mt2-w32-l1:instinct'); document.querySelector('#firstGuess span').textContent=fg&&fg.trim()?fg:'(Nothing saved on this device. Write your first answer from memory in the box below.)';
+  window.pdfExtra=()=>{ if(!PD||!used.length) return '<p>(No arranged form was found.)</p>'; const st=pieceState(PD,ARR,{t:+$('pbT').value,v:$('pbS').value,b:$('pbB').value}); return '<h3>My piece</h3>'+pieceBody(st)+pieceLink(st); };
+  pieceListen('Student composition: final piece');
+  setTimeout(mark,50);
+
+})();
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300010-w32-l4", "title": "Lesson 4 \u00b7 Statement, Discussion and Look Back", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false, "selector": "textarea[data-save]"}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300010","tagged":"2026-12-14","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"},{"id":"mo2","state":"MO","label":"Missouri Learning Standards"},{"id":"mo3","state":"MO","label":"Missouri Learning Standards"}],"item":[{"fw":"ar","code":"CR.3","role":"assess"},{"fw":"al","code":"5","role":"assess"},{"fw":"fl","code":"MU.68.C.1.2","role":"assess"},{"fw":"al","code":"6","role":"assess"},{"fw":"mo","code":"MU:Cr3B.6a","role":"assess"},{"fw":"mo2","code":"MU:Cr3B.7a","role":"assess"},{"fw":"mo3","code":"MU:Cr3B.8a","role":"assess"},{"fw":"fl","code":"MU.68.C.2.3","role":"assess"},{"fw":"mo","code":"MU:Cr3A.6a","role":"assess"},{"fw":"mo2","code":"MU:Cr3A.7a","role":"assess"},{"fw":"mo3","code":"MU:Cr3A.8a","role":"assess"}],"blocks":{"play-your-piece-back":{"hash":"2035ec0dbb5e","tags":[{"fw":"al","code":"6","role":"assess"},{"fw":"mo","code":"MU:Cr3B.6a","role":"assess"},{"fw":"mo2","code":"MU:Cr3B.7a","role":"assess"},{"fw":"mo3","code":"MU:Cr3B.8a","role":"assess"}]},"ask-dr-cadence":{"hash":"13cee9637af0","tags":[{"fw":"ar","code":"CR.3","role":"assess"}]},"3-expressive-goal":{"hash":"179a83e2bd87","tags":[{"fw":"al","code":"5","role":"assess"}]},"5-playback-and-self-critique":{"hash":"81bef97c689b","tags":[{"fw":"fl","code":"MU.68.C.2.3","role":"assess"},{"fw":"mo","code":"MU:Cr3A.6a","role":"assess"},{"fw":"mo2","code":"MU:Cr3A.7a","role":"assess"},{"fw":"mo3","code":"MU:Cr3A.8a","role":"assess"}]},"the-revision-process":{"hash":"61c5974d4308","tags":[{"fw":"fl","code":"MU.68.C.1.2","role":"assess"}]}}}</script>
+</body></html>

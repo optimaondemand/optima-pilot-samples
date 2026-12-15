@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 2 · Augmented Sixth Chords</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.btn{font-size:16px}
+.stwrap,.t-staffwrap{max-width:100%;overflow-x:auto}
+.abpair>div,.modes>div,.sch>div{min-width:0}
+select{max-width:100%}
+.opt-grid>div,.cset>div,.chrow>div{min-width:0}
+table.tb,table.chart,table.tbl{display:block;overflow-x:auto;max-width:100%}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+.msg{min-height:28px;font-weight:600;color:var(--navy);margin:8px 0}.msg.bad{color:var(--no)}
+.res{background:var(--navy-l);border-radius:10px;padding:10px 14px;margin:8px 0;font-size:17px;min-height:26px}
+table.tb{border-collapse:collapse;width:100%;margin:8px 0}
+table.tb th,table.tb td{border:1.5px solid var(--line);padding:6px 8px;text-align:left;font-size:16px;vertical-align:middle}
+table.tb th{background:var(--navy-l);color:var(--navy)}
+select,input[type=number]{font:inherit;font-size:17px;padding:6px 8px;border-radius:8px;border:2px solid var(--line)}
+select.good{border-color:var(--ok)}select.bad{border-color:var(--no)}
+.lbl{font-weight:600;display:block;margin-bottom:4px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:10px 0}
+
+.stwrap{margin:8px 0}
+.abpair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.abpair{grid-template-columns:1fr}}
+.prog{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.prog .pc{border:2px solid var(--navy);border-radius:10px;padding:8px 4px;text-align:center;background:#fff}
+.prog .pc small{display:block;font-size:16px;color:var(--muted)}
+.prog .pc b{display:block;font-size:22px;color:var(--navy)}
+.prog .pc.now{outline:4px solid #f0a43a;outline-offset:2px}
+.prog .pc.mid{background:var(--red-l);border-color:var(--red)}
+.prog .pc.mid b{color:var(--red)}
+.moves{background:var(--navy-l);border-radius:10px;padding:10px 14px;margin:8px 0;font-size:17px;min-height:26px}
+.moves li{margin:3px 0}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.pick button{font:600 17px/1 inherit;font-family:inherit;padding:10px 14px;border-radius:999px;border:2px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer}
+.pick button.on{background:var(--navy);color:#fff}
+.pick button.tried::after{content:" \2713"}
+
+.bld{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.bld button{font:600 18px inherit;font-family:inherit;min-width:54px;padding:10px 14px;border-radius:12px;border:2px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer}
+.bld button.on{background:var(--navy);color:#fff}
+.bld button.done{border-color:var(--ok)}
+.tbl{border-collapse:collapse;width:100%;margin:10px 0;font-size:17px}
+.tbl th,.tbl td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+.tbl th{background:var(--navy-l)}
+
+</style></head>
+<body data-lesson="mt2-w29-l2" data-hero="img/w29-beethoven-hero.jpg" data-hero-credit="Joseph Karl Stieler, portrait of Ludwig van Beethoven, 1820 (detail). Public domain, via Wikimedia Commons.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · M/J MUSIC THEORY 2</div><h1><a href="index.html" title="Back to the semester map">Lesson 2 · Augmented Sixth Chords</a></h1><div class="meta">Week 29 · Chromatic Harmony · Lesson 2 of 3 · 10 points · about 40 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="The Three Chords">
+<h2>The augmented sixth family</h2><div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to build Italian, French, and German augmented sixth chords.</li><li>I will be able to name the interval that gives them their name.</li></ul></div><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>The Neapolitan bends the approach to V from one side. Today the chords bend it from both sides at once. Two notes stretch outward and land on the same note name an octave apart.</div></div><p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p><div class="key"><b class="k">AUGMENTED SIXTH CHORD</b>A chromatic chord containing an augmented 6th interval between the bass and a chromatic upper voice. The augmented 6th resolves outward by half step to the octave (dominant pitch).</div>
+<h3>Part 2: Augmented sixth chords in A minor, outward resolution to scale degree 5 (E)</h3><p>♭6 (F) in the bass → ♯4 (D♯) in an upper voice = Augmented 6th interval. Both resolve outward by half step to E (scale degree 5).</p><p>All three augmented sixth chords share the same outer interval: ♭6 in the bass and ♯4 in an upper voice, spanning an augmented sixth. That interval resolves outward: ♭6 steps DOWN by half step to 5 (the dominant pitch), and ♯4 steps UP by half step to 5. Both chromatic voices converge on the dominant, E, an octave apart. The three types differ only in their inner notes.</p>
+<div class="abpair"><div><b>Italian (It+6)</b><div id="st1" class="stwrap"></div><p>♭6, 1, ♯4 above the bass. Three notes: F, A, D♯. Thin, open sound.</p></div>
+<div><b>French (Fr+6)</b><div id="st2" class="stwrap"></div><p>♭6, 1, 2, ♯4 above the bass. Four notes: F, A, B, D♯. Adds scale degree 2. Whole-tone color.</p></div></div>
+<div class="abpair"><div><b>German (Ger+6)</b><div id="st3" class="stwrap"></div><p>♭6, 1, ♭3, ♯4 above the bass. Four notes: F, A, C, D♯. Rich; enharmonic to a dominant 7th.</p></div><div><table class="tbl"><tr><th>Name</th><th>Notes (A minor)</th><th>Added to the Italian</th></tr><tr><td>It+6</td><td>F, A, D♯</td><td>nothing (3 notes)</td></tr><tr><td>Fr+6</td><td>F, A, B, D♯</td><td>B (scale degree 2)</td></tr><tr><td>Ger+6</td><td>F, A, C, D♯</td><td>C (♭3)</td></tr></table></div></div>
+<div class="btnrow"><button class="btn" id="p1">▶ Hear It+6</button><button class="btn" id="p2">▶ Hear Fr+6</button><button class="btn" id="p3">▶ Hear Ger+6</button></div><div class="act g" data-done="buildDone"><span class="num">1</span><h3>Build each chord in A minor</h3><p>Choose a chord name. Then tap the notes that make it, from this list of notes. Press Check.</p><div class="bld" id="types"><button data-t="it">It+6</button><button data-t="fr">Fr+6</button><button data-t="ger">Ger+6</button></div><div class="bld" id="notes"><button data-n="F">F</button><button data-n="G#">G♯</button><button data-n="A">A</button><button data-n="B">B</button><button data-n="C">C</button><button data-n="D#">D♯</button><button data-n="E">E</button></div><div class="btnrow"><button class="btn green" id="bChk">Check my chord</button></div><div class="msg" id="bMsg" aria-live="polite"></div></div><div class="next"><button class="btn">Continue to Hear Them Resolve →</button></div>
+</section>
+<section class="tab" data-title="Hear Them Resolve">
+<h2>The chord machine</h2>
+<p>The machine plays the same four chords in A minor: i, then a chord of your choice, then V (E major), then i. Only the second chord changes. Try all five and listen for what each one adds.</p>
+<div class="prog"><div class="pc"><small>chord 1</small><b>i</b></div><div class="pc mid"><small>chord 2</small><b id="midName">?</b></div><div class="pc"><small>chord 3</small><b>V</b></div><div class="pc"><small>chord 4</small><b>i</b></div></div>
+<div class="pick" id="pick"></div>
+<div class="moves" id="moves">Pick a chord to hear it.</div>
+<p id="mcount"><b>Heard: 0 of 5</b></p><div class="act g" data-done="machineDone" data-obl-immersive="a chord machine: play i, a chromatic chord of your choice, V and i in A minor, and compare the plain iv, the Neapolitan and the three augmented sixths"><span class="num">2</span><h3>Choose the second chord</h3><p>Try the five chords. Then tell what you noticed in your own words.</p><textarea id="ans-notice" data-save="notice" data-label="What I noticed hearing the five second chords" placeholder="The chord that sounded the most unusual was... because..."></textarea></div><div class="act g"><span class="num">3</span><h3>Check the idea</h3><p>In an augmented sixth chord, the augmented 6th interval is formed between...</p><div class="choice" data-q="q5" data-label="Where the augmented sixth is" data-ans="Scale degree ♭6 in the bass and ♯4 in an upper voice" data-ok="Yes: the bass ♭6 and the upper-voice ♯4." data-no="Look at the outer notes of F, A, D♯: bass F and top D♯. Which scale degrees are those?"><button>Scale degree ♭6 in the bass and ♯4 in an upper voice</button><button>Scale degrees 1 and 6</button><button>The root and the seventh</button><button>Scale degrees 2 and 7</button></div><p>The augmented 6th interval resolves...</p><div class="choice" data-q="q6" data-label="Resolution of the augmented sixth" data-ans="Outward by half step, both voices converge on scale degree 5" data-ok="Yes: ♭6 falls to 5 and ♯4 rises to 5." data-no="Which way does F go to reach E? Which way does D♯ go?"><button>Inward to a minor sixth</button><button>Both voices down by a step</button><button>Upward by a whole step</button><button>Outward by half step, both voices converge on scale degree 5</button></div></div><div class="next"><button class="btn">Continue to Check →</button></div>
+</section>
+<section class="tab" data-title="Check">
+<h2>What makes each one different?</h2><div class="act g"><span class="num">4</span><h3>Check the chords</h3><p>In an augmented sixth chord, the outer interval (♭6 to ♯4) resolves:</p><div class="choice" data-q="l2" data-label="How the outer interval resolves" data-ans="Outward by half step to the dominant pitch (scale degree 5)" data-ok="Yes: outward by half step to the dominant note." data-no="♭6 falls and ♯4 rises. Where do they meet?"><button>Outward by half step to the dominant pitch (scale degree 5)</button><button>Inward by half step to scale degree 3</button><button>Both voices move down to scale degree 4</button><button>The top voice moves up by a whole step</button></div><p>Which augmented sixth chord has four notes including scale degree 2?</p><div class="choice" data-q="l3" data-label="Which chord has scale degree 2" data-ans="French (Fr+6)" data-ok="Yes: the French adds scale degree 2." data-no="Compare F, A, D♯ with F, A, B, D♯ and F, A, C, D♯."><button>Italian (It+6)</button><button>French (Fr+6)</button><button>German (Ger+6)</button><button>All three have scale degree 2</button></div><p>The Italian augmented sixth (It+6) has three notes. They are...</p><div class="choice" data-q="q7" data-label="Notes of the Italian" data-ans="♭6, 1 and ♯4" data-ok="Yes: three notes." data-no="Count the notes in F, A, D♯."><button>♭6, 1, 2 and ♯4</button><button>♭6, 1, ♭3 and ♯4</button><button>♭6, 1 and ♯4</button><button>♭2, 4 and ♭6</button></div><p>The French augmented sixth (Fr+6) adds which scale degree to the Italian?</p><div class="choice" data-q="q8" data-label="What the French adds" data-ans="2" data-ok="Yes: scale degree 2 (B in A minor)." data-no="Compare F, A, D♯ with F, A, B, D♯."><button>♭3</button><button>2</button><button>5</button><button>4</button></div><p>Which chord is F, A, C, D♯?</p><div class="choice" data-q="a1" data-label="Naming the chord in A minor" data-ans="German augmented sixth" data-ok="Yes: the added note C is ♭3." data-no="Which inner note does each type add?"><button>German augmented sixth</button><button>Italian augmented sixth</button><button>French augmented sixth</button><button>Neapolitan sixth</button></div><p>In D minor, which note does the French chord add to B♭, D, G♯?</p><div class="choice" data-q="a2" data-label="Fr+6 added note in D minor" data-ans="E" data-ok="Yes. Scale degree 2 of D minor is E, so the French chord is B♭, D, E, G♯." data-no="The French chord adds scale degree 2. Count up from D in D minor."><button>F</button><button>E♭</button><button>C</button><button>E</button></div></div><div class="act"><span class="num">5</span><h3>Before you turn in</h3><div class="checklist"><label><input type="checkbox"> I built the Italian, French and German chords in A minor.</label><label><input type="checkbox"> I tried all five second chords on the machine.</label><label><input type="checkbox"> I answered every check.</label></div><p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p><p><label><b>Your name</b> <input type="text" data-save="name" placeholder="First and last name"></label></p>
+    <button class="btn green" id="pdfBtn">📄 Save my PDF</button></div><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Three chords, one outer interval. Next you build them in two new keys, and meet the one that can change keys behind your back.</div></div>
+</section>
+</main>
+<footer>M/J Music Theory 2 · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="theory.js"></script>
+<script src="deco.js"></script>
+<script>
+(function(){
+  const P='mt2-w29-l2:';
+  const lsj=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(P+k));return v==null?d:v}catch(e){return d}};
+  const sav=(k,v)=>localStorage.setItem(P+k,JSON.stringify(v));
+
+  const PRE={n:['A2','E4','A4','C5'],a:['A2','A3','C4','E4']};
+  const MID={
+    iv:{n:'iv',kind:'n',sym:'iv',notes:['D3','F4','A4','D5'],say:'D minor: D, F, A'},
+    n6:{n:'N6',kind:'n',sym:'N6',notes:['D3','F4','Bb4','D5'],say:'B\u266D major in first inversion: D in the bass, then F and B\u266D'},
+    it:{n:'It+6',kind:'a',sym:'It+6',notes:['F3','A3','D#4'],say:'F, A, D\u266F'},
+    fr:{n:'Fr+6',kind:'a',sym:'Fr+6',notes:['F3','A3','B3','D#4'],say:'F, A, B, D\u266F'},
+    ger:{n:'Ger+6',kind:'a',sym:'Ger+6',notes:['F3','A3','C4','D#4'],say:'F, A, C, D\u266F'}};
+  const POST={n:['E3','E4','G#4','B4'],a:['E3','G#3','B3','E4']};
+  const nice=n=>n.replace(/\d/,'').replace('b','\u266D').replace('#','\u266F');
+  function playProg(id,done){ const c=ac(), mg=c.createGain(); mg.connect(c.destination); const B=60/70, t0=c.currentTime+.15, m=MID[id], k=m.kind;
+    const seq=[[PRE[k],2],[m.notes,2],[POST[k],2],[PRE[k],3]];
+    let t=0; seq.forEach(([ns,b])=>{ T.chord(ns,t0+t*B,b*B*.97,.3,mg,'organ'); t+=b; });
+    return {mg:mg,B:B,t0:t0,seq:seq,stop(){ try{mg.gain.setValueAtTime(0,ac().currentTime);}catch(e){} }}; }
+
+  let CUR=null; const stop=()=>{ if(CUR){ CUR.stop(); CUR=null; } };
+  const CH={it:['F3','A3','D#4'],fr:['F3','A3','B3','D#4'],ger:['F3','A3','C4','D#4']};
+  ['it','fr','ger'].forEach((k,i)=>{ T.staff('#st'+(i+1),[{n:CH[k],label:k==='it'?'It+6':k==='fr'?'Fr+6':'Ger+6',beats:2}],{clef:'bass'});
+    document.getElementById('p'+(i+1)).onclick=()=>{ stop(); T.chord(CH[k],0,2.2,.3,undefined,'organ'); }; });
+  /* builder */
+  const need={it:['F','A','D#'],fr:['F','A','B','D#'],ger:['F','A','C','D#']};
+  let type=null, sel=new Set(), got=lsj('got',[]);
+  const tb=[...document.querySelectorAll('#types button')], nb=[...document.querySelectorAll('#notes button')], msg=document.getElementById('bMsg');
+  const paint=()=>{ tb.forEach(b=>{ b.classList.toggle('on',b.dataset.t===type); b.classList.toggle('done',got.includes(b.dataset.t)); }); nb.forEach(b=>b.classList.toggle('on',sel.has(b.dataset.n))); };
+  tb.forEach(b=>b.onclick=()=>{ type=b.dataset.t; sel=new Set(); msg.textContent=''; paint(); });
+  nb.forEach(b=>b.onclick=()=>{ const n=b.dataset.n; sel.has(n)?sel.delete(n):sel.add(n); paint(); T.note(n+(n==='F'?'3':n==='A'?'3':'4'),0,.5,.3,undefined,'organ'); });
+  document.getElementById('bChk').onclick=()=>{ if(!type){ msg.className='msg bad'; msg.textContent='Choose a chord name first.'; return; }
+    const w=need[type]; const ok=w.length===sel.size&&w.every(x=>sel.has(x));
+    if(ok){ if(!got.includes(type)){ got.push(type); sav('got',got); } msg.className='msg'; msg.textContent='Yes. '+({it:'It+6 is F, A, D♯: three notes.',fr:'Fr+6 is F, A, B, D♯: the Italian plus scale degree 2.',ger:'Ger+6 is F, A, C, D♯: the Italian plus ♭3.'})[type]; chime(); document.dispatchEvent(new Event('input')); }
+    else { msg.className='msg bad'; msg.textContent='Not yet. Start from the outer notes: F in the bass and D♯ on top. Then add the inner notes for this chord.'; }
+    paint(); };
+  paint();
+  window.buildDone=()=>got.length>=3;
+  /* machine */
+  const order=['iv','n6','it','fr','ger'], tried=new Set(lsj('tried',[]));
+  const pick=document.getElementById('pick'), mv=document.getElementById('moves'), mid=document.getElementById('midName'), cnt=document.getElementById('mcount');
+  const DESC={iv:'iv (D, F, A) is the plain predominant: no note from outside the key.',
+    n6:'N6 (D, F, B♭): one note from outside the key, B♭. The bass D rises to E.',
+    it:'It+6 (F, A, D♯): three notes. The bass F falls to E and D♯ rises to E.',
+    fr:'Fr+6 (F, A, B, D♯): four notes. Same outer notes as the Italian, plus B.',
+    ger:'Ger+6 (F, A, C, D♯): four notes. Same outer notes as the Italian, plus C. Hear how it sounds like a dominant seventh.'};
+  order.forEach(id=>{ const b=document.createElement('button'); b.textContent=MID[id].n; b.dataset.id=id; if(tried.has(id)) b.classList.add('tried');
+    b.onclick=()=>{ stop(); CUR=playProg(id); mid.textContent=MID[id].sym; mv.textContent=DESC[id]; tried.add(id); sav('tried',[...tried]); b.classList.add('tried'); cnt.innerHTML='<b>Heard: '+tried.size+' of 5</b>'; document.dispatchEvent(new Event('input')); };
+    pick.appendChild(b); });
+  cnt.innerHTML='<b>Heard: '+tried.size+' of 5</b>';
+  window.machineDone=()=>tried.size>=5;
+  document.addEventListener('tabshow',stop);
+})();
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300010-w29-l2", "title": "Lesson 2 \u00b7 Augmented Sixth Chords", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false, "selector": "textarea[data-save]"}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300010","tagged":"2026-12-14","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"},{"id":"mo2","state":"MO","label":"Missouri Learning Standards"},{"id":"mo3","state":"MO","label":"Missouri Learning Standards"}],"item":[{"fw":"tx","code":"117.209(c)(1)(B)","role":"teach"},{"fw":"al","code":"9","role":"practice"},{"fw":"mo","code":"MU:Pr4B.6b","role":"practice"},{"fw":"mo2","code":"MU:Pr4B.7b","role":"practice"}],"blocks":{"part-2-augmented-sixth-chords-in-a-minor":{"hash":"a6bf176975f4","tags":[{"fw":"tx","code":"117.209(c)(1)(B)","role":"teach"}]},"f-a-d":{"hash":"0577919b7471","tags":[{"fw":"tx","code":"117.209(c)(1)(B)","role":"practice"}]},"what-makes-each-one-different":{"hash":"27bd76978bec","tags":[{"fw":"al","code":"9","role":"practice"},{"fw":"mo","code":"MU:Pr4B.6b","role":"practice"},{"fw":"mo2","code":"MU:Pr4B.7b","role":"practice"}]}}}</script>
+</body></html>

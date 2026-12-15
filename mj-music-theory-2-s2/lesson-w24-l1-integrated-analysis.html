@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 1 · Integrated Analysis</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.btn{font-size:16px}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+.msg{min-height:26px;font-weight:600;color:var(--navy);margin:8px 0;font-size:17px}.msg.bad{color:var(--no)}
+.fig img{max-height:420px;width:auto;max-width:100%;display:block;margin:0 auto}
+.stage{background:linear-gradient(135deg,#fff,#f1f3fb);border-radius:14px;padding:14px 16px;margin:10px 0}
+.tbl{width:100%;border-collapse:collapse;font-size:17px;margin:10px 0}
+.tbl th{background:var(--navy);color:#fff;text-align:left;padding:8px 12px}
+.tbl td{padding:8px 12px;border-bottom:1px solid var(--line)}
+.tbl tr:nth-child(even) td{background:#f4efe2}
+.chip{display:inline-block;font:600 17px/1 inherit;padding:8px 12px;border-radius:999px;border:2px solid var(--navy);background:#fff;color:var(--navy);margin:3px}
+.chip.r{border-color:var(--red);color:var(--red)}
+.fc{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;margin:10px 0}
+.fc .q{font-weight:700;color:var(--navy)}
+.fc input[type=text]{width:100%;margin:6px 0}
+.fc .back{display:none;background:var(--navy-l);border-radius:10px;padding:8px 12px;margin-top:8px;font-size:17px}
+.fc.open .back{display:block}
+.rowb{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+.rowb select,.rowb input[type=text]{font:600 17px/1.2 inherit;padding:8px;border-radius:8px;border:2px solid var(--line);background:#fff}
+.rowb input.ok,select.ok{border-color:var(--ok);background:var(--ok-l)}
+.rowb input.bad,select.bad{border-color:var(--no)}
+@media(max-width:760px){.rowb input[type=text]{width:96px}}
+.wr select,.sortrow select,.build select{font:600 17px/1.2 inherit;padding:8px;border-radius:8px;border:2px solid var(--line);background:#fff}
+.wr select.ok,.sortrow select.ok{border-color:var(--ok);background:var(--ok-l)}.wr select.bad,.sortrow select.bad{border-color:var(--no)}
+.lens{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:12px 0}
+.lens div{background:#fff;border:2px solid var(--navy);border-radius:14px;padding:12px;font-size:17px}.lens b{display:block;font-size:20px;color:var(--navy)}
+.lens div:nth-child(even){border-color:var(--red)}.lens div:nth-child(even) b{color:var(--red)}
+.tlf{display:flex;flex-wrap:wrap;border-radius:10px;overflow:hidden;margin:12px 0;font-weight:800;font-size:16px;color:#fff;min-height:48px}
+.tlf div{display:grid;place-items:center;border-right:2px solid #fff;padding:6px 4px;min-width:0;text-align:center}
+.tlf .a{background:var(--navy)}.tlf .b{background:var(--red)}
+.tlf small{display:block;font-weight:600;font-size:16px}
+.nowbar{font-size:18px;font-weight:700;margin:6px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:12px 0}
+</style></head>
+<body data-lesson="mt2-w24-l1" data-hero="img/w24-hero-downbeat.jpg" data-hero-credit="Photo: William P. Gottlieb, Library of Congress, between 1946 and 1948. Public domain, via Wikimedia Commons.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · M/J MUSIC THEORY 2</div><h1><a href="index.html" title="Back to the semester map">Lesson 1 · Integrated Analysis</a></h1><div class="meta">Week 24 · Applied Music Analysis: Pop and World · Lesson 1 of 3 · 10 points · about 40 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Start Here">
+<h2>Today's focus</h2><p><b>What does it look like to analyze a piece of music all the way through, not just one dimension at a time?</b></p><p>Form, harmony, rhythm, and cultural context are separate analytical tools. This module puts them together. Integrated analysis means applying every lens to a single piece and then connecting what you find into one coherent argument about how the music works. That is exactly what a full analytical essay requires.</p><div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to apply all four analysis lenses (form, harmony, rhythm, cultural context) to a complete song or piece.</li><li>I will be able to create a listening score that maps sections, timestamps, and key events across the timeline of a piece.</li><li>I will be able to outline a six-part analytical essay that connects form, harmony, rhythm, and cultural context into a unified argument.</li></ul></div><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Analysis means listening on purpose. Instead of asking whether you like a song, you ask what is in it and how the parts fit. This week you will use four lenses to answer that.</div></div><p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p><div class="act"><span class="num">1</span><h3>Your name</h3><input type="text" data-save="name" placeholder="First and last name"></div><div class="act g"><span class="num">2</span><h3>First instinct</h3><p><b>Essential question:</b> You are about to analyze a piece of music using the tools of form, harmony, rhythm, and culture. What do you think it means to "analyze" a piece of music? Write 2 to 3 sentences of your first instinct.</p><textarea id="ans-instinct" data-save="instinct" data-label="What I think it means to analyze a piece of music" placeholder="I think analyzing music means..."></textarea><p>How confident are you right now applying more than one type of musical analysis to the same piece?</p><select data-save="conf1" data-label="Confidence at the start: applying more than one type of analysis (1 to 5)"><option value="">Choose 1 to 5</option><option>1 · Not confident at all</option><option>2 · Slightly confident</option><option>3 · Somewhat confident</option><option>4 · Mostly confident</option><option>5 · Very confident</option></select></div><figure class="fig "><img src="img/w24-downbeat-band.jpg" alt="A trumpeter in a pinstriped jacket and glasses plays with his eyes closed. A band with saxophones sits behind him, in front of a chevron-striped curtain." loading="lazy" data-zoom="2.2"><figcaption>A trumpeter and band in a New York club. Before you read on, find three things a musician would listen for.<span class="cr">Photo: William P. Gottlieb, Library of Congress, between 1946 and 1948. Public domain, via Wikimedia Commons.</span></figcaption></figure><h3>Key vocabulary</h3><ul><li><b>Integrated Analysis:</b> Combining formal, harmonic, rhythmic analysis, and cultural context into a unified analytical statement</li><li><b>Cultural Context:</b> The historical, social, and stylistic background that gives music its meaning beyond the notes</li><li><b>Listening Score:</b> A self-made diagram showing the formal sections and timeline of a piece; practical for pop/world music analysis when no score is available</li></ul><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="A way of looking. Each lens asks one kind of question about the same piece.">What is a lens?</button><button data-a="No. This week you listen, and the page plays every example.">Do I need to read music?</button></div><div class="ans"></div></details>
+<div class="next"><button class="btn">Continue to The Framework →</button></div>
+</section>
+<section class="tab" data-title="The Framework">
+<h2>Part 1 · The integrated analysis framework</h2><p>Every analytical tool addresses a different dimension of how music works. Integrated analysis means applying all of them to the same piece and then showing how those dimensions connect. The diagram below maps the four analysis lenses and how they feed into a finished essay. Each lens feeds findings into the central analytical essay.</p><div class="lens"><div><b>1 · Form</b>Form tells you the shape of the music.</div><div><b>2 · Harmony and pitch</b>Harmony tells you the pitch language.</div><div><b>3 · Rhythm</b>Rhythm tells you how the music moves through time.</div><div><b>4 · Cultural context</b>Cultural context tells you what the music means in the world.</div></div><p>All four lenses are required in a complete analysis. Notice that no single lens is more important than the others. An analysis that uses only one or two lenses is incomplete.</p><div class="key"><b class="k">KEY POINT</b>Texture (monophonic, homophonic, polyphonic) operates across all four boxes. Texture changes with sections, responds to harmonic density, and reflects cultural style. Build texture notes into each of your other categories rather than treating it as a separate chapter.</div><p>The essay structure for Module 24 has six parts, written in four to six paragraphs:</p><div class="tlf" role="img" aria-label="Six parts: Introduction, Form, Harmony and Pitch, Rhythm, Cultural Context, Conclusion"><div class="a" style="flex:1 1 120px">Introduction</div><div class="b" style="flex:1 1 120px">Form</div><div class="a" style="flex:1 1 120px">Harmony and Pitch</div><div class="b" style="flex:1 1 120px">Rhythm</div><div class="a" style="flex:1 1 120px">Cultural Context</div><div class="b" style="flex:1 1 120px">Conclusion</div></div><ul><li><b>Introduction:</b> name the piece and artist, state the analytical claim.</li><li><b>Form:</b> map the sections and identify the overall form template.</li><li><b>Harmony and pitch:</b> name the chord schema, key or mode, and any notable events (modulations, borrowed chords).</li><li><b>Rhythm:</b> identify the meter, note the groove or rhythmic feel, and describe any syncopation or metric irregularity.</li><li><b>Cultural context:</b> one paragraph placing the piece in its historical and stylistic tradition.</li><li><b>Conclusion:</b> connect all four lenses into one statement about how the piece works as a whole.</li></ul><div class="act g"><span class="num">3</span><h3>Lens check</h3><p>Integrated analysis means combining which of the following into a single analytical statement?</p><div class="choice" data-q="s1" data-label="Integrated analysis" data-ans="formal, harmonic, rhythmic analysis, and cultural context" data-ok="Yes. Integrated analysis combines the four lenses." data-no="Reread the first paragraph of Part 1."><button>melody analysis and dynamics only</button><button>formal, harmonic, rhythmic analysis, and cultural context</button><button>key signature identification and note reading</button><button>chord spelling and scale construction</button></div><p>How many lenses does this module use?</p><div class="choice" data-q="a1" data-label="How many lenses" data-ans="Four" data-ok="Yes. Form, harmony and pitch, rhythm, and cultural context." data-no="Count the boxes above."><button>Three</button><button>Four</button><button>Five</button><button>Six</button></div><p>How long is the analysis essay?</p><div class="choice" data-q="a2" data-label="Paragraphs in the essay" data-ans="Four to six paragraphs" data-ok="Yes. Six parts in four to six paragraphs." data-no="Reread the line above the colored strip."><button>One long paragraph</button><button>Two to three paragraphs</button><button>Four to six paragraphs</button><button>Seven paragraphs</button></div></div><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="No. This module uses four lenses. Texture is a note you add inside each of them.">Is texture a fifth lens?</button><button data-a="Four parts are the lenses. The Introduction names the piece and your claim, and the Conclusion connects the lenses.">Why does the essay have six parts?</button></div><div class="ans"></div></details>
+<div class="next"><button class="btn">Continue to Pop Form →</button></div>
+</section>
+<section class="tab" data-title="Pop Form">
+<h2>Pop song form</h2><p>Songs are built from sections with names. You will use these words in your analysis.</p><ul><li><b>Intro:</b> sets up the groove or the chords before the singing starts.</li><li><b>Verse:</b> the part that returns with new words each time, usually the same music.</li><li><b>Chorus:</b> the part with the main message that returns with the same words and music, often the loudest and fullest.</li><li><b>Bridge:</b> a contrasting section, usually once, that sounds different from the verse and chorus before the song returns.</li><li><b>Outro:</b> the ending.</li></ul><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Here is a short song the page made, 57 seconds long. Play the whole thing, or one part at a time. Listen for what changes when the chorus arrives.</div></div><div class="tlf" id="secbar" aria-label="Sections of the sample song"></div><div class="nowbar" id="now" aria-live="polite">Press play.</div><div class="btnrow"><button class="btn green" id="sgAll">▶ Play the whole song</button><button class="btn ghost" id="sgStop">■ Stop</button></div><div class="btnrow" id="sgParts"></div><div class="act g"><span class="num">4</span><h3>Hear the sections</h3><p>Play the verse, then the chorus, then the bridge.</p><p>Which section has the melody on top and the drums underneath at the same time?</p><div class="choice" data-q="h1" data-label="Fullest section" data-ans="Chorus" data-ok="Yes. The chorus has chords, drums and melody together." data-no="Play the verse, then the chorus, and listen to what is added."><button>Intro</button><button>Verse</button><button>Chorus</button><button>Outro</button></div><p>Which section plays a slow melody over the chords with no drums at all?</p><div class="choice" data-q="h2" data-label="No drums" data-ans="Bridge" data-ok="Yes. The bridge drops the drums and sounds different." data-no="Play each part and listen for the beat."><button>Verse</button><button>Bridge</button><button>Outro</button><button>Chorus</button></div><p>A bridge is best described as:</p><div class="choice" data-q="h3" data-label="Meaning of bridge" data-ans="A contrasting section that sounds different from the verse and chorus" data-ok="Yes. A bridge gives contrast before the song returns." data-no="Reread the definition above."><button>The loudest section, repeated several times</button><button>A contrasting section that sounds different from the verse and chorus</button><button>The words that return in every verse</button><button>The last bar of a song</button></div></div>
+<div class="next"><button class="btn">Continue to Check Your Understanding →</button></div>
+</section>
+<section class="tab" data-title="Check Your Understanding">
+<h2>Check your understanding</h2><p>Six analysis cards appear below as flip cards. Before you show each answer, type what you think belongs there. Then flip the card and compare your answer.</p><div class="cards"><div class="fc"><div class="q">Form Analysis</div><input type="text" id="fc1" data-save="fc1" data-label="Form Analysis" placeholder="Type your answer first"><button class="btn ghost" type="button" disabled>Show the answer</button><div class="back">Map sections (verse, chorus, A, B, bridge). Identify the overall form template (strophic, AABA, verse-chorus, through-composed). Note repeats and transitions between sections.</div></div><div class="fc"><div class="q">Harmonic Analysis</div><input type="text" id="fc2" data-save="fc2" data-label="Harmonic Analysis" placeholder="Type your answer first"><button class="btn ghost" type="button" disabled>Show the answer</button><div class="back">Name the chord schema (I-V-vi-IV, blues, modal loop). Spot any secondary dominants or borrowed chords. Note the key or mode. Identify any modulations or key shifts.</div></div><div class="fc"><div class="q">Rhythmic Analysis</div><input type="text" id="fc3" data-save="fc3" data-label="Rhythmic Analysis" placeholder="Type your answer first"><button class="btn ghost" type="button" disabled>Show the answer</button><div class="back">Identify the meter (simple, compound, mixed). Note groove patterns, syncopation, and any clave or tresillo. Describe how the rhythmic feel supports or contrasts the harmonic content.</div></div><div class="fc"><div class="q">Texture Analysis</div><input type="text" id="fc4" data-save="fc4" data-label="Texture Analysis" placeholder="Type your answer first"><button class="btn ghost" type="button" disabled>Show the answer</button><div class="back">Is it monophonic, homophonic, or polyphonic? Does the texture change between sections? Note density shifts (for example: sparse verse, full chorus). Texture changes are often the strongest formal signal in pop music.</div></div><div class="fc"><div class="q">Cultural Context</div><input type="text" id="fc5" data-save="fc5" data-label="Cultural Context" placeholder="Type your answer first"><button class="btn ghost" type="button" disabled>Show the answer</button><div class="back">Where and when was this music made? Who made it, for whom, and under what circumstances? What tradition does it belong to? One paragraph in the essay; no more than one paragraph.</div></div><div class="fc"><div class="q">Essay Conclusion</div><input type="text" id="fc6" data-save="fc6" data-label="Essay Conclusion" placeholder="Type your answer first"><button class="btn ghost" type="button" disabled>Show the answer</button><div class="back">Connect ALL four lenses in your final paragraph. The strongest conclusions show how form, harmony, rhythm, and context reinforce each other. Avoid simply repeating your topic sentences; synthesize them into a single claim about the piece.</div></div></div><div class="act g"><span class="num">5</span><h3>Graded checks</h3><p>In an integrated analysis essay, "cultural context" means...</p><div class="choice" data-q="s4" data-label="Cultural context" data-ans="the historical, social, and stylistic background that gives the music meaning beyond the notes" data-ok="Yes. Cultural context is the background that gives music its meaning." data-no="Look back at the Cultural Context card."><button>the number of instruments in the ensemble</button><button>the key signature of the piece</button><button>the tempo marking in the score</button><button>the historical, social, and stylistic background that gives the music meaning beyond the notes</button></div></div><div class="act"><span class="num">6</span><h3>Before you turn in</h3><div class="checklist"><label><input type="checkbox"> I wrote what I think analyze means.</label><label><input type="checkbox"> I played the sample song and its sections.</label><label><input type="checkbox"> I answered every graded check.</label></div><p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p><button class="btn green" id="pdfBtn">📄 Save my PDF</button></div><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Four lenses, six parts, and a vocabulary for form. That is the whole framework.</div></div><div class="key"><b class="k">THE ONE THING TO REMEMBER</b>Integrated analysis is not about using every tool; it is about showing how the tools connect. Form, harmony, rhythm, and cultural context each explain part of how a piece works. The listening score is the map that makes that connection visible before you write a single sentence. Build the map first. The essay follows from it.</div>
+
+</section>
+</main>
+<footer>M/J Music Theory 2 · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="theory.js"></script>
+<script src="deco.js"></script>
+<script>
+(function(){
+const P="mt2-w24-l1:";
+const $=id=>document.getElementById(id);
+const lsj=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(P+k));return v==null?d:v}catch(e){return d}};
+const sav=(k,v)=>localStorage.setItem(P+k,JSON.stringify(v));
+const pc=n=>n.replace(/-?\d$/,'');
+const NAMES=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+const FLATS=['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'];
+const pcOf=s=>{const m=/^([A-Ga-g])([#b\u266f\u266d]?)/.exec(s.trim());if(!m)return null;return ({C:0,D:2,E:4,F:5,G:7,A:9,B:11}[m[1].toUpperCase()]+({'#':1,'\u266f':1,'b':-1,'\u266d':-1,'':0}[m[2]])+12)%12;};
+const pretty=n=>n.replace(/\d+$/,'').replace('#','\u266f').replace(/^([A-G])b/,'$1\u266d');
+/* play ascending pitch classes from a start midi */
+function ascend(pcs,startMidi){const out=[];let m=startMidi;out.push(m);for(let i=1;i<pcs.length;i++){let d=((pcs[i]-pcs[i-1])%12+12)%12;if(d===0)d=12;m+=d;out.push(m);}return out;}
+function playMidis(ms,bpm,voice){return T.play(ms.map(m=>[T.name(m),1]),{bpm:bpm||110,voice:voice});}
+/* flip cards: type a guess first, then show the answer */
+document.querySelectorAll('.fc').forEach(c=>{const i=c.querySelector('input'),b=c.querySelector('button');
+  i.addEventListener('input',()=>{b.disabled=!i.value.trim();});b.disabled=!i.value.trim();
+  b.onclick=()=>{c.classList.add('open');};});
+document.addEventListener('tabshow',()=>{try{T.play([],{})}catch(e){}});
+
+const BPM=100,BAR=240/BPM;
+const CH={C:['C3','G3','E4'],G:['G2','D3','B3'],Am:['A2','E3','C4'],F:['F2','C3','A3']};
+const MEL={F:['C5','A4','F4','A4'],C:['E5','C5','G4','C5'],G:['D5','B4','G4','B4'],Am:['C5','A4','E4','A4']};
+const SEC=[{n:'Intro',ch:['C','G'],tx:'chords only'},{n:'Verse',ch:['C','G','Am','F'],tx:'drums'},{n:'Chorus',ch:['F','C','G','Am'],tx:'melody'},{n:'Verse',ch:['C','G','Am','F'],tx:'drums'},{n:'Bridge',ch:['Am','F','C','G'],tx:'melody only'},{n:'Chorus',ch:['F','C','G','Am'],tx:'melody'},{n:'Outro',ch:['F','C'],tx:'chords only'}];
+let t=0;SEC.forEach(s=>{s.t0=t;s.len=s.ch.length*BAR;t+=s.len;});
+const fmt=x=>Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0');
+let SM=null;
+function kickAt(t,v){const c=ac(),o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(45,t+.14);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(g);g.connect(SM);o.start(t);o.stop(t+.35);}
+function schedSec(si,t0){const s=SEC[si],c=ac(),b=60/BPM;
+  s.ch.forEach((k,i)=>{const tb=t0+i*BAR;
+    T.chord(CH[k],tb,BAR*.97,s.n==='Bridge'?.12:.2,SM,'organ');
+    if(s.tx==='drums'||s.tx==='melody'&&s.n==='Chorus'){for(let q=0;q<4;q++){const tt=tb+q*b;if(q%2===0)kickAt(tt,.7);else T.clap(tt,.5,SM);}}
+    if(s.tx==='melody'||s.tx==='melody only'){const m=s.n==='Bridge'?[MEL[k][0],null,MEL[k][2],null]:MEL[k];m.forEach((n,q)=>{if(n)T.note(n,tb+q*b,b*(s.n==='Bridge'?1.8:.9),.2,SM,'piano');});}
+  });}
+function stopSong(){T.play([],{});if(SM){try{SM.disconnect()}catch(e){}SM=null;}}
+function newSM(){stopSong();const c=ac();SM=c.createGain();SM.gain.value=.9;SM.connect(c.destination);return c;}
+function playSong(from,to){const c=newSM();let t0=c.currentTime+.1;for(let i=from;i<=to;i++){schedSec(i,t0);t0+=SEC[i].len;}return (t0-c.currentTime)*1000;}
+
+const bar=$('secbar');SEC.forEach((s,i)=>{const d=document.createElement('div');d.className=i%2?'b':'a';d.style.flex=s.len+' 1 '+(s.len*6)+'px';d.innerHTML='<span>'+s.n+'<small>'+fmt(s.t0)+'</small></span>';bar.appendChild(d);});
+const pr=$('sgParts');SEC.forEach((s,i)=>{const b=document.createElement('button');b.className='btn';b.textContent='▶ '+s.n+' ('+fmt(s.t0)+')';b.onclick=()=>{clr();playSong(i,i);$('now').textContent='Playing: '+s.n;};pr.appendChild(b);});
+let tm=[];function clr(){tm.forEach(clearTimeout);tm=[];}
+$('sgAll').onclick=()=>{clr();const ms=playSong(0,SEC.length-1);SEC.forEach(s=>tm.push(setTimeout(()=>{$('now').textContent='Now: '+s.n+' at '+fmt(s.t0);},s.t0*1000+100)));tm.push(setTimeout(()=>{$('now').textContent='Finished.';},ms));};
+$('sgStop').onclick=()=>{clr();stopSong();$('now').textContent='Stopped.';};
+document.addEventListener('tabshow',()=>{clr();stopSong();});
+
+})();
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300010-w24-l1", "title": "Lesson 1 \u00b7 Integrated Analysis", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false, "selector": "textarea[data-save]"}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300010","tagged":"2026-12-14","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"},{"id":"mo2","state":"MO","label":"Missouri Learning Standards"},{"id":"mo3","state":"MO","label":"Missouri Learning Standards"}],"item":[{"fw":"fl","code":"MU.68.C.1.1","role":"teach"},{"fw":"tx","code":"117.209(c)(1)(D)","role":"teach"},{"fw":"tx","code":"117.209(c)(4)(B)","role":"teach"},{"fw":"al","code":"15","role":"teach"},{"fw":"ar","code":"RE.7","role":"teach"},{"fw":"mo","code":"MU:Re7B.6a","role":"teach"},{"fw":"mo2","code":"MU:Re7B.7a","role":"teach"}],"blocks":{"key-vocabulary":{"hash":"3893423987fc","tags":[{"fw":"fl","code":"MU.68.C.1.1","role":"teach"}]},"ask-dr-cadence":{"hash":"9f8a2e633999","tags":[{"fw":"al","code":"15","role":"teach"},{"fw":"ar","code":"RE.7","role":"teach"},{"fw":"mo","code":"MU:Re7B.6a","role":"teach"},{"fw":"mo2","code":"MU:Re7B.7a","role":"teach"}]},"ask-dr-cadence-2":{"hash":"4d7e426d5cfb","tags":[{"fw":"tx","code":"117.209(c)(1)(D)","role":"teach"}]},"hear-the-sections":{"hash":"cfd919c0ad74","tags":[{"fw":"tx","code":"117.209(c)(1)(D)","role":"practice"}]}}}</script>
+</body></html>

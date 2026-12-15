@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 2 · Modulation and Chromatic Chords</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.btn{font-size:16px}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+.btnrow label{font-weight:600}
+select,input[type=text]{font:inherit;font-size:17px;padding:6px 8px;border:2px solid var(--line);border-radius:8px;background:#fff}
+.msg{min-height:28px;font-weight:600;color:var(--navy);margin:8px 0}.msg.bad{color:var(--no)}.msg.good{color:var(--ok)}
+.res{background:var(--navy-l);border-radius:10px;padding:10px 14px;margin:8px 0;font-size:17px;min-height:26px}
+table.t2{border-collapse:collapse;width:100%;margin:10px 0;background:#fff}
+table.t2 th,table.t2 td{border:1.5px solid var(--line);padding:8px 10px;text-align:left;font-size:16px;vertical-align:top}
+table.t2 th{background:var(--navy-l);color:var(--navy)}
+table.t2 tr.hl td{background:var(--red-l)}
+.tw{overflow-x:auto}
+select,input[type=text],textarea{max-width:100%}
+.tab svg,.tab img{max-width:100%}
+.pill{display:inline-block;border:2px solid var(--navy);border-radius:999px;padding:6px 14px;font-weight:700;color:var(--navy);background:#fff;font-size:16px}
+.pill.red{border-color:var(--red);color:var(--red)}
+details.card2{border:2px solid var(--line);border-radius:12px;background:#fff;margin:8px 0;padding:8px 14px}
+details.card2 summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:17px}
+.sbtn{font:600 16px/1 inherit;font-family:inherit;padding:10px 14px;border-radius:999px;border:2px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer;margin:3px}
+.sbtn.on{background:var(--navy);color:#fff}
+.sbtn.go{border-color:var(--red);color:var(--red)}
+.sbtn.go.on{background:var(--red);color:#fff}
+.sbtn:disabled{opacity:.45;cursor:not-allowed}
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin:12px 0}
+.flow .st{flex:1 1 180px;border:2px solid var(--navy);border-radius:12px;background:#fff;padding:10px 12px;font-size:16px}
+.flow .st b{display:block;color:var(--red);font-size:16px;letter-spacing:1px}
+.modes7{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.modes7 div{border:2px solid var(--line);border-radius:12px;background:#fff;padding:8px 10px;font-size:16px}
+.modes7 div b{display:block;color:var(--navy);font-size:18px}
+.modes7 div.r{border-color:var(--red);background:var(--red-l)}
+.rubric td,.rubric th{font-size:16px}
+.prog{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:12px 0}
+.prog div{border:2px solid var(--line);border-radius:10px;background:#fff;padding:6px 4px;text-align:center;font-weight:700;font-size:18px}
+.prog div small{display:block;font-weight:400;font-size:16px;color:var(--muted)}
+.prog .now{outline:4px solid #f0a43a}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:10px 0}
+.grid3 label{font-weight:600;display:block}.grid3 select{width:100%}
+@media(max-width:600px){.prog{grid-template-columns:repeat(4,1fr)}}
+
+</style></head>
+<body data-lesson="mt2-w33-l2" data-hero="img/w33-bach.jpg" data-hero-credit="Image: Elias Gottlob Haussmann, portrait of Johann Sebastian Bach, 1748, via Wikimedia Commons. Public domain.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · M/J MUSIC THEORY 2</div><h1><a href="index.html" title="Back to the semester map">Lesson 2 · Modulation and Chromatic Chords</a></h1><div class="meta">Week 33 · Capstone Exercise Set · Lesson 2 of 4 · 10 points · about 40 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Exercise 3: Modulation">
+<h2>Exercise 3: Modulation</h2><div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to find the pivot chord in a passage that modulates and name its function in both keys.</li><li>I will be able to spell a Neapolitan sixth chord and an Italian augmented sixth chord in a minor key.</li><li>I will be able to hear the difference between a plain chord and its chromatic version.</li></ul></div><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>A modulation is a real change of key, not just a passing color. Most modulations pivot on a chord that belongs to both keys, so the ear is carried across without a jolt. Listen for the moment the home key gives way.</div></div><p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p><p>Play the passage. It begins in C major and ends somewhere else. Watch which bar lights up as it plays.</p><div class="prog" id="prog"></div><div class="btnrow"><button class="btn green" id="pPlay">▶ Play the passage</button><button class="btn ghost" id="pStop">■ Stop</button></div><div class="act g" data-done="modDone"><span class="num">1</span><h3>Work out the modulation</h3><div class="grid3"><div><label for="mpiv">Which bar holds the pivot chord?</label><select id="mpiv" data-save="pivbar" data-label="Pivot chord bar"><option value="">Choose</option><option>Bar 2</option><option>Bar 3</option><option>Bar 5</option><option>Bar 6</option></select></div><div><label for="mrc">Its function in C major</label><select id="mrc" data-save="pivC" data-label="Function in C major"><option value="">Choose</option><option>ii</option><option>iii</option><option>vi</option><option>IV</option></select></div><div><label for="mrg">Its function in the new key</label><select id="mrg" data-save="pivG" data-label="Function in the new key"><option value="">Choose</option><option>ii</option><option>iii</option><option>vi</option><option>IV</option></select></div><div><label for="mnk">The new key</label><select id="mnk" data-save="newkey" data-label="The new key"><option value="">Choose</option><option>G major</option><option>D major</option><option>A minor</option><option>F major</option></select></div></div><div class="btnrow"><button class="btn green" id="mChk">Check my answers</button></div><div class="msg" id="mMsg" aria-live="polite"></div><h3>In your words</h3><textarea id="ans-mod" data-save="modwhy" data-label="How I know the key changed" placeholder="I know the key changed because the chord in bar ... and the note ... "></textarea></div><div class="act g"><span class="num">2</span><h3>Graded check</h3><p>What makes a chord a pivot chord in a modulation?</p><div class="choice" data-q="m1" data-label="What a pivot chord is" data-ans="It belongs to both the old key and the new key" data-ok="Yes. It can be heard in either key, so the ear is carried across." data-no="The word pivot means the chord turns. What must it belong to?"><button>It is the loudest chord of the passage</button><button>It is the first chord of the new key</button><button>It belongs to both the old key and the new key</button><button>It is always the tonic of the old key</button></div><p>In the passage, which chord shows most clearly that the new key has arrived?</p><div class="choice" data-q="m2" data-label="The signal of the new key" data-ans="D7, the dominant seventh of the new key" data-ok="Yes. Its F sharp is not in C major and it points straight to G." data-no="Look for the chord with a note that does not belong to C major."><button>D7, the dominant seventh of the new key</button><button>F, the chord from the old key</button><button>C, the first chord</button><button>Am, the pivot chord</button></div></div><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="List the chords of C major and the chords of G major. Which chord near the change is in both lists?">Where do I look for the pivot?</button><button data-a="Look for a note that is not in C major, then ask which key it belongs to.">How do I find the new key?</button></div><div class="ans"></div></details><div class="next"><button class="btn">Continue to Exercise 4: Chromatic Chords →</button></div>
+</section>
+<section class="tab" data-title="Exercise 4: Chromatic Chords">
+<h2>Exercise 4: Neapolitan and augmented sixth</h2><p>Two chromatic chords in minor keys. Both are built to lead to the dominant, and both are easy to spot by their pitches. The table shows both chords in A minor. The drill below uses D minor.</p><div class="tw"><table class="t2"><tr><th>Chord</th><th>What it is</th><th>In A minor</th></tr><tr><td><b>Neapolitan sixth (N6)</b></td><td>A major triad built on the lowered second degree, in first inversion. The bass is scale degree 4, and the lowered second degree falls to the leading tone.</td><td>B♭ D F, with D in the bass</td></tr><tr><td><b>Italian sixth</b></td><td>A chord with the lowered sixth degree in the bass and the raised fourth degree above it, plus the tonic. The two outer notes expand outward to the dominant.</td><td>F A D♯, with F in the bass</td></tr></table></div><p>In A minor the French sixth is F A B D♯ and the German sixth is F A C D♯. You only need the Italian one today.</p><div class="act g"><span class="num">3</span><h3>Hear the difference</h3><div class="btnrow"><button class="btn green" data-pp="plain">▶ i, iv, V, i</button><button class="btn green" data-pp="nea">▶ i, N6, V, i</button><button class="btn green" data-pp="ita">▶ i, Italian sixth, V, i</button><button class="btn ghost" id="qStop">■ Stop</button></div><div class="msg" id="pnow" aria-live="polite">Play each progression and notice which one sounds the most colorful.</div><p>Which progression sounded the most dramatic to you, and what did you hear? Two sentences.</p><textarea id="ans-hear" data-save="hear" data-label="What I heard in the three progressions" placeholder="The ... progression sounded ... because ..."></textarea></div><div class="act g" data-done="spellDone"><span class="num">4</span><h3>Spell the chords in D minor</h3><p>Choose three notes for each chord and the bass note.</p><div class="grid3"><div><label>Neapolitan sixth: notes</label><select id="n1" aria-label="Neapolitan note 1"></select><select id="n2" aria-label="Neapolitan note 2"></select><select id="n3" aria-label="Neapolitan note 3"></select></div><div><label for="nb">Neapolitan sixth: bass</label><select id="nb"></select></div><div><label>Italian sixth: notes</label><select id="i1" aria-label="Italian note 1"></select><select id="i2" aria-label="Italian note 2"></select><select id="i3" aria-label="Italian note 3"></select></div><div><label for="ib">Italian sixth: bass</label><select id="ib"></select></div></div><div class="btnrow"><button class="btn green" id="sChk">Check my spelling</button></div><div class="msg" id="sMsg" aria-live="polite"></div></div><div class="act g"><span class="num">5</span><h3>Graded checks</h3><p>In a Neapolitan sixth chord in D minor, which scale degree is in the bass?</p><div class="choice" data-q="n1" data-label="Neapolitan bass" data-ans="Scale degree 4" data-ok="Yes. The Neapolitan sixth is in first inversion, so the third of the chord, G, is in the bass." data-no="The chord is in first inversion. The bass is the third of E flat major."><button>Scale degree 2</button><button>Scale degree 5</button><button>Scale degree 6</button><button>Scale degree 4</button></div><p>How does the lowered second degree usually move in the Neapolitan progression?</p><div class="choice" data-q="n2" data-label="Where the Neapolitan goes" data-ans="It falls to the leading tone" data-ok="Yes. The E flat falls to C sharp, the leading tone, across the dominant." data-no="Think about the motion from E flat toward the dominant chord."><button>It rises to the tonic</button><button>It falls to the leading tone</button><button>It stays as a common tone</button><button>It leaps up to the dominant</button></div><p>Which notes make an Italian sixth chord in D minor, from the bass up?</p><div class="choice" data-q="n3" data-label="Spelling the Italian sixth" data-ans="B♭, D, G♯" data-ok="Yes. The lowered sixth, the tonic and the raised fourth." data-no="It has the lowered sixth degree, the tonic and the raised fourth degree."><button>B♭, D, G♯</button><button>B♭, D, G</button><button>B♭, D♭, G♯</button><button>B, D, G♯</button></div></div><div class="act"><span class="num">6</span><h3>Before you turn in</h3><div class="checklist"><label><input type="checkbox"> I found the pivot chord and the new key.</label><label><input type="checkbox"> I spelled the Neapolitan and Italian sixth chords.</label><label><input type="checkbox"> I answered every graded check.</label></div><p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p><p><label><b>Your name</b> <input type="text" data-save="name" placeholder="First and last name"></label></p>
+    <button class="btn green" id="pdfBtn">📄 Save my PDF</button></div>
+</section>
+</main>
+<footer>M/J Music Theory 2 · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="theory.js"></script>
+<script src="deco.js"></script>
+<script>
+(function(){
+  const P='mt2-w33-l2:';
+  /* ===== shared helpers: spelling, modes, chords, player ===== */
+  const LET='CDEFGAB', PCV={C:0,D:2,E:4,F:5,G:7,A:9,B:11}, MAJ=[0,2,4,5,7,9,11];
+  const MODES={ionian:{n:'Ionian',alt:{}},dorian:{n:'Dorian',alt:{3:-1,7:-1}},phrygian:{n:'Phrygian',alt:{2:-1,3:-1,6:-1,7:-1}},lydian:{n:'Lydian',alt:{4:1}},mixolydian:{n:'Mixolydian',alt:{7:-1}},aeolian:{n:'Aeolian',alt:{3:-1,6:-1,7:-1}},locrian:{n:'Locrian',alt:{2:-1,3:-1,5:-1,6:-1,7:-1}}};
+  const semis=(mode,i)=>{ const d=((i%7)+7)%7, o=Math.floor(i/7); return MAJ[d]+(MODES[mode].alt[d+1]||0)+12*o; };
+  function spell(li,midi){ const l=((li%7)+7)%7; let acc=(((midi-PCV[LET[l]])%12)+12)%12; if(acc>6) acc-=12; const a={1:'#',2:'##',0:'','-1':'b','-2':'bb'}[acc]; if(a===undefined) throw new Error('cannot spell '+midi); return LET[l]+a+(Math.floor((midi-acc)/12)-1); }
+  const tonicMidi=t=>60+PCV[t[0]]+(t[1]==='#'?1:t[1]==='b'?-1:0);
+  function degNote(tonic,mode,i,oct){ oct=oct||0; const li=LET.indexOf(tonic[0])+i, m=tonicMidi(tonic)+semis(mode,i)+12*oct; return {name:spell(li,m),midi:m}; }
+  function scaleOf(tonic,mode){ return [0,1,2,3,4,5,6,7].map(i=>degNote(tonic,mode,i)); }
+  const pretty=n=>n.replace(/-?\d+$/,'').replace(/##/,'𝄪').replace(/#/,'♯').replace(/^([A-G])bb$/,'$1♭♭').replace(/^([A-G])b$/,'$1♭');
+  const BASE=['I','II','III','IV','V','VI','VII'];
+  function roman(mode,deg,q,sev){ let s=BASE[deg-1]; if(q==='min'||q==='dim') s=s.toLowerCase(); if(q==='dim') s+='°'; if((mode==='mixolydian'||mode==='dorian')&&(MODES[mode].alt[deg]||0)<0) s='♭'+s; if(sev) s+='7'; return s; }
+  function chordOf(tonic,mode,spec,oct){ const s=typeof spec==='number'?{deg:spec}:spec, i0=s.deg-1, ks=[0,2,4].concat(s.seventh?[6]:[]); oct=(oct===undefined?-1:oct);
+    const ns=ks.map(k=>{ let m=tonicMidi(tonic)+semis(mode,i0+k)+12*oct; if(s.harm&&k===2) m+=1; return {name:spell(LET.indexOf(tonic[0])+i0+k,m),midi:m}; });
+    const d1=ns[1].midi-ns[0].midi, d2=ns[2].midi-ns[1].midi, q=d1===4&&d2===3?'maj':d1===3&&d2===4?'min':d1===3&&d2===3?'dim':'aug';
+    const root=pretty(ns[0].name), suf=(s.seventh?(q==='maj'?'7':q==='min'?'m7':'?'):(q==='maj'?'':q==='min'?'m':q)), q2=s.harm?'maj':q;
+    return {notes:ns.map(x=>x.name),midis:ns.map(x=>x.midi),sym:root+suf,rom:roman(mode,s.deg,q2,s.seventh),q:q2,deg:s.deg,seventh:!!s.seventh,harm:!!s.harm}; }
+  /* ===== player: events [beat, kind, what, beats, vol, voice] kinds n note, c chord, x clap, k click ===== */
+  let CUR=null;
+  function halt(){ if(CUR){ CUR.stop(); CUR=null; } try{ T.play([],{}).stop(); }catch(e){} }
+  function go(evs,bpm,o){ o=o||{}; halt(); const c=ac(), sec=60/bpm, t0=c.currentTime+.12, m=c.createGain(); m.gain.value=1; m.connect(c.destination); const timers=[]; let end=0;
+    evs.forEach(e=>{ const b=e[0],k=e[1],w=e[2],d=e[3]||1,v=e[4],vo=e[5], t=t0+b*sec; end=Math.max(end,b+d);
+      if(k==='n') T.note(w,t,d*sec*.95,v||.22,m,vo||'piano'); else if(k==='c') T.chord(w,t,d*sec*.95,v||.2,m,vo||'organ'); else if(k==='x') T.clap(t,v||.5,m); else if(k==='k') T.click(t,!!w,m);
+      if(o.on) timers.push(setTimeout(()=>o.on(b,e),Math.max(0,(t-c.currentTime)*1000))); });
+    const h={dur:end*sec, stop(){ try{ m.gain.cancelScheduledValues(c.currentTime); m.gain.setValueAtTime(0,c.currentTime); }catch(e){} timers.forEach(clearTimeout); if(CUR===h) CUR=null; }};
+    timers.push(setTimeout(()=>{ if(CUR===h) CUR=null; if(o.end) o.end(); },Math.max(0,(t0+end*sec-c.currentTime)*1000)+90));
+    return CUR=h; }
+  const seqEv=(notes,bpm,per)=>notes.map((n,i)=>[i*(per||1),'n',n,per||1,.24,'piano']);
+  const $=id=>document.getElementById(id);
+  const lsRead=k=>{ try{ return localStorage.getItem(k); }catch(e){ return null; } };
+  document.addEventListener('tabshow',halt);
+  function scaleItems(tonic,mode){ return scaleOf(tonic,mode).map((x,i)=>{ const d=i%7+1, a=i<7?(MODES[mode].alt[d]||0):0; return {n:x.name,label:(a<0?'♭':a>0?'♯':'')+d,color:a?'#c8462b':undefined}; }); }
+  const chordBox=(c,i)=>'<span class="lbx" data-i="'+i+'"><b>'+c.rom+'</b><small>'+c.sym+'</small></span>';
+
+
+  /* modulation passage */
+  const PR=[['C',['C3','G3','C4','E4']],['F',['F3','A3','C4','F4']],['G',['G3','B3','D4','G4']],['C',['C3','G3','C4','E4']],['Am',['A2','E3','A3','C4']],['D7',['D3','A3','C4','F#4']],['G',['G2','D3','B3','G4']],['G',['G2','D3','B3','G4']]];
+  PR.forEach(x=>x[1].forEach(n=>T.midi(n)));
+  const prog=$('prog'); prog.innerHTML=PR.map((c,i)=>'<div><small>Bar '+(i+1)+'</small>'+c[0]+'</div>').join('');
+  $('pPlay').onclick=()=>{ const evs=[]; PR.forEach((c,i)=>{ evs.push([i*2,'c',c[1],1.9,.18,'organ']); }); go(evs,80,{on:b=>{ [...prog.children].forEach((d,i)=>d.classList.toggle('now',i===Math.floor(b/2))); },end:()=>[...prog.children].forEach(d=>d.classList.remove('now'))}); };
+  $('pStop').onclick=()=>{ halt(); [...prog.children].forEach(d=>d.classList.remove('now')); };
+  let okMod=false;
+  $('mChk').onclick=()=>{ const a=[[$('mpiv').value,'Bar 5','the pivot bar'],[$('mrc').value,'vi','its function in C'],[$('mrg').value,'ii','its function in the new key'],[$('mnk').value,'G major','the new key']]; const bad=a.filter(x=>x[0]!==x[1]).map(x=>x[2]); okMod=!bad.length&&($('ans-mod').value||'').trim().length>10; $('mMsg').className='msg '+(okMod?'good':'bad'); $('mMsg').textContent=okMod?'Correct. Am is vi in C major and ii in G major, and D7 confirms G.':(bad.length?'Check: '+bad.join(', ')+'. Name the chords of C major and of G major and look for one that appears in both.':'Now write a sentence about how you know the key changed.'); if(okMod) chime(); };
+  window.modDone=()=>okMod;
+  /* chromatic */
+  const PL={plain:[['Dm',['D2','A2','D3','F3']],['Gm',['G2','D3','G3','Bb3']],['A',['A2','E3','A3','C#4']],['Dm',['D2','A2','D3','F3']]],
+   nea:[['Dm',['D2','A2','D3','F3']],['N6',['G2','Bb3','Eb4','G3']],['A',['A2','E3','A3','C#4']],['Dm',['D2','A2','D3','F3']]],
+   ita:[['Dm',['D2','A2','D3','F3']],['It6',['Bb2','D4','G#4']],['A',['A2','E3','C#4','A4']],['Dm',['D2','A2','D3','F3']]]};
+  Object.values(PL).forEach(a=>a.forEach(c=>c[1].forEach(n=>T.midi(n))));
+  document.querySelectorAll('[data-pp]').forEach(b=>b.onclick=()=>{ const k=b.dataset.pp, evs=PL[k].map((c,i)=>[i*2,'c',c[1],1.9,.18,'organ']); $('pnow').textContent='Playing: i, '+({plain:'iv',nea:'N6',ita:'Italian sixth'})[k]+', V, i'; go(evs,70,{end:()=>{ $('pnow').textContent='Done. Play another to compare.'; }}); });
+  $('qStop').onclick=()=>halt();
+  const NN=['Eb','E','G','G#','Ab','Bb','B','D','F','C#'];
+  ['n1','n2','n3','nb','i1','i2','i3','ib'].forEach(id=>{ $(id).innerHTML='<option value="">?</option>'+NN.map(n=>'<option>'+n.replace('b','♭').replace('#','♯')+'</option>').join(''); });
+  let okSp=false; const nm=v=>v.replace('♭','b').replace('♯','#');
+  $('sChk').onclick=()=>{ const eq=(ids,ans)=>{ const g=ids.map(i=>nm($(i).value)).sort().join(); return g===ans.slice().sort().join(); };
+    const a=eq(['n1','n2','n3'],['Eb','G','Bb'])&&nm($('nb').value)==='G', b=eq(['i1','i2','i3'],['Bb','D','G#'])&&nm($('ib').value)==='Bb';
+    okSp=a&&b; $('sMsg').className='msg '+(okSp?'good':'bad'); $('sMsg').textContent=okSp?'Both chords are spelled correctly.':(a?'':'Check the Neapolitan sixth. ')+(b?'':'Check the Italian sixth. ')+'Start from the scale degree, then build the chord above the bass.'; if(okSp) chime(); };
+  window.spellDone=()=>okSp;
+
+})();
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300010-w33-l2", "title": "Lesson 2 \u00b7 Modulation and Chromatic Chords", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false, "selector": "textarea[data-save]"}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300010","tagged":"2026-12-14","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"},{"id":"mo2","state":"MO","label":"Missouri Learning Standards"},{"id":"mo3","state":"MO","label":"Missouri Learning Standards"}],"item":[{"fw":"tx","code":"117.209(c)(1)(B)","role":"teach"},{"fw":"al","code":"9","role":"practice"},{"fw":"mo","code":"MU:Pr4B.6b","role":"practice"},{"fw":"mo2","code":"MU:Pr4B.7b","role":"practice"}],"blocks":{"exercise-3-modulation":{"hash":"aa4ab181d5a1","tags":[{"fw":"tx","code":"117.209(c)(1)(B)","role":"teach"}]},"work-out-the-modulation":{"hash":"c26f4ce8ff1f","tags":[{"fw":"al","code":"9","role":"practice"},{"fw":"mo","code":"MU:Pr4B.6b","role":"practice"},{"fw":"mo2","code":"MU:Pr4B.7b","role":"practice"}]},"spell-the-chords-in-d-minor":{"hash":"0bb44332fc7b","tags":[{"fw":"tx","code":"117.209(c)(1)(B)","role":"practice"}]}}}</script>
+</body></html>

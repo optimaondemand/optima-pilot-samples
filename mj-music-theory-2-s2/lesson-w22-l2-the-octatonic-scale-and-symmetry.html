@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 2 · The Octatonic Scale and Symmetry</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.btn{font-size:16px}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+.msg{min-height:26px;font-weight:600;color:var(--navy);margin:8px 0;font-size:17px}.msg.bad{color:var(--no)}
+.fig img{max-height:420px;width:auto;max-width:100%;display:block;margin:0 auto}
+.stage{background:linear-gradient(135deg,#fff,#f1f3fb);border-radius:14px;padding:14px 16px;margin:10px 0}
+.tbl{width:100%;border-collapse:collapse;font-size:17px;margin:10px 0}
+.tbl th{background:var(--navy);color:#fff;text-align:left;padding:8px 12px}
+.tbl td{padding:8px 12px;border-bottom:1px solid var(--line)}
+.tbl tr:nth-child(even) td{background:#f4efe2}
+.chip{display:inline-block;font:600 17px/1 inherit;padding:8px 12px;border-radius:999px;border:2px solid var(--navy);background:#fff;color:var(--navy);margin:3px}
+.chip.r{border-color:var(--red);color:var(--red)}
+.fc{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;margin:10px 0}
+.fc .q{font-weight:700;color:var(--navy)}
+.fc input[type=text]{width:100%;margin:6px 0}
+.fc .back{display:none;background:var(--navy-l);border-radius:10px;padding:8px 12px;margin-top:8px;font-size:17px}
+.fc.open .back{display:block}
+.rowb{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+.rowb select,.rowb input[type=text]{font:600 17px/1.2 inherit;padding:8px;border-radius:8px;border:2px solid var(--line);background:#fff}
+.rowb input.ok,select.ok{border-color:var(--ok);background:var(--ok-l)}
+.rowb input.bad,select.bad{border-color:var(--no)}
+@media(max-width:760px){.rowb input[type=text]{width:96px}}
+.wr select,.sortrow select,.build select{font:600 17px/1.2 inherit;padding:8px;border-radius:8px;border:2px solid var(--line);background:#fff}
+.wr select.ok,.sortrow select.ok{border-color:var(--ok);background:var(--ok-l)}.wr select.bad,.sortrow select.bad{border-color:var(--no)}
+.steps{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:12px 0}
+.steps .n{background:#fff;border:2px solid var(--navy);border-radius:10px;padding:6px 10px;font-weight:700;font-size:20px;color:var(--navy);min-width:48px;text-align:center}
+.steps .s{font-weight:800;font-size:18px;padding:4px 9px;border-radius:999px}
+.steps .H{background:var(--red-l);color:var(--red);border:2px solid var(--red)}
+.steps .W{background:var(--navy-l);color:var(--navy);border:2px solid var(--navy)}
+.ringbox{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start}
+.ringbox svg{background:#fff;border:1.5px solid var(--line);border-radius:14px}
+.ringctl{flex:1;min-width:280px}
+.mv{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.mv button{font:700 17px/1 inherit;padding:10px 12px;border-radius:10px;border:2px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer;min-width:46px}
+.mv button.same{background:var(--ok);border-color:var(--ok);color:#fff}
+.mv button.diff{background:var(--navy-l)}
+.mv button.cur{outline:4px solid #f0a43a}
+.seg{display:inline-flex;border:2px solid var(--navy);border-radius:999px;overflow:hidden}
+.seg button{font:700 17px/1 inherit;padding:10px 16px;border:0;background:#fff;color:var(--navy);cursor:pointer}
+.seg button.on{background:var(--navy);color:#fff}
+.found li{font-size:17px;margin:3px 0}
+.found li.y{color:var(--ok);font-weight:700}
+.wr{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;margin:10px 0}
+.wr input[type=text]{width:84px;text-align:center}
+.wr .line{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+</style></head>
+<body data-lesson="mt2-w22-l2" data-hero="img/w22-hero-stravinsky.jpg" data-hero-credit="Photo: George Grantham Bain Collection, Igor Stravinsky, Library of Congress. Public domain, via Wikimedia Commons.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · M/J MUSIC THEORY 2</div><h1><a href="index.html" title="Back to the semester map">Lesson 2 · The Octatonic Scale and Symmetry</a></h1><div class="meta">Week 22 · Whole-Tone and Octatonic Collections · Lesson 2 of 3 · 10 points · about 45 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Eight Notes">
+<h2>Part 2 · The octatonic scale</h2><div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to build whole-tone and octatonic scales from any starting pitch.</li><li>I will be able to explain the symmetrical properties of these collections and why symmetry removes a single tonal center.</li><li>I will be able to name the chords hidden inside the octatonic scale.</li></ul></div><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Last time every step was the same size. This scale mixes two sizes, half step and whole step, in a steady back-and-forth. Listen to it from C and watch the labels.</div></div><p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p><p>The octatonic scale has eight notes built by alternating half steps and whole steps: H-W-H-W-H-W-H-W. (Some sources start with W-H instead; both are valid rotations of the same pattern.) It is also called the diminished scale in jazz because it fits over diminished seventh chords and altered dominant chords. Igor Stravinsky, Bartók, and many jazz improvisers have made heavy use of it.</p><div class="steps" aria-label="The octatonic scale on C, going up"><span class="n">C</span><span class="s HS">HS</span><span class="n">D♭</span><span class="s W">W</span><span class="n">E♭</span><span class="s HS">HS</span><span class="n">E</span><span class="s W">W</span><span class="n">F♯</span><span class="s HS">HS</span><span class="n">G</span><span class="s W">W</span><span class="n">A</span><span class="s HS">HS</span><span class="n">B♭</span><span class="s W">W</span><span class="n">C</span></div><p>Red HS = half step; navy W = whole step. The pattern H-W alternates all the way through all 8 notes. The scale shown goes up from C: C, D♭, E♭, E, F♯, G, A, B♭, C.</p><div id="stOct"></div><div class="btnrow"><button class="btn green" id="oHW">▶ Play H-W from C</button><button class="btn" id="oWH">▶ Play W-H from C</button></div><div class="key"><b class="k">TWO ROTATIONS</b>The W-H version from C is C, D, E♭, F, G♭, A♭, A, B. It starts with a whole step instead of a half step. Press both buttons. It is the same alternating pattern, started at a different place.</div><div class="act g"><span class="num">1</span><h3>Which one starts with a half step?</h3><div class="btnrow"><button class="btn" data-r="0">▶ Rotation 1</button><button class="btn" data-r="1">▶ Rotation 2</button></div><p>Press both buttons. Which rotation starts with a half step?</p><div class="choice" data-q="x3" data-label="Rotation that starts with a half step (hearing)" data-ans="Rotation 2" data-ok="Yes. Rotation 2 begins C to D♭, a half step. Rotation 1 begins C to D, a whole step." data-no="Listen to the first two notes of each. Which pair is closer together?"><button>Rotation 1</button><button>Rotation 2</button><button>Both start with a half step</button><button>Neither starts with a half step</button></div></div><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="Half step plus whole step is three half steps. Four of those pairs add up to twelve half steps, one full octave, and each pair gives two notes. That makes eight notes.">Why eight notes?</button><button data-a="Yes. The octatonic scale is the same scale jazz musicians call the diminished scale. Classical theory calls it the octatonic scale. Same pattern, different names.">Is the octatonic scale the same as the diminished scale?</button><button data-a="Eight notes must be spelled with only seven letter names, so one letter repeats. The sound does not change.">Why are some notes spelled with flats and others with sharps?</button></div><div class="ans"></div></details>
+<div class="next"><button class="btn">Continue to Chords Inside →</button></div>
+</section>
+<section class="tab" data-title="Chords Inside">
+<h2>The chords hidden in the scale</h2><p>The octatonic scale contains two diminished seventh chords and four dominant seventh chords, which is why it fits so naturally over those harmonies. In jazz the W-H version (starting with a whole step) is used over a diminished seventh chord, while the H-W version is used over an altered dominant chord.</p><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Every chord below is made only from notes of the C octatonic scale. Press a chord, then press the scale that fits over it.</div></div><table class="tbl"><tr><th>Kind of chord</th><th>Notes</th><th>Hear it</th></tr><tr><td><b>Cdim7</b> (diminished seventh)</td><td>C E♭ G♭ B𝄫</td><td><button class="btn ghost" data-ch="0">▶ Play</button></td></tr><tr><td><b>C♯dim7</b> (diminished seventh)</td><td>C♯ E G B♭</td><td><button class="btn ghost" data-ch="1">▶ Play</button></td></tr><tr><td><b>C7</b> (dominant seventh)</td><td>C E G B♭</td><td><button class="btn ghost" data-ch="2">▶ Play</button></td></tr><tr><td><b>E♭7</b> (dominant seventh)</td><td>E♭ G B♭ D♭</td><td><button class="btn ghost" data-ch="3">▶ Play</button></td></tr><tr><td><b>F♯7</b> (dominant seventh)</td><td>F♯ A♯ C♯ E</td><td><button class="btn ghost" data-ch="4">▶ Play</button></td></tr><tr><td><b>A7</b> (dominant seventh)</td><td>A C♯ E G</td><td><button class="btn ghost" data-ch="5">▶ Play</button></td></tr></table><div class="key"><b class="k">SPELLING NOTE</b>The scale spells some notes as flats, like D♭ and B♭. A chord may spell the same sounds as sharps, like C♯ and A♯. The pitches are identical. Cdim7 is spelled with a double flat on top (B𝄫, which sounds as A).</div><div class="act g"><span class="num">2</span><h3>Chord first, then scale</h3><p>Jazz players pair each chord with the scale that fits it. Press the chord, then its scale, and listen to how they match.</p><div class="btnrow"><button class="btn" id="pc1">▶ C7♭9 chord, then H-W scale</button><button class="btn" id="pc2">▶ Cdim7 chord, then W-H scale</button></div><p>Which rotation do jazz players use over a C7♭9 chord?</p><div class="choice" data-q="x4" data-label="Scale over a dominant 7 flat 9 chord" data-ans="The H-W rotation, starting with a half step" data-ok="Yes. C7♭9 is C, E, G, B♭ and D♭, and every one of those notes is in the H-W scale on C." data-no="C7♭9 has a D♭. Which rotation of the scale starts C, D♭?"><button>The W-H rotation, starting with a whole step</button><button>The H-W rotation, starting with a half step</button><button>A C major scale</button><button>A C natural minor scale</button></div></div><div class="act g"><span class="num">3</span><h3>Count them</h3><p>The C octatonic scale (H-W) has eight notes.</p><p>How many different diminished seventh chords can you build from the eight notes of one octatonic scale?</p><div class="choice" data-q="x5" data-label="Diminished sevenths in the octatonic scale" data-ans="2" data-ok="Yes: Cdim7 and C♯dim7. The two use all eight notes between them." data-no="Look at the first two rows of the chord table."><button>1</button><button>2</button><button>3</button><button>4</button></div></div><div class="key"><b class="k">KEY POINT</b>The octatonic scale is the same scale jazz musicians call the diminished scale. You will encounter it labeled both ways depending on whether you are studying classical post-tonal theory or jazz theory. Same pattern, different names.</div><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="A diminished seventh chord stacks minor thirds. Three minor thirds above C land on a note that is spelled B double flat, which sounds exactly like A. Spelling it B𝄫 keeps the chord a stack of thirds.">Why is the top note of Cdim7 written as B𝄫?</button></div><div class="ans"></div></details>
+<div class="next"><button class="btn">Continue to The Symmetry Ring →</button></div>
+</section>
+<section class="tab" data-title="The Symmetry Ring">
+<h2>Part 3 · Symmetry</h2><p>Both scales are symmetrical: they divide the octave into equal repeated units. Below, the twelve notes sit on a ring like a clock. Pick a collection, then move it up by some number of half steps. If the moved collection lands on exactly the same notes, it repeats at that interval. The octatonic scale repeats at every minor third (m3). Transpose the collection up three half steps and you get the same eight pitches in a different rotation. This means there are only three distinct octatonic collections, no matter what starting pitch you use.</p><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Your job: find every move that leaves the collection exactly where it was. Try all eleven moves on each collection. The page keeps track of what you find.</div></div><div class="act g" data-done="ringDone" data-obl-immersive="a symmetry ring: move the whole-tone and octatonic collections around the twelve notes and hear which moves land on the same notes"><span class="num">4</span><h3>The symmetry ring</h3><div class="rowb"><span class="seg" role="group" aria-label="Collection"><button id="cWT" class="on">Whole-tone</button><button id="cOC">Octatonic</button></span></div>
+<div class="ringbox"><svg id="ring" viewBox="0 0 300 300" width="300" height="300" role="img" aria-label="A ring of the twelve notes"></svg>
+<div class="ringctl"><p><b>Move the collection up by:</b></p><div class="mv" id="mv"></div><div class="msg" id="ringMsg" aria-live="polite">Press a number.</div>
+<div class="btnrow"><button class="btn green" id="ringPlay">▶ Hear it, then the moved copy</button></div>
+<p><b>Moves that left the notes unchanged:</b></p><ul class="found" id="found"></ul></div></div>
+<p>Navy dots are the collection on C. Red rings are the moved copy. A green button means the moved copy landed on the same notes.</p></div><div class="act g"><span class="num">5</span><h3>What I found</h3><p>Write one sentence for each collection: by which interval does it land on itself, and how many different versions of it exist?</p><textarea id="ans-found" data-save="found" data-label="By which interval each collection repeats, and how many different versions exist" placeholder="The whole-tone collection... The octatonic collection..."></textarea></div><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="Each number is a count of half steps. 2 is a whole step. 3 is a minor third. 6 is a tritone.">What do the numbers mean?</button><button data-a="Moving by 2 lands on the same notes. So moving by 0, 2, 4, 6, 8 or 10 gives the C collection and moving by 1, 3, 5, 7, 9 or 11 gives the C♯ collection.">Why do I only see two whole-tone collections?</button></div><div class="ans"></div></details>
+<div class="next"><button class="btn">Continue to Compare →</button></div>
+</section>
+<section class="tab" data-title="Compare">
+<h2>Two ways to divide the octave</h2><p>The comparison below shows exactly how each one slices the octave and why that eliminates a single tonal center. The whole-tone circle has 6 equal sectors (each a M2); the octatonic circle has 4 sectors (each a m3 grouping of 2-3 notes). In both cases the equal division means no single sector stands out as the tonal center.</p><p>In a major or minor scale, scale degree 7 (the leading tone) is a half step below the tonic. That half-step tension creates a gravitational pull toward the tonic. In the whole-tone scale, because every starting point is an equal distance from every other, that pull disappears. You can begin a phrase on any note and it will feel equally like home, or equally like not-home. The music hovers.</p><table class="tbl"><tr><th>Property</th><th>Whole-Tone</th><th>Octatonic</th></tr><tr><td>Number of pitches</td><td>6</td><td>8</td></tr><tr><td>Step pattern</td><td>W-W-W-W-W-W</td><td>H-W-H-W-H-W-H-W</td></tr><tr><td>Repeats at interval of</td><td>M2 (whole step)</td><td>m3 (minor third)</td></tr><tr><td>Distinct transpositions</td><td>2</td><td>3</td></tr><tr><td>Characteristic triad</td><td>augmented</td><td>diminished</td></tr><tr><td>Half steps present?</td><td>No</td><td>Yes (alternating)</td></tr><tr><td>Associated composers</td><td>Debussy, Ravel</td><td>Stravinsky, Bartók, jazz</td></tr></table><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Tap a card only after you have typed an answer. Say it in your own words first.</div></div><div class="act g"><span class="num">6</span><h3>Say it first</h3><div class="fc"><div class="q">Whole-tone scale, how many notes?</div><input type="text" id="fc1" data-save="fc1" data-label="Whole-tone scale, how many notes?" placeholder="Type your answer first"><button class="btn ghost" type="button" disabled>Show the answer</button><div class="back"><b>6</b>. Six notes. All a whole step apart. C-D-E-F♯-G♯-B♭-C.</div></div><div class="fc"><div class="q">Octatonic scale, what is the step pattern?</div><input type="text" id="fc2" data-save="fc2" data-label="Octatonic scale, what is the step pattern?" placeholder="Type your answer first"><button class="btn ghost" type="button" disabled>Show the answer</button><div class="back"><b>H-W-H-W-H-W-H-W</b>. Eight notes. Also called the diminished scale.</div></div><div class="fc"><div class="q">How many whole-tone transpositions exist?</div><input type="text" id="fc3" data-save="fc3" data-label="How many whole-tone transpositions exist?" placeholder="Type your answer first"><button class="btn ghost" type="button" disabled>Show the answer</button><div class="back"><b>2</b>. Only 2. Every pitch is in either the C whole-tone or the C♯ whole-tone collection.</div></div><div class="fc"><div class="q">What interval does the octatonic scale repeat at?</div><input type="text" id="fc4" data-save="fc4" data-label="What interval does the octatonic scale repeat at?" placeholder="Type your answer first"><button class="btn ghost" type="button" disabled>Show the answer</button><div class="back"><b>m3</b>. Minor third (m3). The same 8 notes repeat at each of 4 starting points, giving only 3 distinct octatonic collections.</div></div></div>
+<div class="next"><button class="btn">Continue to Write Your Scales →</button></div>
+</section>
+<section class="tab" data-title="Write Your Scales">
+<h2>Write two scales and label every step</h2><p>Write out one whole-tone scale starting on D and one octatonic scale starting on E (using the H-W-H-W pattern). Label each step W or H. Type each note name with # or b, then choose W or H for each step.</p><div class="act g" data-done="scalesDone"><span class="num">7</span><h3>Whole-tone scale starting on D</h3><div id="wD" class="wr"></div><div class="btnrow"><button class="btn green" id="cD">Check this scale</button><button class="btn ghost" id="hD">▶ Hear mine</button></div><div class="msg" id="mD" aria-live="polite"></div></div><div class="act g"><span class="num">8</span><h3>Octatonic scale starting on E (H-W-H-W)</h3><div id="wE" class="wr"></div><div class="btnrow"><button class="btn green" id="cE">Check this scale</button><button class="btn ghost" id="hE">▶ Hear mine</button></div><div class="msg" id="mE" aria-live="polite"></div></div><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="Either one. A♯ and B♭ are the same key. The page checks the sound, not the spelling.">Which spelling do I use?</button><button data-a="The whole-tone scale has 6 steps from D back up to the next D. The octatonic scale has 8 steps from E back up to the next E.">How many steps are there?</button></div><div class="ans"></div></details>
+<div class="next"><button class="btn">Continue to Graded Checks →</button></div>
+</section>
+<section class="tab" data-title="Graded Checks">
+<h2>Graded checks and turn in</h2><div class="act g"><span class="num">9</span><h3>Graded checks</h3><p>Think through each one before tapping an answer. Your first answer counts the most.</p><p>The step pattern of the octatonic scale is:</p><div class="choice" data-q="ck2" data-label="Check it 2" data-ans="H-W-H-W-H-W-H-W" data-ok="Yes. Half step, whole step, over and over." data-no="Look at the red and navy steps on the first tab."><button>W-H-W-H-W-H-W-H</button><button>H-W-H-W-H-W-H-W</button><button>W-W-H-W-W-W-H</button><button>H-H-W-H-H-W-H-H</button></div><p>The octatonic scale alternates:</p><div class="choice" data-q="q5" data-label="Step pattern of the octatonic scale" data-ans="H-W-H-W" data-ok="Yes: half step, whole step, over and over, eight notes in all." data-no="Look at the red H and navy W labels on the first tab."><button>W-W-H-W</button><button>H-W-H-W</button><button>W-H-W-H only at top</button><button>H-H-W-H</button></div><p>The octatonic scale is also called the:</p><div class="choice" data-q="q6" data-label="Other name for the octatonic scale" data-ans="diminished scale" data-ok="Yes. Jazz musicians call it the diminished scale." data-no="Think of the chords hidden inside it."><button>pentatonic scale</button><button>blues scale</button><button>chromatic scale</button><button>diminished scale</button></div><p>How many notes does an octatonic scale contain?</p><div class="choice" data-q="q7" data-label="Notes in an octatonic scale" data-ans="8" data-ok="Yes. Octa means eight." data-no="Count the notes in the first diagram before the C repeats."><button>6</button><button>10</button><button>7</button><button>8</button></div><p>The octatonic scale repeats identically when transposed by a (smallest interval):</p><div class="choice" data-q="q8" data-label="Smallest repeat interval of the octatonic scale" data-ans="minor 3rd" data-ok="Yes. Three half steps. In the ring, the first move that left the notes unchanged was 3." data-no="Use the symmetry ring. Which move first turned green?"><button>perfect 4th</button><button>major 2nd</button><button>minor 3rd</button><button>tritone</button></div><p>Which collection can have only two different versions on the keyboard?</p><div class="choice" data-q="x6" data-label="Collection with no half steps" data-ans="The whole-tone collection" data-ok="Yes. It repeats at every whole step, so only two versions exist. The octatonic has three." data-no="Use the symmetry ring and look at the found moves."><button>The octatonic collection</button><button>The whole-tone collection</button><button>The major scale</button><button>The chromatic scale</button></div><p>Which chord is a diminished seventh chord in the C octatonic scale?</p><div class="choice" data-q="x7" data-label="Spot the diminished seventh" data-ans="C E♭ G♭ B𝄫" data-ok="Yes. Every interval stacked is a minor third." data-no="A diminished seventh stacks minor thirds. Check the chord table."><button>C E G B♭</button><button>C E♭ G♭ B𝄫</button><button>C E G♯ B♭</button><button>C F G B♭</button></div></div><div class="act"><span class="num">10</span><h3>Before you turn in</h3><div class="checklist"><label><input type="checkbox"> I wrote the D whole-tone scale and the E octatonic scale and labeled every step.</label><label><input type="checkbox"> I found the moves that leave each collection unchanged.</label><label><input type="checkbox"> I answered every graded check.</label></div><p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p><p><label><b>Your name</b> <input type="text" data-save="name" placeholder="First and last name"></label></p>
+    <button class="btn green" id="pdfBtn">📄 Save my PDF</button></div><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Two ways to cut the octave into equal pieces. Neither one leans toward home.</div></div>
+
+</section>
+</main>
+<footer>M/J Music Theory 2 · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="theory.js"></script>
+<script src="deco.js"></script>
+<script>
+(function(){
+const P="mt2-w22-l2:";
+const $=id=>document.getElementById(id);
+const lsj=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(P+k));return v==null?d:v}catch(e){return d}};
+const sav=(k,v)=>localStorage.setItem(P+k,JSON.stringify(v));
+const pc=n=>n.replace(/-?\d$/,'');
+const NAMES=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+const FLATS=['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'];
+const pcOf=s=>{const m=/^([A-Ga-g])([#b\u266f\u266d]?)/.exec(s.trim());if(!m)return null;return ({C:0,D:2,E:4,F:5,G:7,A:9,B:11}[m[1].toUpperCase()]+({'#':1,'\u266f':1,'b':-1,'\u266d':-1,'':0}[m[2]])+12)%12;};
+const pretty=n=>n.replace(/\d+$/,'').replace('#','\u266f').replace(/^([A-G])b/,'$1\u266d');
+/* play ascending pitch classes from a start midi */
+function ascend(pcs,startMidi){const out=[];let m=startMidi;out.push(m);for(let i=1;i<pcs.length;i++){let d=((pcs[i]-pcs[i-1])%12+12)%12;if(d===0)d=12;m+=d;out.push(m);}return out;}
+function playMidis(ms,bpm,voice){return T.play(ms.map(m=>[T.name(m),1]),{bpm:bpm||110,voice:voice});}
+/* flip cards: type a guess first, then show the answer */
+document.querySelectorAll('.fc').forEach(c=>{const i=c.querySelector('input'),b=c.querySelector('button');
+  i.addEventListener('input',()=>{b.disabled=!i.value.trim();});b.disabled=!i.value.trim();
+  b.onclick=()=>{c.classList.add('open');};});
+document.addEventListener('tabshow',()=>{try{T.play([],{})}catch(e){}});
+
+
+const HW=['C4','Db4','Eb4','E4','F#4','G4','A4','Bb4','C5'],WH=['C4','D4','Eb4','F4','Gb4','Ab4','A4','B4','C5'];
+T.staff('#stOct',HW,{labels:['C','D♭','E♭','E','F♯','G','A','B♭','C']});
+$('oHW').onclick=()=>T.play(HW.map(n=>[n,1]),{bpm:104});$('oWH').onclick=()=>T.play(WH.map(n=>[n,1]),{bpm:104});
+document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>T.play((b.dataset.r==='0'?WH:HW).map(n=>[n,1]),{bpm:104}));
+const CH=[['C4','Eb4','Gb4','A4'],['C#4','E4','G4','Bb4'],['C4','E4','G4','Bb4'],['Eb4','G4','Bb4','Db5'],['F#4','A#4','C#5','E5'],['A3','C#4','E4','G4']];
+document.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>T.play([[CH[+b.dataset.ch],2]],{bpm:60,voice:'organ'}));
+const sq=(a)=>a.map(n=>[n,1]);
+$('pc1').onclick=()=>T.play([[['C3','C4','E4','G4','Bb4','Db5'],2.5]].concat(sq(HW)),{bpm:84,voice:'organ'});
+$('pc2').onclick=()=>T.play([[['C3','C4','Eb4','Gb4','A4'],2.5]].concat(sq(WH)),{bpm:84,voice:'organ'});
+/* symmetry ring */
+const SETS={wt:[0,2,4,6,8,10],oc:[0,1,3,4,6,7,9,10]},WANT={wt:[2,4,6,8,10],oc:[3,6,9]};
+let coll=lsj('coll','wt'),curMove=0,found=lsj('foundmoves',{wt:[],oc:[]});
+const ring=$('ring'),NS='http://www.w3.org/2000/svg';
+function mk(t,a,tx){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(tx!=null)e.textContent=tx;return e;}
+function pos(i,r){const a=(i/12)*2*Math.PI-Math.PI/2;return [150+r*Math.cos(a),150+r*Math.sin(a)];}
+function drawRing(){ring.innerHTML='';const base=SETS[coll],mv=base.map(x=>(x+curMove)%12);
+  ring.appendChild(mk('circle',{cx:150,cy:150,r:112,fill:'none',stroke:'#ddd5c4','stroke-width':2}));
+  for(let i=0;i<12;i++){const [x,y]=pos(i,112),[lx,ly]=pos(i,138);
+    if(mv.includes(i))ring.appendChild(mk('circle',{cx:x,cy:y,r:17,fill:'none',stroke:'#c8462b','stroke-width':4}));
+    ring.appendChild(mk('circle',{cx:x,cy:y,r:11,fill:base.includes(i)?'#14284b':'#fff',stroke:'#14284b','stroke-width':2}));
+    ring.appendChild(mk('text',{x:lx,y:ly+5,'text-anchor':'middle','font-size':16,'font-weight':700,fill:'#14284b'},pretty(NAMES[i])));}
+  ring.appendChild(mk('text',{x:150,y:156,'text-anchor':'middle','font-size':18,'font-weight':700,fill:'#5d5a52'},curMove?('up '+curMove):'start'));}
+function drawMv(){const box=$('mv');box.innerHTML='';for(let n=1;n<=11;n++){const b=document.createElement('button');b.textContent=n;b.setAttribute('aria-label','Move up '+n+' half steps');
+  const done=found[coll].includes(n),tried=(lsj('tried',{wt:[],oc:[]})[coll]).includes(n);b.className=(done?'same':tried?'diff':'')+(n===curMove?' cur':'');b.onclick=()=>move(n);box.appendChild(b);}}
+function same(n){const b=SETS[coll].slice().sort((a,c)=>a-c).join(),m=SETS[coll].map(x=>(x+n)%12).sort((a,c)=>a-c).join();return b===m;}
+function move(n){curMove=n;const tr=lsj('tried',{wt:[],oc:[]});if(!tr[coll].includes(n))tr[coll].push(n);sav('tried',tr);
+  const s=same(n);if(s&&!found[coll].includes(n)){found[coll].push(n);sav('foundmoves',found);}
+  const base=SETS[coll],mv=base.map(x=>(x+n)%12),shared=mv.filter(x=>base.includes(x)).length;
+  $('ringMsg').className='msg';$('ringMsg').textContent=s?('Moved up '+n+': the same '+base.length+' notes. It repeats at this interval.'):('Moved up '+n+': only '+shared+' of '+base.length+' notes are shared. Different collection.');
+  drawRing();drawMv();paintFound();T.play(ascend(base.concat([base[0]+12]),60).map(m=>[T.name(m),.5]).concat(ascend(mv.concat([mv[0]+12]),60+n).map(m=>[T.name(m),.5])),{bpm:140});}
+function paintFound(){const u=$('found');u.innerHTML='';[['wt','Whole-tone'],['oc','Octatonic']].forEach(([k,nm])=>{WANT[k].forEach(n=>{const l=document.createElement('li');const y=found[k].includes(n);l.className=y?'y':'';l.textContent=(y?'✓ ':'')+nm+': up '+n+(y?' (found)':'');if(y||coll===k)u.appendChild(l);});});}
+$('cWT').onclick=()=>{coll='wt';sav('coll',coll);curMove=0;$('cWT').className='on';$('cOC').className='';$('ringMsg').textContent='Press a number.';drawRing();drawMv();paintFound();};
+$('cOC').onclick=()=>{coll='oc';sav('coll',coll);curMove=0;$('cOC').className='on';$('cWT').className='';$('ringMsg').textContent='Press a number.';drawRing();drawMv();paintFound();};
+$('ringPlay').onclick=()=>move(curMove||2);
+if(coll==='oc'){$('cOC').className='on';$('cWT').className='';}
+drawRing();drawMv();paintFound();
+window.ringDone=()=>WANT.wt.every(n=>found.wt.includes(n))&&WANT.oc.every(n=>found.oc.includes(n));
+/* write scales */
+const WSC={D:{root:'D',pcs:[2,4,6,8,10,0,2],labels:'WWWWWW',n:6,midi:62},E:{root:'E',pcs:[4,5,7,8,10,11,1,2,4],labels:'HWHWHWHW',n:8,midi:64}};
+const okS={D:lsj('okD',false),E:lsj('okE',false)};
+function buildScale(key,box){const S=WSC[key],w=$(box);w.innerHTML='';const saved=lsj('sc'+key,{notes:[],lab:[]});
+  const d0=document.createElement('div');d0.className='line';d0.innerHTML='<b>Start:</b> <span class="chip r">'+S.root+'</span>';w.appendChild(document.createElement('div'));w.lastChild.innerHTML='<b>Note 1</b>';w.appendChild(d0);
+  for(let i=0;i<S.n;i++){const lab=document.createElement('b');lab.textContent='Step '+(i+1);const l=document.createElement('div');l.className='line';
+    const sel=document.createElement('select');sel.setAttribute('aria-label','Step '+(i+1)+' size');sel.innerHTML='<option value="">W or H?</option><option>W</option><option>H</option>';sel.value=saved.lab[i]||'';sel.onchange=()=>{saved.lab[i]=sel.value;sav('sc'+key,saved);okS[key]=false;sav('ok'+key,false);sel.className='';};
+    l.appendChild(sel);l.appendChild(document.createTextNode(' to note '+(i+2)+': '));
+    if(i<S.n-1){const inp=document.createElement('input');inp.type='text';inp.setAttribute('aria-label','Note '+(i+2));inp.value=saved.notes[i]||'';inp.oninput=()=>{saved.notes[i]=inp.value;sav('sc'+key,saved);okS[key]=false;sav('ok'+key,false);inp.className='';};l.appendChild(inp);}
+    else{const c=document.createElement('span');c.className='chip r';c.textContent=S.root+' (again, an octave higher)';l.appendChild(c);}
+    w.appendChild(lab);w.appendChild(l);}}
+buildScale('D','wD');buildScale('E','wE');
+function checkScale(key,box,msg){const S=WSC[key],w=$(box),ins=[...w.querySelectorAll('input')],sels=[...w.querySelectorAll('select')];let ok=true;
+  ins.forEach((x,i)=>{const g=pcOf(x.value)===S.pcs[i+1];x.className=g?'ok':'bad';if(!g)ok=false;});
+  sels.forEach((s,i)=>{const g=s.value===S.labels[i];s.className=g?'ok':'bad';if(!g)ok=false;});
+  okS[key]=ok;sav('ok'+key,ok);const m=$(msg);m.className=ok?'msg':'msg bad';m.textContent=ok?'Correct. Every note and every step label is right.':'Not yet. Red boxes are wrong. A whole step is two keys, a half step is one key.';if(ok)chime();}
+$('cD').onclick=()=>checkScale('D','wD','mD');$('cE').onclick=()=>checkScale('E','wE','mE');
+function hearMine(key,box){const S=WSC[key],ins=[...$(box).querySelectorAll('input')];const pcs=[pcOf(S.root)].concat(ins.map(x=>pcOf(x.value)));if(pcs.includes(null)){$(key==='D'?'mD':'mE').textContent='Fill in every note first.';return;}pcs.push(pcOf(S.root));T.play(ascend(pcs,S.midi).map(m=>[T.name(m),1]),{bpm:104});}
+$('hD').onclick=()=>hearMine('D','wD');$('hE').onclick=()=>hearMine('E','wE');
+window.scalesDone=()=>okS.D&&okS.E;
+const lstSt=()=>{const o={p:2};['D','E'].forEach(k=>{const S=WSC[k],ins=[...$('w'+k).querySelectorAll('input')];const pcs=[pcOf(S.root)].concat(ins.map(x=>pcOf(x.value)));pcs.push(pcOf(S.root));o[k]=pcs.includes(null)?0:pcs;});return o;};
+const lstBody=s=>'<p>Whole-tone on D: '+(s.D?s.D.map(x=>pretty(NAMES[x])).join(' '):'(not finished)')+'<br>Octatonic on E: '+(s.E?s.E.map(x=>pretty(NAMES[x])).join(' '):'(not finished)')+'</p>';
+const lstPlay=s=>{const q=[];['D','E'].forEach(k=>{if(s[k]){ascend(s[k],WSC[k].midi).forEach(m=>q.push([T.name(m),1]));q.push([null,1]);}});T.play(q,{bpm:104});};
+{const s=LISTEN.state();if(s&&s.p===2)LISTEN.panel('Scales a student wrote',lstBody(s),()=>lstPlay(s),()=>T.play([],{}));}
+{const b=$('pdfBtn');if(b&&!document.getElementById('lstLine'))b.insertAdjacentHTML('afterend','<p id="lstLine">Your PDF includes a link your teacher can use to hear your piece.</p>');}
+window.pdfExtra=()=>{const f=k=>{const s=lsj('sc'+k,{notes:[],lab:[]});return WSC[k].root+' '+s.notes.join(' ')+' | steps '+s.lab.join(' ');};return '<h3>My scales</h3><p>Whole-tone on D: '+f('D')+'<br>Octatonic on E: '+f('E')+'</p>'+LISTEN.link(lstSt(),'Hear my scales');};
+
+})();
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300010-w22-l2", "title": "Lesson 2 \u00b7 The Octatonic Scale and Symmetry", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false, "selector": "textarea[data-save]"}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300010","tagged":"2026-12-14","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"},{"id":"mo2","state":"MO","label":"Missouri Learning Standards"},{"id":"mo3","state":"MO","label":"Missouri Learning Standards"}],"item":[{"fw":"tx","code":"117.209(c)(1)(B)","role":"assess"}],"blocks":{"part-2-the-octatonic-scale":{"hash":"157a2eaa3f0f","tags":[{"fw":"tx","code":"117.209(c)(1)(B)","role":"teach"}]},"write-two-scales-and-label-every-step":{"hash":"55ccec357e9d","tags":[{"fw":"tx","code":"117.209(c)(1)(B)","role":"practice"}]},"whole-tone-scale-starting-on-d":{"hash":"98980379ec4d","tags":[{"fw":"tx","code":"117.209(c)(1)(B)","role":"assess"}]}}}</script>
+</body></html>

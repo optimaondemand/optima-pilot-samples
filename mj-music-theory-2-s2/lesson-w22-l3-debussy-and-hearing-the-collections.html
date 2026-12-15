@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 3 · Debussy and Hearing the Collections</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.btn{font-size:16px}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+.msg{min-height:26px;font-weight:600;color:var(--navy);margin:8px 0;font-size:17px}.msg.bad{color:var(--no)}
+.fig img{max-height:420px;width:auto;max-width:100%;display:block;margin:0 auto}
+.stage{background:linear-gradient(135deg,#fff,#f1f3fb);border-radius:14px;padding:14px 16px;margin:10px 0}
+.tbl{width:100%;border-collapse:collapse;font-size:17px;margin:10px 0}
+.tbl th{background:var(--navy);color:#fff;text-align:left;padding:8px 12px}
+.tbl td{padding:8px 12px;border-bottom:1px solid var(--line)}
+.tbl tr:nth-child(even) td{background:#f4efe2}
+.chip{display:inline-block;font:600 17px/1 inherit;padding:8px 12px;border-radius:999px;border:2px solid var(--navy);background:#fff;color:var(--navy);margin:3px}
+.chip.r{border-color:var(--red);color:var(--red)}
+.fc{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;margin:10px 0}
+.fc .q{font-weight:700;color:var(--navy)}
+.fc input[type=text]{width:100%;margin:6px 0}
+.fc .back{display:none;background:var(--navy-l);border-radius:10px;padding:8px 12px;margin-top:8px;font-size:17px}
+.fc.open .back{display:block}
+.rowb{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+.rowb select,.rowb input[type=text]{font:600 17px/1.2 inherit;padding:8px;border-radius:8px;border:2px solid var(--line);background:#fff}
+.rowb input.ok,select.ok{border-color:var(--ok);background:var(--ok-l)}
+.rowb input.bad,select.bad{border-color:var(--no)}
+@media(max-width:760px){.rowb input[type=text]{width:96px}}
+.wr select,.sortrow select,.build select{font:600 17px/1.2 inherit;padding:8px;border-radius:8px;border:2px solid var(--line);background:#fff}
+.wr select.ok,.sortrow select.ok{border-color:var(--ok);background:var(--ok-l)}.wr select.bad,.sortrow select.bad{border-color:var(--no)}
+.game{background:#24262c;color:#f2f2f2;border-radius:16px;padding:16px;margin:12px 0}
+.game .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:700;font-size:17px;color:#f0a43a}
+.game .dots{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.game .dots i{width:28px;height:28px;border-radius:50%;background:#3a3e48;display:grid;place-items:center;font-style:normal;font-size:16px;color:#c9ccd4}
+.game .dots i.ok{background:var(--ok);color:#fff}.game .dots i.late{background:#f0a43a;color:#1d1f24}.game .dots i.cur{outline:3px solid #fff}
+.game .q{font-size:20px;margin:10px 0}
+.game .opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.game .opts button{font:600 17px/1.3 inherit;font-family:inherit;padding:12px;border-radius:10px;border:2px solid #8a8f9c;background:#31343c;color:#f2f2f2;cursor:pointer;text-align:left}
+.game .opts button:hover{border-color:#f0a43a}.game .opts button.right{background:var(--ok);border-color:var(--ok)}.game .opts button.wrong{background:#8a2c1b;border-color:#c8462b}
+.game .fbk{min-height:26px;font-size:17px;margin:6px 0}
+.game .btn.ghost{color:#fff}
+.slide{width:100%;max-width:520px}
+.slidelab{display:flex;justify-content:space-between;max-width:520px;font-weight:700;color:var(--navy);font-size:17px}
+.sortrow{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0;align-items:center}
+.sortrow label{font-weight:700;font-size:18px;min-width:96px}
+@media(max-width:760px){.game .opts{grid-template-columns:1fr}}
+</style></head>
+<body data-lesson="mt2-w22-l3" data-hero="img/w22-hero-debussy.jpg" data-hero-credit="Photo: Atelier Nadar, Claude Debussy, between 1890 and 1910, Bibliothèque nationale de France (Gallica), via Wikimedia Commons. Public domain.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · M/J MUSIC THEORY 2</div><h1><a href="index.html" title="Back to the semester map">Lesson 3 · Debussy and Hearing the Collections</a></h1><div class="meta">Week 22 · Whole-Tone and Octatonic Collections · Lesson 3 of 3 · 10 points · about 45 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Impressionism">
+<h2>Part 4 · Impressionism</h2><div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to explain why Impressionist composers used the whole-tone scale.</li><li>I will be able to identify whole-tone or octatonic harmonies in a public domain Impressionist score.</li><li>I will be able to hear and name whole-tone and octatonic scales by ear.</li></ul></div><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Debussy wrote music that drifts like light on water. Today you will look at four measures of his score, hear what the page plays from them, and decide for yourself whether it floats.</div></div><p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p><p>Impressionism in music (roughly 1890 to 1920) borrowed the term from French painting. Composers in this style, especially Claude Debussy (1862 to 1918) and Maurice Ravel (1875 to 1937), were more interested in color and atmosphere than in harmonic drive. Rather than building a sense of motion toward a goal, they layered chords and scales for their sound quality alone.</p><p>The whole-tone scale suited this perfectly. Because it contains no perfect fourth, perfect fifth, or half step, it generates no functional dominant. Harmony built from the whole-tone scale cannot move in the standard V-I pattern. It simply exists, shimmering.</p><div class="key"><b class="k">JAZZ AND THE OCTATONIC</b>Jazz musicians named the octatonic the diminished scale because it fits directly over a diminished seventh chord. The chord tones C-E♭-G♭-B𝄫 (sounding A) are all inside the C octatonic collection. Improvisers also use the H-W rotation of the scale (starting with a half step) over an altered dominant seventh chord (7♯9, 7♭9, etc.). You will hear this sound in bebop and post-bop recordings throughout the mid-20th century.</div><div class="act"><span class="num">1</span><h3>Your name</h3><input type="text" data-save="name" placeholder="First and last name"></div><div class="act g"><span class="num">2</span><h3>Say it in a line</h3><p>In one sentence, why would a composer who wants "color and atmosphere" choose a scale with no half steps?</p><textarea id="ans-why" data-save="why" data-label="Why a composer who wants color and atmosphere would choose a scale with no half steps" placeholder="A scale with no half steps gives..."></textarea></div><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="Yes. The name came from French painting, and both arts cared more about atmosphere and color than about sharp outlines.">Is Impressionism named after painting?</button><button data-a="Some of his works are old enough to be in the public domain in the United States. Others, such as the Piano Concerto in G from 1932, are still protected.">Is Ravel in the public domain?</button></div><div class="ans"></div></details>
+<div class="next"><button class="btn">Continue to The Voiles Score →</button></div>
+</section>
+<section class="tab" data-title="The Voiles Score">
+<h2>Score activity: Debussy, Voiles (1910)</h2><p>Voiles is a piano prelude from Debussy's first book of Préludes. Much of it is built on the whole-tone scale. Below are its first four measures. Use the magnifying glass and look closely.</p><figure class="fig "><img src="img/w22-voiles-mm1-4.png" alt="The first four measures of Debussy Voiles for piano. The top staff has pairs of notes stacked together with sharps and flats. The bottom staff has a rest in every measure." loading="lazy" data-zoom="2.4"><figcaption>Debussy, Voiles (Préludes, Book 1), measures 1 to 4. Move the magnifying glass over the notes.<span class="cr">Image: Hyacinth, from Debussy, Voiles, 1910, via Wikimedia Commons. Public domain. <a href="https://commons.wikimedia.org/wiki/File:Debussy_Voiles,_Preludes,_Book_I,_no._2,_mm._1-4.png" target="_blank" rel="noopener">Source</a></span></figcaption></figure><div class="btnrow"><button class="btn green" id="vPlay">▶ Hear these four measures (played by the page)</button><button class="btn ghost" id="vStop">■ Stop</button></div><p class="ainote">The page plays the notes of these measures with its own piano sound. It is not a recording of a performance. It plays a little faster than Debussy's marking.</p><div class="act g"><span class="num">3</span><h3>Look closely</h3><p>Use only what you can see in the picture.</p><p>What does the bottom staff (the one with the bass clef) hold in these four measures?</p><div class="choice" data-q="v1" data-label="What the bottom staff holds" data-ans="Rests only" data-ok="Yes. Every measure on the bottom staff is a whole-measure rest." data-no="Look at the lower staff in each of the four measures."><button>Rests only</button><button>A running bass line</button><button>Long held chords</button><button>The same notes as the top staff</button></div><p>In measure 1, how many notes are stacked together in the first beamed group of the top staff?</p><div class="choice" data-q="v2" data-label="Notes stacked in the first figure" data-ans="Two" data-ok="Yes. The notes are stacked in pairs, and each pair is a major third, two whole steps apart." data-no="Zoom in on the first group after the rest. Count the note heads on one stem."><button>One</button><button>Three</button><button>Two</button><button>Four</button></div></div><h3>Step 1: Which collection?</h3><p>These six pitch names appear in measures 1 to 4. For each one, choose whether it belongs to the C whole-tone collection (C, D, E, F♯, G♯, B♭) or the C♯ whole-tone collection (C♯, D♯, F, G, A, B).</p><div class="act g" data-done="sortDone"><span class="num">4</span><h3>Sort the pitches</h3><div id="sortbox"></div><div class="btnrow"><button class="btn green" id="sortChk">Check my sorting</button></div><div class="msg" id="sortMsg" aria-live="polite"></div></div><h3>Step 2: A place where the color stays</h3><div class="act g"><span class="num">5</span><h3>Find the same color</h3><p>Find a passage where the harmony stays on one chord or color for several beats without moving to a functional progression. Note the measure number and describe what you see.</p><textarea id="ans-color" data-save="color" data-label="A passage where the color stays, with the measure number" placeholder="In measure ... I see..."></textarea></div><h3>Step 3: The other collection</h3><div class="act g" data-done="csDone"><span class="num">6</span><h3>Write the C♯ collection</h3><p>Write the whole-tone collection starting on C♯. Type six note names. Then decide whether any note in measures 1 to 4 uses the C♯ collection instead of the C collection.</p><div class="sortrow"><span class="chip r">C♯</span><input type="text" class="cs" aria-label="Note 2"><input type="text" class="cs" aria-label="Note 3"><input type="text" class="cs" aria-label="Note 4"><input type="text" class="cs" aria-label="Note 5"><input type="text" class="cs" aria-label="Note 6"></div><div class="btnrow"><button class="btn green" id="csChk">Check my scale</button></div><div class="msg" id="csMsg" aria-live="polite"></div><textarea id="ans-cs" data-save="cs" data-label="Does any note in measures 1 to 4 use the C sharp collection instead of the C collection" placeholder="In measures 1 to 4, ... because..."></textarea></div><div class="key"><b class="k">COPYRIGHT NOTE</b>Debussy died in 1918, so his music is in the public domain. Ravel died in 1937. Some of his works are old enough to be in the public domain in the United States, but works published in 1931 or later, such as the Piano Concerto in G (1932), are still protected there. Scores on IMSLP carry their own notices; check each one before you use it.</div><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="Debussy often moved a chord shape up and down without resolving it. Here each pair is a major third, and every note stays inside one whole-tone collection.">Why are the notes stacked in pairs?</button><button data-a="Notes are spelled to suit the music on the page. A♯ and B♭ are the same key on the piano, so both belong to the same whole-tone collection.">Why is there a flat in the picture if the scale uses sharps?</button></div><div class="ans"></div></details>
+<div class="next"><button class="btn">Continue to Texture Without Gravity →</button></div>
+</section>
+<section class="tab" data-title="Texture Without Gravity">
+<h2>Texture Without Gravity: Impressionism and Post-Tonal Collections</h2><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Press play, then answer in your own words. There is no right answer, but point to a real moment you can hear or see.</div></div><div class="btnrow"><button class="btn green" id="vPlay2">▶ Hear the Voiles measures again</button></div><div class="act g"><span class="num">7</span><h3>Does it float?</h3><p><b>Does the music feel like it is moving toward a goal, or does it feel more like floating?</b> Where does it sit?</p><div class="slidelab"><span>Moving toward a goal</span><span>Floating</span></div><input class="slide" type="range" min="0" max="10" step="1" id="ans-float" data-save="float" data-label="Where the music sits: 0 moving toward a goal, 10 floating"><p>Describe the feeling. Does the music move toward a goal, or does it feel like floating? Point to one specific moment (a progression, a scale passage, or a shift in texture) where you feel that pull, or the absence of it.</p><textarea id="ans-feel" data-save="feel" data-label="Does it move toward a goal or float, and one specific moment" placeholder="I hear... In measure... "></textarea></div><div class="act g"><span class="num">8</span><h3>Why Debussy did it</h3><p>Explain the choice. Why do you think Debussy avoided the dominant-tonic tension that most Western music relied on? What was he trying to create instead?</p><textarea id="ans-debussy" data-save="debussy" data-label="Why Debussy avoided the dominant-tonic tension and what he created instead" placeholder="I think Debussy wanted..."></textarea></div><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="It helps to know that the dominant chord normally leads to the tonic. The whole-tone scale has no perfect fifth, so that normal pull is missing.">Do I need to know the dominant chord?</button><button data-a="A few sentences for each box. Be specific.">How long should I write?</button></div><div class="ans"></div></details>
+<div class="next"><button class="btn">Continue to Hear and Name →</button></div>
+</section>
+<section class="tab" data-title="Hear and Name">
+<h2>Hear and name the scale</h2><p>The page plays a scale from a different starting note each time. Choose its name. Complete 20 questions. Aim for 80 percent or better, which is 16 correct on the first try.</p><div class="act g" data-done="drillDone"><span class="num">9</span><h3>Scale ear drill</h3><div class="game">
+<div class="top"><span id="dRound">Question 1 of 20</span><span id="dScore">Right on the first try: 0</span></div>
+<div class="dots" id="dDots"></div>
+<div class="q" id="dQ">Press play and listen.</div>
+<div class="btnrow"><button class="btn green" id="dPlay">▶ Play the scale</button><button class="btn ghost" id="dStop">■ Stop</button></div>
+<div class="opts" id="dOpts"></div><div class="fbk" id="dFb" aria-live="polite"></div>
+<div class="btnrow"><button class="btn ghost" id="dNext" disabled>Next question →</button></div></div>
+<div class="key" id="dSum" hidden></div></div><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="Listen for half steps. The whole-tone scale has none. The octatonic scale has a half step every other step, so it sounds like a zigzag.">How do I tell octatonic from whole-tone?</button><button data-a="Press Try another round at the end. The notes are different each time.">What if I miss many?</button></div><div class="ans"></div></details>
+<div class="next"><button class="btn">Continue to Graded Checks →</button></div>
+</section>
+<section class="tab" data-title="Graded Checks">
+<h2>Graded checks</h2><div class="act g"><span class="num">10</span><h3>Graded checks</h3><p>Your first answer counts the most.</p><p>Which composer is most associated with using whole-tone scales to create coloristic, non-functional harmony?</p><div class="choice" data-q="q9" data-label="Composer of whole-tone color" data-ans="Debussy" data-ok="Yes. Debussy used the whole-tone scale to make harmony that shimmers." data-no="Think of the composer whose Voiles you looked at today."><button>Beethoven</button><button>Wagner</button><button>Debussy</button><button>Brahms</button></div><p>True or False: Both the whole-tone and octatonic scales have a unique leading tone that creates a strong pull to a tonal center.</p><div class="choice" data-q="q10" data-label="Leading tone in the two collections" data-ans="False" data-ok="Yes. The symmetry means no note stands out as home, so no leading tone pulls to it." data-no="Use the symmetry ring: every note looks the same from the inside."><button>True</button><button>False</button></div><p>Press each button. Which pattern is octatonic?</p><div class="btnrow"><button class="btn" data-pt="0">▶ Pattern 1</button><button class="btn" data-pt="1">▶ Pattern 2</button><button class="btn" data-pt="2">▶ Pattern 3</button></div><div class="choice" data-q="y1" data-label="Which pattern is octatonic (hearing)" data-ans="Pattern 2" data-ok="Yes. Pattern 2 zigzags: half step, whole step, over and over." data-no="The octatonic scale alternates two step sizes. Which pattern does that?"><button>Pattern 1</button><button>Pattern 2</button><button>Pattern 3</button><button>None of them</button></div><p>Measures 1 to 4 of Voiles use the notes C, D, E, F♯, G♯ and B♭. What do those notes make?</p><div class="choice" data-q="y2" data-label="Name that collection from the Voiles pitches" data-ans="A whole-tone scale" data-ok="Yes. Six notes, all a whole step apart, make the C whole-tone scale." data-no="Check each neighbor. Is there any half step among the six notes?"><button>An octatonic scale</button><button>A major scale</button><button>A whole-tone scale</button><button>A blues scale</button></div></div>
+<div class="next"><button class="btn">Continue to Look Back and Turn In →</button></div>
+</section>
+<section class="tab" data-title="Look Back and Turn In">
+<h2>Look back at your first instinct</h2><p>What do you expect music to feel like when harmony avoids the familiar dominant-to-tonic pull? Here is what you wrote at the start:</p><div class="key" id="firstGuess"><b class="k">MY FIRST INSTINCT</b><span></span></div><textarea id="ans-firstmem" data-save="firstmem" data-label="My first answer, written from memory" placeholder="At the start I thought..." style="display:none"></textarea><div class="act g"><span class="num">11</span><h3>Now that I have built and analyzed both</h3><h3>What makes a piece feel harmonically weightless?</h3><p>Now that you have built and analyzed whole-tone and octatonic scales, what makes a piece feel harmonically "weightless"? Revise your opening answer.</p><textarea id="ans-revise" data-save="revise" data-label="My revised answer: what makes a piece feel harmonically weightless" placeholder="Now I think..."></textarea><h3>Symmetrical</h3><p>In your own words, what does "symmetrical" mean for a scale, and why does symmetry eliminate the sense of a tonal center? (1-2 sentences.)</p><textarea id="ans-sym" data-save="sym" data-label="What symmetrical means for a scale and why it removes the sense of a tonal center" placeholder="A symmetrical scale..."></textarea><p>How confident are you constructing a whole-tone scale from any starting pitch?</p><select data-save="conf2" data-label="Confidence now: whole-tone scale (1 to 5)"><option value="">Choose 1 to 5</option><option>1 · not yet</option><option>2</option><option>3</option><option>4</option><option>5 · I can do it on my own</option></select><p>How confident are you constructing an octatonic scale from any starting pitch?</p><select data-save="conf3" data-label="Confidence now: octatonic scale (1 to 5)"><option value="">Choose 1 to 5</option><option>1 · not yet</option><option>2</option><option>3</option><option>4</option><option>5 · I can do it on my own</option></select><h3>Precision</h3><p>This lesson practiced <b>precision</b> (exact step patterns matter). Name one other field where a precise sequence or pattern produces a completely different result if even one step is wrong.</p><textarea id="ans-prec" data-save="prec" data-label="Another field where one wrong step in a precise pattern changes the result" placeholder="In... if one step is wrong..."></textarea></div><div class="key"><b class="k">WORTH KNOWING · AI AND HEARING SYMMETRICAL SCALES</b>An AI tool can generate a whole-tone or octatonic scale correctly as soon as you ask for one. It cannot explain, in a way that trains your own ear, why a passage built from one of these collections sounds symmetrical or floating to a listener. Hearing that quality, not just naming the scale, is what this lesson is asking you to practice.</div><div class="key"><b class="k">THE ONE THING TO REMEMBER</b>The whole-tone scale (6 notes, all whole steps, only 2 transpositions) and the octatonic scale (8 notes, H-W alternating, 3 transpositions) are both symmetrical: they divide the octave into equal repeated units. That symmetry means no single pitch functions as an inevitable tonic and no dominant-to-tonic pull exists. The whole-tone scale generates augmented triads and a floating, coloristic sound; the octatonic scale generates diminished seventh chords and a dense, angular sound. Debussy favored the whole-tone; Stravinsky, Bartók, and jazz musicians favored the octatonic.</div><div class="act"><span class="num">12</span><h3>Before you turn in</h3><div class="checklist"><label><input type="checkbox"> I sorted the Voiles pitches and wrote the C♯ collection.</label><label><input type="checkbox"> I wrote my answers to both discussion questions.</label><label><input type="checkbox"> I finished the 20-question scale drill.</label><label><input type="checkbox"> I answered every graded check.</label></div><p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p><button class="btn green" id="pdfBtn">📄 Save my PDF</button></div><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>A pull is only a pull when something leans. Today you heard music with nothing to lean on.</div></div>
+
+</section>
+</main>
+<footer>M/J Music Theory 2 · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="theory.js"></script>
+<script src="deco.js"></script>
+<script>
+(function(){
+const P="mt2-w22-l3:";
+const $=id=>document.getElementById(id);
+const lsj=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(P+k));return v==null?d:v}catch(e){return d}};
+const sav=(k,v)=>localStorage.setItem(P+k,JSON.stringify(v));
+const pc=n=>n.replace(/-?\d$/,'');
+const NAMES=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+const FLATS=['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'];
+const pcOf=s=>{const m=/^([A-Ga-g])([#b\u266f\u266d]?)/.exec(s.trim());if(!m)return null;return ({C:0,D:2,E:4,F:5,G:7,A:9,B:11}[m[1].toUpperCase()]+({'#':1,'\u266f':1,'b':-1,'\u266d':-1,'':0}[m[2]])+12)%12;};
+const pretty=n=>n.replace(/\d+$/,'').replace('#','\u266f').replace(/^([A-G])b/,'$1\u266d');
+/* play ascending pitch classes from a start midi */
+function ascend(pcs,startMidi){const out=[];let m=startMidi;out.push(m);for(let i=1;i<pcs.length;i++){let d=((pcs[i]-pcs[i-1])%12+12)%12;if(d===0)d=12;m+=d;out.push(m);}return out;}
+function playMidis(ms,bpm,voice){return T.play(ms.map(m=>[T.name(m),1]),{bpm:bpm||110,voice:voice});}
+/* flip cards: type a guess first, then show the answer */
+document.querySelectorAll('.fc').forEach(c=>{const i=c.querySelector('input'),b=c.querySelector('button');
+  i.addEventListener('input',()=>{b.disabled=!i.value.trim();});b.disabled=!i.value.trim();
+  b.onclick=()=>{c.classList.add('open');};});
+document.addEventListener('tabshow',()=>{try{T.play([],{})}catch(e){}});
+
+
+const fg=localStorage.getItem('mt2-w22-l1:instinct');document.querySelector('#firstGuess span').textContent=fg&&fg.trim()?fg:'(Nothing saved on this device. Write your first answer from memory in the box below.)';{const fm=$('ans-firstmem');if(fm){if(fg&&fg.trim())fm.remove();else fm.style.display='';}}
+/* Voiles mm 1-4, notes read from the score (right hand dyads); beats are in the score's own proportions */
+const V=[[null,1],[['E5','G#5'],.625],[['D5','F#5'],.125],[['C5','E5'],.125],[['A#4','D5'],.125],[['G#4','C5'],.875],[['G#5','C6'],.125],[['F#5','A#5'],1],[null,1],[['E5','G#5'],.625],[['D5','F#5'],.125],[['C5','E5'],.125],[['A#4','D5'],.125],[['G#4','C5'],1.25],[['F#4','A#4'],.25],[['E4','G#4'],.25],[['D4','F#4'],.25]];
+const vp=()=>T.play(V,{bpm:30,vol:.2});
+$('vPlay').onclick=vp;$('vStop').onclick=()=>T.play([],{});$('vPlay2').onclick=vp;
+/* sort the pitches */
+const PL=[['E',4],['G♯',8],['D',2],['F♯',6],['C',0],['B♭',10]];const WTC=[0,2,4,6,8,10];
+let okSort=lsj('sortok',false);const sb=$('sortbox');
+PL.forEach((x,i)=>{const d=document.createElement('div');d.className='sortrow';d.innerHTML='<label>'+x[0]+'</label>';const s=document.createElement('select');s.setAttribute('aria-label','Collection for '+x[0]);s.innerHTML='<option value="">Choose</option><option value="C">C collection</option><option value="Cs">C♯ collection</option>';s.value=lsj('sort'+i,'');s.onchange=()=>{sav('sort'+i,s.value);okSort=false;sav('sortok',false);s.className='';};d.appendChild(s);sb.appendChild(d);});
+$('sortChk').onclick=()=>{let ok=true;[...sb.querySelectorAll('select')].forEach((s,i)=>{const want=WTC.includes(PL[i][1])?'C':'Cs';const g=s.value===want;s.className=g?'ok':'bad';if(!g)ok=false;});okSort=ok;sav('sortok',ok);$('sortMsg').className=ok?'msg':'msg bad';$('sortMsg').textContent=ok?'Yes. All six belong to the C collection.':'Not yet. Compare each name with the two lists above.';if(ok)chime();};
+window.sortDone=()=>okSort;
+let okCs=lsj('csok',false);
+$('csChk').onclick=()=>{const ins=[...document.querySelectorAll('input.cs')];let ok=true;const want=[3,5,7,9,11];ins.forEach((x,i)=>{const g=pcOf(x.value)===want[i];x.classList.remove('ok','bad');x.classList.add(g?'ok':'bad');if(!g)ok=false;});okCs=ok;sav('csok',ok);$('csMsg').className=ok?'msg':'msg bad';$('csMsg').textContent=ok?'Correct: C♯, D♯, F, G, A, B. None of these six pitch names appear in measures 1 to 4, which is why the passage sits in the C collection.':'Not yet. Go up by whole steps (two keys) from C♯.';if(ok)chime();};
+document.querySelectorAll('input.cs').forEach((x,i)=>{x.value=lsj('cs'+i,'');x.oninput=()=>{sav('cs'+i,x.value);okCs=false;sav('csok',false);x.classList.remove('ok','bad');};});
+window.csDone=()=>okCs&&($('ans-cs').value.trim().length>0);
+/* drill */
+const TY={maj:{n:'Major scale',p:[0,2,4,5,7,9,11,12]},min:{n:'Natural minor scale',p:[0,2,3,5,7,8,10,12]},wt:{n:'Whole-tone scale',p:[0,2,4,6,8,10,12]},oc:{n:'Octatonic (diminished) scale',p:[0,1,3,4,6,7,9,10,12]}};
+const ORDER=['maj','min','wt','oc'];
+function gen(){const l=[];['wt','wt','wt','wt','wt','wt','oc','oc','oc','oc','oc','oc','maj','maj','maj','maj','min','min','min','min'].forEach(t=>l.push({t:t,r:55+Math.floor(Math.random()*12),res:null}));for(let i=l.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[l[i],l[j]]=[l[j],l[i]];}return l;}
+let D=lsj('drill',null);if(!D){D=gen();sav('drill',D);}
+let cur=D.findIndex(x=>!x.res);if(cur<0)cur=D.length-1;let tried=false;
+const dots=$('dDots');D.forEach((x,i)=>{const d=document.createElement('i');d.textContent=i+1;dots.appendChild(d);});
+function paintD(){[...dots.children].forEach((d,i)=>{d.className=(D[i].res==='first'?'ok':D[i].res==='later'?'late':'')+(i===cur?' cur':'');});const f=D.filter(x=>x.res==='first').length;$('dScore').textContent='Right on the first try: '+f;$('dRound').textContent='Question '+(cur+1)+' of 20';}
+function loadD(){const q=D[cur];tried=false;$('dFb').textContent='';$('dNext').disabled=!q.res;$('dQ').textContent='What kind of scale is this?';const o=$('dOpts');o.innerHTML='';
+  ORDER.forEach(k=>{const b=document.createElement('button');b.textContent=TY[k].n;b.onclick=()=>{if(k===q.t){b.classList.add('right');if(!q.res)q.res=tried?'later':'first';sav('drill',D);$('dFb').textContent='Yes: '+TY[k].n+'.';$('dNext').disabled=false;chime();finishD();}else{tried=true;b.classList.add('wrong');$('dFb').textContent='Not that one. Press play again and listen for half steps.';}paintD();};o.appendChild(b);});
+  if(q.res){[...o.children].find(x=>x.textContent===TY[q.t].n).classList.add('right');$('dFb').textContent='Done: '+TY[q.t].n+'.';}paintD();}
+$('dPlay').onclick=()=>{const q=D[cur];T.play(q.p||TY[q.t].p.map(x=>[T.name(q.r+x),1]),{bpm:112});};
+$('dStop').onclick=()=>T.play([],{});
+$('dNext').onclick=()=>{T.play([],{});if(cur<D.length-1){cur++;loadD();}};
+function finishD(){if(D.every(x=>x.res)){const f=D.filter(x=>x.res==='first').length;sav('finished',true);const s=$('dSum');s.hidden=false;s.innerHTML='<b class="k">DONE</b>You named '+f+' of 20 on the first try ('+Math.round(f*5)+' percent). '+(f>=16?'That reaches the 80 percent goal.':'The goal is 16. Press Try another round to practice with new scales.')+' <button class="btn ghost" id="dAgain">Try another round</button>';$('dAgain').onclick=()=>{D=gen();sav('drill',D);cur=0;s.hidden=true;dots.innerHTML='';D.forEach((x,i)=>{const d=document.createElement('i');d.textContent=i+1;dots.appendChild(d);});loadD();};}}
+loadD();finishD();
+window.drillDone=()=>lsj('finished',false);
+/* hearing item */
+const PT=[['C4','D4','E4','F#4','G#4','A#4','C5'],['C4','Db4','Eb4','E4','F#4','G4','A4','Bb4','C5'],['C4','D4','Eb4','F4','G4','A4','Bb4','C5']];
+document.querySelectorAll('[data-pt]').forEach(b=>b.onclick=()=>T.play(PT[+b.dataset.pt].map(n=>[n,1]),{bpm:110}));
+window.pdfExtra=()=>{const f=D.filter(x=>x.res==='first').length;return '<h3>Scale ear drill</h3><p>First-try correct in my latest round: '+f+' of 20.</p>';};
+
+})();
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300010-w22-l3", "title": "Lesson 3 \u00b7 Debussy and Hearing the Collections", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false, "selector": "textarea[data-save]"}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300010","tagged":"2026-12-14","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"},{"id":"mo2","state":"MO","label":"Missouri Learning Standards"},{"id":"mo3","state":"MO","label":"Missouri Learning Standards"}],"item":[{"fw":"fl","code":"MU.68.H.1.5","role":"teach"},{"fw":"al","code":"9","role":"practice"},{"fw":"mo","code":"MU:Pr4B.6b","role":"practice"},{"fw":"mo2","code":"MU:Pr4B.7b","role":"practice"},{"fw":"fl","code":"MU.68.O.3.1","role":"practice"},{"fw":"al","code":"17","role":"practice"},{"fw":"ar","code":"RE.8","role":"practice"},{"fw":"mo","code":"MU:Re8A.6a","role":"practice"},{"fw":"tx","code":"117.209(c)(1)(B)","role":"assess"}],"blocks":{"part-4-impressionism":{"hash":"ea7844f6c886","tags":[{"fw":"fl","code":"MU.68.H.1.5","role":"teach"}]},"look-closely":{"hash":"b6ab2eecbb1c","tags":[{"fw":"al","code":"9","role":"practice"},{"fw":"mo","code":"MU:Pr4B.6b","role":"practice"},{"fw":"mo2","code":"MU:Pr4B.7b","role":"practice"}]},"does-it-float":{"hash":"01262c50061f","tags":[{"fw":"fl","code":"MU.68.O.3.1","role":"practice"}]},"why-debussy-did-it":{"hash":"dc097e6a53c1","tags":[{"fw":"al","code":"17","role":"practice"},{"fw":"ar","code":"RE.8","role":"practice"},{"fw":"mo","code":"MU:Re8A.6a","role":"practice"}]},"scale-ear-drill":{"hash":"c78d60460649","tags":[{"fw":"tx","code":"117.209(c)(1)(B)","role":"assess"}]}}}</script>
+</body></html>

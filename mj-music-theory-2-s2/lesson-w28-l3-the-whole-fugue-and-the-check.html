@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 3 · The Whole Fugue and the Check</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.btn{font-size:16px}
+.stwrap,.t-staffwrap{max-width:100%;overflow-x:auto}
+.abpair>div,.modes>div,.sch>div{min-width:0}
+select{max-width:100%}
+.opt-grid>div,.cset>div,.chrow>div{min-width:0}
+table.tb,table.chart,table.tbl{display:block;overflow-x:auto;max-width:100%}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+.msg{min-height:28px;font-weight:600;color:var(--navy);margin:8px 0}.msg.bad{color:var(--no)}
+.res{background:var(--navy-l);border-radius:10px;padding:10px 14px;margin:8px 0;font-size:17px;min-height:26px}
+table.tb{border-collapse:collapse;width:100%;margin:8px 0}
+table.tb th,table.tb td{border:1.5px solid var(--line);padding:6px 8px;text-align:left;font-size:16px;vertical-align:middle}
+table.tb th{background:var(--navy-l);color:var(--navy)}
+select,input[type=number]{font:inherit;font-size:17px;padding:6px 8px;border-radius:8px;border:2px solid var(--line)}
+select.good{border-color:var(--ok)}select.bad{border-color:var(--no)}
+.lbl{font-weight:600;display:block;margin-bottom:4px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:10px 0}
+
+.map{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px;margin:10px 0;overflow-x:auto}
+.mapin{min-width:860px;position:relative}
+.mrow{display:grid;grid-template-columns:110px 1fr;align-items:center;margin:4px 0}
+.mrow b{font-size:16px;color:var(--navy)}
+.mtr{position:relative;height:38px;background:repeating-linear-gradient(90deg,#fbf8f1 0,#fbf8f1 calc(100%/31 - 1px),#e5dfcf calc(100%/31 - 1px),#e5dfcf calc(100%/31));border-radius:6px}
+.ent{position:absolute;top:2px;height:34px;border-radius:7px;color:#fff;font-size:16px;font-weight:700;display:flex;align-items:center;padding-left:6px;white-space:nowrap;overflow:hidden}
+.ent.S{background:var(--red)}.ent.A{background:var(--navy)}.ent.F{background:#8a8f9c}
+.mhead{display:grid;grid-template-columns:110px 1fr}
+.mnum{display:grid;grid-template-columns:repeat(31,1fr);font-size:16px;color:var(--muted);text-align:center}
+.mnum span:nth-child(5n+1){color:var(--navy);font-weight:700}
+.leg{display:flex;gap:16px;flex-wrap:wrap;font-size:16px;margin:8px 0}
+.leg i{display:inline-block;width:18px;height:14px;border-radius:4px;margin-right:6px;vertical-align:middle}
+
+</style></head>
+<body data-lesson="mt2-w28-l3" data-hero="img/w28-bach-hero.jpg" data-hero-credit="Portrait by Elias Gottlob Haussmann (1748 version of his 1746 portrait), detail. Public domain, via Wikimedia Commons.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · M/J MUSIC THEORY 2</div><h1><a href="index.html" title="Back to the semester map">Lesson 3 · The Whole Fugue and the Check</a></h1><div class="meta">Week 28 · Extended Counterpoint and Fugue · Lesson 3 of 3 · 10 points · about 40 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="The Whole Fugue">
+<h2>The map of the whole fugue</h2><div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to describe the structural sections of a complete fugue: exposition, episodes, stretto, and coda.</li><li>I will be able to read a map of every entry in a fugue.</li></ul></div><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>You have studied the exposition, an episode and a stretto. Now zoom out. Here is every entry of the subject in Bach's Fugue No. 2, bar by bar. The empty stretches between the blocks are the episodes.</div></div><p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p><p>A fugue opens with an exposition, then alternates between episodes and middle entries, and closes in the home key. Each block below starts in the bar where the entry begins. The measure numbers run along the top.</p><div class="map"><div class="mapin"><div class="mhead"><span></span><div class="mnum"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span>30</span><span>31</span></div></div><div class="mrow"><b>Soprano</b><div class="mtr"><div class="ent A" style="left:6.452%;width:6.152%">A</div><div class="ent S" style="left:32.258%;width:6.152%">S</div><div class="ent S" style="left:61.290%;width:6.152%">S</div><div class="ent S" style="left:90.323%;width:9.377%">S</div></div></div><div class="mrow"><b>Alto</b><div class="mtr"><div class="ent S" style="left:0.000%;width:6.152%">S</div><div class="ent A" style="left:45.161%;width:6.152%">A</div></div></div><div class="mrow"><b>Bass</b><div class="mtr"><div class="ent S" style="left:19.355%;width:6.152%">S</div><div class="ent S" style="left:80.645%;width:9.377%">S</div></div></div></div></div><div class="leg"><span><i style="background:var(--red)"></i>S = subject (home key or a related key)</span><span><i style="background:var(--navy)"></i>A = answer (dominant)</span></div><p>Play the recording and follow the map. The voices enter one at a time at the start. Near the end, the music settles on a long held C major chord over a low C: the close in the home key, the coda. Bach brightens the last chord from minor to major.</p><div class="listen"><h3>J. S. Bach, Fugue No. 2 in C minor, BWV 847, from The Well-Tempered Clavier, Book I</h3><div class="lf"><b>Listen for:</b> the three entries of the exposition at the start, then the long quiet stretch of an episode before the next entry.</div><audio controls preload="none" src="audio/w28-fugue2-c-minor.mp3"></audio><p class="credit">Audio: Kimiko Ishizaka, Fugue No. 2 in C minor, BWV 847, from The Open Well-Tempered Clavier, via Wikimedia Commons. CC0.</p></div><div class="act g"><span class="num">1</span><h3>Read the map</h3><p>Which voice has the final entry of the subject, near the end of the fugue?</p><div class="choice" data-q="m1" data-label="Map: the final entry" data-ans="The soprano" data-ok="Yes. The soprano has the last entry, in the bars before the final chord." data-no="Look at the right-hand end of the map. Which lane has a block there?"><button>The soprano</button><button>The alto</button><button>The bass</button><button>All three voices at once</button></div><p>How many times does the bass state the subject on the map?</p><div class="choice" data-q="m2" data-label="Map: bass entries" data-ans="Two times" data-ok="Yes. The bass enters in bar 7 and again in bar 26." data-no="Count the blocks in the Bass lane."><button>One time</button><button>Three times</button><button>Four times</button><button>Two times</button></div><p>Which voice plays the answer in bar 15?</p><div class="choice" data-q="m3" data-label="Map: the answer in bar 15" data-ans="The alto" data-ok="Yes. The alto has an answer in the dominant in bar 15." data-no="Look above bar 15 and find the navy block."><button>The soprano</button><button>The bass</button><button>The alto</button><button>No voice, it is an episode</button></div></div><details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs"><button data-a="The coda is the close of the fugue in the home key. Here it is the last bars, where the music settles on a long held C chord, brightened to C major at the very end.">Where is the coda?</button><button data-a="The gaps are episodes. The subject takes a rest, and fragments of it carry the music from one entry to the next.">Why are there gaps on the map?</button><button data-a="Middle entries often bring the subject back in a new key. The soprano entry in bar 11 is in E-flat major, the relative major of C minor.">Why is the entry in bar 11 in a different key?</button></div><div class="ans"></div></details><div class="next"><button class="btn">Continue to Listen and Respond →</button></div>
+</section>
+<section class="tab" data-title="Listen and Respond">
+<h2>What stays the same?</h2>
+<p>When a fugue subject returns in a different voice or transformed, what makes it still sound like the same subject? After listening, what is your answer? Play the recording again. Use the first 30 seconds.</p><div class="listen"><h3>Listen to the first 30 seconds</h3><div class="lf"><b>Listen for:</b> the subject entering in one voice, then another, then a third.</div><audio controls preload="none" src="audio/w28-fugue2-c-minor.mp3"></audio><p class="credit">Audio: Kimiko Ishizaka, Fugue No. 2 in C minor, BWV 847, from The Open Well-Tempered Clavier, via Wikimedia Commons. CC0.</p></div><div class="act g"><span class="num">2</span><h3>Describe the subject</h3><p>Describe the fugue subject in your own words, its rhythm, its shape (rising or falling), and where it starts (low or high). How many times do you hear it enter in the first 30 seconds?</p><textarea id="ans-subject" data-save="subject" data-label="The subject: its rhythm, shape and starting register, and how many entries in the first 30 seconds" placeholder="The subject starts..."></textarea></div><div class="act g"><span class="num">3</span><h3>Answer the question</h3><p>When a fugue subject returns in a different voice or transformed, what makes it still sound like the same subject? Name one specific thing that stays the same across all the entries you heard.</p><textarea id="ans-same" data-save="same" data-label="One specific thing that stays the same across the entries" placeholder="What stays the same is..."></textarea></div><div class="act g"><span class="num">4</span><h3>Reflect</h3><p>What did you notice about how the subject stays recognizable even as it passes from voice to voice and shifts between tonic and dominant keys?</p><textarea id="ans-reflect" data-save="reflect" data-label="Reflection: how the subject stays recognizable between voices and between tonic and dominant" placeholder="The subject stays recognizable because..."></textarea></div><div class="next"><button class="btn">Continue to The Fugue Check →</button></div>
+</section>
+<section class="tab" data-title="The Fugue Check">
+<h2>The Fugue Structure Check</h2><p>Three questions on the structure of a fugue. Think before you tap.</p><div class="act g"><span class="num">5</span><h3>Graded checks</h3><p>The fugal exposition consists of...</p><div class="choice" data-q="q1" data-label="What the exposition consists of" data-ans="Each voice entering in turn, alternating subject (tonic) and answer (dominant)" data-ok="Yes. One voice at a time." data-no="Think about how the voices come in at the start of the fugue: one after another."><button>Each voice entering in turn, alternating subject (tonic) and answer (dominant)</button><button>One voice stating the subject repeatedly</button><button>All voices entering at once</button><button>Two voices trading the countersubject</button></div><p>Bach's fugues in the Well-Tempered Clavier are...</p><div class="choice" data-q="q10" data-label="Copyright status of the Well-Tempered Clavier" data-ans="The music itself is public domain, so anyone may play, copy and share it" data-ok="Yes. Bach died in 1750, so the music itself belongs to everyone. A particular edition or recording can still have its own copyright." data-no="Bach lived in the 1700s. Think about how long ago that was."><button>Still under copyright</button><button>The music itself is public domain, so anyone may play, copy and share it</button><button>Copyrighted by the publisher of the first edition</button><button>Public domain only in Germany</button></div><p>A fugue is heard on a recording. The second voice begins a fifth above the first voice and plays the same tune with one note changed so the music stays in the home key. This is...</p><div class="choice" data-q="t1" data-label="Identify a tonal answer by description" data-ans="A tonal answer" data-ok="Yes. One changed note that keeps the music anchored in the home key is the sign of a tonal answer." data-no="A real answer changes nothing. What is the name for an answer with one note adjusted?"><button>A real answer</button><button>A tonal answer</button><button>A countersubject</button><button>An inversion</button></div></div><div class="next"><button class="btn">Continue to Look Back →</button></div>
+</section>
+<section class="tab" data-title="Look Back">
+<h2>Look back at your first instinct</h2><div class="act g"><span class="num">6</span><h3>Your first instinct</h3><p>At the start of this week you wrote your first instinct about what makes a fugue subject recognizable across different voices, keys, and transformations. Here is what you wrote:</p><div class="key" id="firstGuess"><b class="k">MY FIRST INSTINCT</b><span></span></div><h3>Revise your opening answer using what you now know.</h3><textarea id="ans-revisit" data-save="revisit" data-label="My answer now: what makes a fugue subject recognizable across voices, keys and transformations" placeholder="Now I think..."></textarea><h3>What is the difference between a real answer and a tonal answer in a fugue?</h3><textarea id="ans-diff" data-save="diff" data-label="The difference between a real answer and a tonal answer" placeholder="A real answer is... A tonal answer is..."></textarea><h3>Diligence</h3><p>This module practiced diligence: tracing a musical idea through many transformations requires patient, careful listening. Name one field outside music where the skill of tracking a "theme" through many variations is important.</p><textarea id="ans-dil" data-save="dil" data-label="A field outside music where tracking a theme through variations matters" placeholder="One field is..."></textarea><p>How confident are you now identifying the subject, answer, countersubject, episode, and stretto in a fugue?</p><select data-save="conf2" data-label="Confidence at the end (1 to 5)"><option value="">Choose 1 to 5</option><option>1 · not yet confident</option><option>2</option><option>3 · getting there</option><option>4</option><option>5 · very confident</option></select></div><div class="key"><b class="k">THE ONE THING TO REMEMBER</b>A fugue opens with an exposition (subject in tonic, answer in dominant, countersubject against the answer), continues with episodes that fragment the subject in sequence, intensifies through stretto (overlapping entries), and often transforms the subject through augmentation or inversion. The subject's identity persists through all transformations. That is the miracle of fugal writing.</div><div class="act"><span class="num">7</span><h3>Before you turn in</h3><div class="checklist"><label><input type="checkbox"> I read the map of the whole fugue and answered the checks.</label><label><input type="checkbox"> I described the subject and what stays the same.</label><label><input type="checkbox"> I wrote my reflection and revisited my first instinct.</label></div><p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p><p><label><b>Your name</b> <input type="text" data-save="name" placeholder="First and last name"></label></p>
+    <button class="btn green" id="pdfBtn">📄 Save my PDF</button></div><div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>You can follow a fugue from first note to last: subject, answer, countersubject, episodes, stretto and the close. Keep listening for the one melody under the many voices.</div></div>
+</section>
+</main>
+<footer>M/J Music Theory 2 · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="theory.js"></script>
+<script src="deco.js"></script>
+<script>
+(function(){
+  const g=localStorage.getItem('mt2-w28-l1:instinct');
+  const box=document.querySelector('#firstGuess span');
+  if(box) box.textContent=g&&g.trim()?g:'(You did not write a first instinct. Write what you think now.)';
+})();
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300010-w28-l3", "title": "Lesson 3 \u00b7 The Whole Fugue and the Check", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false, "selector": "textarea[data-save]"}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300010","tagged":"2026-12-14","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"},{"id":"mo2","state":"MO","label":"Missouri Learning Standards"},{"id":"mo3","state":"MO","label":"Missouri Learning Standards"}],"item":[{"fw":"tx","code":"117.209(c)(1)(D)","role":"teach"},{"fw":"al","code":"15","role":"teach"},{"fw":"ar","code":"RE.7","role":"teach"},{"fw":"mo","code":"MU:Re7B.6a","role":"teach"},{"fw":"mo2","code":"MU:Re7B.7a","role":"teach"}],"blocks":{"the-map-of-the-whole-fugue":{"hash":"7e2b9442ed8a","tags":[{"fw":"tx","code":"117.209(c)(1)(D)","role":"teach"},{"fw":"al","code":"15","role":"teach"},{"fw":"ar","code":"RE.7","role":"teach"},{"fw":"mo","code":"MU:Re7B.6a","role":"teach"},{"fw":"mo2","code":"MU:Re7B.7a","role":"teach"}]},"read-the-map":{"hash":"1b98feaab8e6","tags":[{"fw":"tx","code":"117.209(c)(1)(D)","role":"practice"}]},"the-fugue-structure-check":{"hash":"0140648a2461","tags":[{"fw":"tx","code":"117.209(c)(1)(D)","role":"assess"}]}}}</script>
+</body></html>

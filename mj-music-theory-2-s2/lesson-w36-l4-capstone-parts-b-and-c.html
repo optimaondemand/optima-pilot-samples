@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 4 · Q4 Capstone, Parts B and C</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+.msg{min-height:28px;font-weight:600;color:var(--navy);margin:8px 0}.msg.bad{color:var(--no)}
+.rc{border-left:6px solid var(--navy);background:#fff;border-radius:0 12px 12px 0;padding:10px 16px;margin:10px 0}
+.rc h4{margin:0 0 4px;color:var(--navy);font-size:19px}
+.rc .rem{color:var(--muted);font-size:16px;margin:0 0 6px}
+.rub{width:100%;border-collapse:collapse;margin:10px 0;font-size:16px}
+.rub th,.rub td{border:1.5px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.rub th{background:var(--navy);color:#fff}
+.rub td.c{font-weight:700;color:var(--navy);background:var(--navy-l)}
+.rub td small{font-weight:400;color:var(--muted)}
+.fld{display:block;margin:12px 0 4px;font-weight:600;color:var(--navy)}
+.inp{width:100%;font:inherit;font-size:17px;padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;background:#fff}
+.sel2{font:inherit;font-size:17px;padding:6px 8px;border:1.5px solid var(--line);border-radius:8px;background:#fff;max-width:100%}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.set{display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin:10px 0}
+.set label{display:block;font-weight:600;margin-bottom:4px}
+.set input[type=range]{width:220px}
+.mono{font-family:Consolas,monospace;font-size:17px}
+.wc{font-size:16px;color:var(--muted)}
+@media(max-width:760px){.row3{grid-template-columns:1fr}}
+</style></head>
+<body data-lesson="mt2-w36-l4" data-hero="img/w36-beethoven-hero.jpg" data-hero-credit="Image: Joseph Karl Stieler, Beethoven with the manuscript of the Missa solemnis, 1820 (detail). Public domain, via Wikimedia Commons.">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · M/J MUSIC THEORY 2</div><h1><a href="index.html" title="Back to the semester map">Lesson 4 · Q4 Capstone, Parts B and C</a></h1><div class="meta">Week 36 · Theory II Review and Synthesis · Lesson 4 of 4 · 10 points · about 50 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Part B: Your Composition">
+  <h2>Part B: bring back your composition</h2>
+  <div class="goals"><div class="gh">Today's goals</div><ul><li>I will be able to enter a piece of my own as note names and chord symbols and hear it played back.</li><li>I will be able to explain one musical decision in a program note and label the chords of one section.</li><li>I will be able to talk through my choices in a written walkthrough.</li></ul></div>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>Part B is your own music. Bring the multi-section piece you wrote, type it in as note names and chord symbols, and listen to it. If you do not have a piece, write a new original piece of at least 16 measures with two contrasting sections and type that in instead.</div></div>
+  <p class="ainote">Dr. Cadence is an AI tutor. His picture was made with AI, and the answers in this lesson were written ahead of time.</p>
+  <div class="act g" data-done="partBDone"><span class="num">1</span><h3>Enter your piece and hear it</h3>
+    <div class="row3"><div><label class="fld" for="b-title">Title</label><input class="inp" id="b-title" type="text" data-save="b_title" data-label="Part B: title of my piece" placeholder="Title"></div><div><label class="fld" for="b-key">Key and time signature</label><input class="inp" id="b-key" type="text" data-save="b_key" data-label="Part B: key and time signature" placeholder="For example: D minor, 4/4"></div><div><label class="fld" for="b-form">Form (with section letters)</label><input class="inp" id="b-form" type="text" data-save="b_form" data-label="Part B: form of my piece" placeholder="For example: A B A"></div></div>
+    <div class="rc"><h4>How to type it</h4><p class="rem">Melody: note names separated by spaces, one beat each: <span class="mono">D4 F4 A4 G4</span>. Add a colon and a number for longer notes: <span class="mono">D5:2</span> is two beats. Use <span class="mono">r</span> for a rest, such as <span class="mono">r:2</span>. You can type <span class="mono">|</span> between measures. Chords: one symbol for each measure, played over the number of beats your time signature gives (for example 3 beats in 3/4), such as <span class="mono">Dm | Gm | A | Dm</span>. Symbols you can use: C, Cm, C7, Cmaj7, Cm7, Cm7b5, Cdim, Cdim7, and slash chords such as Dm/F.</p></div>
+    <label class="fld" for="b-mel">My melody</label>
+    <textarea id="b-mel" data-save="melody" data-label="Part B: my melody as note names" placeholder="D4 F4 A4 G4 | F4 E4 D4:2 | ..."></textarea>
+    <label class="fld" for="b-cho">My chords, one for each measure</label>
+    <textarea id="b-cho" data-save="chords" data-label="Part B: my chords, one for each measure" placeholder="Dm | Gm | A | Dm | ..."></textarea>
+    <div class="set">
+      <div><label for="b-bpm">Tempo</label><select class="sel2" id="b-bpm"><option value="72">Slow</option><option value="92" selected>Medium</option><option value="112">Fast</option></select></div>
+      <div><label for="b-snd">Instrument sound</label><select class="sel2" id="b-snd"><option value="piano">Piano</option><option value="organ">Organ</option><option value="voice">Voice</option></select></div>
+      <div><label for="b-bal">Balance</label><input type="range" id="b-bal" min="-5" max="5" value="0" aria-label="Balance between chords and melody"><div class="wc">chords louder &larr; &rarr; melody louder</div></div>
+    </div>
+    <div class="btnrow"><button class="btn green" id="bPlay">▶ Play my piece</button><button class="btn ghost" id="bStop">■ Stop</button></div>
+    <div class="msg" id="bMsg" aria-live="polite">Type your melody and chords, then press play.</div>
+  </div>
+  <details class="ask"><summary>Ask Dr. Cadence</summary><div class="qs">
+    <button data-a="Octave numbers follow the letter name, and middle C is C4. So C4 D4 E4 goes up from middle C, and B3 is the note just below middle C.">How do I write the octave?</button>
+    <button data-a="Type the melody in the order it is played. If your piece has more than one section, type the sections one after another. It is fine to enter only the part you want to explain.">My piece has several sections. What do I type?</button>
+    <button data-a="Tempo, instrument sound and the balance between chords and melody all change how the same notes feel. If you revised your piece, try a setting and then say why you chose it.">What do the settings do?</button>
+  </div><div class="ans"></div></details>
+  <div class="next"><button class="btn">Continue to the Program Note →</button></div>
+</section>
+<section class="tab" data-title="Program Note and Chords">
+  <h2>Part B: program note and chord analysis</h2>
+  <div class="act g"><span class="num">2</span><h3>Program note</h3>
+    <p>Program note (3-5 sentences): Write a program note addressed to a listener who has not heard your piece. Describe what the piece is about, what form it uses, and one specific musical decision you made (a chromatic chord, a modulation, a modal section, a particular rhythmic choice) and why you made it.</p>
+    <textarea id="ans-pnote" data-save="pnote" data-label="Part B: program note (3-5 sentences)" placeholder="This piece is about... It uses... One decision I made was... because..."></textarea>
+  </div>
+  <div class="act g"><span class="num">3</span><h3>Chord analysis</h3>
+    <p>Label the Roman numerals for every chord in at least one complete formal section of your piece (your choice of which section). If your piece modulates, label the pivot chord with dual Roman numerals.</p>
+    <textarea id="ans-canalysis" data-save="canalysis" data-label="Part B: Roman numerals for every chord in one complete section" placeholder="Section A, measures 1-8: i, iv, ..."></textarea>
+    <p>If you revised your piece for this assessment, say what you changed and why. Include any playback settings you changed, such as tempo, instrument sound, or balance.</p>
+    <textarea id="ans-revised" data-save="revised" data-optional data-label="Part B (optional): what I changed in my revision and why" placeholder="Optional: I changed... because..."></textarea>
+    <h4>Write it in notation (optional)</h4>
+    <textarea id="ans-notation" data-save="notation" data-optional data-label="My piece in notation (optional)" placeholder="Optional: note names, bar by bar. Or choose Write by hand."></textarea>
+  </div>
+  <div class="next"><button class="btn">Continue to Part C →</button></div>
+</section>
+<section class="tab" data-title="Part C: Walkthrough">
+  <h2>Part C: your walkthrough</h2>
+  <div class="act g"><span class="num">4</span><h3>Talk through your choices, in writing</h3>
+    <p>Walk through either your Part A analysis or your Part B composition. Explain your choices in writing: point to specific chords, name them, and describe what they do. Focus on two or three specific moments.</p>
+    <label class="fld" for="w-pick">I am walking through</label>
+    <select class="sel2" id="w-pick" data-save="w_pick" data-label="Part C: the part I am walking through"><option value="">Choose one</option><option>Part A: my harmonic analysis</option><option>Part B: my composition</option></select>
+    <p>Write 200-250 words.</p>
+    <textarea id="ans-walk" data-save="walk" data-label="Part C: my walkthrough (200-250 words)" placeholder="The first moment I want to explain is measure ... because..."></textarea>
+    <p class="wc" id="wCount" aria-live="polite">Words so far: 0</p>
+  </div>
+  <div class="next"><button class="btn">Continue to How It Is Read →</button></div>
+</section>
+<section class="tab" data-title="How It Is Read">
+  <h2>How the Capstone is read</h2>
+  <p>The teacher reads Parts A, B and C together with four criteria, each scored from 1 to 4. Read them now so you know what strong work looks like.</p>
+  <div style="overflow-x:auto"><table class="rub"><thead><tr><th>Criterion (1 to 4)</th><th>4 · Distinguished</th><th>3 · Proficient</th><th>2 · Developing</th><th>1 · Beginning</th></tr></thead><tbody>
+<tr><td class="c">Understanding<br><small>Accuracy of musical content</small></td><td>All or nearly all items correct; minor errors only</td><td>Most items correct; 1-2 consistent errors</td><td>Several errors; some core concepts present</td><td>Significant errors throughout; core concepts unclear</td></tr>
+<tr><td class="c">Reasoning<br><small>Quality of explanations</small></td><td>Explanations are specific, use correct terminology, and connect cause to effect</td><td>Explanations are correct but lack specificity or technical precision</td><td>Explanations are vague or partially correct</td><td>Little to no explanatory reasoning; conclusions unsupported</td></tr>
+<tr><td class="c">Clarity<br><small>Organization, labeling, completeness</small></td><td>Work is clearly organized; all sections labeled and present; responses are complete</td><td>Mostly organized and labeled; minor gaps</td><td>Some organization; some sections missing or incomplete</td><td>Disorganized; difficult to follow; major sections missing</td></tr>
+<tr><td class="c">Intellectual Honesty<br><small>Independence and authenticity</small></td><td>All work is original and engaged; the analysis reflects your own listening and reading of the score; the composition is your own work</td><td>Work appears independent; minor questions arise</td><td>Some portions appear generic or not specifically grounded in the passage or your composition</td><td>Clear evidence of copying, AI generation without engagement, or the composition is not your own work</td></tr>
+</tbody></table></div>
+  <div class="act g" data-done="readDone"><span class="num">5</span><h3>Which criterion will you work on most?</h3>
+    <select class="sel2" id="r-pick" data-save="r_pick" data-label="The criterion I will work on most"><option value="">Choose one</option><option>Understanding</option><option>Reasoning</option><option>Clarity</option><option>Intellectual Honesty</option></select>
+    <p>In one sentence, say what you will do about it before you submit.</p>
+    <textarea id="ans-rwork" data-save="rwork" data-label="What I will do about that criterion before I submit" placeholder="I will..."></textarea>
+  </div>
+  <div class="next"><button class="btn">Continue to Look Back →</button></div>
+</section>
+<section class="tab" data-title="Look Back">
+  <h2>Look back at your first instinct</h2>
+  <div class="act g"><span class="num">6</span>
+    <p>At the start of the week you wrote what you thought was the most important thing you understand about music. Here is what you wrote:</p>
+    <div class="key" id="firstGuess"><b class="k">MY FIRST INSTINCT</b><span></span></div>
+    <h3>Now that you have completed the synthesis lesson and the Capstone Assessment, revise your opening answer.</h3>
+    <p>What is the single most important thing you understand about music now? Is it the same as what you wrote before, or has it changed?</p>
+    <textarea id="ans-revisit" data-save="revisit" data-label="My answer now: the most important thing I understand about music" placeholder="Now I think..."></textarea>
+    <p>How confident are you now that you can analyze a tonal passage and identify chromatic chords, a modulation, and the form?</p>
+    <select class="sel2" id="conf2" data-save="conf2" data-label="Confidence at the end: analyzing a passage (1 to 5)"><option value="">Choose 1 to 5</option><option>1 · Not yet confident</option><option>2</option><option>3 · Getting there</option><option>4</option><option>5 · Very confident</option></select>
+    <h3>Connections</h3>
+    <p>Name three concepts from this course that you can connect to the chromatic harmony work. Explain one of those connections in a sentence.</p>
+    <textarea id="ans-conn" data-save="conn" data-label="Three concepts connected to the chromatic harmony work, and one connection explained" placeholder="Three concepts: ... One connection: ..."></textarea>
+    <h3>Synthesis beyond music</h3>
+    <p>This week explored synthesis, connecting everything into a whole. Name one situation outside of music where the ability to see how parts fit together is more valuable than knowing the parts separately.</p>
+    <textarea id="ans-synth" data-save="synth" data-label="A situation outside music where seeing how parts fit together matters" placeholder="Outside music, ... matters because..."></textarea>
+  </div>
+  <div class="act"><span class="num">7</span><h3>Before you turn in</h3>
+    <div class="checklist"><label><input type="checkbox"> I entered my piece and heard it played back.</label><label><input type="checkbox"> My program note has 3-5 sentences and names one decision.</label><label><input type="checkbox"> I labeled the chords of one section.</label><label><input type="checkbox"> My walkthrough names specific chords and moments.</label></div>
+    <p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p>
+    <p>Your PDF includes a link your teacher can use to hear your piece.</p>
+    <p><label><b>Your name</b> <input type="text" data-save="name" placeholder="First and last name"></label></p>
+    <button class="btn green" id="pdfBtn">📄 Save my PDF</button>
+  </div>
+  <div class="tutor"><div class="avatar">DC</div><div class="bubble"><b class="name">Dr. Cadence</b>You can now hear a passage, name what is in it, and explain why. That is what theory is for. Well done.</div></div>
+</section>
+</main>
+<footer>M/J Music Theory 2 · Optima Academy Online · Academic Design and Curriculum · Dr. Cadence is an AI tutor; his picture is AI-generated and the answers were written ahead of time. Images marked AI-generated were made with AI; other images carry their own credits. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script src="beats.js"></script>
+<script src="theory.js"></script>
+<script src="deco.js"></script>
+<script>
+(function(){
+  const P='mt2-w36-l4:';
+  const $=id=>document.getElementById(id);
+  const AUD={m:null,timers:[]};
+  function halt(){ T.play([],{}); AUD.timers.forEach(clearTimeout); AUD.timers=[]; if(AUD.m){ try{AUD.m.gain.setValueAtTime(0,ac().currentTime);}catch(e){} AUD.m=null; } }
+  document.addEventListener('tabshow',halt);
+  const PC={C:0,D:2,E:4,F:5,G:7,A:9,B:11}, Q={'':[0,4,7],'m':[0,3,7],'7':[0,4,7,10],'maj7':[0,4,7,11],'m7':[0,3,7,10],'dim':[0,3,6],'dim7':[0,3,6,9],'m7b5':[0,3,6,10]};
+  const acc=a=>a==='#'?1:a==='b'?-1:0;
+  function chordNotes(sym){ const m=/^([A-G])(#|b)?(maj7|m7b5|dim7|dim|m7|m|7)?(?:\/([A-G])(#|b)?)?$/.exec(sym); if(!m) return null; const root=PC[m[1]]+acc(m[2]);
+    const up=Q[m[3]||''].map(i=>60+root+i-(root>6?12:0)); const bass=m[4]?36+PC[m[4]]+acc(m[5]):36+root; return [bass].concat(up); }
+  const norm=t=>{ t=t.replace(/♭/g,'b').replace(/♯/g,'#'); return /^[a-g]/.test(t)&&t!=='r'?t[0].toUpperCase()+t.slice(1):t; };
+  function melNotes(txt){ const toks=txt.replace(/\|/g,' ').split(/\s+/).filter(Boolean).map(norm), out=[]; let beat=0;
+    for(const t of toks){ const m=/^([A-G][#b]?\d|r|R)(?::(\d+(?:\.\d+)?))?$/.exec(t); if(!m) return {bad:t}; const len=m[2]?+m[2]:1; if(m[1]!=='r'&&m[1]!=='R'){ try{ T.parse(m[1]); }catch(e){ return {bad:t}; } out.push({n:m[1],beat,len}); } beat+=len; }
+    return {notes:out,total:beat}; }
+  function chordList(txt){ const toks=txt.replace(/\|/g,' ').split(/\s+/).filter(Boolean).map(norm), out=[]; for(const t of toks){ const n=chordNotes(t); if(!n) return {bad:t}; out.push(n); } return {chords:out}; }
+  let played=+(localStorage.getItem(P+'played')||0);
+  const SN=['piano','organ','voice'];
+  function getState(){ return {ti:$('b-title').value,k:$('b-key').value,f:$('b-form').value,m:$('b-mel').value,c:$('b-cho').value,t:+$('b-bpm').value,s:$('b-snd').value,b:+$('b-bal').value}; }
+  function playState(st){ halt(); const mel=melNotes(st.m||''), cl=chordList(st.c||'');
+    if(mel.bad) return {err:'I cannot read "'+mel.bad+'" in the melody. Use names like D4, F#4 or Bb3, a colon and a number for length, and r for a rest.'};
+    if(cl.bad) return {err:'I cannot read "'+cl.bad+'" in the chords. Try symbols like Dm, A7, Gm7, Bb, or Dm/F.'};
+    const mm=/(\d+)\s*\/\s*(\d+)/.exec(st.k||''), mb=mm&&+mm[2]>0?+mm[1]*4/+mm[2]:4, c=ac(), b=60/st.t, t0=c.currentTime+.15, m=c.createGain(); m.connect(c.destination); AUD.m=m;
+    const bal=st.b/5, mv=.22*(1+.7*bal), cv=.2*(1-.7*bal), voice=st.s;
+    mel.notes.forEach(n=>T.note(n.n,t0+n.beat*b,n.len*b*.95,mv,m,voice));
+    cl.chords.forEach((ns,i)=>T.chord(ns,t0+i*mb*b,(mb-.1)*b,cv,m,'organ'));
+    return {mel,cl,total:Math.max(mel.total||0,cl.chords.length*mb),b}; }
+  $('bPlay').onclick=()=>{ const msg=$('bMsg'); msg.classList.remove('bad'); const st=getState();
+    if(!st.m.trim()&&!st.c.trim()){ halt(); msg.textContent='Type a melody or some chords first.'; msg.classList.add('bad'); return; }
+    const r=playState(st); if(r.err){ msg.textContent=r.err; msg.classList.add('bad'); return; }
+    played++; localStorage.setItem(P+'played',played);
+    msg.textContent='Playing '+(r.mel.notes.length)+' melody notes over '+r.cl.chords.length+' chords at the '+$('b-bpm').selectedOptions[0].text.toLowerCase()+' tempo.'; AUD.timers.push(setTimeout(()=>{ msg.textContent='Finished. Change a setting and play it again if you like.'; },r.total*r.b*1000+200)); };
+  $('bStop').onclick=halt;
+  window.partBDone=()=>played>0&&$('b-mel').value.trim().length>0&&$('b-cho').value.trim().length>0&&$('b-title').value.trim().length>0&&$('b-key').value.trim().length>0&&$('b-form').value.trim().length>0;
+  window.readDone=()=>!!$('r-pick').value&&$('ans-rwork').value.trim().length>0;
+  function wc(){ const t=$('ans-walk').value.trim(), n=t?t.split(/\s+/).length:0; $('wCount').textContent='Words so far: '+n+(n>=200&&n<=250?'. That is the right length.':n>250?'. A little over; trim if you can.':'. Aim for 200 to 250.'); }
+  $('ans-walk').addEventListener('input',wc); wc();
+  const g=localStorage.getItem('mt2-w36-l1:instinct'); { const sp=document.querySelector('#firstGuess span'); if(g&&g.trim()) sp.textContent=g; else { sp.textContent='(Nothing saved on this device. Write your first answer from memory in the box below.)'; const ta=document.createElement('textarea'), key=document.body.dataset.lesson+':fi', note=document.createElement('div'); ta.id='ans-fi'; ta.dataset.save='fi'; ta.dataset.label='My first instinct, written from memory'; ta.placeholder='At the start I thought...'; ta.value=localStorage.getItem(key)||''; note.className='saved'; ta.addEventListener('input',()=>{ localStorage.setItem(key,ta.value); note.textContent='● saved'; }); sp.parentNode.after(ta,note); } }
+  const esc=t=>String(t||'').replace(/[&<>]/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[x]));
+  const tempoName={72:'Slow',92:'Medium',112:'Fast'};
+  window.pdfExtra=()=>{ const st=getState(); return '<h3>Playback</h3><p>Times I played my piece on the page: '+played+'.</p>'+((st.m.trim()||st.c.trim())?LISTEN.link(st,'Hear this piece'):''); };
+  const ls=LISTEN.state();
+  if(ls){ const body='<p><b>'+esc(ls.ti)+'</b> · '+esc(ls.k)+' · '+esc(ls.f)+'</p><p><b>Settings:</b> tempo '+(tempoName[ls.t]||ls.t)+', sound '+esc(ls.s)+', balance '+(ls.b>0?'melody louder':ls.b<0?'chords louder':'even')+'.</p><p><b>Melody:</b> <span class="mono">'+esc(ls.m)+'</span></p><p><b>Chords:</b> <span class="mono">'+esc(ls.c)+'</span></p>';
+    LISTEN.panel('Part B: '+(ls.ti||'student piece'),body,()=>{ const r=playState(ls); },halt); }
+})();
+</script>
+
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "1300010-w36-l4", "title": "Lesson 4 \u00b7 Q4 Capstone, Parts B and C", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false, "selector": "textarea[data-save]"}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"1300010","tagged":"2026-12-14","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"},{"id":"mo2","state":"MO","label":"Missouri Learning Standards"},{"id":"mo3","state":"MO","label":"Missouri Learning Standards"}],"item":[{"fw":"tx","code":"117.209(c)(1)(B)","role":"assess"},{"fw":"ar","code":"CR.3","role":"assess"},{"fw":"al","code":"3","role":"assess"},{"fw":"mo","code":"MU:Cr2A.6b","role":"assess"},{"fw":"mo2","code":"MU:Cr2A.7b","role":"assess"},{"fw":"mo3","code":"MU:Cr2A.8b","role":"assess"}],"blocks":{"part-b-bring-back-your-composition":{"hash":"1e657b728144","tags":[{"fw":"al","code":"3","role":"assess"},{"fw":"mo","code":"MU:Cr2A.6b","role":"assess"},{"fw":"mo2","code":"MU:Cr2A.7b","role":"assess"},{"fw":"mo3","code":"MU:Cr2A.8b","role":"assess"}]},"ask-dr-cadence":{"hash":"973e9302a73c","tags":[{"fw":"ar","code":"CR.3","role":"assess"}]},"chord-analysis":{"hash":"2662a2aa9393","tags":[{"fw":"tx","code":"117.209(c)(1)(B)","role":"assess"}]}}}</script>
+</body></html>
