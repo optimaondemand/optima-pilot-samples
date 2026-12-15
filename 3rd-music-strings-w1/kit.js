@@ -125,15 +125,18 @@ document.getElementById('fs-btn').onclick = () => document.fullscreenElement ? d
     '<button type="button" class="mm-x" aria-label="Close">&times;</button><i class="mm-n n1">&#9834;</i><i class="mm-n n2">&#9835;</i><i class="mm-n n3">&#10022;</i></div>' +
     '<div class="mm-thread" aria-live="polite"><div class="mm-msg her"><span class="mm-face sm" aria-hidden="true"></span><p>Hello, musician! What are you wondering about?</p></div></div>' +
     '<div class="mm-ainote">Ms. Melody is an AI tutor. Her picture and voice were made with AI, and her answers were written ahead of time for this lesson.</div>' +
-    '<div class="mm-notes"><div class="mm-lab">Your question notes</div>' + QS.map((x, i) => '<button type="button" class="mm-note" data-i="' + i + '" style="--r:' + ((i % 3) - 1) * 2 + 'deg">' + esc(x.q) + '</button>').join('') + '</div>';
+    '<div class="mm-notes"><button type="button" class="mm-toggle" aria-expanded="true" aria-controls="mm-list"><span class="mm-lab">Your question notes</span><span class="mm-tw">Hide</span></button><div class="mm-list" id="mm-list">' + QS.map((x, i) => '<button type="button" class="mm-note" data-i="' + i + '" style="--r:' + ((i % 3) - 1) * 2 + 'deg">' + esc(x.q) + '</button>').join('') + '</div></div>';
   document.body.append(tab, box);
-  const thread = box.querySelector('.mm-thread');
-  function open(o){ box.hidden = !o; tab.classList.toggle('on', o); tab.setAttribute('aria-expanded', o); if (o) box.querySelector('.mm-note:not(.used)')?.focus(); else tab.focus(); }
+  const thread = box.querySelector('.mm-thread'), tog = box.querySelector('.mm-toggle'), list = box.querySelector('.mm-list');
+  /* the question list folds away so it never covers the chat; it closes itself when a question is picked */
+  function notes(o){ list.hidden = !o; tog.setAttribute('aria-expanded', o); tog.querySelector('.mm-tw').textContent = o ? 'Hide' : 'Show'; thread.scrollTop = thread.scrollHeight; }
+  tog.onclick = () => notes(list.hidden);
+  function open(o){ box.hidden = !o; tab.classList.toggle('on', o); tab.setAttribute('aria-expanded', o); if (o) ((!list.hidden && box.querySelector('.mm-note:not(.used)')) || tog).focus(); else tab.focus(); }
   tab.onclick = () => open(box.hidden);
   box.querySelector('.mm-x').onclick = () => open(false);
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !box.hidden) open(false); });
   box.querySelectorAll('.mm-note').forEach(n => n.onclick = () => {
-    const x = QS[+n.dataset.i]; n.classList.add('used'); n.disabled = true;
+    const x = QS[+n.dataset.i]; n.classList.add('used'); n.disabled = true; notes(false); tog.focus();
     thread.insertAdjacentHTML('beforeend', '<div class="mm-msg me"><p>' + esc(x.q) + '</p></div>');
     const w = document.createElement('div'); w.className = 'mm-msg her typing'; w.innerHTML = '<span class="mm-face sm" aria-hidden="true"></span><p><i>&#9834;</i><i>&#9835;</i><i>&#9834;</i></p>';
     thread.append(w); thread.scrollTop = thread.scrollHeight;
